@@ -41,6 +41,7 @@ for(const id of ['home','learn','identify','imitate','hifz','voice','tajweed','p
 await page.locator('[data-view="assessment"]').first().click();
 assert(await page.locator('#maqamAssessment').evaluate(e=>e.classList.contains('active')),'Assessment navigation failed');
 
+await page.locator('[data-view="learn"]').first().click();
 await page.locator('#learn').locator('.openLesson').first().click();
 assert(!(await page.locator('#lessonPanel').evaluate(e=>e.hidden)),'Maqam lesson did not open');
 await page.locator('#completeLesson').click();
@@ -50,7 +51,7 @@ await page.locator('#maqamQuizChoices button').first().click();
 assert((await page.locator('#maqamQuizFeedback').textContent()).trim().length>0,'Maqam quiz did not respond');
 await page.locator('#maqamQuizNext').click();
 
-await page.locator('#fcOpen').count().catch(()=>0);
+await page.locator('[data-view="tajweed"]').first().click();
 await page.locator('#fcList .fcOpen').first().click();
 await page.locator('#fcAnswers button').nth(1).click();
 assert(!(await page.locator('#fcComplete').isDisabled()),'Foundation lesson answer did not unlock completion');
@@ -64,6 +65,7 @@ await page.locator('#academyNoteText').fill('ملاحظة اختبار');
 await page.locator('#saveAcademyNote').click();
 assert((await page.locator('#academyNotesList').textContent()).includes('ملاحظة اختبار'),'Tajweed notes save failed');
 
+await page.locator('[data-view="hifz"]').first().click();
 await page.locator('#maqamStudyHub [data-tab="marks"]').click();
 assert(!(await page.locator('#maqamStudyHub [data-pane="marks"]').evaluate(e=>e.hidden)),'Study hub tab failed');
 await page.locator('#shMarkSurah').fill('الفاتحة');
@@ -73,6 +75,7 @@ await page.locator('#shSurah').fill('الفاتحة');
 await page.locator('#shSaveSession').click();
 assert((await page.locator('#shSessionList').textContent()).includes('الفاتحة'),'Study session save failed');
 
+await page.locator('[data-view="assessment"]').first().click();
 await page.locator('#assessmentStages [data-exam="tajweed"]').click();
 const radios=page.locator('#examPanel input[type="radio"]');
 const count=await radios.count();
@@ -80,6 +83,7 @@ for(let i=0;i<count;i+=4)await radios.nth(i).check();
 await page.locator('#submitExam').click();
 assert((await page.locator('#examPanel').textContent()).includes('نتيجة الاختبار'),'Assessment submit failed');
 
+await page.locator('[data-view="tajweed"]').first().click();
 await page.locator('#alGroups button').first().click();
 await page.locator('#alPractice').click();
 await page.locator('#alNote').fill('اختبار');
@@ -89,6 +93,7 @@ await page.locator('#qualityNote').fill('تدريب');
 await page.locator('#qualityDone').check();
 await page.locator('#saveQuality').click();
 
+await page.locator('[data-view="hifz"]').first().click();
 await page.locator('#saveDailyProgress').click();
 await page.locator('#loadSurah').click();
 await page.waitForFunction(()=>document.querySelector('#quranStatus')?.textContent.includes('تم عرض'));
