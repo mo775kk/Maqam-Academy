@@ -33,6 +33,7 @@ public class MainActivity extends Activity {
     private PermissionRequest pendingWebPermission;
     private android.webkit.ValueCallback<Uri[]> fileCallback;
     private FrameLayout root;
+    private View errorPanel;
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -72,6 +73,10 @@ public class MainActivity extends Activity {
         }
 
         webView.setWebViewClient(new WebViewClient() {
+            @Override public void onPageStarted(WebView view, String url, android.graphics.Bitmap favicon) {
+                if (errorPanel != null) { root.removeView(errorPanel); errorPanel = null; }
+                super.onPageStarted(view, url, favicon);
+            }
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri uri = request.getUrl();
                 String host = uri.getHost() == null ? "" : uri.getHost();
@@ -142,7 +147,7 @@ public class MainActivity extends Activity {
     }
 
     private void showLoadError() {
-        if (root == null || isFinishing()) return;
+        if (root == null || isFinishing() || errorPanel != null) return;
         LinearLayout panel = new LinearLayout(this);
         panel.setOrientation(LinearLayout.VERTICAL);
         panel.setGravity(Gravity.CENTER);
@@ -167,6 +172,7 @@ public class MainActivity extends Activity {
         retry.setBackgroundTintList(ColorStateList.valueOf(Color.rgb(7, 59, 50)));
         retry.setOnClickListener(v -> webView.loadUrl(HOME_URL));
         panel.addView(retry);
+        errorPanel = panel;
         root.addView(panel, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
     }
