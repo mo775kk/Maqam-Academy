@@ -123,6 +123,12 @@ await page.waitForTimeout(700);
 await page.locator('#lacStop').click();
 await page.waitForFunction(()=>document.querySelector('#lacDownload')?.disabled===false,{timeout:8000});
 assert(await page.locator('#lacPlayback').evaluate(e=>!e.hidden),'Processed local audio playback did not appear');
+await page.locator('#startRecitation').click();
+await page.waitForFunction(()=>document.querySelector('#micState')?.textContent.includes('معالجة خفيفة'),{timeout:8000});
+await page.waitForTimeout(500);
+await page.locator('#stopRecitation').click();
+await page.waitForFunction(()=>document.querySelector('#downloadRecitation')?.disabled===false,{timeout:8000});
+assert(await page.locator('#recitationPlayback').evaluate(e=>!e.hidden),'Enhanced main recitation recording did not become playable');
 
 
 await page.setViewportSize({width:390,height:844});
