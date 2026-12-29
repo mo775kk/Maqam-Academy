@@ -1,0 +1,103 @@
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { chromium } from 'playwright';
+
+const root=process.cwd();
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml'};
+const server=http.createServer((req,res)=>{
+  let pathname=decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname);
+  if(pathname==='/')pathname='/index.html';
+  const file=path.resolve(root,'.'+pathname);
+  if(!file.startsWith(root+path.sep)&&file!==path.join(root,'index.html')){res.writeHead(403).end();return;}
+  try{const body=fs.readFileSync(file);res.writeHead(200,{'content-type':mime[path.extname(file)]||'application/octet-stream'});res.end(body)}
+  catch{res.writeHead(404).end('Not found')}
+});
+await new Promise(resolve=>server.listen(4173,'127.0.0.1',resolve));
+const browser=await chromium.launch({headless:true});
+const page=await browser.newPage({serviceWorkers:'block'});
+const errors=[];
+page.on('pageerror',e=>errors.push(e.message));
+page.on('console',m=>{if(m.type()==='error'&&!/favicon|manifest/i.test(m.text()))errors.push('console: '+m.text())});
+await page.route('https://api.alquran.cloud/v1/**',async route=>{
+  const u=new URL(route.request().url()),p=u.pathname;
+  let data={};
+  if(p==='/v1/surah')data=Array.from({length:114},(_,i)=>({number:i+1,name:i===0?'الفاتحة':'سورة '+(i+1),numberOfAyahs:i===0?7:5}));
+  else if(p==='/v1/surah/1/quran-uthmani')data={number:1,name:'الفاتحة',ayahs:Array.from({length:7},(_,i)=>({numberInSurah:i+1,text:'آية تجريبية '+(i+1)}))};
+  else if(p==='/v1/page/1/quran-uthmani')data={number:1,ayahs:[{numberInSurah:1,text:'آية تجريبية',surah:{number:1,name:'الفاتحة'}}]};
+  else if(p.includes('/search/'))data={matches:[{numberInSurah:1,text:'الحمد لله رب العالمين',surah:{number:1,name:'الفاتحة'}}]};
+  else data={};
+  await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({code:200,data})});
+});
+await page.addInitScript(()=>{try{localStorage.clear()}catch{}});
+await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
+await page.waitForSelector('#maqamFoundationCourse');
+await page.waitForSelector('#maqamAssessment');
+const assert=(condition,message)=>{if(!condition)throw new Error(message)};
+for(const id of ['home','learn','identify','imitate','hifz','voice','tajweed','progress']){
+  await page.locator('[data-view="'+id+'"]').first().click();
+  assert(await page.locator('.view.active').first().getAttribute('id')===id,'Navigation failed: '+id);
+}
+await page.locator('[data-view="assessment"]').first().click();
+assert(await page.locator('#maqamAssessment').evaluate(e=>e.classList.contains('active')),'Assessment navigation failed');
+
+await page.locator('#learn').locator('.openLesson').first().click();
+assert(!(await page.locator('#lessonPanel').evaluate(e=>e.hidden)),'Maqam lesson did not open');
+await page.locator('#completeLesson').click();
+await page.locator('#learn').locator('.openMaqamDetail').first().click();
+assert(!(await page.locator('#maqamEncyclopediaDetail').evaluate(e=>e.hidden)),'Maqam detail did not open');
+await page.locator('#maqamQuizChoices button').first().click();
+assert((await page.locator('#maqamQuizFeedback').textContent()).trim().length>0,'Maqam quiz did not respond');
+await page.locator('#maqamQuizNext').click();
+
+await page.locator('#fcOpen').count().catch(()=>0);
+await page.locator('#fcList .fcOpen').first().click();
+await page.locator('#fcAnswers button').nth(1).click();
+assert(!(await page.locator('#fcComplete').isDisabled()),'Foundation lesson answer did not unlock completion');
+await page.locator('#fcComplete').click();
+
+await page.locator('#tajweedModules [data-module]').first().click();
+await page.locator('#markTajweedDone').click();
+await page.locator('#planNext').click();
+await page.locator('#togglePlanDay').click();
+await page.locator('#academyNoteText').fill('ملاحظة اختبار');
+await page.locator('#saveAcademyNote').click();
+assert((await page.locator('#academyNotesList').textContent()).includes('ملاحظة اختبار'),'Tajweed notes save failed');
+
+await page.locator('#maqamStudyHub [data-tab="marks"]').click();
+assert(!(await page.locator('#maqamStudyHub [data-pane="marks"]').evaluate(e=>e.hidden)),'Study hub tab failed');
+await page.locator('#shMarkSurah').fill('الفاتحة');
+await page.locator('#shAddMark').click();
+await page.locator('#maqamStudyHub [data-tab="sessions"]').click();
+await page.locator('#shSurah').fill('الفاتحة');
+await page.locator('#shSaveSession').click();
+assert((await page.locator('#shSessionList').textContent()).includes('الفاتحة'),'Study session save failed');
+
+await page.locator('#assessmentStages [data-exam="tajweed"]').click();
+const radios=page.locator('#examPanel input[type="radio"]');
+const count=await radios.count();
+for(let i=0;i<count;i+=4)await radios.nth(i).check();
+await page.locator('#submitExam').click();
+assert((await page.locator('#examPanel').textContent()).includes('نتيجة الاختبار'),'Assessment submit failed');
+
+await page.locator('#alGroups button').first().click();
+await page.locator('#alPractice').click();
+await page.locator('#alNote').fill('اختبار');
+await page.locator('#alSave').click();
+await page.locator('#qualityCards .openQuality').first().click();
+await page.locator('#qualityNote').fill('تدريب');
+await page.locator('#qualityDone').check();
+await page.locator('#saveQuality').click();
+
+await page.locator('#saveDailyProgress').click();
+await page.locator('#loadSurah').click();
+await page.waitForFunction(()=>document.querySelector('#quranStatus')?.textContent.includes('تم عرض'));
+await page.locator('#loadMushafPage').click();
+await page.waitForFunction(()=>document.querySelector('#mushafPageStatus')?.textContent.includes('الصفحة 1'));
+await page.locator('#addAyahReview').click();
+assert((await page.locator('#ayahReviewList').textContent()).includes('الفاتحة'),'Ayah review add failed');
+
+assert(errors.length===0,'Browser JavaScript errors:\n'+errors.join('\n'));
+console.log('PASS: navigation, lessons, quizzes, tajweed, study hub, assessment, articulation, skills lab, Quran loading and review actions.');
+await browser.close();
+server.close();
