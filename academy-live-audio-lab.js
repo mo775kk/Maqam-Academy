@@ -19,6 +19,7 @@ panel.innerHTML=`
  <div class="lac-stat"><small>الطبقة الآن</small><strong id="lacHz">— Hz</strong><span id="lacNote">بانتظار الصوت</span></div>
  <div class="lac-stat"><small>اتساع الصوت المسجل</small><strong id="lacRange">—</strong><span>أدنى وأعلى تردد</span></div>
  <div class="lac-stat"><small>قوة الإشارة</small><strong id="lacLevel">—</strong><span id="lacSignal">بانتظار الميكروفون</span></div>
+ <div class="lac-stat"><small>وضوح تتبع الطبقة</small><strong id="lacConfidence">—</strong><span>جودة القياس وليست تقييمًا للتلاوة</span></div>
  <div class="lac-stat"><small>نشاط المقاطع التقريبي</small><strong id="lacRate">— / دقيقة</strong><span id="lacPace">لا توجد قراءة بعد</span></div>
 </div>
 <div class="lac-visual">
@@ -26,7 +27,15 @@ panel.innerHTML=`
  <div class="lac-legend"><span>طبقة أخفض</span><span>طبقة أعلى</span></div>
  <canvas id="lacPitchGraph" width="900" height="170" aria-label="رسم بياني لتغير طبقة الصوت"></canvas>
  <canvas id="lacSpectrum" width="900" height="130" aria-label="محلل طيف الترددات الصوتية المباشر"></canvas>
- <div class="lac-legend"><span>الزمن ←</span><span id="lacGraphHint">يتحرك المؤشر مع القراءة</span></div>
+ <div class="lac-legend"><span>الزمن ←</span><span id="lacGraphHint">الذهبي: صوتك • الأزرق: المرجع</span></div>
+ <div class="lac-reference">
+  <h4>🎧 مرجع صوتي للمحاكاة السمعية والمقارنة</h4>
+  <p>اختر تسجيلًا صوتيًا لقارئ أو معلّم تملك حق استخدامه. سيحلل الجهاز أول 12 ثانية محليًا ويعرض مسار الطبقة بجوار مسارك. استخدم سماعات الرأس عند تشغيل المرجع أثناء التسجيل لتقليل تسرب الصوت إلى الميكروفون.</p>
+  <label>تحميل مرجع صوتي من جهازك<input id="lacReferenceFile" class="field" type="file" accept="audio/*"></label>
+  <audio id="lacReferenceAudio" class="audio" controls hidden></audio>
+  <div class="lac-buttons"><button class="btn" id="lacAnalyzeReference" disabled>تحليل مسار المرجع</button><button class="btn light" id="lacClearReference" disabled>إزالة المرجع</button><span id="lacReferenceStatus" class="muted" aria-live="polite">لم يتم اختيار مرجع.</span></div>
+  <div class="lac-reference-legend"><span>● صوتك الحالي</span><span>● مسار المرجع</span><span>المقارنة نسبية لشكل اللحن، وليست درجة تطابق أو حكم مقام.</span></div>
+ </div>
 </div>
 <div class="lac-grid">
  <div class="lac-stat"><small>ثبات الطبقة (تقريبي)</small><strong id="lacStability">—</strong><span id="lacStabilityHint">يحتاج عينة صوتية</span></div>
@@ -133,6 +142,18 @@ style.textContent=`
 #liveAudioCoach .lac-example iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:9px}
 #liveAudioCoach .lac-load-example{width:100%;min-height:54px}
 #liveAudioCoach .lac-example a,#liveAudioCoach .lac-examples a{font-size:.86rem}
+#liveAudioCoach .lac-reference{margin-top:12px;padding:14px;border:1px solid #c9d8d2;border-radius:16px;background:linear-gradient(145deg,#f8f6ee,#edf4f0)}
+#liveAudioCoach .lac-reference h4{margin:0 0 6px;color:#174d3d}
+#liveAudioCoach .lac-reference p{font-size:.88rem;color:#53665d;line-height:1.8}
+#liveAudioCoach .lac-reference-legend{display:flex;flex-wrap:wrap;gap:10px;font-size:.78rem;color:#52665d}
+#liveAudioCoach .lac-reference-legend span:first-child{color:#8b6724;font-weight:700}
+#liveAudioCoach .lac-reference-legend span:nth-child(2){color:#1687ad;font-weight:700}
+#liveAudioCoach .lac-reference input{margin-top:6px}
+#liveAudioCoach .lac-visual{box-shadow:0 10px 28px #0d39251c}
+#liveAudioCoach .lac-stat{box-shadow:0 5px 16px #0d39251a}
+#liveAudioCoach .lac-register{background:linear-gradient(135deg,#fbfaf5,#edf3ef);box-shadow:0 6px 18px #183d3010}
+#liveAudioCoach #lacPitchGraph{height:160px}
+@media(max-width:620px){#liveAudioCoach .lac-reference{padding:10px}#liveAudioCoach #lacPitchGraph{height:145px}}
 #liveAudioCoach .lac-register{background:#f7f4eb;border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
 #liveAudioCoach .lac-register-head{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px}
 #liveAudioCoach .lac-register-head strong{color:var(--green)}
@@ -154,27 +175,34 @@ style.textContent=`
 `;
 document.head.appendChild(style);
 const $=id=>panel.querySelector('#'+id);
-let mic=null,ctx=null,analyser=null,raf=0,recorder=null,chunks=[],url=null,dest=null,source=null,highpass=null,compressor=null;
+let mic=null,ctx=null,analyser=null,raf=0,recorder=null,chunks=[],url=null,dest=null,source=null,highpass=null,compressor=null,pitchNode=null;
+let workletPitch={hz:0,clarity:0},referenceContour=[],referenceUrl=null,referenceFile=null;
 let samples=[],minHz=Infinity,maxHz=0,levelHistory=[],lastPulse=0,pulses=[],silenceStart=0,pauseCount=0,lastAbove=false,calibrating=false,calibrationSamples=[];
 let lastFrame=0,lastPitch=0,lastMidi=null,lastMidiAt=0,maqamNotes=[];
 let comfortRange=null;
 try{comfortRange=JSON.parse(localStorage.getItem('maqamVoiceComfortRange_v1')||'null')}catch(e){comfortRange=null}
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function estimatePitch(buf,sr){
- let rms=0;for(let i=0;i<buf.length;i++)rms+=buf[i]*buf[i];rms=Math.sqrt(rms/buf.length);
- if(rms<.012)return {rms,hz:0};
- const factor=2,n=Math.floor(buf.length/factor),x=new Float32Array(n);
- for(let i=0;i<n;i++)x[i]=buf[i*factor];
- const rate=sr/factor,minLag=Math.max(2,Math.floor(rate/700)),maxLag=Math.min(n-2,Math.floor(rate/65));
- let best=0,lagBest=0;
- for(let lag=minLag;lag<=maxLag;lag++){
-  let cross=0,a=0,b=0;
-  for(let i=0;i<n-lag;i++){const u=x[i],v=x[i+lag];cross+=u*v;a+=u*u;b+=v*v}
-  const score=cross/Math.sqrt((a*b)||1);
-  if(score>best){best=score;lagBest=lag}
+ let energy=0;for(let i=0;i<buf.length;i++)energy+=buf[i]*buf[i];
+ const rms=Math.sqrt(energy/buf.length);if(rms<.012)return {rms,hz:0,clarity:0};
+ const n=Math.floor(buf.length/2),x=new Float32Array(n);
+ for(let i=0;i<n;i++)x[i]=(buf[i*2]+buf[i*2+1])*.5;
+ const rate=sr/2,minLag=Math.max(2,Math.floor(rate/700)),maxLag=Math.min(n-3,Math.floor(rate/65));
+ const diff=new Float32Array(maxLag+1),cmnd=new Float32Array(maxLag+1);
+ let running=0,chosen=0;
+ for(let tau=1;tau<=maxLag;tau++){
+  let sum=0;for(let i=0;i<n-maxLag;i++){const d=x[i]-x[i+tau];sum+=d*d}
+  diff[tau]=sum;
+  if(tau>=minLag){running+=sum;cmnd[tau]=sum*tau/(running||1)}
  }
- const hz=lagBest?rate/lagBest:0;
- return {rms,hz:best>.55&&hz>=65&&hz<=700?hz:0,confidence:best};
+ for(let tau=minLag;tau<=maxLag;tau++){
+  if(cmnd[tau]<.18){while(tau<maxLag&&cmnd[tau+1]<cmnd[tau])tau++;chosen=tau;break}
+ }
+ if(!chosen){let best=Infinity;for(let tau=minLag;tau<=maxLag;tau++)if(cmnd[tau]<best){best=cmnd[tau];chosen=tau}if(best>.32)return {rms,hz:0,clarity:Math.max(0,1-best)}}
+ let refined=chosen;
+ if(chosen>minLag&&chosen<maxLag){const a=cmnd[chosen-1],b=cmnd[chosen],c=cmnd[chosen+1],den=a-2*b+c;if(Math.abs(den)>1e-8)refined+=.5*(a-c)/den}
+ const hz=rate/refined,clarity=Math.max(0,Math.min(1,1-cmnd[chosen]));
+ return {rms,hz:hz>=65&&hz<=700&&clarity>=.68?hz:0,clarity};
 }
 function note(hz){
  if(!hz)return 'غير واضح';
@@ -258,9 +286,12 @@ function drawGraph(){
  const c=$('lacPitchGraph'),g=c.getContext('2d'),w=c.width,h=c.height;
  g.clearRect(0,0,w,h);g.strokeStyle='#ffffff22';g.lineWidth=1;
  for(let y=25;y<h;y+=30){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}
- if(samples.length<2)return;
- g.strokeStyle='#f0d69b';g.lineWidth=3;g.beginPath();
- samples.forEach((v,i)=>{const x=i/(Math.max(1,180-1))*w,y=h-12-(Math.log(v/65)/Math.log(700/65))*(h-24);if(i===0)g.moveTo(x,y);else g.lineTo(x,y)});g.stroke();
+ const valid=[...samples,...referenceContour].filter(v=>v>0);
+ if(valid.length<2)return;
+ const median=a=>{const q=[...a].sort((x,y)=>x-y);return q[Math.floor(q.length/2)]||1};
+ const base=median(valid),yFor=v=>h/2-(12*Math.log2(v/base)/14)*(h*.42);
+ const line=(arr,color,width)=>{if(arr.length<2)return;g.strokeStyle=color;g.lineWidth=width;g.lineJoin='round';g.lineCap='round';g.beginPath();arr.forEach((v,i)=>{const x=i/(Math.max(1,arr.length-1))*w,y=yFor(v);if(i===0)g.moveTo(x,y);else g.lineTo(x,y)});g.stroke()};
+ line(referenceContour,'#66c5e7',2.5);line(samples,'#f0d69b',3);
 }
 function cadence(rms,now){
  const active=rms>.035;
@@ -289,9 +320,11 @@ function renderFrame(now){
  if(now-lastFrame<110){raf=requestAnimationFrame(renderFrame);return}
  lastFrame=now;
  const buf=new Float32Array(analyser.fftSize);analyser.getFloatTimeDomainData(buf);
- const p=estimatePitch(buf,ctx.sampleRate),percent=Math.round(p.rms*100);
+ const fallback=estimatePitch(buf,ctx.sampleRate),p=pitchNode?{...fallback,hz:workletPitch.hz,clarity:workletPitch.clarity}:fallback,percent=Math.round(p.rms*100);
  $('lacLevel').textContent=percent+'%';
  $('lacSignal').textContent=percent<2?'الإشارة ضعيفة':percent>70?'اقترب التشويش':'مستوى مناسب';
+ const tracked=pitchNode?workletPitch: p;
+ $('lacConfidence').textContent=tracked.clarity===undefined?'تحليل محلي':Math.round(tracked.clarity*100)+'%';
  if(p.hz){
   updateMaqam(p.hz,now);
   lastPitch=p.hz;minHz=Math.min(minHz,p.hz);maxHz=Math.max(maxHz,p.hz);
@@ -315,7 +348,7 @@ function cleanup(){
  if(raf)cancelAnimationFrame(raf);raf=0;
  stopTracks();
  if(ctx){ctx.close().catch(()=>{});ctx=null}
- analyser=null;source=null;dest=null;compressor=null;highpass=null;
+ analyser=null;source=null;dest=null;compressor=null;highpass=null;if(pitchNode){try{pitchNode.port.close()}catch(e){}pitchNode.disconnect();pitchNode=null}workletPitch={hz:0,clarity:0};
  $('lacState').textContent='متوقف';$('lacStart').disabled=false;$('lacStop').disabled=true;
 }
 async function start(){
@@ -325,17 +358,25 @@ async function start(){
   mic=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:false,noiseSuppression:noise,autoGainControl:false}});
   ctx=new(window.AudioContext||window.webkitAudioContext)();await ctx.resume();
   source=ctx.createMediaStreamSource(mic);
+  try{
+   if(ctx.audioWorklet&&window.AudioWorkletNode){
+    await ctx.audioWorklet.addModule('./academy-pitch-worklet.js');
+    pitchNode=new AudioWorkletNode(ctx,'maqam-pitch-tracker',{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1]});
+    pitchNode.port.onmessage=e=>{if(e.data&&Number.isFinite(e.data.hz)){workletPitch={hz:e.data.hz,clarity:e.data.clarity||0}}};
+    source.connect(pitchNode);
+   }
+  }catch(workletError){pitchNode=null;workletPitch={hz:0,clarity:0};$('lacGraphHint').textContent='تحليل YIN محلي احتياطي — '+workletError.message.slice(0,90)}
   highpass=ctx.createBiquadFilter();highpass.type='highpass';highpass.frequency.value=$('lacMode').value==='clear'?90:65;highpass.Q.value=.7;
   compressor=ctx.createDynamicsCompressor();
   compressor.threshold.value=$('lacMode').value==='clear'?-23:-18;
   compressor.knee.value=18;compressor.ratio.value=$('lacMode').value==='clear'?2.5:1.5;compressor.attack.value=.012;compressor.release.value=.22;
   analyser=ctx.createAnalyser();analyser.fftSize=2048;analyser.smoothingTimeConstant=.72;
   dest=ctx.createMediaStreamDestination();
-  source.connect(highpass);highpass.connect(compressor);compressor.connect(analyser);compressor.connect(dest);
+  (pitchNode||source).connect(highpass);highpass.connect(compressor);compressor.connect(analyser);compressor.connect(dest);
   const settings=mic.getAudioTracks()[0].getSettings?.()||{};
   $('lacState').textContent='الميكروفون يعمل';
   $('lacPrivacy').textContent='الميكروفون نشط الآن. تقليل الضوضاء المدعوم من المتصفح: '+(settings.noiseSuppression===undefined?'غير معلوم':settings.noiseSuppression?'مفعّل':'غير متاح')+'.';
-  chunks=[];const mime=['audio/webm;codecs=opus','audio/webm','audio/mp4'].find(t=>MediaRecorder.isTypeSupported?.(t));
+  chunks=[];workletPitch={hz:0,clarity:0};const mime=['audio/webm;codecs=opus','audio/webm','audio/mp4'].find(t=>MediaRecorder.isTypeSupported?.(t));
   recorder=new MediaRecorder(dest.stream,mime?{mimeType:mime}:undefined);
   recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
   recorder.onstop=()=>{
@@ -360,6 +401,46 @@ $('lacDownload').addEventListener('click',()=>{if(!url)return;const a=document.c
 panel.querySelectorAll('[data-tone]').forEach(btn=>btn.addEventListener('click',async()=>{
  try{const ac=new(window.AudioContext||window.webkitAudioContext)();await ac.resume();const osc=ac.createOscillator(),gain=ac.createGain();osc.type='sine';osc.frequency.value=Number(btn.dataset.tone);gain.gain.setValueAtTime(.0001,ac.currentTime);gain.gain.exponentialRampToValueAtTime(.12,ac.currentTime+.08);gain.gain.setValueAtTime(.12,ac.currentTime+1.35);gain.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+1.8);osc.connect(gain).connect(ac.destination);osc.start();osc.stop(ac.currentTime+1.85);osc.onended=()=>ac.close()}catch(e){$('lacCalibResult').textContent='تعذر تشغيل النغمة في هذا المتصفح.'}
 }));
+$('lacReferenceFile').addEventListener('change',()=>{
+ const file=$('lacReferenceFile').files?.[0];referenceFile=file||null;referenceContour=[];
+ if(referenceUrl)URL.revokeObjectURL(referenceUrl);referenceUrl=null;
+ $('lacReferenceAudio').hidden=true;$('lacReferenceAudio').removeAttribute('src');
+ $('lacAnalyzeReference').disabled=!file;$('lacClearReference').disabled=!file;
+ $('lacReferenceStatus').textContent=file?'تم اختيار '+file.name+' — جاهز للتحليل المحلي.':'لم يتم اختيار مرجع.';
+ drawGraph();
+});
+$('lacAnalyzeReference').addEventListener('click',async()=>{
+ if(!referenceFile)return;
+ $('lacAnalyzeReference').disabled=true;$('lacReferenceStatus').textContent='جارٍ تحليل أول 12 ثانية على جهازك…';
+ let temp=null;
+ try{
+  const bytes=await referenceFile.arrayBuffer();
+  temp=new(window.AudioContext||window.webkitAudioContext)();
+  const decoded=await temp.decodeAudioData(bytes.slice(0));
+  const data=decoded.getChannelData(0),limit=Math.min(data.length,Math.floor(decoded.sampleRate*12));
+  const frame=2048,hop=2048,contour=[];
+  for(let pos=0;pos+frame<=limit;pos+=hop){
+   const chunk=data.slice(pos,pos+frame),p=estimatePitch(chunk,decoded.sampleRate);
+   if(p.hz&&p.clarity>=.68)contour.push(p.hz);
+  }
+  if(contour.length<5)throw new Error('لم نعثر على طبقة صوتية واضحة. اختر تلاوة منفردة دون موسيقى أو ضوضاء.');
+  referenceContour=contour;
+  if(referenceUrl)URL.revokeObjectURL(referenceUrl);
+  referenceUrl=URL.createObjectURL(referenceFile);
+  $('lacReferenceAudio').src=referenceUrl;$('lacReferenceAudio').hidden=false;
+  $('lacReferenceStatus').textContent='تم تحليل '+contour.length+' نقطة صوتية من أول 12 ثانية. المسار الأزرق للمرجع والذهبي لصوتك.';
+  $('lacGraphHint').textContent='مقارنة شكل المسار: الذهبي صوتك • الأزرق المرجع';
+  drawGraph();
+ }catch(err){$('lacReferenceStatus').textContent='تعذر تحليل المرجع: '+err.message}
+ finally{if(temp)await temp.close().catch(()=>{});$('lacAnalyzeReference').disabled=!referenceFile}
+});
+$('lacClearReference').addEventListener('click',()=>{
+ referenceFile=null;referenceContour=[];
+ if(referenceUrl)URL.revokeObjectURL(referenceUrl);referenceUrl=null;
+ $('lacReferenceFile').value='';$('lacReferenceAudio').pause();$('lacReferenceAudio').removeAttribute('src');$('lacReferenceAudio').hidden=true;
+ $('lacAnalyzeReference').disabled=true;$('lacClearReference').disabled=true;$('lacReferenceStatus').textContent='تمت إزالة المرجع من الذاكرة المؤقتة.';
+ $('lacGraphHint').textContent='الذهبي: صوتك • الأزرق: المرجع';drawGraph();
+});
 $('lacCalibrate').addEventListener('click',()=>{
  if(!analyser){$('lacCalibResult').textContent='ابدأ التحليل أولًا ثم اضغط القياس.';return}
  calibrating=true;calibrationSamples=[];
