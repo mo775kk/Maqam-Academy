@@ -141,6 +141,20 @@ await page.locator('#loadMushafPage').click();
 await page.waitForFunction(()=>document.querySelector('#mushafPageStatus')?.textContent.includes('الصفحة 604'));
 assert((await page.locator('#mushafPageView').textContent()).includes('آية تجريبية للصفحة 604'),'Last Mushaf page did not load from local IndexedDB while API was offline');
 
+// Visual maqam route and guided memorization path.
+await page.locator('[data-view="identify"]').first().click();
+assert(await page.locator('#maqamVisualStudio').count()===1,'Visual maqam studio did not render');
+assert(await page.locator('#mvsChart').count()===1,'Pitch route chart missing');
+assert((await page.locator('#mvsTargetPath').getAttribute('d')).startsWith('M'),'Maqam guide path was not drawn');
+await page.locator('#mvsMaqam').selectOption('hijaz');
+assert((await page.locator('#mvsChartName').textContent()).includes('الحجاز'),'Visual maqam selection did not update');
+await page.locator('#mvsNext').click();
+assert((await page.locator('#mvsStepCount').textContent()).includes('٢'),'Visual maqam practice steps did not advance');
+await page.locator('[data-view="hifz"]').first().click();
+assert(await page.locator('#mvsHifzPath').count()===1,'Guided memorization roadmap missing');
+await page.locator('#mvsHifzDone').click();
+assert((await page.locator('#mvsHifzProgress').textContent()).includes('١'),'Memorization roadmap progress did not update');
+
 // Live audio lab: UI, tone examples, microphone capture, and local recording.
 assert(await page.locator('#liveAudioCoach').count()===1,'Live audio coach did not render');
 assert(await page.locator('#lacMaqamPanel').count()===1,'Live maqam monitor did not render');
