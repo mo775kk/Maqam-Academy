@@ -3,7 +3,7 @@
 if(document.querySelector('#recitationStudio'))return;
 const host=document.querySelector('#hifz');if(!host)return;
 const box=document.createElement('section');box.id='recitationStudio';box.className='card';box.style.marginTop='14px';
-box.innerHTML=\`
+box.innerHTML=`
 <div class="sectionhead"><div><h2>مصحف الحفظ والتلاوة</h2><div class="muted">اختر السورة، اعرض الآيات بالتشكيل، وسجّل قراءتك مع مؤشر طبقة الصوت.</div></div><span class="badge">114 سورة</span></div>
 <div class="notice">النص القرآني يعرض كما يرد من مصدره الإلكتروني دون تعديل. راجع المصحف المطبوع المعتمد عند الضبط، ولا تعتمد على الهاتف وحده في تصحيح التلاوة.</div>
 <div class="rec-grid"><div><label for="recSurah">اختر السورة</label><select id="recSurah" class="field"><option>جارٍ تحميل فهرس السور…</option></select></div><div><label for="recAyah">اذهب إلى رقم الآية</label><input id="recAyah" class="field" type="number" min="1" value="1"></div></div>
@@ -20,9 +20,9 @@ box.innerHTML=\`
 <div class="rec-actions"><button class="btn gold" id="startRecitation">● بدء التسجيل والتحليل</button><button class="btn" id="stopRecitation" disabled>إيقاف التسجيل</button><button class="btn light" id="downloadRecitation" disabled>حفظ التسجيل</button></div>
 <audio id="recitationPlayback" class="audio" controls hidden></audio>
 <div id="readerGuidance" class="notice" aria-live="polite">ابدأ التسجيل في مكان هادئ وعلى مسافة مناسبة من الميكروفون. سيعرض المؤشر طبقة الصوت فقط، وليس صحة التجويد.</div>
-<div class="notice" style="margin-top:10px">لا نقوم بتغيير طبقة التلاوة تلقائيًا أو تطبيق Auto-Tune؛ فهذا قد يغيّر هيئة الأداء ويخفي مواضع تحتاج إلى تصحيح حقيقي. المؤشر يساعدك على ملاحظة مدى الصوت وثباته، أما مخارج الحروف والمدود والغنة والوقف فلا بد من تقييمها بنموذج متخصص ومراجعة معلّم متقن.</div>\`;
+<div class="notice" style="margin-top:10px">لا نقوم بتغيير طبقة التلاوة تلقائيًا أو تطبيق Auto-Tune؛ فهذا قد يغيّر هيئة الأداء ويخفي مواضع تحتاج إلى تصحيح حقيقي. المؤشر يساعدك على ملاحظة مدى الصوت وثباته، أما مخارج الحروف والمدود والغنة والوقف فلا بد من تقييمها بنموذج متخصص ومراجعة معلّم متقن.</div>`;
 host.appendChild(box);
-const style=document.createElement('style');style.textContent=\`
+const style=document.createElement('style');style.textContent=`
 #recitationStudio .rec-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #recitationStudio .rec-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 #recitationStudio .rec-progress{height:9px;background:#e8e4d8;border-radius:20px;overflow:hidden}
@@ -40,7 +40,7 @@ const style=document.createElement('style');style.textContent=\`
 #recitationStudio .pitch-scale{display:flex;justify-content:space-between;color:#d6e3d9;font-size:.7rem}
 #recitationStudio canvas{width:100%;height:110px;display:block;margin-top:10px;background:#ffffff0d;border-radius:10px}
 @media(max-width:600px){#recitationStudio .rec-grid{grid-template-columns:1fr}#recitationStudio .ayah{font-size:1.35rem}#recitationStudio .pitch-top strong{font-size:.95rem}}
-\`;document.head.appendChild(style);
+`;document.head.appendChild(style);
 const $=s=>box.querySelector(s),API='https://api.alquran.cloud/v1',DB='maqam-quran-cache-v1',STORE='surahs';
 let db=null,allSurahs=[],currentData=null,selectedAyah=1,hideText=false,stream=null,recorder=null,chunks=[],audioCtx=null,analyser=null,raf=0,blobUrl=null,pitchValues=[],minHz=Infinity,maxHz=0,startedAt=0;
 function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(STORE))req.result.createObjectStore(STORE,{keyPath:'number'})};req.onsuccess=()=>{db=req.result;resolve(db)};req.onerror=()=>reject(req.error)})}
