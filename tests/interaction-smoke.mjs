@@ -27,7 +27,7 @@ await page.route('https://api.alquran.cloud/v1/**',async route=>{
   else if(p==='/v1/page/1/quran-uthmani')data={number:1,ayahs:[{numberInSurah:1,text:'آية تجريبية',surah:{number:1,name:'الفاتحة'}}]};
   else if(p.includes('/search/'))data={matches:[{numberInSurah:1,text:'الحمد لله رب العالمين',surah:{number:1,name:'الفاتحة'}}]};
   else data={};
-  await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({code:200,data})});
+  await route.fulfill({status:200,headers:{'access-control-allow-origin':'*'},contentType:'application/json',body:JSON.stringify({code:200,data})});
 });
 await page.addInitScript(()=>{try{localStorage.clear()}catch{}});
 await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
