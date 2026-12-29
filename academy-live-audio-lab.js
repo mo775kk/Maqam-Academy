@@ -31,6 +31,23 @@ panel.innerHTML=`
  <div class="lac-stat"><small>ثبات الطبقة (تقريبي)</small><strong id="lacStability">—</strong><span id="lacStabilityHint">يحتاج عينة صوتية</span></div>
  <div class="lac-stat"><small>فترات الصمت</small><strong id="lacPauses">0</strong><span>توقفات أطول من ثانية</span></div>
 </div>
+<div class="lac-sub" id="lacMaqamPanel">
+ <h4>🎼 رصد المقام المحتمل أثناء التسجيل</h4>
+ <p class="muted">يتابع هذا المؤشر انتقالات طبقتك ويقارن مجموعة النغمات المرصودة بأنماط تقريبية للمقامات. النتيجة استكشافية وليست حكمًا علميًا؛ المقام في التلاوة يتشكل من الجمل والقرار والجواب والتحويلات والأداء، ولا يكفي التردد وحده لتحديده.</p>
+ <div class="lac-grid lac-mode-grid">
+  <div class="lac-stat"><small>أقرب نمط لحني مرصود</small><strong id="lacMaqamGuess">بانتظار عينة</strong><span id="lacMaqamScore">اقرأ مدة كافية لبدء المقارنة</span></div>
+  <div class="lac-stat"><small>عدد انتقالات الطبقة</small><strong id="lacMaqamEvents">0</strong><span>تغيرات نغمية مرصودة</span></div>
+ </div>
+ <label>المقام الذي تتدرب عليه<select id="lacTarget" class="field">
+ <option value="bayati">البياتي</option><option value="hijaz">الحجاز</option><option value="rast">الراست</option><option value="saba">الصبا</option><option value="nahawand">النهاوند</option><option value="sikah">السيكاه</option><option value="ajam">العجم</option>
+ </select></label>
+ <div id="lacTargetHint" class="notice">اختر مقامًا لعرض وصف تدريبي ومقارنة عامة. لا ترفع طبقتك بالقوة لتطابق مثالًا؛ حافظ على راحة الصوت وصحة التلاوة.</div>
+ <div class="lac-mode-list">
+  <span>البياتي · طابع شرقي دافئ</span><span>الحجاز · مسار مميز وفواصل لونية</span><span>الراست · اتزان واتساع</span><span>الصبا · طابع شجي</span><span>النهاوند · طابع قريب من السلم الصغير</span><span>السيكاه · يتضمن درجات دقيقة لا يلتقطها هذا المحلل بدقة</span><span>العجم · طابع قريب من السلم الكبير</span>
+ </div>
+ <a href="https://mahadalmadani.com/en/quran-audio-en/quran-maqamat-en/" target="_blank" rel="noopener">استمع إلى مكتبة تدريب المقامات وتلاوات القراء — مرجع خارجي</a>
+ <p class="muted">المرجع يعرض القراء عبد الباسط والمنشاوي ومجموعة سور للتدرب، لكنه لا ينسب كل تسجيل إلى مقام واحد بعينه؛ لذلك لا ننسب مقطعًا إلى مقام محدد دون توثيق معلّم.</p>
+</div>
 <div class="lac-sub">
  <h4>اعرف طبقة صوتك ودرّب أذنك</h4>
  <p class="muted">اعرض نغمة مرجعية قصيرة ثم جرّب الوصول إليها بصوت مريح. هذه نغمات موسيقية تعليمية مجردة وليست تلاوة أو مقامًا قرآنيًا، ولا تمثل طبقة مثالية يجب تقليدها.</p>
@@ -75,6 +92,10 @@ style.textContent=`
 #liveAudioCoach #lacPitchGraph{width:100%;height:130px;background:#ffffff0b;border-radius:10px}
 #liveAudioCoach .lac-sub{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
 #liveAudioCoach .lac-sub h4{margin:0;color:var(--green)}
+#liveAudioCoach .lac-mode-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0}
+#liveAudioCoach .lac-mode-list span{padding:8px;border-radius:9px;background:#f2eee2;color:#30483d;font-size:.82rem}
+#liveAudioCoach #lacMaqamPanel a{display:inline-block;color:#1d6650;font-weight:700;margin:8px 0}
+@media(max-width:620px){#liveAudioCoach .lac-mode-list{grid-template-columns:1fr}}
 #liveAudioCoach .lac-rangebar{height:12px;background:#e8e4d8;border-radius:20px;overflow:hidden}
 #liveAudioCoach .lac-rangebar div{height:100%;width:0;background:linear-gradient(90deg,#527b9b,#b38a3d);border-radius:20px}
 #liveAudioCoach .lac-rhythm{display:flex;gap:10px;align-items:center}
@@ -86,7 +107,7 @@ document.head.appendChild(style);
 const $=id=>panel.querySelector('#'+id);
 let mic=null,ctx=null,analyser=null,raf=0,recorder=null,chunks=[],url=null,dest=null,source=null,highpass=null,compressor=null;
 let samples=[],minHz=Infinity,maxHz=0,levelHistory=[],lastPulse=0,pulses=[],silenceStart=0,pauseCount=0,lastAbove=false,calibrating=false,calibrationSamples=[];
-let lastFrame=0,lastPitch=0;
+let lastFrame=0,lastPitch=0,lastMidi=null,lastMidiAt=0,maqamNotes=[];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function estimatePitch(buf,sr){
  let rms=0;for(let i=0;i<buf.length;i++)rms+=buf[i]*buf[i];rms=Math.sqrt(rms/buf.length);
@@ -110,6 +131,57 @@ function note(hz){
  return names[(midi%12+12)%12]+' '+(Math.floor(midi/12)-1);
 }
 function pitchBand(hz){return hz<140?'منخفضة':hz<240?'متوسطة':'مرتفعة'}
+function updateMaqam(hz,now){
+ if(!hz)return;
+ const midi=Math.round(69+12*Math.log2(hz/440));
+ if(midi!==lastMidi&&now-lastMidiAt>180){
+  maqamNotes.push(midi%12);if(maqamNotes.length>90)maqamNotes.shift();
+  lastMidi=midi;lastMidiAt=now;
+ }
+ $('lacMaqamEvents').textContent=String(maqamNotes.length);
+ if(maqamNotes.length<12||new Set(maqamNotes).size<3){
+  $('lacMaqamGuess').textContent='عينة غير كافية';
+  $('lacMaqamScore').textContent='واصل القراءة بصوتك الطبيعي؛ لا يوجد حكم بعد';
+  return;
+ }
+ const modes=[
+  {id:'bayati',name:'البياتي',steps:[0,2,3,5,7,9,10]},
+  {id:'hijaz',name:'الحجاز',steps:[0,1,4,5,7,8,11]},
+  {id:'rast',name:'الراست',steps:[0,2,4,5,7,9,10]},
+  {id:'saba',name:'الصبا',steps:[0,2,3,5,6,8,10]},
+  {id:'nahawand',name:'النهاوند',steps:[0,2,3,5,7,8,11]},
+  {id:'ajam',name:'العجم',steps:[0,2,4,5,7,9,11]}
+ ];
+ const ranked=[];
+ for(const mode of modes){
+  let best=0;
+  for(let root=0;root<12;root++){
+   const allowed=new Set(mode.steps.map(x=>(x+root)%12));
+   const score=maqamNotes.filter(n=>allowed.has(n)).length/maqamNotes.length;
+   if(score>best)best=score;
+  }
+  ranked.push({...mode,score:best});
+ }
+ ranked.sort((a,b)=>b.score-a.score);
+ const top=ranked[0],second=ranked[1];
+ if(top.score<.66){
+  $('lacMaqamGuess').textContent='ملامح غير حاسمة';
+  $('lacMaqamScore').textContent='توزيع النغمات لا يطابق نمطًا تقريبيًا بوضوح';
+ }else{
+  $('lacMaqamGuess').textContent=top.name;
+  $('lacMaqamScore').textContent='توافق نغمي تقريبي '+Math.round(top.score*100)+'% — المرشح التالي: '+second.name;
+ }
+}
+const modeHints={
+ bayati:'البياتي: استمع إلى مسار القرار والصعود الهادئ، وتدرّب مع معلّم على الجمل لا على نغمة منفردة.',
+ hijaz:'الحجاز: تميّزه فواصل لحنية واضحة؛ لا تضغط الحنجرة للوصول إلى درجات أعلى.',
+ rast:'الراست: راقب استقرار القرار والانتقالات المتوازنة، مع المحافظة على أحكام المد.',
+ saba:'الصبا: يحتاج سماعًا ومشافهة لضبط أبعاده الدقيقة؛ لا يكفي مؤشر التردد.',
+ nahawand:'النهاوند: راقب المسار اللحني العام، ولا تجعل التشابه مع السلم الموسيقي هدفًا على حساب التلاوة.',
+ sikah:'السيكاه: يعتمد على درجات دقيقة/ميكروتونية؛ هذا المؤشر لا يستطيع كشفه بدقة، ويلزم مرجع صوتي ومعلّم.',
+ ajam:'العجم: له طابع واسع؛ لا تحوّل القراءة إلى أداء غنائي أو تغيّر مخارج الحروف.'
+};
+$('lacTarget').addEventListener('change',()=>{$('lacTargetHint').textContent=modeHints[$('lacTarget').value]});
 function drawGraph(){
  const c=$('lacPitchGraph'),g=c.getContext('2d'),w=c.width,h=c.height;
  g.clearRect(0,0,w,h);g.strokeStyle='#ffffff22';g.lineWidth=1;
@@ -141,6 +213,7 @@ function renderFrame(now){
  $('lacLevel').textContent=percent+'%';
  $('lacSignal').textContent=percent<2?'الإشارة ضعيفة':percent>70?'اقترب التشويش':'مستوى مناسب';
  if(p.hz){
+  updateMaqam(p.hz,now);
   lastPitch=p.hz;minHz=Math.min(minHz,p.hz);maxHz=Math.max(maxHz,p.hz);
   $('lacHz').textContent=p.hz.toFixed(1)+' Hz';$('lacNote').textContent=note(p.hz)+' • طبقة '+pitchBand(p.hz);
   $('lacRange').textContent=Math.round(minHz)+'–'+Math.round(maxHz)+' Hz';
@@ -191,7 +264,7 @@ async function start(){
    $('lacPlayback').src=url;$('lacPlayback').hidden=false;$('lacDownload').disabled=false;
    $('lacState').textContent='اكتمل التسجيل';
   };
-  recorder.start(300);samples=[];minHz=Infinity;maxHz=0;pulses=[];pauseCount=0;lastPulse=0;lastAbove=false;silenceStart=0;
+  recorder.start(300);samples=[];minHz=Infinity;maxHz=0;pulses=[];pauseCount=0;maqamNotes=[];lastMidi=null;lastMidiAt=0;$('lacMaqamGuess').textContent='جارٍ التحليل';$('lacMaqamScore').textContent='نجمع عينة لحنية أولية';$('lacMaqamEvents').textContent='0';lastPulse=0;lastAbove=false;silenceStart=0;
   $('lacRange').textContent='—';$('lacStability').textContent='جارٍ القياس';$('lacPauses').textContent='0';
   $('lacStart').disabled=true;$('lacStop').disabled=false;raf=requestAnimationFrame(renderFrame);
  }catch(e){cleanup();$('lacState').textContent='تعذر البدء';$('lacPrivacy').textContent='تعذر بدء الميكروفون: '+e.message}
