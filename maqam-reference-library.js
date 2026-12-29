@@ -60,7 +60,6 @@ section.addEventListener('change',e=>{
  const audio=document.querySelector('#mrl-audio-'+id);audio.src=url;audio.hidden=false;
  const statusNode=document.querySelector('#mrl-file-status-'+id);statusNode.textContent='تم اختيار الملف محليًا: '+file.name+' — الصوت نفسه لا يُرفع ولا يُخزن دائمًا.';
  const remove=document.querySelector('[data-remove="'+id+'"]');if(remove)remove.hidden=false;
- draw();
 });
 window.addEventListener('pagehide',()=>{for(const url of objectUrls.values())URL.revokeObjectURL(url);objectUrls.clear();});
 draw();
