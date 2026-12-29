@@ -101,7 +101,11 @@ panel.innerHTML=`
  </div>
  <div class="notice" id="lacArticulationHint">عند انخفاض وضوح الصوت أو وجود ضوضاء، ستظهر ملاحظة تقنية فقط؛ أما تحديد الحرف المخطوء فيحتاج نموذجًا متخصصًا مدرّبًا على رواية محددة ومراجعة بشرية.</div>
 </div>
-<p class="muted" id="lacPrivacy">لا يبدأ الميكروفون إلا بعد ضغطك على زر البدء. يمكنك إيقافه وحذف التسجيل من جهازك في أي وقت.</p>
+<div class="lac-privacy-panel">
+ <strong>🔒 خصوصية الصوت</strong>
+ <p class="muted" id="lacPrivacy">لا يبدأ الميكروفون إلا بعد ضغطك على زر البدء. تحليل الطبقة والمرجع يتم داخل المتصفح؛ لا نرفع صوتك ولا نحفظ التسجيل على الخادم. لا يتم الاحتفاظ بالتسجيل إلا إذا اخترت تنزيله بنفسك.</p>
+ <div class="lac-buttons"><button class="btn light" id="lacForgetRange" type="button">مسح قياس طبقتي المحفوظ</button><span id="lacPrivacyState" class="muted">بيانات المعايرة محلية على هذا الجهاز فقط.</span></div>
+ </div>
 `;
 host.appendChild(panel);
 panel.querySelectorAll('.lac-load-example').forEach(btn=>btn.addEventListener('click',()=>{
@@ -142,6 +146,9 @@ style.textContent=`
 #liveAudioCoach .lac-example iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:9px}
 #liveAudioCoach .lac-load-example{width:100%;min-height:54px}
 #liveAudioCoach .lac-example a,#liveAudioCoach .lac-examples a{font-size:.86rem}
+#liveAudioCoach .lac-privacy-panel{margin-top:14px;padding:13px;border:1px solid #c6d8ce;border-radius:14px;background:#f0f6f1}
+#liveAudioCoach .lac-privacy-panel strong{color:#174d3d}
+#liveAudioCoach .lac-privacy-panel p{line-height:1.8}
 #liveAudioCoach .lac-reference{margin-top:12px;padding:14px;border:1px solid #c9d8d2;border-radius:16px;background:linear-gradient(145deg,#f8f6ee,#edf4f0)}
 #liveAudioCoach .lac-reference h4{margin:0 0 6px;color:#174d3d}
 #liveAudioCoach .lac-reference p{font-size:.88rem;color:#53665d;line-height:1.8}
@@ -401,6 +408,13 @@ $('lacDownload').addEventListener('click',()=>{if(!url)return;const a=document.c
 panel.querySelectorAll('[data-tone]').forEach(btn=>btn.addEventListener('click',async()=>{
  try{const ac=new(window.AudioContext||window.webkitAudioContext)();await ac.resume();const osc=ac.createOscillator(),gain=ac.createGain();osc.type='sine';osc.frequency.value=Number(btn.dataset.tone);gain.gain.setValueAtTime(.0001,ac.currentTime);gain.gain.exponentialRampToValueAtTime(.12,ac.currentTime+.08);gain.gain.setValueAtTime(.12,ac.currentTime+1.35);gain.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+1.8);osc.connect(gain).connect(ac.destination);osc.start();osc.stop(ac.currentTime+1.85);osc.onended=()=>ac.close()}catch(e){$('lacCalibResult').textContent='تعذر تشغيل النغمة في هذا المتصفح.'}
 }));
+$('lacForgetRange').addEventListener('click',()=>{
+ comfortRange=null;
+ try{localStorage.removeItem('maqamVoiceComfortRange_v1')}catch(e){}
+ $('lacCalibResult').textContent='تم مسح قياس الطبقة من هذا الجهاز.';
+ $('lacPersonalRange').style.width='0%';$('lacPrivacyState').textContent='لا توجد بيانات معايرة محفوظة.';
+ updateRegisterGuide(lastPitch);
+});
 $('lacReferenceFile').addEventListener('change',()=>{
  const file=$('lacReferenceFile').files?.[0];referenceFile=file||null;referenceContour=[];
  if(referenceUrl)URL.revokeObjectURL(referenceUrl);referenceUrl=null;
