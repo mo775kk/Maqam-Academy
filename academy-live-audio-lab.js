@@ -1,0 +1,224 @@
+(()=>{
+'use strict';
+const host=document.querySelector('#recitationStudio');
+if(!host||document.querySelector('#liveAudioCoach'))return;
+const panel=document.createElement('section');
+panel.id='liveAudioCoach';
+panel.className='card';
+panel.style.marginTop='14px';
+panel.innerHTML=`
+<div class="sectionhead"><div><h3>🎙️ المدرّب الصوتي الحي — تحليل أثناء القراءة</h3><div class="muted">تحسين التقاط الصوت، متابعة الطبقة والإيقاع، وتدريب سمعي بصري لحظي.</div></div><span class="badge" id="lacState">جاهز</span></div>
+<div class="notice">التسجيل المعالج يبقى على جهازك. يفعّل المتصفح تقليل الضوضاء إن كان مدعومًا، مع مرشح للترددات المنخفضة وضاغط خفيف. لا يوجد Auto-Tune ولا تغيير لطبقة صوتك أو نطقك.</div>
+<div class="lac-controls">
+ <label>وضع التقاط الصوت<select id="lacMode" class="field"><option value="natural">طبيعي — أقل معالجة</option><option value="clear" selected>وضوح — تقليل ضجيج وتحسين مستوى الالتقاط</option></select></label>
+ <label class="lac-check"><input type="checkbox" id="lacNoise" checked> تفعيل تقليل الضوضاء من المتصفح</label>
+</div>
+<div class="lac-buttons"><button class="btn gold" id="lacStart">● ابدأ التسجيل والتحليل</button><button class="btn" id="lacStop" disabled>إيقاف</button><button class="btn light" id="lacDownload" disabled>حفظ الصوت المحسّن</button></div>
+<audio id="lacPlayback" class="audio" controls hidden></audio>
+<div class="lac-grid">
+ <div class="lac-stat"><small>الطبقة الآن</small><strong id="lacHz">— Hz</strong><span id="lacNote">بانتظار الصوت</span></div>
+ <div class="lac-stat"><small>اتساع الصوت المسجل</small><strong id="lacRange">—</strong><span>أدنى وأعلى تردد</span></div>
+ <div class="lac-stat"><small>قوة الإشارة</small><strong id="lacLevel">—</strong><span id="lacSignal">بانتظار الميكروفون</span></div>
+ <div class="lac-stat"><small>نشاط المقاطع التقريبي</small><strong id="lacRate">— / دقيقة</strong><span id="lacPace">لا توجد قراءة بعد</span></div>
+</div>
+<div class="lac-visual">
+ <div class="lac-meter"><div id="lacPitchDot"></div></div>
+ <div class="lac-legend"><span>طبقة أخفض</span><span>طبقة أعلى</span></div>
+ <canvas id="lacPitchGraph" width="900" height="170" aria-label="رسم بياني لتغير طبقة الصوت"></canvas>
+ <div class="lac-legend"><span>الزمن ←</span><span id="lacGraphHint">يتحرك المؤشر مع القراءة</span></div>
+</div>
+<div class="lac-grid">
+ <div class="lac-stat"><small>ثبات الطبقة (تقريبي)</small><strong id="lacStability">—</strong><span id="lacStabilityHint">يحتاج عينة صوتية</span></div>
+ <div class="lac-stat"><small>فترات الصمت</small><strong id="lacPauses">0</strong><span>توقفات أطول من ثانية</span></div>
+</div>
+<div class="lac-sub">
+ <h4>اعرف طبقة صوتك ودرّب أذنك</h4>
+ <p class="muted">اعرض نغمة مرجعية قصيرة ثم جرّب الوصول إليها بصوت مريح. هذه نغمات موسيقية تعليمية مجردة وليست تلاوة أو مقامًا قرآنيًا، ولا تمثل طبقة مثالية يجب تقليدها.</p>
+ <div class="lac-buttons">
+  <button class="btn light" data-tone="130.81">دو 3 — منخفضة</button><button class="btn light" data-tone="196">صول 3 — متوسطة</button><button class="btn light" data-tone="261.63">دو 4 — أعلى</button><button class="btn light" data-tone="329.63">مي 4 — أعلى</button>
+ </div>
+ <div class="lac-buttons"><button class="btn" id="lacCalibrate">قياس مداي المريح (5 ثوانٍ)</button><span id="lacCalibResult" class="muted">لم يتم القياس بعد.</span></div>
+ <div class="lac-rangebar"><div id="lacPersonalRange"></div></div>
+</div>
+<div class="lac-sub">
+ <h4>مؤشر الإيقاع والوقفات</h4>
+ <p id="lacRhythmText" class="muted" aria-live="polite">أثناء القراءة سيقدّر النظام عدد دفعات الصوت في الدقيقة وتوزيع الوقفات. هذا مؤشر نشاط صوتي تقريبي وليس ميزانًا شرعيًا أو حكمًا على أحكام الوقف.</p>
+ <div class="lac-rhythm"><span>تتابع الصوت</span><div id="lacRhythmBars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+</div>
+<div class="lac-sub">
+ <h4>مساعد وضوح المخارج — تنبيه مسؤول</h4>
+ <p class="muted">يمكن للتحليل العام ملاحظة وجود صوت أو صمت وتغيرات في الطاقة والتردد، لكنه لا يميز بثقة بين نطق القاف والكاف أو الحاء والهاء، ولا يحدد موضع اللسان. لذلك لن أضع علامة «خطأ مخرج» اعتمادًا على التخمين.</p>
+ <div class="lac-checklist">
+  <label><input type="checkbox"> أسمع الحرف واضحًا دون ابتلاع أو ضغط.</label>
+  <label><input type="checkbox"> أراجع مخرج الحرف وصفته مع نموذج معلّم موثوق.</label>
+  <label><input type="checkbox"> أعيد المقطع ببطء ثم أعرضه على معلّمي.</label>
+ </div>
+ <div class="notice" id="lacArticulationHint">عند انخفاض وضوح الصوت أو وجود ضوضاء، ستظهر ملاحظة تقنية فقط؛ أما تحديد الحرف المخطوء فيحتاج نموذجًا متخصصًا مدرّبًا على رواية محددة ومراجعة بشرية.</div>
+</div>
+<p class="muted" id="lacPrivacy">لا يبدأ الميكروفون إلا بعد ضغطك على زر البدء. يمكنك إيقافه وحذف التسجيل من جهازك في أي وقت.</p>
+`;
+host.appendChild(panel);
+const style=document.createElement('style');
+style.textContent=`
+#liveAudioCoach .lac-controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center}
+#liveAudioCoach .lac-checklist{display:grid;gap:8px}
+#liveAudioCoach .lac-check{display:flex;align-items:center;gap:8px}
+#liveAudioCoach .lac-buttons{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+#liveAudioCoach .lac-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0}
+#liveAudioCoach .lac-stat{background:#103d32;color:white;border-radius:13px;padding:12px;min-width:0}
+#liveAudioCoach .lac-stat small,#liveAudioCoach .lac-stat span{display:block;color:#d7e4db;font-size:.75rem}
+#liveAudioCoach .lac-stat strong{display:block;color:#f0d69b;font-size:1.15rem;overflow-wrap:anywhere}
+#liveAudioCoach .lac-visual{background:#103d32;border-radius:15px;padding:12px;margin:12px 0}
+#liveAudioCoach .lac-meter{height:16px;border-radius:20px;background:linear-gradient(90deg,#527b9b,#8cae9b,#d9b45f);position:relative}
+#liveAudioCoach #lacPitchDot{position:absolute;top:-5px;left:0;width:7px;height:26px;border-radius:8px;background:white;box-shadow:0 0 0 3px #ffffff55}
+#liveAudioCoach .lac-legend{display:flex;justify-content:space-between;color:#e2e8df;font-size:.72rem;margin:5px 0}
+#liveAudioCoach #lacPitchGraph{width:100%;height:130px;background:#ffffff0b;border-radius:10px}
+#liveAudioCoach .lac-sub{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
+#liveAudioCoach .lac-sub h4{margin:0;color:var(--green)}
+#liveAudioCoach .lac-rangebar{height:12px;background:#e8e4d8;border-radius:20px;overflow:hidden}
+#liveAudioCoach .lac-rangebar div{height:100%;width:0;background:linear-gradient(90deg,#527b9b,#b38a3d);border-radius:20px}
+#liveAudioCoach .lac-rhythm{display:flex;gap:10px;align-items:center}
+#liveAudioCoach #lacRhythmBars{display:flex;gap:4px;align-items:end;height:26px;flex:1}
+#liveAudioCoach #lacRhythmBars i{height:8px;flex:1;background:#b38a3d;border-radius:3px;opacity:.4}
+@media(max-width:620px){#liveAudioCoach .lac-controls{grid-template-columns:1fr}#liveAudioCoach .lac-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#liveAudioCoach .lac-stat{padding:9px}#liveAudioCoach .lac-stat strong{font-size:1rem}}
+`;
+document.head.appendChild(style);
+const $=id=>panel.querySelector('#'+id);
+let mic=null,ctx=null,analyser=null,raf=0,recorder=null,chunks=[],url=null,dest=null,source=null,highpass=null,compressor=null;
+let samples=[],minHz=Infinity,maxHz=0,levelHistory=[],lastPulse=0,pulses=[],silenceStart=0,pauseCount=0,lastAbove=false,calibrating=false,calibrationSamples=[];
+let lastFrame=0,lastPitch=0;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function estimatePitch(buf,sr){
+ let rms=0;for(let i=0;i<buf.length;i++)rms+=buf[i]*buf[i];rms=Math.sqrt(rms/buf.length);
+ if(rms<.012)return {rms,hz:0};
+ const factor=2,n=Math.floor(buf.length/factor),x=new Float32Array(n);
+ for(let i=0;i<n;i++)x[i]=buf[i*factor];
+ const rate=sr/factor,minLag=Math.max(2,Math.floor(rate/700)),maxLag=Math.min(n-2,Math.floor(rate/65));
+ let best=0,lagBest=0;
+ for(let lag=minLag;lag<=maxLag;lag++){
+  let cross=0,a=0,b=0;
+  for(let i=0;i<n-lag;i++){const u=x[i],v=x[i+lag];cross+=u*v;a+=u*u;b+=v*v}
+  const score=cross/Math.sqrt((a*b)||1);
+  if(score>best){best=score;lagBest=lag}
+ }
+ const hz=lagBest?rate/lagBest:0;
+ return {rms,hz:best>.55&&hz>=65&&hz<=700?hz:0,confidence:best};
+}
+function note(hz){
+ if(!hz)return 'غير واضح';
+ const midi=Math.round(69+12*Math.log2(hz/440)),names=['دو','دو♯','ري','ري♯','مي','فا','فا♯','صول','صول♯','لا','لا♯','سي'];
+ return names[(midi%12+12)%12]+' '+(Math.floor(midi/12)-1);
+}
+function pitchBand(hz){return hz<140?'منخفضة':hz<240?'متوسطة':'مرتفعة'}
+function drawGraph(){
+ const c=$('lacPitchGraph'),g=c.getContext('2d'),w=c.width,h=c.height;
+ g.clearRect(0,0,w,h);g.strokeStyle='#ffffff22';g.lineWidth=1;
+ for(let y=25;y<h;y+=30){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}
+ if(samples.length<2)return;
+ g.strokeStyle='#f0d69b';g.lineWidth=3;g.beginPath();
+ samples.forEach((v,i)=>{const x=i/(Math.max(1,180-1))*w,y=h-12-(Math.log(v/65)/Math.log(700/65))*(h-24);if(i===0)g.moveTo(x,y);else g.lineTo(x,y)});g.stroke();
+}
+function cadence(rms,now){
+ const active=rms>.035;
+ if(active&&!lastAbove&&now-lastPulse>220){pulses.push(now);lastPulse=now;if(pulses.length>30)pulses.shift()}
+ if(!active&&lastAbove)silenceStart=now;
+ if(active&&silenceStart&&now-silenceStart>1000){pauseCount++;$('lacPauses').textContent=String(pauseCount);silenceStart=0}
+ lastAbove=active;
+ const recent=pulses.filter(t=>now-t<60000);
+ $('lacRate').textContent=recent.length+' / دقيقة';
+ const pace=recent.length<45?'نشاط صوتي متباعد':recent.length<110?'نشاط متوسط':recent.length<180?'نشاط متتابع':'نشاط سريع';
+ $('lacPace').textContent=pace+' — ليس تقييمًا لصحة التلاوة';
+ const bars=$('lacRhythmBars').querySelectorAll('i');
+ bars.forEach((b,i)=>{b.style.opacity=i<Math.min(12,recent.length/2)?'.95':'.25';b.style.height=(7+((recent[i%Math.max(1,recent.length)]||0)%15))+'px'});
+ $('lacRhythmText').textContent='دفعات صوتية مرصودة: '+recent.length+' في الدقيقة تقريبًا. راقب انتظام النفس والوقفات دون إجبار القراءة على سرعة أو وزن محدد.';
+}
+function renderFrame(now){
+ if(!analyser||!ctx)return;
+ if(now-lastFrame<110){raf=requestAnimationFrame(renderFrame);return}
+ lastFrame=now;
+ const buf=new Float32Array(analyser.fftSize);analyser.getFloatTimeDomainData(buf);
+ const p=estimatePitch(buf,ctx.sampleRate),percent=Math.round(p.rms*100);
+ $('lacLevel').textContent=percent+'%';
+ $('lacSignal').textContent=percent<2?'الإشارة ضعيفة':percent>70?'اقترب التشويش':'مستوى مناسب';
+ if(p.hz){
+  lastPitch=p.hz;minHz=Math.min(minHz,p.hz);maxHz=Math.max(maxHz,p.hz);
+  $('lacHz').textContent=p.hz.toFixed(1)+' Hz';$('lacNote').textContent=note(p.hz)+' • طبقة '+pitchBand(p.hz);
+  $('lacRange').textContent=Math.round(minHz)+'–'+Math.round(maxHz)+' Hz';
+  $('lacPitchDot').style.left=(Math.log(clamp(p.hz,65,700)/65)/Math.log(700/65)*100)+'%';
+  samples.push(p.hz);if(samples.length>180)samples.shift();
+  if(calibrating)calibrationSamples.push(p.hz);
+  if(samples.length>8){
+   const mean=samples.reduce((a,b)=>a+b,0)/samples.length;
+   const variance=samples.reduce((a,b)=>a+(b-mean)**2,0)/samples.length;
+   const cv=Math.sqrt(variance)/mean*100;
+   $('lacStability').textContent=cv<8?'مستقرة نسبيًا':cv<18?'متغيرة قليلًا':'متغيرة';
+   $('lacStabilityHint').textContent='تذبذب التردد '+cv.toFixed(1)+'% — يتأثر بالحروف والتنفس';
+  }
+ }else if(percent<2){$('lacHz').textContent='— Hz';$('lacNote').textContent='لا توجد طبقة واضحة الآن'}
+ cadence(p.rms,now);drawGraph();raf=requestAnimationFrame(renderFrame);
+}
+function stopTracks(){if(mic)mic.getTracks().forEach(t=>t.stop());mic=null}
+function cleanup(){
+ if(raf)cancelAnimationFrame(raf);raf=0;
+ stopTracks();
+ if(ctx){ctx.close().catch(()=>{});ctx=null}
+ analyser=null;source=null;dest=null;compressor=null;highpass=null;
+ $('lacState').textContent='متوقف';$('lacStart').disabled=false;$('lacStop').disabled=true;
+}
+async function start(){
+ try{
+  if(!navigator.mediaDevices?.getUserMedia)throw Error('يلزم متصفح حديث واتصال HTTPS مع دعم الميكروفون.');
+  const noise=$('lacNoise').checked;
+  mic=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:false,noiseSuppression:noise,autoGainControl:false}});
+  ctx=new(window.AudioContext||window.webkitAudioContext)();await ctx.resume();
+  source=ctx.createMediaStreamSource(mic);
+  highpass=ctx.createBiquadFilter();highpass.type='highpass';highpass.frequency.value=$('lacMode').value==='clear'?90:65;highpass.Q.value=.7;
+  compressor=ctx.createDynamicsCompressor();
+  compressor.threshold.value=$('lacMode').value==='clear'?-23:-18;
+  compressor.knee.value=18;compressor.ratio.value=$('lacMode').value==='clear'?2.5:1.5;compressor.attack.value=.012;compressor.release.value=.22;
+  analyser=ctx.createAnalyser();analyser.fftSize=2048;analyser.smoothingTimeConstant=.72;
+  dest=ctx.createMediaStreamDestination();
+  source.connect(highpass);highpass.connect(compressor);compressor.connect(analyser);compressor.connect(dest);
+  const settings=mic.getAudioTracks()[0].getSettings?.()||{};
+  $('lacState').textContent='الميكروفون يعمل';
+  $('lacPrivacy').textContent='الميكروفون نشط الآن. تقليل الضوضاء المدعوم من المتصفح: '+(settings.noiseSuppression===undefined?'غير معلوم':settings.noiseSuppression?'مفعّل':'غير متاح')+'.';
+  chunks=[];const mime=['audio/webm;codecs=opus','audio/webm','audio/mp4'].find(t=>MediaRecorder.isTypeSupported?.(t));
+  recorder=new MediaRecorder(dest.stream,mime?{mimeType:mime}:undefined);
+  recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  recorder.onstop=()=>{
+   const blob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});
+   if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);
+   $('lacPlayback').src=url;$('lacPlayback').hidden=false;$('lacDownload').disabled=false;
+   $('lacState').textContent='اكتمل التسجيل';
+  };
+  recorder.start(300);samples=[];minHz=Infinity;maxHz=0;pulses=[];pauseCount=0;lastPulse=0;lastAbove=false;silenceStart=0;
+  $('lacRange').textContent='—';$('lacStability').textContent='جارٍ القياس';$('lacPauses').textContent='0';
+  $('lacStart').disabled=true;$('lacStop').disabled=false;raf=requestAnimationFrame(renderFrame);
+ }catch(e){cleanup();$('lacState').textContent='تعذر البدء';$('lacPrivacy').textContent='تعذر بدء الميكروفون: '+e.message}
+}
+function stop(){
+ if(recorder&&recorder.state!=='inactive')recorder.stop();
+ cleanup();
+ $('lacPrivacy').textContent='تم إيقاف الميكروفون وتحرير صلاحيات التسجيل. يمكنك تشغيل المقطع أو حفظه محليًا.';
+}
+$('lacStart').addEventListener('click',start);
+$('lacStop').addEventListener('click',stop);
+$('lacDownload').addEventListener('click',()=>{if(!url)return;const a=document.createElement('a');a.href=url;a.download='maqam-enhanced-recitation-'+Date.now()+'.webm';a.click()});
+panel.querySelectorAll('[data-tone]').forEach(btn=>btn.addEventListener('click',async()=>{
+ try{const ac=new(window.AudioContext||window.webkitAudioContext)();await ac.resume();const osc=ac.createOscillator(),gain=ac.createGain();osc.type='sine';osc.frequency.value=Number(btn.dataset.tone);gain.gain.setValueAtTime(.0001,ac.currentTime);gain.gain.exponentialRampToValueAtTime(.12,ac.currentTime+.08);gain.gain.setValueAtTime(.12,ac.currentTime+1.35);gain.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+1.8);osc.connect(gain).connect(ac.destination);osc.start();osc.stop(ac.currentTime+1.85);osc.onended=()=>ac.close()}catch(e){$('lacCalibResult').textContent='تعذر تشغيل النغمة في هذا المتصفح.'}
+}));
+$('lacCalibrate').addEventListener('click',()=>{
+ if(!analyser){$('lacCalibResult').textContent='ابدأ التحليل أولًا ثم اضغط القياس.';return}
+ calibrating=true;calibrationSamples=[];
+ $('lacCalibResult').textContent='اقرأ أو أصدر صوتًا مريحًا دون ضغط لمدة 5 ثوانٍ…';
+ setTimeout(()=>{
+  calibrating=false;
+  if(calibrationSamples.length<8){$('lacCalibResult').textContent='العينة غير كافية؛ جرّب في مكان أهدأ.';return}
+  const lo=Math.min(...calibrationSamples),hi=Math.max(...calibrationSamples);
+  $('lacCalibResult').textContent='نطاقك المرصود في هذه المحاولة: '+Math.round(lo)+'–'+Math.round(hi)+' Hz. استخدمه للمقارنة الذاتية فقط.';
+  $('lacPersonalRange').style.width=clamp((Math.log(hi/65)/Math.log(700/65)-Math.log(lo/65)/Math.log(700/65))*100,3,100)+'%';
+  try{localStorage.setItem('maqamVoiceComfortRange_v1',JSON.stringify({min:Math.round(lo),max:Math.round(hi),date:new Date().toISOString()}))}catch(e){}
+ },5000);
+});
+window.addEventListener('beforeunload',()=>{if(recorder&&recorder.state!=='inactive')recorder.stop();cleanup();if(url)URL.revokeObjectURL(url)});
+})();
