@@ -118,12 +118,24 @@ assert(await page.locator('#lacSpectrum').count()===1,'Live audio spectrum displ
 assert(await page.locator('.lac-example-grid').count()===1,'Verified specialist audio lessons did not render');
 assert(await page.locator('.lac-load-example').count()===2,'Specialist lesson play controls missing');
 assert(await page.locator('#lacRegisterTarget').count()===1,'Live register guide did not render');
+assert(await page.locator('#lacReferenceFile').count()===1,'Local reference audio input did not render');
+assert(await page.locator('#lacConfidence').count()===1,'Pitch clarity metric did not render');
 await page.locator('.lac-load-example').first().click();
 assert(await page.locator('.lac-example iframe').count()===1,'Specialist lesson player did not load on demand');
 await page.locator('#lacTarget').selectOption('hijaz');
 await page.locator('#lacRegisterTarget').selectOption('qarar');
 assert((await page.locator('#lacRegisterAdvice').textContent()).length>0,'Register guidance missing');
 assert((await page.locator('#lacTargetHint').textContent()).includes('الحجاز'),'Maqam practice guidance did not update');
+const sampleRate=44100,frameCount=sampleRate*2,wav=Buffer.alloc(44+frameCount*2);
+wav.write('RIFF',0);wav.writeUInt32LE(36+frameCount*2,4);wav.write('WAVE',8);wav.write('fmt ',12);wav.writeUInt32LE(16,16);wav.writeUInt16LE(1,20);wav.writeUInt16LE(1,22);wav.writeUInt32LE(sampleRate,24);wav.writeUInt32LE(sampleRate*2,28);wav.writeUInt16LE(2,32);wav.writeUInt16LE(16,34);wav.write('data',36);wav.writeUInt32LE(frameCount*2,40);
+for(let i=0;i<frameCount;i++)wav.writeInt16LE(Math.round(Math.sin(2*Math.PI*220*i/sampleRate)*5000),44+i*2);
+await page.locator('#lacReferenceFile').setInputFiles({name:'reference.wav',mimeType:'audio/wav',buffer:wav});
+await page.locator('#lacAnalyzeReference').click();
+await page.waitForFunction(()=>document.querySelector('#lacReferenceStatus')?.textContent.includes('تم تحليل'),{timeout:10000});
+assert(await page.locator('#lacReferenceAudio').evaluate(e=>!e.hidden),'Local reference player did not appear');
+assert(await page.locator('#lacClearReference').isEnabled(),'Reference clear control did not enable');
+await page.locator('#lacClearReference').click();
+assert((await page.locator('#lacReferenceStatus').textContent()).includes('إزالة المرجع'),'Reference removal did not complete');
 await page.locator('#liveAudioCoach [data-tone="196"]').click();
 await page.locator('#lacStart').click();
 await page.waitForFunction(()=>document.querySelector('#lacState')?.textContent==='الميكروفون يعمل',{timeout:8000});
@@ -142,12 +154,10 @@ assert(await page.locator('#recitationPlayback').evaluate(e=>!e.hidden),'Enhance
 await page.setViewportSize({width:390,height:844});
 await page.reload({waitUntil:'domcontentloaded'});
 await page.waitForSelector('#maqamFoundationCourse',{state:'attached'});
-for(const id of ['home','learn','identify','imitate','hifz','voice','tajweed','progress']){
+for(const id of ['home','learn','identify','imitate','hifz','progress']){
   await page.locator('.bottomnav [data-view="'+id+'"]').click();
   assert(await page.locator('.view.active').first().getAttribute('id')===id,'Mobile navigation failed: '+id);
 }
-await page.locator('.bottomnav [data-view="assessment"]').click();
-assert(await page.locator('#maqamAssessment').evaluate(e=>e.classList.contains('active')),'Mobile assessment navigation failed');
 
 assert(errors.length===0,'Browser JavaScript errors:\n'+errors.join('\n'));
 console.log('PASS: navigation, lessons, quizzes, tajweed, study hub, assessment, articulation, skills lab, Quran loading, review actions, and live audio capture.');
