@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b3028"><meta name="description" content="أكاديمية مقام القرآنية — رحلة تعليمية للمبتدئين للتعرف على المقامات مع المحافظة على أحكام التجويد.">
+<title>أكاديمية مقام القرآنية</title>
+<style>
+:root{--bg:#071f1b;--panel:#103a31;--gold:#d8b45d;--cream:#fff6df;--muted:#c7d2c5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#28634f 0,#071f1b 60%);color:var(--cream);font-family:Tahoma,Arial,sans-serif;line-height:1.8;min-height:100vh}
+header{padding:22px 5vw;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #ffffff20;position:sticky;top:0;background:#071f1beF;backdrop-filter:blur(12px);z-index:5}
+.brand{font-weight:800;color:var(--gold);font-size:1.15rem}.brand small{display:block;color:var(--muted);font-size:.7rem;font-weight:400}
+nav{display:flex;gap:8px;flex-wrap:wrap}button,a{font:inherit}nav a,.btn{color:var(--cream);text-decoration:none;border:1px solid #d8b45d70;padding:8px 13px;border-radius:999px;background:#ffffff08;cursor:pointer}nav a:hover,.btn.primary{background:var(--gold);color:#14251d}
+main{max-width:1050px;margin:auto;padding:35px 20px 70px}.hero{text-align:center;padding:55px 15px 45px}.seal{width:88px;height:88px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;margin:0 auto 20px;color:var(--gold);font-size:2.4rem;box-shadow:0 0 35px #d8b45d25}
+h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.35;margin:0;color:var(--gold)}.hero p{color:var(--muted);max-width:650px;margin:15px auto 25px}
+section{scroll-margin-top:100px;margin:28px 0}.section-title{color:var(--gold);font-size:1.55rem;margin-bottom:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.card{background:linear-gradient(145deg,#16483b,#0c2d26);border:1px solid #d8b45d38;border-radius:18px;padding:20px;box-shadow:0 12px 30px #0002}.card h3{margin:0 0 7px;color:var(--gold)}.card p{margin:0;color:var(--muted);font-size:.93rem}.card button{margin-top:14px}
+.panel{background:#ffffff09;border:1px solid #ffffff1b;border-radius:18px;padding:20px}.lesson{display:none}.lesson.active{display:block}.lesson h3{color:var(--gold)}.notice{border-right:3px solid var(--gold);padding:10px 14px;background:#d8b45d12;color:#f8e9bd;border-radius:8px}
+footer{text-align:center;color:var(--muted);padding:25px;border-top:1px solid #ffffff20;font-size:.85rem}
+@media(max-width:650px){header{align-items:flex-start;flex-direction:column}nav{width:100%}nav a{font-size:.85rem;padding:6px 10px}.hero{padding-top:35px}}
+</style></head>
+<body>
+<header><div class="brand">أكاديمية مقام القرآنية<small>تعلمٌ متدرّج • استماعٌ واعٍ • تلاوةٌ صحيحة</small></div><nav aria-label="التنقل"><a href="#home">الرئيسية</a><a href="#curriculum">المقامات</a><a href="#practice">التدريب</a><a href="#tajweed">التجويد</a></nav></header>
+<main>
+<section id="home" class="hero"><div class="seal">۞</div><h1>أهلاً بك في أكاديمية مقام</h1><p>مسار مبسّط للمبتدئين للتعرّف على المقامات القرآنية ومفاهيمها، مع التأكيد أن المقام لا يقدّم على صحة التلاوة وأحكام التجويد.</p><a class="btn primary" href="#curriculum">ابدأ التعلّم</a></section>
+<section id="curriculum"><h2 class="section-title">المسار التعليمي</h2><div class="grid">
+<article class="card"><h3>مدخل إلى المقامات</h3><p>ما المقصود بالمقام؟ وكيف نتعلم السماع والتمييز دون تكلف؟</p><button class="btn" onclick="showLesson('intro')">فتح الدرس</button></article>
+<article class="card"><h3>البياتي</h3><p>التعرّف النظري على مقام البياتي وسماته العامة.</p><button class="btn" onclick="showLesson('bayati')">فتح الدرس</button></article>
+<article class="card"><h3>الرست</h3><p>مدخل إلى مقام الرست ومفهوم الاستقرار اللحني.</p><button class="btn" onclick="showLesson('rast')">فتح الدرس</button></article>
+<article class="card"><h3>الحجاز</h3><p>التعرّف على الطابع العام لمقام الحجاز.</p><button class="btn" onclick="showLesson('hijaz')">فتح الدرس</button></article>
+<article class="card"><h3>النهاوند</h3><p>مقدمة مبسطة للتعرف على مقام النهاوند.</p><button class="btn" onclick="showLesson('nahawand')">فتح الدرس</button></article>
+<article class="card"><h3>الكرد والصبا والعجم</h3><p>نظرة أولية على بقية المقامات الأساسية.</p><button class="btn" onclick="showLesson('others')">فتح الدرس</button></article>
+</div></section>
+<section id="lesson" class="panel lesson" aria-live="polite"><h2 class="section-title" id="lessonTitle">الدرس</h2><p id="lessonText"></p><p class="notice">هذه مادة تمهيدية مكتوبة. لم تُضف تسجيلات صوتية موثقة بعد؛ لا تعتبر أي نغمة مولّدة مثالاً صحيحاً للمقام.</p><button class="btn" onclick="document.getElementById('lesson').classList.remove('active')">إغلاق الدرس</button></section>
+<section id="practice"><h2 class="section-title">التدريب والمتابعة</h2><div class="panel"><p>ابدأ بجلسة قصيرة: اقرأ التعريف، استمع إلى تلاوة موثوقة بإشراف معلّم، ثم دوّن ملاحظاتك. لا يوجد في نسخة الويب الحالية تحليل آلي للصوت أو تسجيل للمتعلم.</p><button class="btn primary" onclick="startTimer()">بدء جلسة 5 دقائق</button> <strong id="timer" aria-live="polite"></strong></div></section>
+<section id="tajweed"><h2 class="section-title">التجويد أولاً</h2><div class="panel"><p>أحكام التجويد وصحة مخارج الحروف والصفات أساس مستقل لا يُستبدل بالمقامات. يُنصح بالتلقي والمراجعة على معلّم متقن، وعدم تغيير أحكام التلاوة لأجل اللحن.</p></div></section>
+</main><footer>أكاديمية مقام القرآنية — نسخة الويب التعليمية</footer>
+<script>
+const lessons={
+intro:['مدخل إلى المقامات','المقامات أوصاف لمسارات لحنية تُستخدم في الأداء الصوتي. تعلّمها يكون بالسماع المنضبط والتدرّج، مع تقديم سلامة التلاوة والتجويد على الزخرفة الصوتية.'],
+bayati:['مقام البياتي','من المقامات الشائعة في الأداء العربي. ابدأ بالتعرف النظري ثم استمع إلى أمثلة موثوقة يختارها معلّم مختص.'],
+rast:['مقام الرست','يُدرَس الرست ضمن المقامات الأساسية. ركّز على السماع والمقارنة بين أمثلة صحيحة، ولا تعتمد على وصف مكتوب وحده لإتقان الأداء.'],
+hijaz:['مقام الحجاز','للحجاز طابع سمعي مميز في الموسيقى الشرقية. تعرّف عليه من خلال تلاوات موثوقة وتوجيه معلّم، مع الالتزام بأحكام التجويد.'],
+nahawand:['مقام النهاوند','تعرّف على النهاوند تدريجيًا من خلال الاستماع المقارن والتوجيه المتخصص. لا توجد تسجيلات تعليمية مرفقة في هذه النسخة بعد.'],
+others:['الكرد والصبا والعجم','هذه أسماء لمقامات أخرى تُدرَس بالتدرج. ينبغي الرجوع إلى معلّم متخصص وأمثلة صوتية موثوقة قبل محاولة التطبيق.']
+};
+function showLesson(id){const l=lessons[id];document.getElementById('lessonTitle').textContent=l[0];document.getElementById('lessonText').textContent=l[1];document.getElementById('lesson').classList.add('active');document.getElementById('lesson').scrollIntoView({behavior:'smooth'});}
+let tick;function startTimer(){clearInterval(tick);let left=300;const out=document.getElementById('timer');const draw=()=>{out.textContent=' — '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(left<=0){clearInterval(tick);out.textContent=' — انتهت الجلسة، أحسنت!';}left--;};draw();tick=setInterval(draw,1000);}
+</script></body></html>
