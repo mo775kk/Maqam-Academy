@@ -20,7 +20,13 @@ const CORE = [
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE)
-      .then(cache => cache.addAll(CORE))
+      .then(async cache => {
+        await cache.addAll(CORE);
+        try {
+          const background = await fetch("https://upload.wikimedia.org/wikipedia/commons/1/10/Al-Kaaba_in_Mecca.jpg", {mode:"no-cors"});
+          if (background && (background.ok || background.type === "opaque")) await cache.put("kaaba-background-image", background);
+        } catch (error) { /* Background remains network-loaded when available. */ }
+      })
       .then(() => self.skipWaiting())
   );
 });
