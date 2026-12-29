@@ -116,7 +116,10 @@ assert(await page.locator('#liveAudioCoach').count()===1,'Live audio coach did n
 assert(await page.locator('#lacMaqamPanel').count()===1,'Live maqam monitor did not render');
 assert(await page.locator('#lacSpectrum').count()===1,'Live audio spectrum display did not render');
 assert(await page.locator('.lac-example-grid').count()===1,'Verified specialist audio lessons did not render');
+assert(await page.locator('.lac-load-example').count()===2,'Specialist lesson play controls missing');
 assert(await page.locator('#lacRegisterTarget').count()===1,'Live register guide did not render');
+await page.locator('.lac-load-example').first().click();
+assert(await page.locator('.lac-example iframe').count()===1,'Specialist lesson player did not load on demand');
 await page.locator('#lacTarget').selectOption('hijaz');
 await page.locator('#lacRegisterTarget').selectOption('qarar');
 assert((await page.locator('#lacRegisterAdvice').textContent()).length>0,'Register guidance missing');
