@@ -48,6 +48,8 @@ section.innerHTML=`
 <div id="maqamQuiz" class="card"><p id="maqamQuizQuestion"></p><div id="maqamQuizChoices"></div><p id="maqamQuizFeedback" aria-live="polite"></p><button class="btn" id="maqamQuizNext">سؤال آخر</button></div>
 `;
 host.appendChild(section);
+const shortcut=document.createElement('button');shortcut.className='btn gold';shortcut.type='button';shortcut.textContent='افتح الموسوعة الشاملة للمقامات';shortcut.style.margin='12px 0';shortcut.addEventListener('click',()=>section.scrollIntoView({behavior:'smooth',block:'start'}));host.insertBefore(shortcut,section);
+
 const nav=document.querySelector('.side');
 if(nav&&!nav.querySelector('[data-view="learn"]')){}
 const renderTracks=()=>{document.querySelector('#maqamTracks').innerHTML=tracks.map(t=>'<article class="card"><span class="tag">'+t[0]+'</span><h3>'+t[1]+'</h3><p>'+t[2]+'</p></article>').join('')};
