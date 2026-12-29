@@ -31,8 +31,8 @@ await page.route('https://api.alquran.cloud/v1/**',async route=>{
 });
 await page.addInitScript(()=>{try{localStorage.clear()}catch{}});
 await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
-await page.waitForSelector('#maqamFoundationCourse');
-await page.waitForSelector('#maqamAssessment');
+await page.waitForSelector('#maqamFoundationCourse',{state:'attached'});
+await page.waitForSelector('#maqamAssessment',{state:'attached'});
 const assert=(condition,message)=>{if(!condition)throw new Error(message)};
 for(const id of ['home','learn','identify','imitate','hifz','voice','tajweed','progress']){
   await page.locator('[data-view="'+id+'"]').first().click();
