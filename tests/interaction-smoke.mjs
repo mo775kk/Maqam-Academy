@@ -17,14 +17,16 @@ await new Promise(resolve=>server.listen(4173,'127.0.0.1',resolve));
 const browser=await chromium.launch({headless:true,args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']});
 const page=await browser.newPage({serviceWorkers:'block'});
 const errors=[];
+let quranApiOffline=false;
 page.on('pageerror',e=>errors.push(e.message));
 page.on('console',m=>{if(m.type()==='error'&&!/favicon|manifest/i.test(m.text()))errors.push('console: '+m.text())});
 await page.route('https://api.alquran.cloud/v1/**',async route=>{
   const u=new URL(route.request().url()),p=u.pathname;
+  if(quranApiOffline && /^\\/v1\\/page\\/\\d+\\/quran-uthmani$/.test(p)) return route.abort();
   let data={};
   if(p==='/v1/surah')data=Array.from({length:114},(_,i)=>({number:i+1,name:i===0?'الفاتحة':'سورة '+(i+1),numberOfAyahs:i===0?7:5}));
   else if(p==='/v1/surah/1/quran-uthmani')data={number:1,name:'الفاتحة',ayahs:Array.from({length:7},(_,i)=>({numberInSurah:i+1,text:'آية تجريبية '+(i+1)}))};
-  else if(p==='/v1/page/1/quran-uthmani')data={number:1,ayahs:[{numberInSurah:1,text:'آية تجريبية',surah:{number:1,name:'الفاتحة'}}]};
+  else if(/^\\/v1\\/page\\/\\d+\\/quran-uthmani$/.test(p)){const pageNo=Number(p.split('/')[3]);data={number:pageNo,ayahs:[{numberInSurah:1,text:'آية تجريبية للصفحة '+pageNo,surah:{number:1,name:'الفاتحة'}}]};}
   else if(p.includes('/search/'))data={matches:[{numberInSurah:1,text:'الحمد لله رب العالمين',surah:{number:1,name:'الفاتحة'}}]};
   else data={};
   await route.fulfill({status:200,headers:{'access-control-allow-origin':'*'},contentType:'application/json',body:JSON.stringify({code:200,data})});
@@ -127,6 +129,17 @@ await page.locator('#loadMushafPage').click();
 await page.waitForFunction(()=>document.querySelector('#mushafPageStatus')?.textContent.includes('الصفحة 1'));
 await page.locator('#addAyahReview').click();
 assert((await page.locator('#ayahReviewList').textContent()).includes('الفاتحة'),'Ayah review add failed');
+
+// Download all 604 page records and prove the last page opens without the Quran API.
+await page.locator('#downloadMushafPages').click();
+await page.waitForFunction(()=>document.querySelector('#mushafPageStatus')?.textContent.includes('اكتمل حفظ صفحات المصحف الـ604'),{timeout:45000});
+const cachedPageCount=await page.evaluate(()=>new Promise((resolve,reject)=>{const req=indexedDB.open('maqam-quran-cache-v1',2);req.onerror=()=>reject(req.error);req.onsuccess=()=>{const db=req.result;if(!db.objectStoreNames.contains('pages')){resolve(0);return}const count=db.transaction('pages').objectStore('pages').count();count.onsuccess=()=>resolve(count.result);count.onerror=()=>reject(count.error)}}));
+assert(cachedPageCount===604,'Offline Mushaf download did not cache all 604 pages; found '+cachedPageCount);
+quranApiOffline=true;
+await page.locator('#mushafPage').selectOption('604');
+await page.locator('#loadMushafPage').click();
+await page.waitForFunction(()=>document.querySelector('#mushafPageStatus')?.textContent.includes('الصفحة 604'));
+assert((await page.locator('#mushafPageView').textContent()).includes('آية تجريبية للصفحة 604'),'Last Mushaf page did not load from local IndexedDB while API was offline');
 
 // Live audio lab: UI, tone examples, microphone capture, and local recording.
 assert(await page.locator('#liveAudioCoach').count()===1,'Live audio coach did not render');
