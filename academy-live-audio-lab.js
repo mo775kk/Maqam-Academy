@@ -170,7 +170,7 @@ function updateMaqam(hz,now){
   $('lacMaqamScore').textContent='توزيع النغمات لا يطابق نمطًا تقريبيًا بوضوح';
  }else{
   $('lacMaqamGuess').textContent=top.name;
-  $('lacMaqamScore').textContent='توافق نغمي تقريبي '+Math.round(top.score*100)+'% — المرشح التالي: '+second.name;
+  $('lacMaqamScore').textContent='تطابق درجات العينة مع قالب مبسط '+Math.round(top.score*100)+'% — ليس نسبة ثقة؛ المرشح التالي: '+second.name;
  }
 }
 const modeHints={
