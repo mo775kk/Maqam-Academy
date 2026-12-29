@@ -38,7 +38,7 @@ box.innerHTML=`
 
 <div class="sectionhead"><div><h3>ملاحظات مراجعة الآيات</h3><div class="muted">علّم موضعًا تريد عرضه على معلّمك؛ لا يصدر النظام حكمًا آليًا.</div></div></div>
 <div class="rec-grid"><select id="reviewType" class="field"><option value="مخرج حرف">مخرج حرف</option><option value="حركة أو تشكيل">حركة أو تشكيل</option><option value="مد">مد</option><option value="غنة">غنة</option><option value="وقف وابتداء">وقف وابتداء</option><option value="صفة حرف">صفة حرف</option><option value="أخرى">أخرى</option></select><input id="reviewNote" class="field" placeholder="ملاحظة اختيارية للمعلم"></div>
-<div class="rec-actions"><button class="btn" id="addAyahReview">إضافة موضع للمراجعة</button><button class="btn light" id="showAyahReviews">عرض قائمة المراجعة</button></div><div id="ayahReviewList" class="muted"></div>\n<div class="notice" style="margin-top:10px">لا نقوم بتغيير طبقة التلاوة تلقائيًا أو تطبيق Auto-Tune؛ فهذا قد يغيّر هيئة الأداء ويخفي مواضع تحتاج إلى تصحيح حقيقي. المؤشر يساعدك على ملاحظة مدى الصوت وثباته، أما مخارج الحروف والمدود والغنة والوقف فلا بد من تقييمها بنموذج متخصص ومراجعة معلّم متقن.</div>`;
+<div class="rec-actions"><button class="btn" id="addAyahReview">إضافة موضع للمراجعة</button><button class="btn light" id="showAyahReviews">عرض قائمة المراجعة</button></div><div id="ayahReviewList" class="muted"></div><div class="card" id="reviewScheduler" style="margin-top:12px"><h3>جدول المراجعة المتباعدة</h3><p class="muted">بعد مراجعة الموضع، اختر حالته ليقترح النظام موعدًا لاحقًا. هذا تنظيم للمذاكرة وليس تقييمًا آليًا للتلاوة.</p><p id="reviewQueueSummary" aria-live="polite">جارٍ تجهيز قائمة المراجعة…</p><div id="reviewQueue"></div></div>\n<div class="notice" style="margin-top:10px">لا نقوم بتغيير طبقة التلاوة تلقائيًا أو تطبيق Auto-Tune؛ فهذا قد يغيّر هيئة الأداء ويخفي مواضع تحتاج إلى تصحيح حقيقي. المؤشر يساعدك على ملاحظة مدى الصوت وثباته، أما مخارج الحروف والمدود والغنة والوقف فلا بد من تقييمها بنموذج متخصص ومراجعة معلّم متقن.</div>`;
 host.appendChild(box);
 const style=document.createElement('style');style.textContent=`
 #recitationStudio .rec-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -111,8 +111,23 @@ $('#downloadRecitation').onclick=()=>{if(!blobUrl)return;const a=document.create
 
 const REVIEW_KEY='maqamAyahReview_v1';
 function readReviews(){try{return JSON.parse(localStorage.getItem(REVIEW_KEY)||'[]')}catch(e){return []}}
-function renderReviews(){const items=readReviews();$('#ayahReviewList').innerHTML=items.length?items.map((r,i)=>'<div class="lessonrow"><div><b>'+esc(r.surahName)+' — الآية '+Number(r.ayah)+'</b><small>'+esc(r.type)+(r.note?' • '+esc(r.note):'')+'</small></div><button class="btn light" data-review="'+i+'">فتح</button></div>').join(''):'لا توجد مواضع مراجعة محفوظة.';$('#ayahReviewList').querySelectorAll('[data-review]').forEach(b=>b.onclick=()=>{const r=readReviews()[+b.dataset.review];$('#recSurah').value=r.surah;loadSurah().then(()=>goAyah(r.ayah))})}
-$('#addAyahReview').onclick=()=>{const items=readReviews();items.push({surah:Number($('#recSurah').value),surahName:currentData?.name||'السورة',ayah:selectedAyah,type:$('#reviewType').value,note:$('#reviewNote').value.trim(),createdAt:new Date().toISOString()});localStorage.setItem(REVIEW_KEY,JSON.stringify(items));$('#reviewNote').value='';renderReviews();$('#readerGuidance').textContent='تم حفظ موضع للمراجعة مع المعلّم، ولم يصدر النظام حكمًا على القراءة.'};
+function renderReviews(){
+ const items=readReviews();
+ $('#ayahReviewList').innerHTML=items.length?items.map((r,i)=>'<div class="lessonrow"><div><b>'+esc(r.surahName)+' — الآية '+Number(r.ayah)+'</b><small>'+esc(r.type)+(r.note?' • '+esc(r.note):'')+'</small></div><button class="btn light" data-review="'+i+'">فتح</button></div>').join(''):'لا توجد مواضع مراجعة محفوظة.';
+ $('#ayahReviewList').querySelectorAll('[data-review]').forEach(b=>b.onclick=()=>{const r=readReviews()[+b.dataset.review];if(!r)return;$('#recSurah').value=r.surah;loadSurah().then(()=>goAyah(r.ayah))});
+ renderReviewSchedule();
+}
+function renderReviewSchedule(){
+ const items=readReviews(),now=Date.now();
+ const due=items.map((r,i)=>({r,i,due:Date.parse(r.dueAt||r.createdAt||0)})).filter(x=>!Number.isFinite(x.due)||x.due<=now);
+ const upcoming=items.map((r,i)=>({r,i,due:Date.parse(r.dueAt||r.createdAt||0)})).filter(x=>Number.isFinite(x.due)&&x.due>now).sort((a,b)=>a.due-b.due);
+ $('#reviewQueueSummary').textContent='مواضع مستحقة الآن: '+due.length+' من إجمالي '+items.length+' موضع محفوظ.';
+ const queue=$('#reviewQueue');
+ if(!due.length){queue.innerHTML=upcoming.length?'<p class="muted">موعد المراجعة التالية: '+new Date(upcoming[0].due).toLocaleDateString('ar-EG')+' — '+esc(upcoming[0].r.surahName)+'، الآية '+Number(upcoming[0].r.ayah)+'.</p>':'<p class="muted">لا توجد مواضع بعد. أضف موضعًا من المصحف ليظهر هنا.</p>';return}
+ queue.innerHTML=due.map(x=>'<div class="lessonrow"><div><b>'+esc(x.r.surahName)+' — الآية '+Number(x.r.ayah)+'</b><small>'+esc(x.r.type)+(x.r.note?' • '+esc(x.r.note):'')+'</small></div><div class="rec-actions"><button class="btn light" data-schedule="'+x.i+'" data-days="1">صعب • غدًا</button><button class="btn light" data-schedule="'+x.i+'" data-days="3">مراجعة • 3 أيام</button><button class="btn gold" data-schedule="'+x.i+'" data-days="7">متقن • 7 أيام</button></div></div>').join('');
+ queue.querySelectorAll('[data-schedule]').forEach(b=>b.onclick=()=>{const list=readReviews(),i=Number(b.dataset.schedule),days=Number(b.dataset.days);if(!list[i]||![1,3,7].includes(days))return;const next=new Date();next.setDate(next.getDate()+days);list[i].dueAt=next.toISOString();list[i].lastReviewedAt=new Date().toISOString();list[i].status=days===1?'صعب':days===3?'يحتاج مراجعة':'متقن';localStorage.setItem(REVIEW_KEY,JSON.stringify(list));renderReviews();$('#reviewQueueSummary').textContent='تم تحديث موعد مراجعة الموضع بنجاح.'});
+}
+$('#addAyahReview').onclick=()=>{const items=readReviews(),createdAt=new Date().toISOString();items.push({surah:Number($('#recSurah').value),surahName:currentData?.name||'السورة',ayah:selectedAyah,type:$('#reviewType').value,note:$('#reviewNote').value.trim(),createdAt,dueAt:createdAt,status:'جديد'});localStorage.setItem(REVIEW_KEY,JSON.stringify(items));$('#reviewNote').value='';renderReviews();$('#readerGuidance').textContent='تم حفظ موضع للمراجعة مع المعلّم، ولم يصدر النظام حكمًا على القراءة.'};
 $('#showAyahReviews').onclick=renderReviews;renderReviews();
 
 window.addEventListener('beforeunload',()=>{if(stream)stream.getTracks().forEach(t=>t.stop());if(blobUrl)URL.revokeObjectURL(blobUrl)});
