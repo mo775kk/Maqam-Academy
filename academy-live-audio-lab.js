@@ -45,7 +45,7 @@ panel.innerHTML=`
  <div class="lac-mode-list">
   <span>البياتي · طابع شرقي دافئ</span><span>الحجاز · مسار مميز وفواصل لونية</span><span>الراست · اتزان واتساع</span><span>الصبا · طابع شجي</span><span>النهاوند · طابع قريب من السلم الصغير</span><span>السيكاه · يتضمن درجات دقيقة لا يلتقطها هذا المحلل بدقة</span><span>العجم · طابع قريب من السلم الكبير</span>
  </div>
- <a href="https://mahadalmadani.com/en/quran-audio-en/quran-maqamat-en/" target="_blank" rel="noopener">استمع إلى مكتبة تدريب المقامات وتلاوات القراء — مرجع خارجي</a>
+ <div class="lac-buttons"><a href="https://mahadalmadani.com/en/quran-audio-en/quran-maqamat-en/" target="_blank" rel="noopener">تلاوات عبد الباسط والمنشاوي — مكتبة خارجية</a><a href="https://www.youtube.com/watch?v=iDT3inZGZNc" target="_blank" rel="noopener">درس مقام البياتي</a><a href="https://www.youtube.com/watch?v=Oqy5VHdWfl8" target="_blank" rel="noopener">درس مقام الحجاز</a></div>
  <p class="muted">المرجع يعرض القراء عبد الباسط والمنشاوي ومجموعة سور للتدرب، لكنه لا ينسب كل تسجيل إلى مقام واحد بعينه؛ لذلك لا ننسب مقطعًا إلى مقام محدد دون توثيق معلّم.</p>
 </div>
 <div class="lac-sub">
@@ -93,6 +93,7 @@ style.textContent=`
 #liveAudioCoach .lac-sub{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
 #liveAudioCoach .lac-sub h4{margin:0;color:var(--green)}
 #liveAudioCoach .lac-mode-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0}
+#liveAudioCoach .lac-mode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 #liveAudioCoach .lac-mode-list span{padding:8px;border-radius:9px;background:#f2eee2;color:#30483d;font-size:.82rem}
 #liveAudioCoach #lacMaqamPanel a{display:inline-block;color:#1d6650;font-weight:700;margin:8px 0}
 @media(max-width:620px){#liveAudioCoach .lac-mode-list{grid-template-columns:1fr}}
