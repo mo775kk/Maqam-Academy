@@ -1,4 +1,4 @@
-const CACHE = "maqam-academy-v12";
+const CACHE = "maqam-academy-v13";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./curriculum.js", "./recitation-studio.js"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
