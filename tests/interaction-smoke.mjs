@@ -114,6 +114,7 @@ assert((await page.locator('#ayahReviewList').textContent()).includes('الفا�
 // Live audio lab: UI, tone examples, microphone capture, and local recording.
 assert(await page.locator('#liveAudioCoach').count()===1,'Live audio coach did not render');
 assert(await page.locator('#lacMaqamPanel').count()===1,'Live maqam monitor did not render');
+assert(await page.locator('#lacSpectrum').count()===1,'Live audio spectrum display did not render');
 await page.locator('#lacTarget').selectOption('hijaz');
 assert((await page.locator('#lacTargetHint').textContent()).includes('الحجاز'),'Maqam practice guidance did not update');
 await page.locator('#liveAudioCoach [data-tone="196"]').click();
