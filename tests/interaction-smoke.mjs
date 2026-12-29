@@ -52,6 +52,10 @@ assert((await page.locator('#maqamQuizFeedback').textContent()).trim().length>0,
 await page.locator('#maqamQuizNext').click();
 
 await page.locator('[data-view="tajweed"]').first().click();
+await page.waitForFunction(()=>document.querySelector('#tajweed')?.classList.contains('active'));
+const foundationButtons=await page.locator('#fcList .fcOpen').count();
+console.log('Foundation lesson buttons:',foundationButtons,'tajweed active:',await page.locator('#tajweed').evaluate(e=>e.classList.contains('active')));
+assert(foundationButtons===12,'Foundation course did not render all 12 lesson buttons');
 await page.locator('#fcList .fcOpen').first().click();
 await page.locator('#fcAnswers button').nth(1).click();
 assert(!(await page.locator('#fcComplete').isDisabled()),'Foundation lesson answer did not unlock completion');
