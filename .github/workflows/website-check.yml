@@ -28,6 +28,8 @@ jobs:
           node --check academy-voice-tutor.js
           node --check academy-study-hub.js
           node --check academy-motivation.js
+          node --check supabase/validate-schema.js
+          node supabase/validate-schema.js
       - name: Validate manifest and local script references
         run: |
           node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8'))"
