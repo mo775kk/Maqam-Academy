@@ -1,0 +1,57 @@
+(()=>{'use strict';
+if(document.getElementById('maqamAssessment'))return;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='maqamAssessment_v1';
+let state;try{state=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){state={}}
+if(!state.passed)state.passed={};if(!state.practical)state.practical={};
+const stages=[
+{id:'tajweed',title:'أساسيات التجويد',desc:'فهم القواعد الأساسية ومراعاة أن التطبيق يؤخذ بالتلقي.',questions:[
+['ما المقصود بمخرج الحرف؟',['موضع انقطاع الصوت أو ظهوره عند النطق بالحرف','درجة ارتفاع الصوت','سرعة القراءة','نوع المقام'],0,'المخارج تتعلق بموضع إنتاج الحرف وتمييزه.'],
+['ما أحكام النون الساكنة والتنوين المشهورة؟',['الإظهار والإدغام والإقلاب والإخفاء','المد والقصر فقط','التفخيم والترقيق فقط','الوقف والوصل'],0,'هذه هي الأحكام الأربعة المعروفة لهذا الباب.'],
+['ما أحكام الميم الساكنة؟',['الإخفاء الشفوي والإدغام الشفوي والإظهار الشفوي','الإقلاب والإظهار فقط','المد الطبيعي واللازم','القلقلة والغنة فقط'],0,'تدرس أحكام الميم الساكنة الثلاثة مع معلمك.'],
+['كيف تتعلم مقدار المد الصحيح؟',['وفق الرواية والطريق بالتلقي من معلم متقن','بضبطه بتطبيق مؤقت عام لكل المواضع','بإطالة كل الحروف','بحسب قوة الصوت'],0,'مقادير المدود تختلف بحسب النوع والرواية والطريق.'],
+['ما الغرض من دراسة الوقف والابتداء؟',['صيانة المعنى وسلامة الأداء','زيادة سرعة القراءة','إظهار المقام فقط','إطالة النفس بأي طريقة'],0,'الوقف والابتداء مرتبطان بالمعنى وصحة التلاوة.'],
+['إذا لم تتأكد من حكم تجويدي في موضع، ماذا تفعل؟',['تسأل معلّمًا متقنًا وتراجع مصحفًا معتمدًا','تخمن الحكم','تغير الكلمة لتناسب اللحن','تتجاهل الموضع دائمًا'],0,'التحقق بالتلقي والمراجعة هو المسار الصحيح.']]},
+{id:'maqamat',title:'مبادئ المقامات',desc:'تمييز المقام سمعيًا دون تقديم اللحن على أحكام التلاوة.',questions:[
+['ما البداية الصحيحة لتعلم المقام؟',['الاستماع الواعي إلى أمثلة موثوقة ثم المقارنة','تقليد أعلى طبقة ممكنة','حفظ أسماء المقامات فقط','رفع الصوت باستمرار'],0,'السماع والتحليل الموجّه يسبقان التقليد.'],
+['هل طبقة صوت القارئ وحدها تحدد المقام؟',['لا، المقام لا يختزل في طبقة الصوت','نعم دائمًا','نعم إذا كان الصوت قويًا','فقط في التسجيلات القصيرة'],0,'الطبقة شيء، ومسار الجملة والسمات اللحنية شيء آخر.'],
+['ماذا تفعل إذا تعارض الأداء اللحني مع نطق حرف صحيح؟',['تقدم صحة الحرف والتجويد وتترك التكلف اللحني','تغير مخرج الحرف','تطيل الحركة','ترفع الصوت'],0,'سلامة التلاوة مقدمة على الزخرفة والأداء.'],
+['كيف تتحقق من تعرفك على مقام؟',['مقارنة أمثلة يشرحها معلم متخصص وتبرير الاختيار سمعيًا','اختيار الاسم من الشعور وحده','قياس التردد فقط','الاعتماد على لون الصوت'],0,'التعرف السمعي يحتاج أمثلة ومراجعة متخصصة.'],
+['ما التصرف السليم عند الانتقال بين المقامات؟',['تدرج طبيعي دون تكلف أو إخلال بالتجويد','انتقالات حادة لإبهار المستمع','زيادة السرعة','تغيير أحكام المد'],0,'الأداء ينبغي أن يبقى طبيعيًا ومنضبطًا.']]},
+{id:'voice',title:'سلامة الصوت والتدريب',desc:'تدريب مستدام يحترم مدى الصوت الطبيعي.',questions:[
+['ماذا تفعل عند ظهور ألم أو بحة أثناء التدريب؟',['تتوقف وتريح الصوت ولا تجبره','تزيد شدة الصوت','تواصل حتى تنتهي الجلسة','تحاول تقليد قارئ أعلى طبقة'],0,'الألم والبحة إشارتان للتوقف وعدم الإجهاد.'],
+['كيف تتعامل مع طبقتك الصوتية؟',['تتدرب في المدى المريح دون ضغط','تجبر الصوت على طبقة أعلى','تضغط الحنجرة','تزيد الشدة دائمًا'],0,'التدريب الآمن لا يقوم على الضغط أو التقليد القسري.'],
+['ما الذي يقيسه مؤشر التردد في التطبيق؟',['تقديرًا تقنيًا تقريبيًا لطبقة الصوت','صحة المخارج','درجة التجويد','إجازة القارئ'],0,'مؤشر التردد لا يقيم التجويد أو المقام علميًا.']]},
+{id:'adab',title:'الحفظ وآداب التلاوة',desc:'منهج حفظ ومراجعة واعٍ ومنظم.',questions:[
+['ما دورة الحفظ المقترحة؟',['استمع ثم ردد ثم استرجع ثم راجع','اقرأ مرة واحدة ثم اترك','احفظ دون مراجعة','زد المقدار كل يوم مهما كانت القدرة'],0,'التدرج والتكرار والاسترجاع والمراجعة تدعم تثبيت الحفظ.'],
+['ما المرجع عند اختلاف ضبط نص قرآني في جهازك؟',['مصحف معتمد ومراجعة مصدر موثوق','ذاكرة الهاتف فقط','نتيجة تحليل الصوت','أي نص منسوخ'],0,'يجب التحقق من المصحف المعتمد وعدم الاعتماد على عرض رقمي منفرد.'],
+['كيف تتعامل مع خطأ لاحظته في تلاوتك؟',['تسجله وتعرضه على معلمك وتعيد التدريب','تخفيه وتتابع','تغير اللحن لإخفائه','تعتبره صحيحًا تلقائيًا'],0,'التصحيح المنهجي يبدأ بتحديد موضع الخطأ وعرضه على مختص.']]}
+];
+const rubric=[['مخارج الحروف','وضوح الحروف وتمييز المتقارب منها دون تكلف.'],['صفات الحروف','تحقيق الصفات المناسبة وعدم قلب صفة حرف.'],['أحكام التجويد','تطبيق الأحكام التي درسها الطالب في مواضعها.'],['المدود والغنة','الالتزام بما تلقاه من معلمه وفق الرواية.'],['الوقف والابتداء','اختيار الوقف والابتداء بما يصون المعنى.'],['الطلاقة والحفظ','أداء متصل منضبط مع تصحيح ذاتي عند التنبيه.'],['الأداء الصوتي','راحة الصوت وثبات طبيعي دون ضغط أو تقليد قسري.']];
+const host=document.createElement('section');host.id='maqamAssessment';host.className='view';host.innerHTML=`
+<div class="sectionhead"><div><h2>بوابة التقييم والإتقان</h2><div class="muted">اختبارات معرفية، تدريب عملي، ومراجعة معلّم قبل اعتماد أي مستوى.</div></div><span class="badge">نظام مستويات</span></div>
+<div class="notice">الاختبارات التالية تقيس فهم المعلومات فقط. لا تستطيع الأكاديمية وحدها إثبات صحة التلاوة أو منح إجازة أو شهادة احتراف. اجتياز الاختبار النظري شرط تعليمي، ويظل التقييم العملي على يد معلّم مؤهل شرطًا أساسيًا.</div>
+<div class="grid" id="assessmentStages"></div>
+<div class="card" id="examPanel" hidden style="margin-top:12px"></div>
+<div class="card" id="practicalPanel" style="margin-top:12px"><h3>التقييم العملي بإشراف المعلّم</h3><p class="muted">يملأ هذا الجزء المعلّم بعد سماع الطالب مباشرة، ولا يُحتسب تقييمًا ذاتيًا.</p>
+<label>اسم المعلّم / المقيم</label><input id="assessorName" class="field" placeholder="اسم المعلّم">
+<label>المستوى أو الجزء الذي تم تقييمه</label><input id="assessorScope" class="field" placeholder="مثال: الفاتحة + مقطع من سورة قصيرة">
+<div id="rubricRows"></div>
+<label>ملاحظات المعلّم وخطة التحسين</label><textarea id="assessorNotes" class="field" rows="3" placeholder="الأخطاء المحددة، مواضعها، وخطة التدريب التالية"></textarea>
+<label><input type="checkbox" id="teacherConfirm"> أؤكد بصفتي المقيّم أنني استمعت للطالب مباشرة وراجعت البنود أعلاه.</label>
+<button class="btn gold" id="savePractical">حفظ نتيجة التقييم العملي</button><p id="practicalStatus" class="muted" aria-live="polite"></p></div>
+<div class="card" style="margin-top:12px"><h3>سجل الإتقان وشروط الانتقال</h3><div id="masteryStatus"></div><p class="notice">النجاح النظري وحده لا يفتح وصف «متقن». لا يُعتمد المستوى إلا بعد اجتياز الاختبار النظري بنسبة 85% على الأقل، والحصول على 3 من 4 على الأقل في كل بند عملي، وتأكيد المعلّم.</p></div>`;
+const main=document.querySelector('.main');if(!main)return;main.appendChild(host);
+const side=document.querySelector('.side'),bottom=document.querySelector('.bottomnav');
+function nav(container,cls){if(!container)return;const b=document.createElement('button');b.className=cls;b.dataset.view='assessment';b.textContent=cls==='navbtn'?'✓ التقييم':'✓ التقييم';container.appendChild(b);b.addEventListener('click',()=>go())}
+function go(){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='maqamAssessment'));document.querySelectorAll('[data-view]').forEach(v=>v.classList.toggle('active',v.dataset.view==='assessment'));window.scrollTo({top:0,behavior:'smooth'});}
+nav(side,'navbtn');nav(bottom,'');
+const $=s=>host.querySelector(s);
+function save(){localStorage.setItem(KEY,JSON.stringify(state));renderStages();renderMastery()}
+function renderStages(){$('#assessmentStages').innerHTML=stages.map(s=>{const p=state.passed[s.id];return '<article class="card"><span class="tag">'+(p?'اجتاز النظري ✓':'اختبار مطلوب')+'</span><h3>'+esc(s.title)+'</h3><p>'+esc(s.desc)+'</p><p class="muted">'+s.questions.length+' أسئلة • النجاح 85%</p><button class="btn" data-exam="'+s.id+'">'+(p?'إعادة الاختبار':'ابدأ الاختبار')+'</button></article>'}).join('');host.querySelectorAll('[data-exam]').forEach(b=>b.onclick=()=>startExam(b.dataset.exam))}
+function startExam(id){const s=stages.find(x=>x.id===id);let order=s.questions.map((_,i)=>i).sort(()=>Math.random()-.5);const el=$('#examPanel');el.hidden=false;let answers={};function draw(){el.innerHTML='<h3>'+esc(s.title)+' — اختبار قصير</h3><p class="muted">أجب عن جميع الأسئلة. يمكنك تغيير إجابتك قبل التسليم.</p>'+order.map((idx,n)=>{const q=s.questions[idx];return '<div class="card" style="margin:10px 0"><b>'+(n+1)+'. '+esc(q[0])+'</b>'+q[1].map((a,j)=>'<label class="choice"><input type="radio" name="q'+n+'" value="'+j+'" '+(answers[idx]===j?'checked':'')+'> '+esc(a)+'</label>').join('')+'</div>'}).join('')+'<button class="btn gold" id="submitExam">تسليم الاختبار</button><p id="examResult" aria-live="polite"></p>';order.forEach((idx,n)=>el.querySelectorAll('[name="q'+n+'"]').forEach(r=>r.onchange=()=>answers[idx]=+r.value));$('#submitExam').onclick=()=>{if(Object.keys(answers).length!==order.length){alert('أجب عن كل الأسئلة أولًا.');return}let score=order.reduce((a,idx)=>a+(answers[idx]===s.questions[idx][2]?1:0),0),pct=Math.round(score/order.length*100);const details=order.map((idx,n)=>'<li>'+(answers[idx]===s.questions[idx][2]?'✓ ':'✗ ')+esc(s.questions[idx][0])+' — '+esc(s.questions[idx][3])+'</li>').join('');const passed=pct>=85;el.innerHTML='<h3>نتيجة الاختبار: '+pct+'%</h3><p>'+(passed?'اجتزت الاختبار النظري. انتقل للتطبيق العملي مع معلمك.':'لم تصل إلى حد الاجتياز بعد. راجع الشرح ثم أعد المحاولة.')+'</p><ol>'+details+'</ol><button class="btn" id="retryExam">إعادة الاختبار</button>';if(passed){state.passed[id]={score:pct,date:new Date().toISOString()};save()}$('#retryExam').onclick=()=>startExam(id)}}draw()}
+function renderRubric(){ $('#rubricRows').innerHTML=rubric.map((r,i)=>'<div class="card" style="margin:8px 0"><b>'+esc(r[0])+'</b><p class="muted">'+esc(r[1])+'</p><select class="field" data-rubric="'+i+'"><option value="">لم يقيّم بعد</option><option value="0">0 — لم يتحقق</option><option value="1">1 — يحتاج تأسيسًا</option><option value="2">2 — يتحقق جزئيًا</option><option value="3">3 — جيد ومستقر</option><option value="4">4 — متقن في العينة</option></select></div>').join('')}
+function renderMastery(){const ids=stages.map(s=>s.id),passed=ids.filter(id=>state.passed[id]).length,p=state.practical;const practicalOk=p.confirmed&&rubric.every((_,i)=>Number(p.scores?.[i])>=3);$('#masteryStatus').innerHTML='<p>الاختبارات النظرية المجتازة: <b>'+passed+' / '+stages.length+'</b></p><p>آخر تقييم عملي: <b>'+(p.date?esc(new Date(p.date).toLocaleDateString('ar-EG')):'لم يسجل')+'</b></p><p>حالة التقييم العملي: <b>'+(practicalOk?'اجتاز بنود العينة العملية':'لم يستوفِ شروط التقييم العملي')+'</b></p><p>المستوى: <b>'+(passed===stages.length&&practicalOk?'اجتاز متطلبات هذه المرحلة بمراجعة المعلّم':'قيد التعلم والتدريب')+'</b></p>'}
+$('#savePractical').onclick=()=>{const name=$('#assessorName').value.trim(),scope=$('#assessorScope').value.trim(),confirm=$('#teacherConfirm').checked,scores={};host.querySelectorAll('[data-rubric]').forEach(x=>scores[x.dataset.rubric]=x.value);if(!name||!scope||!confirm||rubric.some((_,i)=>scores[i]==='')){alert('يلزم اسم المعلّم ونطاق التقييم وتقييم جميع البنود وتأكيد الاستماع المباشر.');return}state.practical={name,scope,notes:$('#assessorNotes').value.trim(),scores,confirmed:true,date:new Date().toISOString()};save();$('#practicalStatus').textContent='تم حفظ التقييم على هذا الجهاز. هذا سجل تعليمي وليس شهادة أو إجازة.'};
+renderRubric();renderStages();renderMastery();
+})();
