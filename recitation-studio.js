@@ -51,8 +51,11 @@ const style=document.createElement('style');style.textContent=`
 #recitationStudio .rec-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 #recitationStudio .rec-progress{height:9px;background:#e8e4d8;border-radius:20px;overflow:hidden}
 #recitationStudio .rec-progress div{height:100%;width:0;background:#236b54;transition:width .2s}
-#recitationStudio .quran-verses{max-height:540px;overflow:auto;padding:12px 4px;margin:12px 0;border:1px solid var(--line);border-radius:14px;background:#fffefa}
-#recitationStudio .ayah{display:inline;line-height:2.35;font-family:"Amiri Quran","Noto Naskh Arabic",serif;font-size:1.55rem;color:#19372f;cursor:pointer;border-radius:8px;padding:2px}
+#recitationStudio .mushaf-pages{background:linear-gradient(145deg,#fffdf5,#f3ead4);border:1px solid #d7c49a;border-radius:18px;padding:14px;box-shadow:inset 0 0 0 4px #fff9e8,inset 0 0 0 5px #d9c89f}
+#recitationStudio .quran-verses{max-height:620px;overflow:auto;padding:22px 18px;margin:14px 0;border:1px solid #d8c89f;border-radius:14px;background:radial-gradient(ellipse at center,#fffef8 0%,#fff9e9 72%,#f4ebd5 100%);box-shadow:inset 0 0 0 5px #ffffffaa,inset 0 0 0 6px #e4d6b8}
+#recitationStudio .ayah{display:inline;line-height:2.65;font-family:"Amiri Quran","Amiri","Noto Naskh Arabic",serif;font-size:clamp(1.45rem,2.8vw,1.9rem);font-weight:500;color:#183d31;cursor:pointer;border-radius:8px;padding:3px;letter-spacing:.01em}
+#recitationStudio .ayah-mark{font:.85rem Tahoma,Arial;color:#967333;white-space:nowrap;margin:0 5px}
+#recitationStudio .quran-verses:focus-within{outline:2px solid #b38a3d;outline-offset:2px}
 #recitationStudio .ayah.active{background:#f5e8c8;outline:1px solid #c7a35d}
 #recitationStudio .ayah-mark{font:.8rem Tahoma,Arial;color:#9a7737;white-space:nowrap;margin:0 4px}
 #recitationStudio .pitch-panel{background:#103d32;color:#fff;border-radius:16px;padding:14px}
