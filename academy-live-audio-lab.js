@@ -30,7 +30,7 @@ panel.innerHTML=`
  <div class="lac-legend"><span>الزمن ←</span><span id="lacGraphHint">الذهبي: صوتك • الأزرق: المرجع</span></div>
  <div class="lac-reference">
   <h4>🎧 مرجع صوتي للمحاكاة السمعية والمقارنة</h4>
-  <p>اختر تسجيلًا صوتيًا لقارئ أو معلّم تملك حق استخدامه. سيحلل الجهاز أول 12 ثانية محليًا ويعرض مسار الطبقة بجوار مسارك. استخدم سماعات الرأس عند تشغيل المرجع أثناء التسجيل لتقليل تسرب الصوت إلى الميكروفون.</p>
+  <p>اختر تسجيلًا صوتيًا لقارئ أو معلّم تملك حق استخدامه. سيحلل الجهاز أول 12 ثانية محليًا دون رفع الملف أو حفظه في التخزين الدائم، ويعرض مسار الطبقة بجوار مسارك. استخدم سماعات الرأس عند تشغيل المرجع أثناء التسجيل لتقليل تسرب الصوت إلى الميكروفون.</p>
   <label>تحميل مرجع صوتي من جهازك<input id="lacReferenceFile" class="field" type="file" accept="audio/*"></label>
   <audio id="lacReferenceAudio" class="audio" controls hidden></audio>
   <div class="lac-buttons"><button class="btn" id="lacAnalyzeReference" disabled>تحليل مسار المرجع</button><button class="btn light" id="lacClearReference" disabled>إزالة المرجع</button><span id="lacReferenceStatus" class="muted" aria-live="polite">لم يتم اختيار مرجع.</span></div>
@@ -193,7 +193,7 @@ function estimatePitch(buf,sr){
  for(let tau=1;tau<=maxLag;tau++){
   let sum=0;for(let i=0;i<n-maxLag;i++){const d=x[i]-x[i+tau];sum+=d*d}
   diff[tau]=sum;
-  if(tau>=minLag){running+=sum;cmnd[tau]=sum*tau/(running||1)}
+  running+=sum;if(tau>=minLag)cmnd[tau]=sum*tau/(running||1)
  }
  for(let tau=minLag;tau<=maxLag;tau++){
   if(cmnd[tau]<.18){while(tau<maxLag&&cmnd[tau+1]<cmnd[tau])tau++;chosen=tau;break}
