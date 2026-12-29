@@ -1,4 +1,4 @@
-const CACHE = "maqam-academy-v26";
+const CACHE = "maqam-academy-v27";
 const CORE = [
   "./",
   "./index.html",
@@ -32,6 +32,17 @@ self.addEventListener("activate", event => {
   );
 });
 self.addEventListener("fetch", event => {
+  const requestUrl = new URL(event.request.url);
+  if (requestUrl.href === "https://upload.wikimedia.org/wikipedia/commons/1/10/Al-Kaaba_in_Mecca.jpg") {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE);
+      const cached = await cache.match("kaaba-background-image");
+      if (cached) return cached;
+      try { const response = await fetch(event.request); if (response && (response.ok || response.type === "opaque")) await cache.put("kaaba-background-image", response.clone()); return response; }
+      catch (error) { return new Response("", {status: 504, statusText: "Background unavailable offline"}); }
+    })());
+    return;
+  }
   const req = event.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
