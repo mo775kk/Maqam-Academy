@@ -134,12 +134,20 @@ revoke all on public.academy_profiles, public.academy_staff_roles,
 
 grant select, insert on public.academy_profiles to authenticated;
 grant update(display_name) on public.academy_profiles to authenticated;
-grant select, insert, update on public.academy_classes to authenticated;
-grant select, insert, update, delete on public.academy_class_members to authenticated;
-grant select, insert, update on public.academy_assignments to authenticated;
-grant select, insert, delete on public.academy_sessions to authenticated;
-grant select, insert, update on public.academy_reviews to authenticated;
-grant select, insert, update on public.academy_attendance to authenticated;
+grant select on public.academy_classes to authenticated;
+grant insert(title, description, teacher_id) on public.academy_classes to authenticated;
+grant update(title, description, is_active) on public.academy_classes to authenticated;
+grant select, insert(class_id, student_id, teacher_id), delete on public.academy_class_members to authenticated;
+grant update(status) on public.academy_class_members to authenticated;
+grant select on public.academy_assignments to authenticated;
+grant insert(class_id, teacher_id, title, instructions, surah_name, ayah_from, ayah_to, due_at, is_active) on public.academy_assignments to authenticated;
+grant update(title, instructions, surah_name, ayah_from, ayah_to, due_at, is_active) on public.academy_assignments to authenticated;
+grant select, delete on public.academy_sessions to authenticated;
+grant insert(student_id, class_id, teacher_id, assignment_id, session_type, surah_name, ayah_from, ayah_to, duration_minutes, student_note) on public.academy_sessions to authenticated;
+grant select, insert on public.academy_reviews to authenticated;
+grant update(rubric, teacher_note, reviewed_at) on public.academy_reviews to authenticated;
+grant select, insert on public.academy_attendance to authenticated;
+grant update(status, note, class_date) on public.academy_attendance to authenticated;
 
 -- الملف الشخصي: الطالب يرى ويعدل اسمه فقط؛ المعلم يرى ملفات طلاب فصوله.
 drop policy if exists academy_profile_select on public.academy_profiles;
@@ -235,7 +243,10 @@ with check (
         and m.teacher_id = academy_sessions.teacher_id
         and m.status = 'active'
     )
-  )
+  ) and (assignment_id is null or exists (
+    select 1 from public.academy_assignments a
+    where a.id = academy_sessions.assignment_id and a.class_id = academy_sessions.class_id
+  ))
 );
 drop policy if exists academy_session_delete on public.academy_sessions;
 create policy academy_session_delete on public.academy_sessions for delete to authenticated
@@ -255,7 +266,9 @@ with check (
                 and m.teacher_id = (select auth.uid()) and m.status = 'active')
   and exists (select 1 from public.academy_sessions s
               where s.id = academy_reviews.session_id
-                and s.student_id = academy_reviews.student_id)
+                and s.student_id = academy_reviews.student_id
+                and s.class_id = academy_reviews.class_id
+                and s.teacher_id = academy_reviews.teacher_id)
 );
 drop policy if exists academy_review_update on public.academy_reviews;
 create policy academy_review_update on public.academy_reviews for update to authenticated
