@@ -5,59 +5,155 @@ import android.os.*;
 import android.graphics.Color;
 import android.view.*;
 import android.widget.*;
-import android.content.*;
+import android.content.res.ColorStateList;
 import java.util.*;
 
 public class MainActivity extends Activity {
-    int green = Color.rgb(7,59,50), gold = Color.rgb(201,162,39);
-    LinearLayout root, body;
-    String[] names = {"مقدمة: ما المقامات؟","مقام البياتي","مقام الرست","مقام الحجاز","مقام النهاوند","مقام الكرد","مقام الصبا","مقام العجم"};
-    String[] desc = {
+    private final int green=Color.rgb(7,59,50), gold=Color.rgb(181,139,35);
+    private LinearLayout root, body;
+    private CountDownTimer practiceTimer;
+    private TextView timerLabel;
+    private boolean timerRunning=false;
+
+    private final String[] names={"مقدمة: ما المقامات؟","مقام البياتي","مقام الرست","مقام الحجاز","مقام النهاوند","مقام الكرد","مقام الصبا","مقام العجم"};
+    private final String[] descriptions={
       "المقامات أساليب نغمية تساعد على تحسين جمال الأداء، ولا تُغني أبداً عن أحكام التجويد وصحة التلاوة.",
-      "البياتي: مقام دافئ شائع، ابدأ بالاستماع إلى درجاته بهدوء ثم جرّب الانتقال بينها دون تكلف.",
-      "الرست: مقام متزن وقوي. تدرب على ثبات القرار والصعود التدريجي والعودة إلى النغمة الأساسية.",
-      "الحجاز: يتميز بطابع شرقي واضح. تعلمه بالسماع والمقارنة ولا تفرض اللحن على ألفاظ القرآن.",
-      "النهاوند: مقام مرن قريب في إحساسه من السلم الصغير. تدرب على الجمل القصيرة.",
-      "الكرد: مقام واضح وبسيط نسبياً للمبتدئ. ركز على المسافات بين الدرجات.",
-      "الصبا: مقام ذو طابع شجي. يحتاج إلى معلم وسماع مضبوط حتى لا تختلط عليك الدرجات.",
-      "العجم: مقام مشرق قريب من السلم الكبير. تدرب على النغمات ببطء وراحة."
+      "البياتي: مقام دافئ شائع. تعرّف إلى طابعه بالسماع الهادئ، ثم لاحظ حركة الجملة والعودة إلى نغمة الاستقرار.",
+      "الرست: مقام متزن. تدرب على سماع درجاته والتمييز بين القرار والجواب دون استعجال.",
+      "الحجاز: له طابع شرقي مميز. تعلمه بالمقارنة السمعية مع عدم تغيير مخارج الحروف لأجل اللحن.",
+      "النهاوند: مقام مرن. ابدأ بجمل تعليمية قصيرة خارج التلاوة، ثم استمع إلى أمثلة موثوقة.",
+      "الكرد: مدخل مناسب لفهم المسافات النغمية. ركز على الاستماع الدقيق والتدرج.",
+      "الصبا: يحتاج إلى إنصات وتوجيه. لا تحاول تقليد الأداء القوي أو الضغط على الحنجرة.",
+      "العجم: طابعه مشرق. تدرب على تمييز درجاته من خلال أمثلة موسيقية تعليمية مبسطة."
     };
-    @Override public void onCreate(Bundle b){ super.onCreate(b); showHome(); }
-    TextView text(String s,int size,int color){ TextView t=new TextView(this); t.setText(s); t.setTextSize(size); t.setTextColor(color); t.setGravity(Gravity.CENTER); t.setPadding(18,14,18,14); return t; }
-    void base(String title){
-      root=new LinearLayout(this); root.setOrientation(1); root.setLayoutDirection(View.LAYOUT_DIRECTION_RTL); root.setBackgroundColor(Color.rgb(247,245,237));
-      TextView head=text("✦ أكاديمية مقام القرآنية ✦\n"+title,22,Color.WHITE); head.setBackgroundColor(green); root.addView(head);
-      ScrollView sc=new ScrollView(this); body=new LinearLayout(this); body.setOrientation(1); body.setPadding(16,16,16,24); sc.addView(body); root.addView(sc,new LinearLayout.LayoutParams(-1,0,1));
-      setContentView(root);
+    private final String[] goals={
+      "فهم معنى المقام والفرق بين تحسين الصوت وأحكام التجويد.",
+      "تمييز الطابع العام للبياتي عند الاستماع.",
+      "التعرف على الاستقرار والصعود والعودة في الرست.",
+      "ملاحظة الطابع السمعي للحجاز دون تكلف.",
+      "تمييز الجمل القصيرة ذات طابع النهاوند.",
+      "الانتباه إلى المسافات بين الدرجات.",
+      "التعلم الهادئ مع مراعاة سلامة الصوت.",
+      "التعرف على الطابع العام للعجم."
+    };
+
+    @Override public void onCreate(Bundle state){super.onCreate(state);showHome();}
+    @Override protected void onDestroy(){if(practiceTimer!=null)practiceTimer.cancel();super.onDestroy();}
+
+    private TextView text(String value,int size,int color){
+      TextView t=new TextView(this);t.setText(value);t.setTextSize(size);t.setTextColor(color);
+      t.setGravity(Gravity.CENTER);t.setPadding(16,12,16,12);return t;
     }
-    void btn(String label,Runnable action){
-      Button b=new Button(this); b.setText(label); b.setTextColor(Color.WHITE); b.setBackgroundTintList(android.content.res.ColorStateList.valueOf(green));
-      LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2); p.setMargins(4,7,4,7); body.addView(b,p); b.setOnClickListener(v->action.run());
+    private void base(String title){
+      root=new LinearLayout(this);root.setOrientation(1);root.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+      root.setBackgroundColor(Color.rgb(248,247,241));
+      TextView header=text("✦ أكاديمية مقام القرآنية ✦\n"+title,21,Color.WHITE);
+      header.setBackgroundColor(green);root.addView(header);
+      ScrollView scroll=new ScrollView(this);body=new LinearLayout(this);body.setOrientation(1);
+      body.setPadding(16,12,16,24);scroll.addView(body);
+      root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));setContentView(root);
     }
-    void showHome(){
+    private void button(String label,Runnable action){
+      Button b=new Button(this);b.setText(label);b.setTextColor(Color.WHITE);
+      b.setBackgroundTintList(ColorStateList.valueOf(green));
+      LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2);p.setMargins(3,5,3,5);
+      body.addView(b,p);b.setOnClickListener(v->action.run());
+    }
+    private int completedCount(){
+      int count=0;for(int i=0;i<names.length;i++)if(getPreferences(0).getBoolean("lesson"+i,false))count++;return count;
+    }
+    private void showHome(){
       base("رحلتك في تعلم المقامات");
-      body.addView(text("ابدأ من الصفر، خطوة بخطوة.\nتعلم المقامات يكون بالسماع والتدريب مع الحفاظ على التجويد.",18,green));
-      for(int i=0;i<names.length;i++){ final int n=i; btn(names[i],()->lesson(n)); }
-      btn("اختبار قصير",()->quiz());
-      body.addView(text("تنبيه: المقام تحسين للأداء الصوتي وليس بديلاً عن التجويد. اعرض تلاوتك على معلم مؤهل.",14,Color.DKGRAY));
+      int done=completedCount();
+      body.addView(text("ابدأ من الصفر، وتقدم بالاستماع والتدريب الهادئ.",18,green));
+      body.addView(text("تقدمك: "+done+" من "+names.length+" دروس",17,gold));
+      ProgressBar progress=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);
+      progress.setMax(names.length);progress.setProgress(done);
+      body.addView(progress,new LinearLayout.LayoutParams(-1,18));
+      button("جلسة تدريب يومية – 5 دقائق",()->practice());
+      button("اختبار قصير",()->quiz());
+      for(int i=0;i<names.length;i++){
+        final int index=i;boolean finished=getPreferences(0).getBoolean("lesson"+i,false);
+        button((finished?"✓ ":"")+(i+1)+" – "+names[i],()->lesson(index));
+      }
+      button("إعادة ضبط تقدم الدروس",()->confirmReset());
+      body.addView(text("تنبيه علمي: المقامات ليست بديلاً عن التجويد. صحة الحروف وأحكام التلاوة مقدمة على أي تحسين لحني، والتلقي يكون على يد معلم مؤهل.",14,Color.DKGRAY));
     }
-    void lesson(int n){
-      base(names[n]); body.addView(text(desc[n],19,green));
-      body.addView(text("تدريب مقترح:\n١- استمع إلى نموذج تعليمي موثوق.\n٢- ردد جملة قصيرة دون ضغط على الحنجرة.\n٣- سجّل صوتك وقارنه بتوجيه معلمك.\n٤- قدّم صحة الحروف وأحكام التجويد على اللحن.",17,Color.DKGRAY));
-      btn("تم إكمال الدرس",()->{ getPreferences(0).edit().putBoolean("lesson"+n,true).apply(); Toast.makeText(this,"تم حفظ تقدمك",Toast.LENGTH_SHORT).show(); showHome(); });
-      btn("رجوع",()->showHome());
+    private void lesson(int index){
+      base(names[index]);
+      body.addView(text(descriptions[index],19,green));
+      body.addView(text("هدف الدرس",17,gold));
+      body.addView(text(goals[index],16,Color.DKGRAY));
+      body.addView(text("خطوات التدريب:\n١- استمع إلى مثال تعليمي موثوق للمقام.\n٢- دوّن ما تلاحظه من حركة النغمات.\n٣- تدرب بصوت مريح ومن دون ضغط.\n٤- لا تطبق أي تغيير لحني يخل بصحة التلاوة.\n٥- اعرض قراءتك على معلم متقن.",16,Color.DKGRAY));
+      boolean done=getPreferences(0).getBoolean("lesson"+index,false);
+      button(done?"تم إكمال هذا الدرس ✓":"تسجيل إكمال الدرس",()->{
+        getPreferences(0).edit().putBoolean("lesson"+index,true).apply();
+        Toast.makeText(this,"تم حفظ تقدمك على هذا الجهاز",Toast.LENGTH_SHORT).show();showHome();
+      });
+      button("رجوع للرئيسية",()->showHome());
     }
-    void quiz(){
+    private void practice(){
+      base("جلسة تدريب هادئة");
+      body.addView(text("خمس دقائق للتعلم الواعي، لا لسرعة الأداء. اختر مكاناً هادئاً واجعل صوتك مرتاحاً.",18,green));
+      timerLabel=text("05:00",34,gold);body.addView(timerLabel);
+      button("بدء جلسة 5 دقائق",()->startTimer());
+      button("إيقاف / إعادة ضبط",()->resetTimer());
+      body.addView(text("تقسيم مقترح للجلسة:\n• دقيقة: استماع مركز.\n• دقيقتان: تمييز الطابع النغمي.\n• دقيقة: ترديد تدريبي مريح خارج التلاوة.\n• دقيقة: مراجعة ما تعلمته.",16,Color.DKGRAY));
+      button("رجوع للرئيسية",()->{resetTimer();showHome();});
+    }
+    private void startTimer(){
+      if(timerRunning)return;
+      timerRunning=true;
+      practiceTimer=new CountDownTimer(300000,1000){
+        public void onTick(long ms){if(timerLabel!=null)timerLabel.setText(String.format(Locale.US,"%02d:%02d",ms/60000,(ms%60000)/1000));}
+        public void onFinish(){timerRunning=false;if(timerLabel!=null)timerLabel.setText("أحسنت!");Toast.makeText(MainActivity.this,"انتهت جلسة التدريب",Toast.LENGTH_LONG).show();}
+      }.start();
+    }
+    private void resetTimer(){
+      if(practiceTimer!=null)practiceTimer.cancel();practiceTimer=null;timerRunning=false;
+      if(timerLabel!=null)timerLabel.setText("05:00");
+    }
+    private void confirmReset(){
+      new AlertDialog.Builder(this).setTitle("إعادة ضبط التقدم")
+        .setMessage("هل تريد مسح علامات إكمال الدروس على هذا الجهاز؟")
+        .setNegativeButton("إلغاء",null).setPositiveButton("مسح", (d,w)->{
+          getPreferences(0).edit().clear().apply();showHome();
+        }).show();
+    }
+    private void quiz(){
       base("اختبار المبتدئين");
-      String[] q={"ما الأولوية في تلاوة القرآن؟","هل المقامات بديل عن التجويد؟","كيف تتعلم المقام بأمان؟"};
-      String[] a={"صحة الحروف وأحكام التجويد","نعم","بالتدرج والسماع ومعلم مؤهل"};
-      String[] choices={"صحة الحروف وأحكام التجويد","اللحن فقط","سرعة الأداء"};
-      final int[] score={0}, index={0};
-      TextView question=text("",19,green); body.addView(question);
-      RadioGroup rg=new RadioGroup(this); body.addView(rg);
-      Button next=new Button(this); next.setText("التالي"); body.addView(next);
-      Runnable render=()->{ question.setText(q[index[0]]); rg.removeAllViews(); String[] opts=index[0]==1?new String[]{"لا، إطلاقاً","نعم","أحياناً"}:index[0]==2?new String[]{"بالتدرج والسماع ومعلم مؤهل","بالضغط على الصوت","بالتقليد دون فهم"}:choices; for(String c:opts){ RadioButton rb=new RadioButton(this); rb.setId(View.generateViewId()); rb.setText(c); rg.addView(rb); } };
+      final String[] questions={"ما الأولوية في تلاوة القرآن؟","هل المقامات بديل عن التجويد؟","ما الطريقة الأنسب للمبتدئ؟","ماذا تفعل إذا أثر اللحن على مخارج الحروف؟"};
+      final String[][] options={
+        {"صحة الحروف وأحكام التجويد","اللحن فقط","سرعة الأداء"},
+        {"لا، إطلاقاً","نعم","أحياناً"},
+        {"التدرج والسماع مع معلم مؤهل","الضغط على الصوت","التقليد دون فهم"},
+        {"أترك اللحن وأصحح التلاوة","أستمر كما أنا","أرفع صوتي"}
+      };
+      final int[] correct={0,0,0,0};
+      final int[] score={0},index={0};
+      TextView question=text("",19,green);body.addView(question);
+      RadioGroup group=new RadioGroup(this);body.addView(group);
+      Button next=new Button(this);next.setText("التالي");body.addView(next);
+      Runnable render=()->{
+        question.setText("السؤال "+(index[0]+1)+" من "+questions.length+"\n"+questions[index[0]]);
+        group.clearCheck();group.removeAllViews();
+        for(int i=0;i<options[index[0]].length;i++){
+          RadioButton rb=new RadioButton(this);rb.setId(View.generateViewId());rb.setText(options[index[0]][i]);rb.setTag(i);group.addView(rb);
+        }
+      };
       render.run();
-      next.setOnClickListener(v->{ int checked=rg.getCheckedRadioButtonId(); if(checked==-1){Toast.makeText(this,"اختر إجابة",Toast.LENGTH_SHORT).show();return;} RadioButton rb=findViewById(checked); String correct=index[0]==1?"لا، إطلاقاً":index[0]==2?"بالتدرج والسماع ومعلم مؤهل":a[0]; if(rb.getText().toString().equals(correct))score[0]++; index[0]++; if(index[0]>=q.length){ base("نتيجتك"); body.addView(text("حصلت على "+score[0]+" من 3",24,green)); btn("العودة للرئيسية",()->showHome()); } else render.run(); });
+      next.setOnClickListener(v->{
+        int checked=group.getCheckedRadioButtonId();
+        if(checked==-1){Toast.makeText(this,"اختر إجابة أولاً",Toast.LENGTH_SHORT).show();return;}
+        RadioButton selected=group.findViewById(checked);
+        if(selected!=null&&(Integer)selected.getTag()==correct[index[0]])score[0]++;
+        index[0]++;
+        if(index[0]>=questions.length){
+          base("نتيجة الاختبار");
+          body.addView(text("نتيجتك: "+score[0]+" من "+questions.length,25,green));
+          body.addView(text(score[0]==4?"ممتاز! حافظ على التعلم المتدرج.":"أحسنت المحاولة. راجع الدروس ثم أعد الاختبار.",17,Color.DKGRAY));
+          button("إعادة الاختبار",()->quiz());button("الرئيسية",()->showHome());
+        }else render.run();
+      });
     }
 }
