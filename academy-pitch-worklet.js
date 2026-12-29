@@ -9,7 +9,7 @@ class MaqamPitchTracker extends AudioWorkletProcessor{
   const cmnd=new Float32Array(maxLag+1);let running=0,chosen=0;
   for(let tau=1;tau<=maxLag;tau++){
    let sum=0;for(let i=0;i<n-maxLag;i++){const d=x[i]-x[i+tau];sum+=d*d}
-   if(tau>=minLag){running+=sum;cmnd[tau]=sum*tau/(running||1)}
+   running+=sum;if(tau>=minLag)cmnd[tau]=sum*tau/(running||1)
   }
   for(let tau=minLag;tau<=maxLag;tau++){if(cmnd[tau]<.18){while(tau<maxLag&&cmnd[tau+1]<cmnd[tau])tau++;chosen=tau;break}}
   if(!chosen){let best=Infinity;for(let tau=minLag;tau<=maxLag;tau++)if(cmnd[tau]<best){best=cmnd[tau];chosen=tau}if(best>.32)return {hz:0,clarity:Math.max(0,1-best)}}
