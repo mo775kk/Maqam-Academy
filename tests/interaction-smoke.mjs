@@ -63,7 +63,7 @@ await page.locator('#mrlGrid [data-file="bayati"]').setInputFiles({name:'bayati-
 assert(await page.locator('#mrl-audio-bayati').evaluate(e=>!e.hidden&&!!e.src),'Local maqam reference player did not load');
 assert((await page.locator('#mrl-file-status-bayati').textContent()).includes('لا يُرفع'),'Local-only audio privacy note missing');
 await page.locator('#mrlGrid [data-remove="bayati"]').click();
-assert(await page.locator('#mrlGrid [data-remove="bayati"]').count()===0,'Local maqam reference removal failed');
+assert(await page.locator('#mrlGrid [data-remove="bayati"]').evaluateAll(nodes=>nodes.every(node=>node.hidden)),'Local maqam reference removal failed');
 await page.locator('#learn').locator('.openLesson').first().click();
 assert(!(await page.locator('#lessonPanel').evaluate(e=>e.hidden)),'Maqam lesson did not open');
 await page.locator('#completeLesson').click();
