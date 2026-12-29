@@ -14,7 +14,7 @@ box.innerHTML=`
 <div><label for="progressPages">صفحات تمت مراجعتها</label><input id="progressPages" class="field" type="number" min="0" max="604" value="0"></div>
 <div><label for="progressGoal">هدف يومي بالدقائق</label><input id="progressGoal" class="field" type="number" min="1" max="1440" value="20"></div>
 </div>
-<div class="rec-actions"><button class="btn gold" id="saveDailyProgress">حفظ إنجاز اليوم</button><button class="btn light" id="exportDailyProgress">تصدير سجل التقدم</button><button class="btn light" id="exportAcademyBackup">نسخة احتياطية كاملة</button><button class="btn light" id="importAcademyBackup">استعادة نسخة</button><input id="academyBackupFile" type="file" accept="application/json,.json" hidden></div>
+<div class="rec-actions"><button class="btn gold" id="saveDailyProgress">حفظ إنجاز اليوم</button><button class="btn light" id="exportDailyProgress">تصدير سجل التقدم</button><button class="btn light" id="exportAcademyBackup">نسخة بيانات التقدم</button><button class="btn light" id="importAcademyBackup">استعادة نسخة</button><input id="academyBackupFile" type="file" accept="application/json,.json" hidden></div>
 <div class="rec-progress"><div id="dailyProgressBar"></div></div>
 <p class="muted" id="dailyProgressSummary" aria-live="polite">لم يتم تسجيل إنجاز اليوم بعد.</p>
 <div class="grid" id="dailyProgressStats"></div>
