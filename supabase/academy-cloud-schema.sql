@@ -132,7 +132,8 @@ revoke all on public.academy_profiles, public.academy_staff_roles,
   public.academy_assignments, public.academy_sessions,
   public.academy_reviews, public.academy_attendance from anon, authenticated;
 
-grant select, insert on public.academy_profiles to authenticated;
+grant select on public.academy_profiles to authenticated;
+grant insert(user_id, display_name) on public.academy_profiles to authenticated;
 grant update(display_name) on public.academy_profiles to authenticated;
 grant select on public.academy_classes to authenticated;
 grant insert(title, description, teacher_id) on public.academy_classes to authenticated;
@@ -145,9 +146,11 @@ grant insert(class_id, teacher_id, title, instructions, surah_name, ayah_from, a
 grant update(title, instructions, surah_name, ayah_from, ayah_to, due_at, is_active) on public.academy_assignments to authenticated;
 grant select, delete on public.academy_sessions to authenticated;
 grant insert(student_id, class_id, teacher_id, assignment_id, session_type, surah_name, ayah_from, ayah_to, duration_minutes, student_note) on public.academy_sessions to authenticated;
-grant select, insert on public.academy_reviews to authenticated;
+grant select on public.academy_reviews to authenticated;
+grant insert(session_id, class_id, student_id, teacher_id, rubric, teacher_note) on public.academy_reviews to authenticated;
 grant update(rubric, teacher_note, reviewed_at) on public.academy_reviews to authenticated;
-grant select, insert on public.academy_attendance to authenticated;
+grant select on public.academy_attendance to authenticated;
+grant insert(class_id, student_id, teacher_id, class_date, status, note) on public.academy_attendance to authenticated;
 grant update(status, note, class_date) on public.academy_attendance to authenticated;
 
 -- الملف الشخصي: الطالب يرى ويعدل اسمه فقط؛ المعلم يرى ملفات طلاب فصوله.
