@@ -16,7 +16,7 @@ const panel=document.createElement('aside');panel.id='maqamTutorPanel';panel.set
 <div class="mt-status" id="mtStatus" aria-live="polite">الصوت يعمل حسب الأصوات العربية المتاحة في جهازك.</div>
 <p class="mt-small">المدرّس ينطق الشرح والإرشادات، ولا يصطنع تلاوة قرآنية. التسجيل يبقى داخل جهازك ولا يُرسل إلى خادم.</p>`;
 document.body.append(fab,panel);
-const $=id=>panel.querySelector('#'+id);
+const $=id=>panel.querySelector(String(id).startsWith('#')?String(id):'#'+id);
 let utterance=null,steps=[],step=0,lastText='',media=null,recorder=null,chunks=[],recordUrl=null;
 const pages={
 home:{title:'أهلاً بك في الأكاديمية',steps:['ابدأ بالتجويد ومخارج الحروف قبل الزخرفة الصوتية.','اختر مسارًا واحدًا، واستمع للشرح ثم جرّب بصوتك.','كرر التدريب بهدوء، وسجّل ملاحظاتك، واطلب من معلمك مراجعة الأداء.']},
