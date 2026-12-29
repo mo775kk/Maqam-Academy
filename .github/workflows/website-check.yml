@@ -1,0 +1,44 @@
+name: Website quality checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check JavaScript syntax
+        run: |
+          node --check curriculum.js
+          node --check recitation-studio.js
+          node --check academy-plus.js
+      - name: Validate manifest and local script references
+        run: |
+          node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8'))"
+          node <<'NODE'
+          const fs = require('fs');
+          const html = fs.readFileSync('index.html','utf8');
+          const scripts = [...html.matchAll(/<script[^>]+src=[\"']\.\/([^\"']+)[\"']/g)].map(m => m[1]);
+          if (!scripts.length) throw new Error('No local scripts found in index.html');
+          for (const file of scripts) {
+            if (!fs.existsSync(file)) throw new Error('Missing local script: ' + file);
+          }
+          for (const required of ['curriculum.js','recitation-studio.js','academy-plus.js']) {
+            if (!scripts.includes(required)) throw new Error('Required module not linked: ' + required);
+          }
+          const sw = fs.readFileSync('sw.js','utf8');
+          for (const file of ['academy-plus.js','icon.svg']) {
+            if (!sw.includes(file)) throw new Error('Offline shell missing: ' + file);
+          }
+          console.log('Manifest, local scripts and offline shell references are valid.');
+          NODE
