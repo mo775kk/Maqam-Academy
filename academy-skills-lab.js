@@ -1,0 +1,52 @@
+(()=>{
+'use strict';
+if(document.getElementById('maqamSkillsLab')) return;
+const host=document.querySelector('#tajweed'); if(!host) return;
+const KEY='maqamSkillsLab_v1';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const qualities=[
+{id:'hams',title:'الهمس',kind:'صفة متضادة',desc:'جريان النفس عند النطق بالحرف لضعف الاعتماد على المخرج.',letters:'ف ح ث هـ ش خ ص س ك ت',task:'استمع إلى الحروف التي يجمعها المعلم في «فحثه شخص سكت»، وميّز جريان النفس دون همس زائد أو ضعف في الحرف.'},
+{id:'jahr',title:'الجهر',kind:'صفة متضادة',desc:'انحباس جريان النفس عند النطق بالحرف لقوة الاعتماد على المخرج، مع بقاء جريان الصوت بحسب طبيعة الحرف.',letters:'بقية الحروف عدا حروف الهمس',task:'قارن حرفًا مجهورًا بآخر مهموسًا في أمثلة يختارها المعلم، ولا تخلط الجهر برفع الصوت.'},
+{id:'shidda',title:'الشدة',kind:'صفة متضادة',desc:'انحباس جريان الصوت عند النطق بالحرف لكمال الاعتماد على المخرج.',letters:'أجد قط بكت',task:'قارن حروف الشدة بحروف الرخاوة في كلمات مضبوطة، وانتبه إلى عدم إضافة حركة بعد الحرف الساكن.'},
+{id:'tawassut',title:'التوسط',kind:'بين الشدة والرخاوة',desc:'اعتدال جريان الصوت بين الانحباس والجريان التام.',letters:'لن عمر',task:'تدرّب على حروف التوسط كما يبينها المعلم، ولا تعاملها معاملة الشدة أو الرخاوة الكاملة.'},
+{id:'rikhwa',title:'الرخاوة',kind:'صفة متضادة',desc:'جريان الصوت عند النطق بالحرف لعدم كمال الاعتماد على المخرج.',letters:'بقية الحروف عدا الشدة والتوسط',task:'اسمع جريان الصوت في الحرف الساكن ضمن مثال صحيح، مع المحافظة على زمن الحرف ومخرجه.'},
+{id:'istila',title:'الاستعلاء',kind:'صفة متضادة',desc:'ارتفاع أقصى اللسان نحو الحنك الأعلى عند النطق بالحرف، وتترتب عليه أحكام التفخيم بحسب الحرف والسياق.',letters:'خص ضغط قظ',task:'لاحظ ارتفاع أقصى اللسان، وميّز التفخيم من رفع طبقة الصوت. راجع مراتب التفخيم مع معلمك.'},
+{id:'istifal',title:'الاستفال',kind:'صفة متضادة',desc:'انخفاض أقصى اللسان عن الحنك الأعلى عند النطق بالحرف.',letters:'بقية الحروف عدا حروف الاستعلاء',task:'اقرأ أمثلة يحددها المعلم مع تجنب تفخيم الحروف المستفلة أو ترقيق ما يجب تفخيمه.'},
+{id:'itbaq',title:'الإطباق',kind:'صفة متضادة',desc:'انطباق جزء كبير من اللسان على الحنك الأعلى عند النطق بالحرف.',letters:'ص ض ط ظ',task:'قارن حروف الإطباق بحروف الانفتاح القريبة، وخصوصًا ص/س وط/ت وض/د وظ/ذ بإشراف المعلم.'},
+{id:'infitah',title:'الانفتاح',kind:'صفة متضادة',desc:'تجافي اللسان عن الحنك الأعلى عند النطق بالحرف.',letters:'بقية الحروف عدا ص ض ط ظ',task:'تدرّب على إبقاء الحرف واضحًا دون إطباق زائد أو تغيير في صفته.'},
+{id:'idhlaq',title:'الإذلاق',kind:'صفة متضادة',desc:'خفة الحرف وسهولة النطق به لخروجه من ذلق اللسان أو الشفتين.',letters:'فر من لب',task:'احفظ حروف الصفة، ثم راجع أمثلة يختارها المعلم دون جعل سهولة النطق مبررًا لاختصار الحرف.'},
+{id:'ismat',title:'الإصمات',kind:'صفة متضادة',desc:'صفة لبقية الحروف، ويُدرس معناها في باب صفات الحروف ومقابلتها بالإذلاق.',letters:'بقية الحروف عدا فر من لب',task:'تعرف الصفة نظريًا، وركز في التطبيق على النطق الصحيح لكل حرف ومخرجه.'},
+{id:'safir',title:'الصفير',kind:'صفة غير متضادة',desc:'صوت زائد يشبه الصفير يصاحب النطق بحروفه.',letters:'ص ز س',task:'استمع إلى الصفير في الحروف الثلاثة، وميّز الصاد المفخمة من السين والزاي دون مبالغة.'},
+{id:'qalqala',title:'القلقلة',kind:'صفة غير متضادة',desc:'اضطراب المخرج عند النطق بحروف قطب جد ساكنة حتى يسمع لها نبرة واضحة من غير توليد حركة.',letters:'ق ط ب ج د',task:'تدرّب على الحرف الساكن في مواضع يختارها المعلم، ولا تضف فتحة أو ضمة أو كسرة بعده.'},
+{id:'lin',title:'اللين',kind:'صفة غير متضادة',desc:'سهولة خروج الواو والياء الساكنتين المفتوح ما قبلهما وفق مواضعهما.',letters:'وْ ، يْ بعد فتح',task:'قارن حرفي اللين بحرفي المد في أمثلة موثوقة، ولا تطل الصوت من تلقاء نفسك.'},
+{id:'inhiraf',title:'الانحراف',kind:'صفة غير متضادة',desc:'ميل الصوت عند النطق بالحرف عن موضعه إلى مخرج قريب.',letters:'ل ، ر',task:'استمع إلى اللام والراء من قارئ متقن، واطلب من المعلم بيان موضع الانحراف عمليًا.'},
+{id:'takrir',title:'التكرير',kind:'صفة غير متضادة',desc:'ارتعاد طرف اللسان عند النطق بالراء. المطلوب تجنب المبالغة في تكريرها.',letters:'ر',task:'لا تكرر الراء عمدًا ولا تضغط طرف اللسان؛ تدرب على راء واحدة واضحة بإشراف المعلم.'},
+{id:'tafashshi',title:'التفشي',kind:'صفة غير متضادة',desc:'انتشار الهواء في الفم عند النطق بالشين.',letters:'ش',task:'استمع إلى الشين في أمثلة صحيحة ولا تحولها إلى سين أو صوت مبالغ فيه.'},
+{id:'istitala',title:'الاستطالة',kind:'صفة غير متضادة',desc:'امتداد الصوت على حافة اللسان عند النطق بالضاد.',letters:'ض',task:'صفة دقيقة مرتبطة بمخرج الضاد؛ لا تعتمد على الوصف وحده، واطلب تصحيحًا مباشرًا من المعلم.'},
+{id:'ghunna',title:'الغنة',kind:'صفة لازمة للنون والميم',desc:'صوت أغن يخرج من الخيشوم، وتظهر أحكامه ومقاديره بحسب الموضع والرواية.',letters:'ن ، م',task:'استمع إلى الغنة في مواضع يحددها المعلم، ولا تجعل مقدارها أو زمنها تقديرًا آليًا.'}
+];
+const pairs=[
+['ق','ك','أقصى اللسان','القاف أعلى وأبعد في موضع الاعتماد من الكاف.','تدرب على زوجين من الكلمات يختارهما المعلم، وراقب موضع أقصى اللسان.'],
+['ص','س','طرف اللسان وما يحاذيه','الصاد مستعلية مطبقة، والسين مستفلة منفتحة.','قارن الصفتين دون مبالغة في التفخيم أو الصفير.'],
+['ط','ت','طرف اللسان وأصول الثنايا','الطاء مستعلية مطبقة، والتاء مستفلة منفتحة.','انطق الحرفين في أمثلة يختارها المعلم مع وضوح المخرج.'],
+['ض','ظ','حافة اللسان / طرف اللسان','يختلف المخرج والصفات؛ والتمييز بينهما يحتاج تلقيًا عمليًا.','لا تعتمد على وصف مكتوب وحده. اعرض تسجيلًا قصيرًا على معلمك.'],
+['ذ','ز','طرف اللسان / طرف اللسان قرب الثنايا','يختلف المخرج والصفة؛ الذال من الحروف اللثوية والزاي من حروف الصفير.','استمع إلى مثالين موثوقين ثم قارن دون استعجال.'],
+['ث','س','طرف اللسان والثنايا / طرف اللسان','الثاء حرف لثوي، والسين من حروف الصفير.','ركز على موضع اللسان ولا تستبدل الثاء بسين.'],
+['ح','هـ','وسط الحلق / أقصى الحلق','يتقاربان في المخرج العام ويختلفان في موضعهما وصفتهما.','استمع إلى المعلم وهو يبين الفرق ولا تضغط على الحلق.'],
+['ع','ء','وسط الحلق / أقصى الحلق','العين من وسط الحلق والهمزة من أقصاه.','تجنب عصر الحلق، وكرر المثال بعد سماع النموذج.'],
+['س','ش','طرف اللسان / وسط اللسان','يختلف موضع النطق؛ والشين من حروف التفشي.','قارن في كلمات واضحة مع الحفاظ على الحركة.'],
+['د','ض','طرف اللسان / حافة اللسان','اختلاف المخرج والصفات يجعل التمييز بالتلقي مهمًا.','اطلب من المعلم تحديد موضع الضاد الصحيح عمليًا.']
+];
+let state={done:[],notes:{},teacher:{}};
+try{const x=JSON.parse(localStorage.getItem(KEY)||'{}');if(Array.isArray(x.done))state.done=x.done;if(x.notes&&typeof x.notes==='object')state.notes=x.notes;if(x.teacher&&typeof x.teacher==='object')state.teacher=x.teacher}catch(e){}
+const section=document.createElement('section');section.id='maqamSkillsLab';section.className='card';section.style.marginTop='16px';
+section.innerHTML='<div class="sectionhead"><div><h2>مختبر صفات الحروف والحروف المتقاربة</h2><div class="muted">تعلم نظري، استماع لنموذج معتمد، تطبيق، ثم مراجعة المعلم.</div></div><span class="badge" id="skillsCount"></span></div><div class="notice">هذا المختبر يشرح الصفات ويقترح مهام تدريبية. لا يصدر حكمًا آليًا على صحة النطق. الأمثلة القرآنية والتطبيق العملي يختارها معلم مؤهل وفق الرواية التي تتعلم بها.</div><div class="grid" id="qualityCards"></div><div class="card" id="qualityDetail" hidden style="margin-top:12px"></div><div class="sectionhead"><div><h3>مقارنة الحروف التي قد يختلط نطقها</h3><div class="muted">هذه تدريبات مقارنة وليست بديلًا عن شرح المخرج مباشرة.</div></div></div><div class="grid" id="pairCards"></div><div class="sectionhead"><h3>سجل التدريب ومراجعة المعلم</h3></div><div id="skillsSummary" class="muted"></div><div class="notice">إكمال المهمة ذاتيًا لا يعني إتقان الصفة. لا تُسجل مراجعة المعلم إلا بعد عرض الأداء عليه والحصول على ملاحظته.</div>';
+host.appendChild(section);
+const $=q=>section.querySelector(q);
+function save(){localStorage.setItem(KEY,JSON.stringify(state));renderSummary()}
+function renderSummary(){const checked=Object.keys(state.teacher).filter(k=>state.teacher[k]?.reviewed).length;$('#skillsCount').textContent=state.done.length+' / '+qualities.length;$('#skillsSummary').textContent='درست '+state.done.length+' من '+qualities.length+' صفة. مراجعات المعلم المسجلة: '+checked+'. التقدم محفوظ على هذا الجهاز.'}
+function renderCards(){$('#qualityCards').innerHTML=qualities.map(q=>'<article class="card"><span class="tag">'+esc(q.kind)+'</span><h3>'+esc(q.title)+'</h3><p>الحروف: '+esc(q.letters)+'</p><button class="btn openQuality" data-id="'+esc(q.id)+'">افتح التدريب</button></article>').join('');section.querySelectorAll('.openQuality').forEach(b=>b.onclick=()=>openQuality(b.dataset.id))}
+function openQuality(id){const q=qualities.find(x=>x.id===id);if(!q)return;const note=state.notes[id]||'',review=state.teacher[id]||{};$('#qualityDetail').hidden=false;$('#qualityDetail').innerHTML='<button class="btn light" id="closeQuality">إغلاق</button><h3 style="margin-top:10px">'+esc(q.title)+'</h3><span class="tag">'+esc(q.kind)+'</span><p><b>التعريف:</b> '+esc(q.desc)+'</p><p><b>الحروف:</b> '+esc(q.letters)+'</p><p><b>مهمة عملية:</b> '+esc(q.task)+'</p><label for="qualityNote">ملاحظاتي بعد الاستماع والتدريب</label><textarea class="field" id="qualityNote" rows="3">'+esc(note)+'</textarea><label><input type="checkbox" id="qualityDone" '+(state.done.includes(id)?'checked':'')+'> أنهيت الاستماع والتدريب النظري</label><hr><h4>مراجعة المعلم</h4><label><input type="checkbox" id="teacherReviewed" '+(review.reviewed?'checked':'')+'> عرضت أدائي على معلم مؤهل وراجع هذه الصفة</label><label for="teacherNote">ملاحظة المعلم (اختياري)</label><textarea class="field" id="teacherNote" rows="2">'+esc(review.note||'')+'</textarea><button class="btn gold" id="saveQuality">حفظ التقدم والمراجعة</button><p class="muted" id="qualitySaveStatus" aria-live="polite"></p>';$('#closeQuality').onclick=()=>$('#qualityDetail').hidden=true;$('#saveQuality').onclick=()=>{state.notes[id]=$('#qualityNote').value.trim();state.done=state.done.filter(x=>x!==id);if($('#qualityDone').checked)state.done.push(id);state.teacher[id]={reviewed:$('#teacherReviewed').checked,note:$('#teacherNote').value.trim(),updated:new Date().toISOString()};save();$('#qualitySaveStatus').textContent='تم حفظ بيانات التدريب على هذا الجهاز. الإتقان يحتاج حكم المعلم.'}}
+function renderPairs(){$('#pairCards').innerHTML=pairs.map(p=>'<article class="card"><span class="tag">مقارنة صوتية</span><h3 style="font-size:1.35rem">'+esc(p[0])+' / '+esc(p[1])+'</h3><p><b>الموضع:</b> '+esc(p[2])+'</p><p>'+esc(p[3])+'</p><p><b>التدريب:</b> '+esc(p[4])+'</p></article>').join('')}
+renderCards();renderPairs();renderSummary();
+})();
