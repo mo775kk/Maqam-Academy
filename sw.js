@@ -1,4 +1,4 @@
-const CACHE = "maqam-academy-v34";
+const CACHE = "maqam-academy-v35";
 const CORE = [
   "./",
   "./index.html",
@@ -17,7 +17,9 @@ const CORE = [
   "./academy-motivation.js",
   "./academy-foundation-course.js",
   "./academy-runtime-repair.js",
-  "./maqam-reference-library.js"
+  "./maqam-reference-library.js",
+  "./maqam-visual-studio.js",
+  "./maqam-academy-ui.css"
 ];
 self.addEventListener("install", event => {
   event.waitUntil(
