@@ -67,8 +67,6 @@ panel.innerHTML=`
   <div class="lac-legend"><span>قرار</span><span>وسط</span><span>جواب</span></div>
   <p id="lacRegisterAdvice" class="muted" aria-live="polite">اضغط «قياس مداي المريح» أثناء قراءة طبيعية مريحة لمدة خمس ثوانٍ، ثم ابدأ التدريب.</p>
  </div>
- <div class="lac-buttons"><button class="btn" id="lacCalibrate">قياس مداي المريح (5 ثوانٍ)</button><span id="lacCalibResult" class="muted">لم يتم القياس بعد.</span></div>
- <div class="lac-rangebar"><div id="lacPersonalRange"></div></div>
 </div>
 <div class="lac-sub">
  <h4>اعرف طبقة صوتك ودرّب أذنك</h4>
