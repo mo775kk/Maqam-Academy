@@ -20,7 +20,8 @@ const persist=()=>{const cutoff=shift(today(),-370);Object.keys(data.days).forEa
 const weekDays=()=>{const start=weekStart(today());return Array.from({length:7},(_,i)=>shift(start,i))};
 const active=d=>!!(d&&Object.values(d).some(v=>v===true));
 const streak=()=>{let s=0,d=today();if(!active(data.days[d]))d=shift(d,-1);while(active(data.days[d])&&s<370){s++;d=shift(d,-1)}return s};
-const currentTask=()=>tasks[(parse(today()).getDay()+1)%tasks.length];
+const weeklyPlan=['lesson','hifz','session','voice','lesson','hifz','session'];
+const currentTask=()=>tasks.find(t=>t.type===weeklyPlan[parse(today()).getDay()]);
 const completedToday=type=>!!data.days[today()]?.[type];
 const countDays=arr=>arr.filter(d=>active(data.days[d])).length;
 const badgeDefs=[['first','أول خطوة','أكملت أول نشاط تعليمي.'],['three','ثلاثة أيام','ثلاثة أيام من المواظبة.'],['week','أسبوع من الاستمرار','سبعة أيام متتابعة.'],['twoWeeks','أسبوعان','أربعة عشر يومًا متتابعًا.'],['month','شهر من الثبات','ثلاثون يومًا متتابعًا.'],['lessons','خمسة أيام من التعلم','حافظت على التعلم في خمسة أيام.'],['review','عشرة أيام من الدراسة','سجلت جلسات دراسة في عشرة أيام.']];
