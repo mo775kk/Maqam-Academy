@@ -1,13 +1,17 @@
 {
   "name": "أكاديمية مقام القرآنية",
   "short_name": "أكاديمية مقام",
-  "description": "تعلم المقامات القرآنية والتدريب والحفظ مجانًا",
+  "description": "منصة مجانية لتعلم المقامات والتجويد والحفظ ومتابعة التلاوة",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "orientation": "portrait-primary",
   "background_color": "#f4f1e8",
   "theme_color": "#103d32",
-  "icons": []
+  "categories": ["education", "books"],
+  "icons": [
+    {"src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+  ]
 }
