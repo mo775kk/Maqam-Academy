@@ -1,47 +1,118 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b3028"><meta name="description" content="أكاديمية مقام القرآنية — رحلة تعليمية للمبتدئين للتعرف على المقامات مع المحافظة على أحكام التجويد.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#103d32"><meta name="description" content="أكاديمية مقام القرآنية المجانية: تعلم المقامات الثمانية، تدريب الصوت، الاستماع، الحفظ ومتابعة التقدم.">
+<link rel="manifest" href="./manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes">
 <title>أكاديمية مقام القرآنية</title>
 <style>
-:root{--bg:#071f1b;--panel:#103a31;--gold:#d8b45d;--cream:#fff6df;--muted:#c7d2c5}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#28634f 0,#071f1b 60%);color:var(--cream);font-family:Tahoma,Arial,sans-serif;line-height:1.8;min-height:100vh}
-header{padding:22px 5vw;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #ffffff20;position:sticky;top:0;background:#071f1beF;backdrop-filter:blur(12px);z-index:5}
-.brand{font-weight:800;color:var(--gold);font-size:1.15rem}.brand small{display:block;color:var(--muted);font-size:.7rem;font-weight:400}
-nav{display:flex;gap:8px;flex-wrap:wrap}button,a{font:inherit}nav a,.btn{color:var(--cream);text-decoration:none;border:1px solid #d8b45d70;padding:8px 13px;border-radius:999px;background:#ffffff08;cursor:pointer}nav a:hover,.btn.primary{background:var(--gold);color:#14251d}
-main{max-width:1050px;margin:auto;padding:35px 20px 70px}.hero{text-align:center;padding:55px 15px 45px}.seal{width:88px;height:88px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;margin:0 auto 20px;color:var(--gold);font-size:2.4rem;box-shadow:0 0 35px #d8b45d25}
-h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.35;margin:0;color:var(--gold)}.hero p{color:var(--muted);max-width:650px;margin:15px auto 25px}
-section{scroll-margin-top:100px;margin:28px 0}.section-title{color:var(--gold);font-size:1.55rem;margin-bottom:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.card{background:linear-gradient(145deg,#16483b,#0c2d26);border:1px solid #d8b45d38;border-radius:18px;padding:20px;box-shadow:0 12px 30px #0002}.card h3{margin:0 0 7px;color:var(--gold)}.card p{margin:0;color:var(--muted);font-size:.93rem}.card button{margin-top:14px}
-.panel{background:#ffffff09;border:1px solid #ffffff1b;border-radius:18px;padding:20px}.lesson{display:none}.lesson.active{display:block}.lesson h3{color:var(--gold)}.notice{border-right:3px solid var(--gold);padding:10px 14px;background:#d8b45d12;color:#f8e9bd;border-radius:8px}
-footer{text-align:center;color:var(--muted);padding:25px;border-top:1px solid #ffffff20;font-size:.85rem}
-@media(max-width:650px){header{align-items:flex-start;flex-direction:column}nav{width:100%}nav a{font-size:.85rem;padding:6px 10px}.hero{padding-top:35px}}
+:root{--bg:#f4f1e8;--paper:#fffdf7;--ink:#19372f;--green:#164d3e;--green2:#236b54;--gold:#b38a3d;--line:#e5ddc9;--muted:#66766d;--soft:#eaf1e9;--shadow:0 12px 32px #18392a12}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}button,input,textarea,select{font:inherit}button{cursor:pointer}
+.top{position:sticky;top:0;z-index:10;background:#fffdf2ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:12px max(16px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:900;color:var(--green);font-size:1.05rem}.brand small{display:block;font-size:.68rem;color:var(--muted);font-weight:400}.top-actions{display:flex;gap:8px;align-items:center}.iconbtn{border:1px solid var(--line);background:white;border-radius:12px;padding:8px 12px;color:var(--green)}
+.layout{max-width:1120px;margin:auto;padding:22px 16px 100px;display:grid;grid-template-columns:225px minmax(0,1fr);gap:20px}.side{position:sticky;top:82px;align-self:start;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:12px;box-shadow:var(--shadow)}.navbtn{display:flex;width:100%;text-align:right;border:0;background:transparent;padding:11px 12px;border-radius:12px;color:var(--ink);gap:10px;align-items:center;margin:2px 0}.navbtn.active,.navbtn:hover{background:var(--soft);color:var(--green);font-weight:bold}.navbtn span:first-child{width:24px;text-align:center}.main{min-width:0}.view{display:none}.view.active{display:block}.hero{background:linear-gradient(125deg,#103d32,#236b54);color:#fffdf2;border-radius:26px;padding:30px;position:relative;overflow:hidden;box-shadow:var(--shadow)}.hero:after{content:"۞";position:absolute;left:20px;bottom:-70px;font-size:210px;color:#ffffff0c}.eyebrow{color:#e8d19a;font-size:.85rem}.hero h1{font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.35;margin:8px 0}.hero p{max-width:650px;color:#e5eee7}.btn{border:0;border-radius:12px;padding:10px 16px;background:var(--green);color:white;font-weight:700}.btn.gold{background:var(--gold);color:#fff}.btn.light{background:white;color:var(--green);border:1px solid var(--line)}.btn:disabled{opacity:.45;cursor:not-allowed}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:25px 0 12px}.sectionhead h2{margin:0;font-size:1.3rem}.muted{color:var(--muted);font-size:.9rem}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:var(--shadow)}.card h3{margin:0 0 5px;color:var(--green)}.card p{margin:4px 0;color:var(--muted);font-size:.91rem}.tag{display:inline-block;background:var(--soft);color:var(--green);padding:3px 9px;border-radius:99px;font-size:.75rem;margin:2px}.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.stat{background:#ffffff17;border:1px solid #ffffff2b;border-radius:14px;padding:12px}.stat b{display:block;font-size:1.3rem;color:#f2d99e}.progress{height:9px;background:#e8e4d8;border-radius:20px;overflow:hidden}.progress i{display:block;height:100%;background:var(--green2);width:0;transition:width .3s}.paneltitle{margin:0 0 10px;color:var(--green)}.lessonrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.lessonrow:last-child{border:0}.lessonrow small{display:block;color:var(--muted)}.field{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink);margin:5px 0 12px}.notice{background:#fff6df;border-right:4px solid var(--gold);padding:12px 14px;border-radius:10px;color:#65502b;font-size:.9rem}.audio{width:100%;margin:10px 0}.hidden-text{filter:blur(7px);user-select:none}.choice{display:block;width:100%;text-align:right;padding:12px;border:1px solid var(--line);background:white;border-radius:12px;margin:8px 0}.choice.selected{border-color:var(--green);background:var(--soft)}.bottomnav{display:none}.badge{font-size:.75rem;color:var(--green);background:var(--soft);border-radius:99px;padding:3px 8px}
+@media(max-width:760px){.layout{display:block;padding:14px 12px 90px}.side{display:none}.top{padding:10px 12px}.brand{font-size:.95rem}.bottomnav{position:fixed;z-index:20;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#fffdf5f5;border-top:1px solid var(--line);padding:7px 4px calc(7px + env(safe-area-inset-bottom));backdrop-filter:blur(12px)}.bottomnav button{border:0;background:transparent;color:var(--muted);font-size:.72rem;padding:5px 3px}.bottomnav button.active{color:var(--green);font-weight:bold}.grid{grid-template-columns:1fr}.hero{padding:23px 19px}.statrow{gap:7px}.stat{padding:9px}.stat b{font-size:1.05rem}.sectionhead{margin-top:20px}}
 </style></head>
 <body>
-<header><div class="brand">أكاديمية مقام القرآنية<small>تعلمٌ متدرّج • استماعٌ واعٍ • تلاوةٌ صحيحة</small></div><nav aria-label="التنقل"><a href="#home">الرئيسية</a><a href="#curriculum">المقامات</a><a href="#practice">التدريب</a><a href="#tajweed">التجويد</a></nav></header>
-<main>
-<section id="home" class="hero"><div class="seal">۞</div><h1>أهلاً بك في أكاديمية مقام</h1><p>مسار مبسّط للمبتدئين للتعرّف على المقامات القرآنية ومفاهيمها، مع التأكيد أن المقام لا يقدّم على صحة التلاوة وأحكام التجويد.</p><a class="btn primary" href="#curriculum">ابدأ التعلّم</a></section>
-<section id="curriculum"><h2 class="section-title">المسار التعليمي</h2><div class="grid">
-<article class="card"><h3>مدخل إلى المقامات</h3><p>ما المقصود بالمقام؟ وكيف نتعلم السماع والتمييز دون تكلف؟</p><button class="btn" onclick="showLesson('intro')">فتح الدرس</button></article>
-<article class="card"><h3>البياتي</h3><p>التعرّف النظري على مقام البياتي وسماته العامة.</p><button class="btn" onclick="showLesson('bayati')">فتح الدرس</button></article>
-<article class="card"><h3>الرست</h3><p>مدخل إلى مقام الرست ومفهوم الاستقرار اللحني.</p><button class="btn" onclick="showLesson('rast')">فتح الدرس</button></article>
-<article class="card"><h3>الحجاز</h3><p>التعرّف على الطابع العام لمقام الحجاز.</p><button class="btn" onclick="showLesson('hijaz')">فتح الدرس</button></article>
-<article class="card"><h3>النهاوند</h3><p>مقدمة مبسطة للتعرف على مقام النهاوند.</p><button class="btn" onclick="showLesson('nahawand')">فتح الدرس</button></article>
-<article class="card"><h3>الكرد والصبا والعجم</h3><p>نظرة أولية على بقية المقامات الأساسية.</p><button class="btn" onclick="showLesson('others')">فتح الدرس</button></article>
-</div></section>
-<section id="lesson" class="panel lesson" aria-live="polite"><h2 class="section-title" id="lessonTitle">الدرس</h2><p id="lessonText"></p><p class="notice">هذه مادة تمهيدية مكتوبة. لم تُضف تسجيلات صوتية موثقة بعد؛ لا تعتبر أي نغمة مولّدة مثالاً صحيحاً للمقام.</p><button class="btn" onclick="document.getElementById('lesson').classList.remove('active')">إغلاق الدرس</button></section>
-<section id="practice"><h2 class="section-title">التدريب والمتابعة</h2><div class="panel"><p>ابدأ بجلسة قصيرة: اقرأ التعريف، استمع إلى تلاوة موثوقة بإشراف معلّم، ثم دوّن ملاحظاتك. لا يوجد في نسخة الويب الحالية تحليل آلي للصوت أو تسجيل للمتعلم.</p><button class="btn primary" onclick="startTimer()">بدء جلسة 5 دقائق</button> <strong id="timer" aria-live="polite"></strong></div></section>
-<section id="tajweed"><h2 class="section-title">التجويد أولاً</h2><div class="panel"><p>أحكام التجويد وصحة مخارج الحروف والصفات أساس مستقل لا يُستبدل بالمقامات. يُنصح بالتلقي والمراجعة على معلّم متقن، وعدم تغيير أحكام التلاوة لأجل اللحن.</p></div></section>
-</main><footer>أكاديمية مقام القرآنية — نسخة الويب التعليمية</footer>
+<header class="top"><div class="brand">۞ أكاديمية مقام القرآنية<small>تعلم مجاني • خطوة بخطوة • التجويد أولاً</small></div><div class="top-actions"><span id="saveState" class="badge">يحفظ تقدمك على جهازك</span><button class="iconbtn" id="installBtn" hidden>تثبيت التطبيق</button></div></header>
+<div class="layout">
+<aside class="side" aria-label="القائمة">
+<button class="navbtn active" data-view="home"><span>⌂</span>الرئيسية</button>
+<button class="navbtn" data-view="learn"><span>📚</span>تعلم المقامات</button>
+<button class="navbtn" data-view="identify"><span>🎙</span>مختبر الصوت</button>
+<button class="navbtn" data-view="imitate"><span>🎧</span>قارن تلاوتك</button>
+<button class="navbtn" data-view="hifz"><span>📖</span>الحفظ والمراجعة</button>
+<button class="navbtn" data-view="voice"><span>🌿</span>تدريب الصوت</button>
+<button class="navbtn" data-view="tajweed"><span>✦</span>التجويد</button>
+<button class="navbtn" data-view="progress"><span>◷</span>إنجازاتي</button>
+</aside>
+<main class="main">
+<section class="view active" id="home">
+<div class="hero"><span class="eyebrow">رحلتك تبدأ من هنا</span><h1>تعلّم المقامات، وأتقن التلاوة بالتدرّج</h1><p>مساحة تعليمية مجانية تجمع دروس المقامات الثمانية، التدريب السمعي، تسجيل الممارسة، الحفظ ومتابعة التقدم. لا شيء يسبق صحة التلاوة وأحكام التجويد.</p><button class="btn gold" data-go="learn">ابدأ أول درس</button><div class="statrow"><div class="stat"><b id="doneCount">0</b><span>دروس مكتملة</span></div><div class="stat"><b id="minutesCount">0</b><span>دقائق تدريب</span></div><div class="stat"><b>8</b><span>مقامات أساسية</span></div></div></div>
+<div class="sectionhead"><h2>مسارات الأكاديمية</h2><span class="muted">اختر ما تريد تعلمه</span></div>
+<div class="grid">
+<div class="card"><h3>📚 مدرسة المقامات</h3><p>ثمانية مقامات، دروس قصيرة، استماع ومراجعة واختبارات.</p><button class="btn" data-go="learn">استكشف الدروس</button></div>
+<div class="card"><h3>🎙 مختبر الصوت</h3><p>سجّل أو ارفع مقطعك، واعرف خصائص صوتك الأساسية.</p><button class="btn" data-go="identify">ابدأ التجربة</button></div>
+<div class="card"><h3>📖 الحفظ والمراجعة</h3><p>خطوات استماع وترديد واسترجاع، مع حفظ موضع المراجعة.</p><button class="btn" data-go="hifz">افتح الحفظ</button></div>
+<div class="card"><h3>🌿 تدريب الصوت</h3><p>تنفس مريح وثبات الصوت والتحكم في نهايات الجمل.</p><button class="btn" data-go="voice">ابدأ التدريب</button></div>
+</div>
+<p class="notice" style="margin-top:16px">تنبيه: النسخة الحالية لا تصدر حكمًا آليًا على صحة التجويد أو تحدد المقام تحديدًا علميًا معتمدًا. تحليل الصوت هنا أولي لخصائص الطبقة فقط، ويظل التصحيح بالتلقي على معلّم مؤهل.</p>
+</section>
+<section class="view" id="learn">
+<div class="sectionhead"><div><h2>مدرسة المقامات الثمانية</h2><div class="muted">ابدأ بالتعرف السمعي ثم انتقل للتطبيق بإشراف معلّم.</div></div><span class="badge" id="courseProgress">0 / 8</span></div>
+<div id="maqamList" class="grid"></div>
+<div class="card" id="lessonPanel" hidden style="margin-top:14px"><button class="btn light" id="closeLesson">رجوع للقائمة</button><h2 id="lessonName" class="paneltitle"></h2><p id="lessonDesc"></p><h3>خطوات الدرس</h3><ol id="lessonSteps"></ol><div class="notice">لا يوجد تسجيل مرجعي مرفق لهذا الدرس بعد. أضف تسجيلًا تملكه أو لديك إذن باستخدامه من خلال أداة الاستماع، ولا تعتمد على نغمات مصطنعة باعتبارها تلاوة قرآنية.</div><button class="btn" id="completeLesson">تسجيل إكمال الدرس</button></div>
+</section>
+<section class="view" id="identify">
+<div class="sectionhead"><div><h2>مختبر الصوت</h2><div class="muted">سجّل تلاوتك أو اختر ملفًا صوتيًا من جهازك.</div></div></div>
+<div class="card"><h3>تسجيل مباشر</h3><p>يطلب المتصفح إذن الميكروفون. التسجيل يبقى في جهازك ولا يُرفع إلى خادم.</p><button class="btn" id="recordBtn">● بدء التسجيل</button> <span id="recordStatus" class="muted">لم يبدأ التسجيل</span><audio id="recordedAudio" class="audio" controls hidden></audio></div>
+<div class="card" style="margin-top:12px"><h3>تحليل ملف صوتي</h3><input class="field" type="file" id="audioFile" accept="audio/*"><audio id="fileAudio" class="audio" controls hidden></audio><button class="btn" id="analyzeBtn" disabled>تحليل خصائص الصوت</button><div id="analysisResult" aria-live="polite"></div></div>
+<p class="notice" style="margin-top:12px">النتيجة التقنية تعرض نطاق تردد تقريبيًا واستقرارًا عامًا عند توفر عينة مناسبة. لا تتعرف هذه النسخة على المقام القرآني ولا تقيم مخارج الحروف أو أحكام التجويد.</p>
+</section>
+<section class="view" id="imitate">
+<div class="sectionhead"><div><h2>قارن تلاوتك بمرجع تختاره</h2><div class="muted">تمرين للمقارنة الذاتية، وليس محاكاة آلية لقارئ.</div></div></div>
+<div class="card"><label>ملف مرجعي مرخّص أو تسجيل تملكه</label><input class="field" type="file" id="referenceFile" accept="audio/*"><audio id="referenceAudio" controls class="audio" hidden></audio><label>تسجيلك أنت</label><input class="field" type="file" id="myTakeFile" accept="audio/*"><audio id="myTakeAudio" controls class="audio" hidden></audio><p class="notice">استمع للمرجع ثم لتسجيلك، ولاحظ وضوح الحروف والوقفات والراحة الصوتية. لا تعرض الأكاديمية درجة تشابه رقمية حتى تتوفر خوارزمية مقارنة تم التحقق من دقتها.</p></div>
+</section>
+<section class="view" id="hifz">
+<div class="sectionhead"><div><h2>الحفظ والمراجعة</h2><div class="muted">منهج: استمع ← ردّد ← استرجع ← راجع.</div></div></div>
+<div class="card"><label>اسم السورة / المقطع</label><input class="field" id="hifzTitle" placeholder="مثال: سورة الفاتحة"><label>نص الآيات الذي تدرسه (اختياري)</label><textarea class="field" id="hifzText" rows="4" placeholder="أدخل النص الذي تريد مراجعته"></textarea><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="hideVerses">إخفاء النص للتسميع</button><button class="btn light" id="showVerses">إظهار النص</button><button class="btn gold" id="saveHifz">حفظ موضع المراجعة</button></div><p id="verses" style="margin-top:16px;white-space:pre-wrap"></p><div id="hifzSaved" class="muted"></div></div>
+<div class="card" style="margin-top:12px"><h3>جلسة الحفظ الموجهة</h3><div id="hifzStep" class="tag">الخطوة 1 من 4: استمع</div><p id="hifzInstruction">استمع إلى المقطع من مصدر موثوق.</p><button class="btn" id="nextHifz">الخطوة التالية</button></div>
+</section>
+<section class="view" id="voice">
+<div class="sectionhead"><div><h2>تدريب الصوت</h2><div class="muted">تدريبات لطيفة دون ضغط أو إجهاد.</div></div></div>
+<div class="grid">
+<div class="card"><h3>التنفس الهادئ</h3><p>خذ شهيقًا مريحًا دون مبالغة، ثم أخرج الهواء بهدوء. لا تحبس النفس ولا تجبره.</p><button class="btn startExercise" data-seconds="60">تمرين دقيقة</button></div>
+<div class="card"><h3>ثبات النبرة</h3><p>اقرأ بصوت طبيعي ومريح، وراقب ثبات الصوت دون رفع الطبقة بالقوة.</p><button class="btn startExercise" data-seconds="90">تمرين 90 ثانية</button></div>
+<div class="card"><h3>نهايات الجمل</h3><p>تدرّب على إنهاء العبارة بهدوء مع وضوح الحروف وعدم ابتلاع آخر الكلمة.</p><button class="btn startExercise" data-seconds="60">تمرين دقيقة</button></div>
+<div class="card"><h3>الراحة الصوتية</h3><p>توقف إذا ظهر ألم أو بحة أو إجهاد. لا تحاول تقليد طبقة قارئ تختلف عن مداك الطبيعي.</p><span class="tag">إرشاد سلامة</span></div>
+</div><div class="card" style="margin-top:12px"><h3 id="exerciseLabel">جلسة التدريب</h3><div id="exerciseTimer" style="font-size:2rem;color:var(--gold)">00:00</div><button class="btn light" id="stopExercise">إيقاف</button></div>
+</section>
+<section class="view" id="tajweed">
+<div class="sectionhead"><div><h2>مسار التجويد</h2><div class="muted">مسار مستقل لا يُستبدل بالمقامات.</div></div></div>
+<div class="grid">
+<div class="card"><h3>مخارج الحروف</h3><p>تعلم مواضع خروج الحروف بالتلقي والتطبيق مع معلّم.</p></div>
+<div class="card"><h3>صفات الحروف</h3><p>الهمس والجهر، الشدة والرخاوة، والاستعلاء والاستفال وغيرها.</p></div>
+<div class="card"><h3>أحكام النون الساكنة والتنوين</h3><p>الإظهار والإدغام والإقلاب والإخفاء مع أمثلة يراجعها معلمك.</p></div>
+<div class="card"><h3>المدود والوقف والابتداء</h3><p>تعرف القواعد وتدرّب على تطبيقها في مواضعها الصحيحة.</p></div>
+</div><p class="notice" style="margin-top:14px">المحتوى هنا خريطة تعليمية أولية، وليس فتوى أو تصحيحًا آليًا. يجب مراجعة التفاصيل والأمثلة مع معلّم مجاز ومتقن.</p>
+</section>
+<section class="view" id="progress">
+<div class="sectionhead"><div><h2>إنجازاتي</h2><div class="muted">بياناتك محفوظة محليًا على هذا الجهاز.</div></div></div>
+<div class="grid"><div class="card"><h3 id="progressLessons">0</h3><p>دروس مكتملة</p></div><div class="card"><h3 id="progressMinutes">0</h3><p>دقائق تدريب مسجلة</p></div><div class="card"><h3 id="progressHifz">لا يوجد</h3><p>آخر موضع مراجعة</p></div></div>
+<div class="card" style="margin-top:12px"><h3>تصدير بياناتك</h3><p>احتفظ بنسخة من تقدمك على جهازك.</p><button class="btn" id="exportData">تنزيل نسخة احتياطية</button> <button class="btn light" id="resetData">مسح التقدم من هذا الجهاز</button></div>
+</section>
+</main></div>
+<nav class="bottomnav" aria-label="تنقل سريع"><button class="active" data-view="home">⌂<br>الرئيسية</button><button data-view="learn">📚<br>المقامات</button><button data-view="identify">🎙<br>الصوت</button><button data-view="hifz">📖<br>الحفظ</button><button data-view="progress">◷<br>تقدمي</button></nav>
 <script>
-const lessons={
-intro:['مدخل إلى المقامات','المقامات أوصاف لمسارات لحنية تُستخدم في الأداء الصوتي. تعلّمها يكون بالسماع المنضبط والتدرّج، مع تقديم سلامة التلاوة والتجويد على الزخرفة الصوتية.'],
-bayati:['مقام البياتي','من المقامات الشائعة في الأداء العربي. ابدأ بالتعرف النظري ثم استمع إلى أمثلة موثوقة يختارها معلّم مختص.'],
-rast:['مقام الرست','يُدرَس الرست ضمن المقامات الأساسية. ركّز على السماع والمقارنة بين أمثلة صحيحة، ولا تعتمد على وصف مكتوب وحده لإتقان الأداء.'],
-hijaz:['مقام الحجاز','للحجاز طابع سمعي مميز في الموسيقى الشرقية. تعرّف عليه من خلال تلاوات موثوقة وتوجيه معلّم، مع الالتزام بأحكام التجويد.'],
-nahawand:['مقام النهاوند','تعرّف على النهاوند تدريجيًا من خلال الاستماع المقارن والتوجيه المتخصص. لا توجد تسجيلات تعليمية مرفقة في هذه النسخة بعد.'],
-others:['الكرد والصبا والعجم','هذه أسماء لمقامات أخرى تُدرَس بالتدرج. ينبغي الرجوع إلى معلّم متخصص وأمثلة صوتية موثوقة قبل محاولة التطبيق.']
-};
-function showLesson(id){const l=lessons[id];document.getElementById('lessonTitle').textContent=l[0];document.getElementById('lessonText').textContent=l[1];document.getElementById('lesson').classList.add('active');document.getElementById('lesson').scrollIntoView({behavior:'smooth'});}
-let tick;function startTimer(){clearInterval(tick);let left=300;const out=document.getElementById('timer');const draw=()=>{out.textContent=' — '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(left<=0){clearInterval(tick);out.textContent=' — انتهت الجلسة، أحسنت!';}left--;};draw();tick=setInterval(draw,1000);}
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const STORE='maqamAcademy_v2';
+const maqamat=[
+['البياتي','مدخل مناسب للتدرج السمعي، ويُدرس من خلال أمثلة قرآنية موثوقة يختارها المعلم.','ابدأ بالاستماع إلى مثال واضح. لاحظ مسار الجملة والعودة إلى موضع الاستقرار. لا تقلد قبل فهم مخارج الحروف.'],
+['الرست','من المقامات الأساسية، ويحتاج إلى تمييز الاستقرار والحركة بين درجات اللحن.','استمع إلى مثال مرجعي. دوّن مواضع الاستقرار والصعود والهبوط. اعرض ملاحظاتك على معلمك.'],
+['النهاوند','يتعلم بالمقارنة السمعية والتدرج في الجمل القصيرة.','استمع أكثر من مرة. قارن بين الجمل دون إصدار أحكام على صحة التلاوة. تدرب بصوت مريح.'],
+['الحجاز','له طابع سمعي مميز، ويحتاج إلى أمثلة صحيحة وتوجيه متخصص.','استمع إلى تلاوة مرجعية. لاحظ انتقال الجمل. لا تضغط الحنجرة ولا تغير نطق الحروف.'],
+['العجم','أحد المقامات الثمانية المتداولة في مناهج المقامات القرآنية.','تعرف على طابعه من أمثلة موثقة. قارن بينه وبين مقام سبق تعلمه.'],
+['الصبا','يحتاج إلى إنصات وتدرج وتوجيه مباشر من معلم متقن.','استمع إلى مثال مختار. لاحظ مسار الجملة. توقف عند أي إجهاد صوتي.'],
+['السيكاه','من المقامات الأساسية، ويُتعرف عليه بالمقارنة السمعية لا بالوصف وحده.','استمع إلى أمثلة متباينة. اكتب ما تلاحظه ثم راجعه مع معلمك.'],
+['الكرد','يكمل مجموعة المقامات الثمانية، ويحتاج إلى تمييز سمعي متكرر.','قارن مثالًا موثوقًا بمقام آخر. لا تعتمد على نغمة مولدة أو وصف نصي لإتقان المقام.']
+];
+let state=JSON.parse(localStorage.getItem(STORE)||'{"done":[],"minutes":0,"hifz":null}');
+function save(){localStorage.setItem(STORE,JSON.stringify(state));$('#saveState').textContent='✓ تم الحفظ على جهازك';updateStats()}
+function updateStats(){let n=state.done.length;$('#doneCount').textContent=n;$('#minutesCount').textContent=state.minutes;$('#courseProgress').textContent=n+' / 8';$('#progressLessons').textContent=n;$('#progressMinutes').textContent=state.minutes;$('#progressHifz').textContent=state.hifz?.title||'لا يوجد';}
+function go(id){$$('.view').forEach(x=>x.classList.toggle('active',x.id===id));$$('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===id));if(id==='progress')updateStats();window.scrollTo({top:0,behavior:'smooth'})}
+$$('[data-view]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));$$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+function renderMaqams(){$('#maqamList').innerHTML=maqamat.map((m,i)=>'<article class="card"><span class="tag">'+(state.done.includes(i)?'مكتمل ✓':'الدرس '+(i+1))+'</span><h3>'+m[0]+'</h3><p>'+m[1]+'</p><button class="btn openLesson" data-index="'+i+'">فتح الدرس</button></article>').join('');$$('.openLesson').forEach(b=>b.onclick=()=>openLesson(+b.dataset.index))}
+function openLesson(i){let m=maqamat[i];$('#lessonPanel').hidden=false;$('#lessonName').textContent='مقام '+m[0];$('#lessonDesc').textContent=m[1];$('#lessonSteps').innerHTML=m[2].split('. ').filter(Boolean).map(x=>'<li>'+x+'</li>').join('');$('#completeLesson').onclick=()=>{if(!state.done.includes(i))state.done.push(i);save();renderMaqams();$('#lessonPanel').hidden=true};$('#lessonPanel').scrollIntoView({behavior:'smooth',block:'start'})}
+$('#closeLesson').onclick=()=>$('#lessonPanel').hidden=true;renderMaqams();updateStats();
+let mediaRecorder,recordChunks=[],recordStream;
+$('#recordBtn').onclick=async()=>{try{if(!mediaRecorder||mediaRecorder.state==='inactive'){recordStream=await navigator.mediaDevices.getUserMedia({audio:true});recordChunks=[];mediaRecorder=new MediaRecorder(recordStream);mediaRecorder.ondataavailable=e=>{if(e.data.size)recordChunks.push(e.data)};mediaRecorder.onstop=()=>{let blob=new Blob(recordChunks,{type:mediaRecorder.mimeType||'audio/webm'});$('#recordedAudio').src=URL.createObjectURL(blob);$('#recordedAudio').hidden=false;recordStream?.getTracks().forEach(t=>t.stop());$('#recordStatus').textContent='اكتمل التسجيل — محفوظ مؤقتًا في هذه الصفحة'};mediaRecorder.start();$('#recordBtn').textContent='■ إيقاف التسجيل';$('#recordStatus').textContent='جارٍ التسجيل…'}else{mediaRecorder.stop();$('#recordBtn').textContent='● بدء التسجيل'}}catch(e){$('#recordStatus').textContent='تعذر الوصول للميكروفون. تحقق من إذن المتصفح واتصال آمن HTTPS.'}};
+let chosenFile=null;$('#audioFile').onchange=e=>{chosenFile=e.target.files[0];if(chosenFile){$('#fileAudio').src=URL.createObjectURL(chosenFile);$('#fileAudio').hidden=false;$('#analyzeBtn').disabled=false;$('#analysisResult').textContent=''}};
+$('#analyzeBtn').onclick=async()=>{if(!chosenFile)return;$('#analysisResult').textContent='جارٍ تحليل العينة…';try{let ctx=new (window.AudioContext||window.webkitAudioContext)();let buf=await ctx.decodeAudioData(await chosenFile.arrayBuffer());let data=buf.getChannelData(0);let sampleRate=buf.sampleRate, frame=2048, vals=[];for(let start=0;start+frame<data.length;start+=frame*4){let seg=data.slice(start,start+frame);let rms=Math.sqrt(seg.reduce((a,v)=>a+v*v,0)/frame);if(rms<.008)continue;let crossings=0;for(let j=1;j<seg.length;j++)if(seg[j-1]<=0&&seg[j]>0)crossings++;let hz=crossings*sampleRate/(2*frame);if(hz>55&&hz<1000)vals.push(hz)}await ctx.close();if(vals.length<3){$('#analysisResult').textContent='العينة قصيرة أو منخفضة الوضوح؛ جرّب تسجيلًا أوضح لمدة 8–15 ثانية.';return}vals.sort((a,b)=>a-b);let median=vals[Math.floor(vals.length/2)],low=vals[Math.floor(vals.length*.1)],high=vals[Math.floor(vals.length*.9)];$('#analysisResult').innerHTML='<h3>ملخص تقني تقريبي</h3><p>التردد الوسيط التقريبي: <b>'+median.toFixed(0)+' Hz</b></p><p>النطاق المرصود: '+low.toFixed(0)+' – '+high.toFixed(0)+' Hz</p><p>عدد الإطارات الصوتية الصالحة: '+vals.length+'</p><p class="notice">هذا تقدير أولي بطريقة عبور الصفر، وقد يتأثر بالضوضاء والتوافقيات. لا يحدد المقام ولا يقيس جودة التجويد.</p>'; }catch(e){$('#analysisResult').textContent='تعذر تحليل الملف. جرّب ملف WAV أو تسجيلًا بصيغة مدعومة.'}};
+function audioInput(input,audio){$(input).onchange=e=>{let f=e.target.files[0];if(f){$(audio).src=URL.createObjectURL(f);$(audio).hidden=false}}}audioInput('#referenceFile','#referenceAudio');audioInput('#myTakeFile','#myTakeAudio');
+let hidden=false;$('#hideVerses').onclick=()=>{hidden=true;$('#verses').classList.add('hidden-text')};$('#showVerses').onclick=()=>{hidden=false;$('#verses').classList.remove('hidden-text')};$('#hifzText').oninput=()=>$('#verses').textContent=$('#hifzText').value;$('#hifzTitle').oninput=()=>{};$('#saveHifz').onclick=()=>{state.hifz={title:$('#hifzTitle').value.trim()||'مراجعة قرآنية',text:$('#hifzText').value,updated:new Date().toISOString()};save();$('#hifzSaved').textContent='تم حفظ موضع المراجعة على هذا الجهاز.'};if(state.hifz){$('#hifzTitle').value=state.hifz.title;$('#hifzText').value=state.hifz.text;$('#verses').textContent=state.hifz.text}
+const hsteps=[['استمع','استمع إلى المقطع من مصحف أو مصدر موثوق.'],['ردّد','ردد الآية مع النظر إلى النص، دون استعجال.'],['استرجع','أخف النص وحاول استرجاع الآية من حفظك.'],['راجع','أظهر النص وصحح مواضع النسيان مع معلمك.']];let hs=0;function drawH(){ $('#hifzStep').textContent='الخطوة '+(hs+1)+' من 4: '+hsteps[hs][0];$('#hifzInstruction').textContent=hsteps[hs][1];$('#nextHifz').textContent=hs===3?'ابدأ دورة جديدة':'الخطوة التالية'}$('#nextHifz').onclick=()=>{hs=(hs+1)%4;drawH()};drawH();
+let exTimer;$$('.startExercise').forEach(b=>b.onclick=()=>{clearInterval(exTimer);let left=+b.dataset.seconds;$('#exerciseLabel').textContent=b.parentElement.querySelector('h3').textContent;let draw=()=>$('#exerciseTimer').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');draw();exTimer=setInterval(()=>{left--;draw();if(left<=0){clearInterval(exTimer);state.minutes+=Math.ceil(+b.dataset.seconds/60);save();$('#exerciseLabel').textContent='أحسنت، انتهى التمرين'}} ,1000)});$('#stopExercise').onclick=()=>clearInterval(exTimer);
+$('#exportData').onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='maqam-academy-progress.json';a.click();URL.revokeObjectURL(a.href)};
+$('#resetData').onclick=()=>{if(confirm('هل تريد مسح كل تقدمك المحفوظ على هذا الجهاز؟')){state={done:[],minutes:0,hifz:null};save();renderMaqams();$('#hifzSaved').textContent=''}};
+let deferredPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('#installBtn').hidden=false});$('#installBtn').onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$('#installBtn').hidden=true}};
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>
