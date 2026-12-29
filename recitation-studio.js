@@ -6,6 +6,20 @@ const box=document.createElement('section');box.id='recitationStudio';box.classN
 box.innerHTML=`
 <div class="sectionhead"><div><h2>مصحف الحفظ والتلاوة</h2><div class="muted">اختر السورة، اعرض الآيات بالتشكيل، وسجّل قراءتك مع مؤشر طبقة الصوت.</div></div><span class="badge">114 سورة</span></div>
 <div class="notice">النص القرآني يعرض كما يرد من مصدره الإلكتروني دون تعديل. راجع المصحف المطبوع المعتمد عند الضبط، ولا تعتمد على الهاتف وحده في تصحيح التلاوة.</div>
+<div class="card" id="maqamDailyProgress" style="margin:12px 0">
+<div class="sectionhead"><div><h3>سجل الحفظ والمراجعة اليومي</h3><div class="muted">سجل إنجازك بنفسك؛ البيانات تحفظ على هذا الجهاز فقط.</div></div><span class="badge" id="progressTodayLabel">اليوم</span></div>
+<div class="rec-grid">
+<div><label for="progressMinutes">دقائق التعلم اليوم</label><input id="progressMinutes" class="field" type="number" min="0" max="1440" value="20"></div>
+<div><label for="progressAyahs">آيات جديدة / تمت مراجعتها</label><input id="progressAyahs" class="field" type="number" min="0" max="286" value="0"></div>
+<div><label for="progressPages">صفحات تمت مراجعتها</label><input id="progressPages" class="field" type="number" min="0" max="604" value="0"></div>
+<div><label for="progressGoal">هدف يومي بالدقائق</label><input id="progressGoal" class="field" type="number" min="1" max="1440" value="20"></div>
+</div>
+<div class="rec-actions"><button class="btn gold" id="saveDailyProgress">حفظ إنجاز اليوم</button><button class="btn light" id="exportDailyProgress">تصدير سجل التقدم</button></div>
+<div class="rec-progress"><div id="dailyProgressBar"></div></div>
+<p class="muted" id="dailyProgressSummary" aria-live="polite">لم يتم تسجيل إنجاز اليوم بعد.</p>
+<div class="grid" id="dailyProgressStats"></div>
+<div id="dailyProgressHistory" class="muted"></div>
+</div>
 <div class="rec-grid"><div><label for="recSurah">اختر السورة</label><select id="recSurah" class="field"><option>جارٍ تحميل فهرس السور…</option></select></div><div><label for="recAyah">اذهب إلى رقم الآية</label><input id="recAyah" class="field" type="number" min="1" value="1"></div></div>
 <div class="mushaf-pages"><div class="sectionhead"><div><h3>عرض المصحف حسب صفحات المصحف الشريف</h3><div class="muted">تنقّل بين صفحات المصحف الـ604 واحفظ الصفحات التي تحتاجها على جهازك.</div></div><span class="badge">604 صفحة</span></div><div class="rec-grid"><div><label for="mushafPage">رقم الصفحة</label><select id="mushafPage" class="field">${Array.from({length:604},(_,i)=>'<option value="'+(i+1)+'">الصفحة '+(i+1)+'</option>').join('')}</select></div><div class="rec-actions"><button class="btn" id="loadMushafPage">عرض الصفحة</button><button class="btn light" id="prevMushafPage">السابق</button><button class="btn light" id="nextMushafPage">التالي</button><button class="btn gold" id="downloadMushafPages">حفظ صفحات المصحف 604 دون إنترنت</button></div></div><p id="mushafPageStatus" class="muted" aria-live="polite">اختر صفحة لعرض آياتها بالتشكيل.</p><div id="mushafPageView" class="quran-verses" aria-live="polite"><p class="muted">لم يتم اختيار صفحة بعد.</p></div></div>
 <div class="rec-actions"><button class="btn" id="loadSurah">عرض السورة</button><button class="btn light" id="downloadQuran">تحميل المصحف كاملًا للاستخدام دون إنترنت</button></div>
@@ -28,6 +42,12 @@ box.innerHTML=`
 host.appendChild(box);
 const style=document.createElement('style');style.textContent=`
 #recitationStudio .rec-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#recitationStudio #maqamDailyProgress .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+#recitationStudio #maqamDailyProgress .stat{padding:10px;border:1px solid var(--line);border-radius:12px;text-align:center}
+#recitationStudio #maqamDailyProgress .stat strong{display:block;font-size:1.15rem;color:#98732e}
+#recitationStudio #dailyProgressHistory .lessonrow{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+#recitationStudio #dailyProgressHistory small{display:block}
+
 #recitationStudio .rec-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 #recitationStudio .rec-progress{height:9px;background:#e8e4d8;border-radius:20px;overflow:hidden}
 #recitationStudio .rec-progress div{height:100%;width:0;background:#236b54;transition:width .2s}
@@ -47,6 +67,22 @@ const style=document.createElement('style');style.textContent=`
 `;document.head.appendChild(style);
 const $=s=>box.querySelector(s),API='https://api.alquran.cloud/v1',DB='maqam-quran-cache-v1',STORE='surahs';
 function esc(v){return String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+const PROGRESS_KEY='maqamDailyProgress_v1';
+const localDay=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function readProgress(){try{const v=JSON.parse(localStorage.getItem(PROGRESS_KEY)||'{"goal":20,"days":{}}');if(!v.days||typeof v.days!=='object')v.days={};return v}catch(e){return {goal:20,days:{}}}}
+function renderProgress(){
+ const p=readProgress(),today=localDay(),entry=p.days[today]||{minutes:0,ayahs:0,pages:0};
+ $('#progressTodayLabel').textContent=today;$('#progressGoal').value=p.goal||20;
+ $('#dailyProgressBar').style.width=Math.min(100,entry.minutes/Math.max(1,p.goal||20)*100)+'%';
+ $('#dailyProgressSummary').textContent='إنجاز اليوم: '+entry.minutes+' دقيقة من '+(p.goal||20)+' دقيقة ('+Math.round(entry.minutes/Math.max(1,p.goal||20)*100)+'%) — '+entry.ayahs+' آية — '+entry.pages+' صفحة.';
+ const days=Object.keys(p.days).sort(),total=days.reduce((a,k)=>({minutes:a.minutes+(p.days[k].minutes||0),ayahs:a.ayahs+(p.days[k].ayahs||0),pages:a.pages+(p.days[k].pages||0)}),{minutes:0,ayahs:0,pages:0});
+ let streak=0;for(let offset=0;offset<365;offset++){const d=new Date();d.setDate(d.getDate()-offset);const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if((p.days[k]?.minutes||0)>0)streak++;else if(offset>0)break}
+ $('#dailyProgressStats').innerHTML='<div class="stat"><strong>'+total.minutes+'</strong><small>إجمالي الدقائق</small></div><div class="stat"><strong>'+total.ayahs+'</strong><small>الآيات المسجلة</small></div><div class="stat"><strong>'+streak+'</strong><small>أيام متتالية</small></div>';
+ $('#dailyProgressHistory').innerHTML=days.length?'<b>آخر الأيام المسجلة</b>'+days.slice(-7).reverse().map(k=>'<div class="lessonrow"><span>'+k+'</span><span>'+p.days[k].minutes+' د • '+p.days[k].ayahs+' آية • '+p.days[k].pages+' صفحة</span></div>').join(''):'لا يوجد سجل بعد. ابدأ بتسجيل أول جلسة تعلم.';
+}
+$('#saveDailyProgress').onclick=()=>{const p=readProgress(),day=localDay(),minutes=Number($('#progressMinutes').value),ayahs=Number($('#progressAyahs').value),pages=Number($('#progressPages').value),goal=Number($('#progressGoal').value);if(![minutes,ayahs,pages,goal].every(Number.isFinite)||minutes<0||minutes>1440||ayahs<0||ayahs>286||pages<0||pages>604||goal<1||goal>1440){$('#dailyProgressSummary').textContent='راجع القيم: الدقائق 0–1440، الآيات 0–286، الصفحات 0–604، والهدف 1–1440.';return}p.goal=goal;p.days[day]={minutes:(p.days[day]?.minutes||0)+minutes,ayahs:(p.days[day]?.ayahs||0)+ayahs,pages:(p.days[day]?.pages||0)+pages,updatedAt:new Date().toISOString()};localStorage.setItem(PROGRESS_KEY,JSON.stringify(p));renderProgress();$('#dailyProgressSummary').textContent='تم حفظ إنجازك اليوم على هذا الجهاز.'};
+$('#exportDailyProgress').onclick=()=>{const blob=new Blob([JSON.stringify(readProgress(),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='maqam-daily-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+renderProgress();
 let db=null,allSurahs=[],currentData=null,selectedAyah=1,hideText=false,stream=null,recorder=null,chunks=[],audioCtx=null,analyser=null,raf=0,blobUrl=null,pitchValues=[],minHz=Infinity,maxHz=0,startedAt=0;
 function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB,2);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(STORE))req.result.createObjectStore(STORE,{keyPath:'number'});if(!req.result.objectStoreNames.contains('pages'))req.result.createObjectStore('pages',{keyPath:'number'})};req.onsuccess=()=>{db=req.result;resolve(db)};req.onerror=()=>reject(req.error)})}
 function dbGet(n){return new Promise((resolve,reject)=>{const r=db.transaction(STORE).objectStore(STORE).get(n);r.onsuccess=()=>resolve(r.result||null);r.onerror=()=>reject(r.error)})}
