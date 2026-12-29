@@ -46,8 +46,29 @@ panel.innerHTML=`
  <div class="lac-mode-list">
   <span>البياتي · طابع شرقي دافئ</span><span>الحجاز · مسار مميز وفواصل لونية</span><span>الراست · اتزان واتساع</span><span>الصبا · طابع شجي</span><span>النهاوند · طابع قريب من السلم الصغير</span><span>السيكاه · يتضمن درجات دقيقة لا يلتقطها هذا المحلل بدقة</span><span>العجم · طابع قريب من السلم الكبير</span>
  </div>
- <div class="lac-buttons"><a href="https://mahadalmadani.com/en/quran-audio-en/quran-maqamat-en/" target="_blank" rel="noopener">تلاوات عبد الباسط والمنشاوي — مكتبة خارجية</a><a href="https://www.youtube.com/watch?v=iDT3inZGZNc" target="_blank" rel="noopener">درس مقام البياتي</a><a href="https://www.youtube.com/watch?v=Oqy5VHdWfl8" target="_blank" rel="noopener">درس مقام الحجاز</a></div>
- <p class="muted">المرجع يعرض القراء عبد الباسط والمنشاوي ومجموعة سور للتدرب، لكنه لا ينسب كل تسجيل إلى مقام واحد بعينه؛ لذلك لا ننسب مقطعًا إلى مقام محدد دون توثيق معلّم.</p>
+ <div class="lac-examples">
+  <h4>🎧 أمثلة تطبيقية بصوت متخصصين</h4>
+  <p class="muted">استمع إلى شرح القارئ إبراهيم بكير، ثم لاحظ المثال الصوتي قبل أن تسجل محاولتك. هذه دروس مرئية من المصدر الرسمي، والصوت يعمل داخل المشغل عند الضغط على تشغيل.</p>
+  <div class="lac-example-grid">
+   <article class="lac-example"><strong>مقام البياتي</strong><span>القارئ إبراهيم بكير — سلسلة فن تلاوة القرآن، الحلقة 5</span><iframe loading="lazy" title="شرح مقام البياتي بصوت القارئ إبراهيم بكير" src="https://www.youtube-nocookie.com/embed/iDT3inZGZNc" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><a href="https://www.youtube.com/watch?v=iDT3inZGZNc" target="_blank" rel="noopener">فتح الدرس على YouTube</a></article>
+   <article class="lac-example"><strong>مقام الحجاز</strong><span>القارئ إبراهيم بكير — سلسلة فن تلاوة القرآن، الحلقة 7</span><iframe loading="lazy" title="شرح مقام الحجاز بصوت القارئ إبراهيم بكير" src="https://www.youtube-nocookie.com/embed/Oqy5VHdWfl8" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><a href="https://www.youtube.com/watch?v=Oqy5VHdWfl8" target="_blank" rel="noopener">فتح الدرس على YouTube</a></article>
+  </div>
+  <div class="lac-buttons"><a href="https://ramadantube.com/series/the-quran-in-maqamat-yasir-qadhi" target="_blank" rel="noopener">سلسلة القرآن بالمقامات — القارئ إبراهيم بكير والشيخ ياسر قاضي</a><a href="https://mahadalmadani.com/en/quran-audio-en/quran-maqamat-en/" target="_blank" rel="noopener">مكتبة استماع للقراء عبد الباسط والمنشاوي</a></div>
+  <p class="notice">المكتبة الأخيرة لا تسمي مقام كل تسجيل على حدة؛ لذلك لا نضع لها تصنيفًا تلقائيًا. أمثلة البياتي والحجاز أعلاه موثقة بعنوان الدرس. بقية المقامات تُضاف كأمثلة منفصلة بعد التحقق من تسمية المدرّس للمقطع.</p>
+ </div>
+</div>
+<div class="lac-sub">
+ <h4>🎯 شاشة التوجيه أثناء التسجيل</h4>
+ <p class="muted">بعد قياس مداك المريح، اختر المنطقة التي تتدرب عليها. المؤشر يقارن طبقتك الحالية بنطاقك الشخصي، ولا يفرض ترددًا ثابتًا ولا يحدد المقام من النغمة وحدها.</p>
+ <label>منطقة التدريب<select id="lacRegisterTarget" class="field"><option value="qarar">القرار — المنطقة المنخفضة المريحة</option><option value="wasat" selected>الوسط — المنطقة المتوازنة</option><option value="jawab">الجواب — المنطقة الأعلى المريحة</option></select></label>
+ <div class="lac-register" role="group" aria-label="مؤشر طبقة الصوت مقارنة بالمجال المريح">
+  <div class="lac-register-head"><strong id="lacRegisterStatus">قِس مداك أولًا</strong><span id="lacRegisterHz">— Hz</span></div>
+  <div class="lac-register-track"><i class="lac-zone-low"></i><i class="lac-zone-mid"></i><i class="lac-zone-high"></i><b id="lacRegisterMarker"></b></div>
+  <div class="lac-legend"><span>قرار</span><span>وسط</span><span>جواب</span></div>
+  <p id="lacRegisterAdvice" class="muted" aria-live="polite">اضغط «قياس مداي المريح» أثناء قراءة طبيعية مريحة لمدة خمس ثوانٍ، ثم ابدأ التدريب.</p>
+ </div>
+ <div class="lac-buttons"><button class="btn" id="lacCalibrate">قياس مداي المريح (5 ثوانٍ)</button><span id="lacCalibResult" class="muted">لم يتم القياس بعد.</span></div>
+ <div class="lac-rangebar"><div id="lacPersonalRange"></div></div>
 </div>
 <div class="lac-sub">
  <h4>اعرف طبقة صوتك ودرّب أذنك</h4>
@@ -98,6 +119,24 @@ style.textContent=`
 #liveAudioCoach .lac-mode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 #liveAudioCoach .lac-mode-list span{padding:8px;border-radius:9px;background:#f2eee2;color:#30483d;font-size:.82rem}
 #liveAudioCoach #lacMaqamPanel a{display:inline-block;color:#1d6650;font-weight:700;margin:8px 0}
+#liveAudioCoach .lac-examples{margin-top:14px;padding:12px;background:#f7f4eb;border:1px solid var(--line);border-radius:14px}
+#liveAudioCoach .lac-example-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#liveAudioCoach .lac-example{display:grid;gap:7px;background:#fff;border:1px solid var(--line);padding:10px;border-radius:12px}
+#liveAudioCoach .lac-example strong{color:var(--green)}
+#liveAudioCoach .lac-example span{font-size:.8rem;color:var(--muted)}
+#liveAudioCoach .lac-example iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:9px}
+#liveAudioCoach .lac-example a,#liveAudioCoach .lac-examples a{font-size:.86rem}
+#liveAudioCoach .lac-register{background:#f7f4eb;border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+#liveAudioCoach .lac-register-head{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px}
+#liveAudioCoach .lac-register-head strong{color:var(--green)}
+#liveAudioCoach .lac-register-track{height:20px;display:grid;grid-template-columns:1fr 1fr 1fr;position:relative;border-radius:20px;overflow:visible;background:#ddd}
+#liveAudioCoach .lac-register-track i{height:100%}
+#liveAudioCoach .lac-zone-low{background:#8fa8b9;border-radius:20px 0 0 20px}
+#liveAudioCoach .lac-zone-mid{background:#7eaa8d}
+#liveAudioCoach .lac-zone-high{background:#d8b66e;border-radius:0 20px 20px 0}
+#liveAudioCoach .lac-register-track b{position:absolute;top:-6px;left:0;width:5px;height:32px;border:2px solid white;border-radius:5px;background:#173d32;box-shadow:0 0 0 2px #173d3266;transform:translateX(-50%)}
+#liveAudioCoach .lac-register .lac-legend{color:var(--muted)}
+@media(max-width:620px){#liveAudioCoach .lac-example-grid{grid-template-columns:1fr}}
 @media(max-width:620px){#liveAudioCoach .lac-mode-list{grid-template-columns:1fr}}
 #liveAudioCoach .lac-rangebar{height:12px;background:#e8e4d8;border-radius:20px;overflow:hidden}
 #liveAudioCoach .lac-rangebar div{height:100%;width:0;background:linear-gradient(90deg,#527b9b,#b38a3d);border-radius:20px}
@@ -111,6 +150,8 @@ const $=id=>panel.querySelector('#'+id);
 let mic=null,ctx=null,analyser=null,raf=0,recorder=null,chunks=[],url=null,dest=null,source=null,highpass=null,compressor=null;
 let samples=[],minHz=Infinity,maxHz=0,levelHistory=[],lastPulse=0,pulses=[],silenceStart=0,pauseCount=0,lastAbove=false,calibrating=false,calibrationSamples=[];
 let lastFrame=0,lastPitch=0,lastMidi=null,lastMidiAt=0,maqamNotes=[];
+let comfortRange=null;
+try{comfortRange=JSON.parse(localStorage.getItem('maqamVoiceComfortRange_v1')||'null')}catch(e){comfortRange=null}
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function estimatePitch(buf,sr){
  let rms=0;for(let i=0;i<buf.length;i++)rms+=buf[i]*buf[i];rms=Math.sqrt(rms/buf.length);
@@ -185,6 +226,27 @@ const modeHints={
  ajam:'العجم: له طابع واسع؛ لا تحوّل القراءة إلى أداء غنائي أو تغيّر مخارج الحروف.'
 };
 $('lacTarget').addEventListener('change',()=>{$('lacTargetHint').textContent=modeHints[$('lacTarget').value]});
+function updateRegisterGuide(hz){
+ const zone=$('lacRegisterTarget')?.value||'wasat';
+ const names={qarar:'القرار',wasat:'الوسط',jawab:'الجواب'};
+ const advice={qarar:'حافظ على صوت منخفض مريح. لا تهبط حتى يختفي وضوح الحروف أو يضيق النفس.',wasat:'هذه منطقة التدريب المتوازنة. اقرأ بطبيعتك وراقب وضوح الحروف وثبات النفس.',jawab:'اصعد تدريجيًا دون شد الحنجرة. إذا ظهر ضغط أو بحة فارجع إلى الوسط أو توقف.'};
+ if(!comfortRange||!Number.isFinite(comfortRange.min)||!Number.isFinite(comfortRange.max)||comfortRange.max<=comfortRange.min){
+  $('lacRegisterStatus').textContent='قِس مداك أولًا';$('lacRegisterAdvice').textContent='اضغط «قياس مداي المريح» أثناء قراءة طبيعية مريحة لمدة خمس ثوانٍ.';
+  $('lacRegisterMarker').style.display='none';$('lacRegisterHz').textContent=hz?hz.toFixed(1)+' Hz':'— Hz';return;
+ }
+ $('lacRegisterMarker').style.display='block';
+ const lo=comfortRange.min,hi=comfortRange.max,span=hi-lo,third=span/3;
+ const targetLo=zone==='qarar'?lo:zone==='wasat'?lo+third:lo+third*2;
+ const targetHi=zone==='qarar'?lo+third:zone==='wasat'?lo+third*2:hi;
+ $('lacRegisterMarker').style.left=(hz?clamp((hz-lo)/span*100,0,100):zone==='qarar'?16.7:zone==='wasat'?50:83.3)+'%';
+ $('lacRegisterHz').textContent=hz?hz.toFixed(1)+' Hz':'بانتظار القراءة';
+ if(!hz){$('lacRegisterStatus').textContent='منطقة التدريب: '+names[zone];$('lacRegisterAdvice').textContent=advice[zone];return}
+ const inside=hz>=targetLo&&hz<=targetHi,below=hz<lo,above=hz>hi;
+ $('lacRegisterStatus').textContent=inside?'داخل '+names[zone]+' المريح':below?'أقل من مداك المقاس':above?'أعلى من مداك المقاس':'خارج منطقة '+names[zone];
+ $('lacRegisterAdvice').textContent=below?'ارفع الطبقة قليلًا فقط إن كان ذلك مريحًا؛ لا تضغط الصوت.':above?'اخفض الطبقة إلى منطقة مريحة ولا تدفع الحنجرة.':inside?advice[zone]:'اقترب تدريجيًا من '+names[zone]+' مع بقاء التلاوة طبيعية.';
+}
+$('lacRegisterTarget').addEventListener('change',()=>updateRegisterGuide(lastPitch));
+
 function drawGraph(){
  const c=$('lacPitchGraph'),g=c.getContext('2d'),w=c.width,h=c.height;
  g.clearRect(0,0,w,h);g.strokeStyle='#ffffff22';g.lineWidth=1;
@@ -226,7 +288,7 @@ function renderFrame(now){
  if(p.hz){
   updateMaqam(p.hz,now);
   lastPitch=p.hz;minHz=Math.min(minHz,p.hz);maxHz=Math.max(maxHz,p.hz);
-  $('lacHz').textContent=p.hz.toFixed(1)+' Hz';$('lacNote').textContent=note(p.hz)+' • طبقة '+pitchBand(p.hz);
+  $('lacHz').textContent=p.hz.toFixed(1)+' Hz';$('lacNote').textContent=note(p.hz)+' • طبقة '+pitchBand(p.hz);updateRegisterGuide(p.hz);
   $('lacRange').textContent=Math.round(minHz)+'–'+Math.round(maxHz)+' Hz';
   $('lacPitchDot').style.left=(Math.log(clamp(p.hz,65,700)/65)/Math.log(700/65)*100)+'%';
   samples.push(p.hz);if(samples.length>180)samples.shift();
@@ -299,9 +361,11 @@ $('lacCalibrate').addEventListener('click',()=>{
   calibrating=false;
   if(calibrationSamples.length<8){$('lacCalibResult').textContent='العينة غير كافية؛ جرّب في مكان أهدأ.';return}
   const lo=Math.min(...calibrationSamples),hi=Math.max(...calibrationSamples);
+  comfortRange={min:Math.round(lo),max:Math.round(hi),date:new Date().toISOString()};
   $('lacCalibResult').textContent='نطاقك المرصود في هذه المحاولة: '+Math.round(lo)+'–'+Math.round(hi)+' Hz. استخدمه للمقارنة الذاتية فقط.';
   $('lacPersonalRange').style.width=clamp((Math.log(hi/65)/Math.log(700/65)-Math.log(lo/65)/Math.log(700/65))*100,3,100)+'%';
-  try{localStorage.setItem('maqamVoiceComfortRange_v1',JSON.stringify({min:Math.round(lo),max:Math.round(hi),date:new Date().toISOString()}))}catch(e){}
+  try{localStorage.setItem('maqamVoiceComfortRange_v1',JSON.stringify(comfortRange))}catch(e){}
+  updateRegisterGuide(lastPitch);
  },5000);
 });
 window.addEventListener('beforeunload',()=>{if(recorder&&recorder.state!=='inactive')recorder.stop();cleanup();if(url)URL.revokeObjectURL(url)});
