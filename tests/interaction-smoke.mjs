@@ -14,7 +14,7 @@ const server=http.createServer((req,res)=>{
   catch{res.writeHead(404).end('Not found')}
 });
 await new Promise(resolve=>server.listen(4173,'127.0.0.1',resolve));
-const browser=await chromium.launch({headless:true});
+const browser=await chromium.launch({headless:true,args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']});
 const page=await browser.newPage({serviceWorkers:'block'});
 const errors=[];
 page.on('pageerror',e=>errors.push(e.message));
@@ -111,6 +111,17 @@ await page.waitForFunction(()=>document.querySelector('#mushafPageStatus')?.text
 await page.locator('#addAyahReview').click();
 assert((await page.locator('#ayahReviewList').textContent()).includes('الفاتحة'),'Ayah review add failed');
 
+// Live audio lab: UI, tone examples, microphone capture, and local recording.
+assert(await page.locator('#liveAudioCoach').count()===1,'Live audio coach did not render');
+await page.locator('#liveAudioCoach [data-tone="196"]').click();
+await page.locator('#lacStart').click();
+await page.waitForFunction(()=>document.querySelector('#lacState')?.textContent==='الميكروفون يعمل',{timeout:8000});
+await page.waitForTimeout(700);
+await page.locator('#lacStop').click();
+await page.waitForFunction(()=>document.querySelector('#lacDownload')?.disabled===false,{timeout:8000});
+assert(await page.locator('#lacPlayback').evaluate(e=>!e.hidden),'Processed local audio playback did not appear');
+
+
 await page.setViewportSize({width:390,height:844});
 await page.reload({waitUntil:'domcontentloaded'});
 await page.waitForSelector('#maqamFoundationCourse',{state:'attached'});
@@ -122,6 +133,6 @@ await page.locator('.bottomnav [data-view="assessment"]').click();
 assert(await page.locator('#maqamAssessment').evaluate(e=>e.classList.contains('active')),'Mobile assessment navigation failed');
 
 assert(errors.length===0,'Browser JavaScript errors:\n'+errors.join('\n'));
-console.log('PASS: navigation, lessons, quizzes, tajweed, study hub, assessment, articulation, skills lab, Quran loading and review actions.');
+console.log('PASS: navigation, lessons, quizzes, tajweed, study hub, assessment, articulation, skills lab, Quran loading, review actions, and live audio capture.');
 await browser.close();
 server.close();
