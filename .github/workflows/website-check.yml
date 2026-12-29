@@ -41,7 +41,7 @@ jobs:
             if (!scripts.includes(required)) throw new Error('Required module not linked: ' + required);
           }
           const sw = fs.readFileSync('sw.js','utf8');
-          for (const file of ['academy-plus.js','academy-assessment.js','academy-articulation.js','academy-voice-tutor.js','icon.svg']) {
+          for (const file of ['academy-plus.js','academy-assessment.js','academy-articulation.js','academy-skills-lab.js','academy-voice-tutor.js','icon.svg']) {
             if (!sw.includes(file)) throw new Error('Offline shell missing: ' + file);
           }
           console.log('Manifest, local scripts and offline shell references are valid.');
