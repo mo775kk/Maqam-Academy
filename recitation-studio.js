@@ -44,7 +44,7 @@ const style=document.createElement('style');style.textContent=`
 #recitationStudio canvas{width:100%;height:110px;display:block;margin-top:10px;background:#ffffff0d;border-radius:10px}
 @media(max-width:600px){#recitationStudio .rec-grid{grid-template-columns:1fr}#recitationStudio .ayah{font-size:1.35rem}#recitationStudio .pitch-top strong{font-size:.95rem}}
 `;document.head.appendChild(style);
-const $=s=>box.querySelector(s),API='https://api.alquran.cloud/v1',DB='maqam-quran-cache-v1',STORE='surahs';\nfunction esc(v){return String(v??'').replace(/[&<>\"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[ch]))}
+const $=s=>box.querySelector(s),API='https://api.alquran.cloud/v1',DB='maqam-quran-cache-v1',STORE='surahs';\nfunction esc(v){return String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 let db=null,allSurahs=[],currentData=null,selectedAyah=1,hideText=false,stream=null,recorder=null,chunks=[],audioCtx=null,analyser=null,raf=0,blobUrl=null,pitchValues=[],minHz=Infinity,maxHz=0,startedAt=0;
 function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(STORE))req.result.createObjectStore(STORE,{keyPath:'number'})};req.onsuccess=()=>{db=req.result;resolve(db)};req.onerror=()=>reject(req.error)})}
 function dbGet(n){return new Promise((resolve,reject)=>{const r=db.transaction(STORE).objectStore(STORE).get(n);r.onsuccess=()=>resolve(r.result||null);r.onerror=()=>reject(r.error)})}
