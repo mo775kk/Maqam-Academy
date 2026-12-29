@@ -50,8 +50,8 @@ panel.innerHTML=`
   <h4>🎧 أمثلة تطبيقية بصوت متخصصين</h4>
   <p class="muted">استمع إلى شرح القارئ إبراهيم بكير، ثم لاحظ المثال الصوتي قبل أن تسجل محاولتك. هذه دروس مرئية من المصدر الرسمي، والصوت يعمل داخل المشغل عند الضغط على تشغيل.</p>
   <div class="lac-example-grid">
-   <article class="lac-example"><strong>مقام البياتي</strong><span>القارئ إبراهيم بكير — سلسلة فن تلاوة القرآن، الحلقة 5</span><iframe loading="lazy" title="شرح مقام البياتي بصوت القارئ إبراهيم بكير" src="https://www.youtube-nocookie.com/embed/iDT3inZGZNc" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><a href="https://www.youtube.com/watch?v=iDT3inZGZNc" target="_blank" rel="noopener">فتح الدرس على YouTube</a></article>
-   <article class="lac-example"><strong>مقام الحجاز</strong><span>القارئ إبراهيم بكير — سلسلة فن تلاوة القرآن، الحلقة 7</span><iframe loading="lazy" title="شرح مقام الحجاز بصوت القارئ إبراهيم بكير" src="https://www.youtube-nocookie.com/embed/Oqy5VHdWfl8" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><a href="https://www.youtube.com/watch?v=Oqy5VHdWfl8" target="_blank" rel="noopener">فتح الدرس على YouTube</a></article>
+   <article class="lac-example"><strong>مقام البياتي</strong><span>القارئ إبراهيم بكير — سلسلة فن تلاوة القرآن، الحلقة 5</span><button class="btn light lac-load-example" type="button" data-video-id="iDT3inZGZNc">▶ تشغيل الدرس بالصوت والصورة</button><a href="https://www.youtube.com/watch?v=iDT3inZGZNc" target="_blank" rel="noopener">فتح الدرس على YouTube</a></article>
+   <article class="lac-example"><strong>مقام الحجاز</strong><span>القارئ إبراهيم بكير — سلسلة فن تلاوة القرآن، الحلقة 7</span><button class="btn light lac-load-example" type="button" data-video-id="Oqy5VHdWfl8">▶ تشغيل الدرس بالصوت والصورة</button><a href="https://www.youtube.com/watch?v=Oqy5VHdWfl8" target="_blank" rel="noopener">فتح الدرس على YouTube</a></article>
   </div>
   <div class="lac-buttons"><a href="https://ramadantube.com/series/the-quran-in-maqamat-yasir-qadhi" target="_blank" rel="noopener">سلسلة القرآن بالمقامات — القارئ إبراهيم بكير والشيخ ياسر قاضي</a><a href="https://mahadalmadani.com/en/quran-audio-en/quran-maqamat-en/" target="_blank" rel="noopener">مكتبة استماع للقراء عبد الباسط والمنشاوي</a></div>
   <p class="notice">المكتبة الأخيرة لا تسمي مقام كل تسجيل على حدة؛ لذلك لا نضع لها تصنيفًا تلقائيًا. أمثلة البياتي والحجاز أعلاه موثقة بعنوان الدرس. بقية المقامات تُضاف كأمثلة منفصلة بعد التحقق من تسمية المدرّس للمقطع.</p>
@@ -95,6 +95,14 @@ panel.innerHTML=`
 <p class="muted" id="lacPrivacy">لا يبدأ الميكروفون إلا بعد ضغطك على زر البدء. يمكنك إيقافه وحذف التسجيل من جهازك في أي وقت.</p>
 `;
 host.appendChild(panel);
+panel.querySelectorAll('.lac-load-example').forEach(btn=>btn.addEventListener('click',()=>{
+ const frame=document.createElement('iframe');
+ frame.title=btn.closest('.lac-example').querySelector('strong').textContent+' — درس صوتي';
+ frame.src='https://www.youtube-nocookie.com/embed/'+btn.dataset.videoId+'?autoplay=1';
+ frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+ frame.referrerPolicy='strict-origin-when-cross-origin';frame.allowFullscreen=true;frame.loading='lazy';
+ btn.replaceWith(frame);
+}));
 const style=document.createElement('style');
 style.textContent=`
 #liveAudioCoach .lac-controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center}
@@ -123,6 +131,7 @@ style.textContent=`
 #liveAudioCoach .lac-example strong{color:var(--green)}
 #liveAudioCoach .lac-example span{font-size:.8rem;color:var(--muted)}
 #liveAudioCoach .lac-example iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:9px}
+#liveAudioCoach .lac-load-example{width:100%;min-height:54px}
 #liveAudioCoach .lac-example a,#liveAudioCoach .lac-examples a{font-size:.86rem}
 #liveAudioCoach .lac-register{background:#f7f4eb;border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
 #liveAudioCoach .lac-register-head{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px}
