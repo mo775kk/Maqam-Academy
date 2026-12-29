@@ -2,8 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#103d32"><meta name="description" content="أكاديمية مقام القرآنية المجانية: تعلم المقامات الثمانية، تدريب الصوت، الاستماع، الحفظ ومتابعة التقدم.">
-<link rel="manifest" href="./manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#103d32"><meta name="description" content="أكاديمية مقام القرآنية المجانية: منهج المقامات والتجويد، المصحف العثماني، تدريب الصوت، خطة حفظ ومراجعة ومتابعة التقدم.">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><meta name="apple-mobile-web-app-capable" content="yes">
 <title>أكاديمية مقام القرآنية</title>
 <style>
 :root{--bg:#f4f1e8;--paper:#fffdf7;--ink:#19372f;--green:#164d3e;--green2:#236b54;--gold:#b38a3d;--line:#e5ddc9;--muted:#66766d;--soft:#eaf1e9;--shadow:0 12px 32px #18392a12}
@@ -121,4 +121,5 @@ let deferredPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDe
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script><script src="./curriculum.js" defer></script>
 <script src="./recitation-studio.js" defer></script>
+<script src="./academy-plus.js" defer></script>
 </body></html>
