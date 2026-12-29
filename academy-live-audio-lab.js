@@ -25,6 +25,7 @@ panel.innerHTML=`
  <div class="lac-meter"><div id="lacPitchDot"></div></div>
  <div class="lac-legend"><span>طبقة أخفض</span><span>طبقة أعلى</span></div>
  <canvas id="lacPitchGraph" width="900" height="170" aria-label="رسم بياني لتغير طبقة الصوت"></canvas>
+ <canvas id="lacSpectrum" width="900" height="130" aria-label="محلل طيف الترددات الصوتية المباشر"></canvas>
  <div class="lac-legend"><span>الزمن ←</span><span id="lacGraphHint">يتحرك المؤشر مع القراءة</span></div>
 </div>
 <div class="lac-grid">
@@ -90,6 +91,7 @@ style.textContent=`
 #liveAudioCoach #lacPitchDot{position:absolute;top:-5px;left:0;width:7px;height:26px;border-radius:8px;background:white;box-shadow:0 0 0 3px #ffffff55}
 #liveAudioCoach .lac-legend{display:flex;justify-content:space-between;color:#e2e8df;font-size:.72rem;margin:5px 0}
 #liveAudioCoach #lacPitchGraph{width:100%;height:130px;background:#ffffff0b;border-radius:10px}
+#liveAudioCoach #lacSpectrum{width:100%;height:90px;background:#ffffff0b;border-radius:10px;margin-top:8px}
 #liveAudioCoach .lac-sub{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
 #liveAudioCoach .lac-sub h4{margin:0;color:var(--green)}
 #liveAudioCoach .lac-mode-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0}
@@ -205,6 +207,14 @@ function cadence(rms,now){
  bars.forEach((b,i)=>{b.style.opacity=i<Math.min(12,recent.length/2)?'.95':'.25';b.style.height=(7+((recent[i%Math.max(1,recent.length)]||0)%15))+'px'});
  $('lacRhythmText').textContent='دفعات صوتية مرصودة: '+recent.length+' في الدقيقة تقريبًا. راقب انتظام النفس والوقفات دون إجبار القراءة على سرعة أو وزن محدد.';
 }
+function drawSpectrum(){
+ const c=$('lacSpectrum');if(!c||!analyser)return;
+ const g=c.getContext('2d'),data=new Uint8Array(analyser.frequencyBinCount),w=c.width,h=c.height;
+ analyser.getByteFrequencyData(data);g.clearRect(0,0,w,h);
+ const bars=64,step=Math.floor(data.length/bars),gap=3,bw=w/bars;
+ const grad=g.createLinearGradient(0,h,0,0);grad.addColorStop(0,'#4c9a7b');grad.addColorStop(.65,'#d0ad61');grad.addColorStop(1,'#fff0c2');g.fillStyle=grad;
+ for(let i=0;i<bars;i++){let v=0;for(let j=0;j<step;j++)v=Math.max(v,data[i*step+j]);const bh=Math.max(2,v/255*(h-8));g.fillRect(i*bw+gap/2,h-bh,bw-gap,bh)}
+}
 function renderFrame(now){
  if(!analyser||!ctx)return;
  if(now-lastFrame<110){raf=requestAnimationFrame(renderFrame);return}
@@ -229,7 +239,7 @@ function renderFrame(now){
    $('lacStabilityHint').textContent='تذبذب التردد '+cv.toFixed(1)+'% — يتأثر بالحروف والتنفس';
   }
  }else if(percent<2){$('lacHz').textContent='— Hz';$('lacNote').textContent='لا توجد طبقة واضحة الآن'}
- cadence(p.rms,now);drawGraph();raf=requestAnimationFrame(renderFrame);
+ cadence(p.rms,now);drawGraph();drawSpectrum();raf=requestAnimationFrame(renderFrame);
 }
 function stopTracks(){if(mic)mic.getTracks().forEach(t=>t.stop());mic=null}
 function cleanup(){
