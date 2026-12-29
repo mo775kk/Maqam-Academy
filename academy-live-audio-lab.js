@@ -101,6 +101,40 @@ panel.innerHTML=`
  </div>
  <div class="notice" id="lacArticulationHint">عند انخفاض وضوح الصوت أو وجود ضوضاء، ستظهر ملاحظة تقنية فقط؛ أما تحديد الحرف المخطوء فيحتاج نموذجًا متخصصًا مدرّبًا على رواية محددة ومراجعة بشرية.</div>
 </div>
+<div class="lac-sub" id="lacPracticalTraining">
+ <h4>🎯 التدريب العملي الموجّه — غرفة التمرين</h4>
+ <p class="muted">تدريب فعلي بصوتك مع تعليمات متدرجة ومؤشر لحظي. ابدأ تشغيل الميكروفون أولًا، ثم اختر تمرينًا. لا تحاول الوصول إلى تردد خارج راحتك.</p>
+ <label>اختر التمرين
+  <select id="lacDrillType" class="field">
+   <option value="steady">١. ثبات الصوت والنفس — 60 ثانية</option>
+   <option value="glide">٢. انتقال هادئ بين القرار والوسط والجواب — 75 ثانية</option>
+   <option value="phrase">٣. قراءة جملة قصيرة ووضوح نهايتها — 90 ثانية</option>
+   <option value="listen">٤. استماع ثم ترديد ومقارنة — 120 ثانية</option>
+  </select>
+ </label>
+ <div class="lac-practice-card">
+  <div class="lac-practice-top"><span id="lacDrillPhase">جاهز للتمرين</span><strong id="lacDrillClock">00:00 / 01:00</strong></div>
+  <div class="lac-practice-progress"><i id="lacDrillProgress"></i></div>
+  <h5 id="lacDrillTitle">ثبات الصوت والنفس</h5>
+  <p id="lacDrillInstruction">ابدأ بصوت مريح، وقل «آ» بهدوء دون رفع أو خفض متعمد. راقب وضوح الصوت واستمرار النفس الطبيعي.</p>
+  <div class="lac-practice-actions"><button class="btn gold" id="lacDrillStart" type="button">ابدأ التمرين</button><button class="btn light" id="lacDrillPause" type="button" disabled>إيقاف مؤقت</button><button class="btn light" id="lacDrillReset" type="button">إعادة</button></div>
+  <div class="lac-practice-live">
+   <div><small>طبقتك الآن</small><strong id="lacLivePitch">—</strong><span id="lacLiveNote">بانتظار قراءة صوتية</span></div>
+   <div><small>منطقة المدى الشخصي</small><strong id="lacLiveZone">غير مقاسة</strong><span id="lacLiveZoneHint">قِس مداك المريح أولًا</span></div>
+   <div><small>ثبات آخر ثانيتين</small><strong id="lacLiveStability">—</strong><span id="lacLiveStabilityHint">يظهر أثناء الصوت</span></div>
+  </div>
+  <div class="lac-practice-advice" id="lacLiveCoach" aria-live="polite">التوجيه يظهر أثناء القراءة. لا يوجد تقييم للتجويد أو لجمال الصوت.</div>
+ </div>
+ <div class="lac-practice-steps">
+  <strong>بطاقة الأداء العملي</strong>
+  <ol id="lacDrillSteps"><li>اجلس باعتدال وأرخِ الكتفين والفك.</li><li>ابدأ بصوت طبيعي منخفض الجهد.</li><li>توقف فور ظهور ألم أو بحة أو دوار.</li></ol>
+ </div>
+ <div class="lac-practice-card">
+  <h5>مثال تطبيقي آمن</h5>
+  <p>اقرأ آية قصيرة تعرفها من المصحف: مرة بصوتك الطبيعي، ثم استمع إلى تسجيلك، ثم أعدها مع التركيز على وضوح الحروف والوقف الصحيح. لا تغيّر نغمة الآية لتطابق الرسم ولا تقلّد قارئًا على حساب التجويد.</p>
+  <p class="muted">للتدريب على التحكم الصوتي فقط: استخدم صوت «آ» مريحًا في تمرين الثبات، ثم انتقل إلى التلاوة. لا تُعد هذه النغمة مثالًا قرآنيًا ولا مقامًا.</p>
+ </div>
+</div>
 <div class="lac-privacy-panel">
  <strong>🔒 خصوصية الصوت</strong>
  <p class="muted" id="lacPrivacy">لا يبدأ الميكروفون إلا بعد ضغطك على زر البدء. تحليل الطبقة والمرجع يتم داخل المتصفح؛ لا نرفع صوتك ولا نحفظ التسجيل على الخادم. لا يتم الاحتفاظ بالتسجيل إلا إذا اخترت تنزيله بنفسك.</p>
@@ -146,6 +180,21 @@ style.textContent=`
 #liveAudioCoach .lac-example iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:9px}
 #liveAudioCoach .lac-load-example{width:100%;min-height:54px}
 #liveAudioCoach .lac-example a,#liveAudioCoach .lac-examples a{font-size:.86rem}
+#liveAudioCoach .lac-practice-card{background:#f7f4eb;border:1px solid var(--line);border-radius:15px;padding:13px;margin:10px 0}
+#liveAudioCoach .lac-practice-top{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--green)}
+#liveAudioCoach .lac-practice-top strong{font-variant-numeric:tabular-nums;color:#8b6724}
+#liveAudioCoach .lac-practice-progress{height:10px;background:#e3dfd2;border-radius:20px;overflow:hidden;margin:10px 0}
+#liveAudioCoach .lac-practice-progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,#4f9278,#c49a45);transition:width .2s}
+#liveAudioCoach .lac-practice-card h5{font-size:1rem;color:var(--green);margin:8px 0}
+#liveAudioCoach .lac-practice-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+#liveAudioCoach .lac-practice-live{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+#liveAudioCoach .lac-practice-live>div{background:#103d32;color:white;border-radius:12px;padding:10px;min-width:0}
+#liveAudioCoach .lac-practice-live small,#liveAudioCoach .lac-practice-live span{display:block;color:#d7e4db;font-size:.72rem}
+#liveAudioCoach .lac-practice-live strong{display:block;color:#f0d69b;font-size:1.1rem;overflow-wrap:anywhere}
+#liveAudioCoach .lac-practice-advice{background:#eaf1e9;color:#244b3c;border-right:4px solid var(--gold);padding:11px;border-radius:10px;margin-top:10px;min-height:48px}
+#liveAudioCoach .lac-practice-steps{padding:12px;border:1px dashed #cbbd9a;border-radius:12px;margin:10px 0}
+#liveAudioCoach .lac-practice-steps ol{margin:6px 0;padding-right:22px}
+@media(max-width:620px){#liveAudioCoach .lac-practice-live{grid-template-columns:1fr 1fr}#liveAudioCoach .lac-practice-live>div:first-child{grid-column:1/-1}}
 #liveAudioCoach .lac-privacy-panel{margin-top:14px;padding:13px;border:1px solid #c6d8ce;border-radius:14px;background:#f0f6f1}
 #liveAudioCoach .lac-privacy-panel strong{color:#174d3d}
 #liveAudioCoach .lac-privacy-panel p{line-height:1.8}
@@ -332,6 +381,7 @@ function renderFrame(now){
  $('lacSignal').textContent=percent<2?'الإشارة ضعيفة':percent>70?'اقترب التشويش':'مستوى مناسب';
  const tracked=pitchNode?workletPitch: p;
  $('lacConfidence').textContent=tracked.clarity===undefined?'تحليل محلي':Math.round(tracked.clarity*100)+'%';
+ updatePracticeMeter(p.hz,tracked.clarity||0,now);
  if(p.hz){
   updateMaqam(p.hz,now);
   lastPitch=p.hz;minHz=Math.min(minHz,p.hz);maxHz=Math.max(maxHz,p.hz);
@@ -470,5 +520,29 @@ $('lacCalibrate').addEventListener('click',()=>{
   updateRegisterGuide(lastPitch);
  },5000);
 });
+let activeDrill=null,drillElapsed=0,drillTick=null,drillLastTime=0,drillGood=0,drillTotal=0,drillHistory=[];
+const drillConfig={
+ steady:{duration:60,title:'ثبات الصوت والنفس',phase:'صوت مريح مستمر',instruction:'قل «آ» بصوت طبيعي مريح لمدة 4–6 ثوانٍ، ثم استرح. كرر دون ضغط أو حبس للنفس.',steps:['أرخِ الفك والكتفين.','خذ شهيقًا طبيعيًا غير عميق بالقوة.','أخرج صوت «آ» مريحًا وثابتًا ثم استرح.','كرر مرتين أو ثلاثًا وتوقف عند الإجهاد.']},
+ glide:{duration:75,title:'انتقال هادئ بين المناطق',phase:'انتقال تدريجي',instruction:'ابدأ من طبقتك المريحة، وانتقل قليلًا إلى أعلى ثم عد بهدوء. لا تصعد إلى أقصى طبقتك ولا تهبط إلى طبقة مجهدة.',steps:['ابدأ من المنطقة الوسطى المريحة.','انتقل درجة صغيرة إلى أعلى دون دفع الحنجرة.','عد تدريجيًا إلى نقطة البداية.','كرر ببطء؛ الراحة أهم من اتساع المدى.']},
+ phrase:{duration:90,title:'قراءة جملة قصيرة ووضوح نهايتها',phase:'تلاوة ومراجعة',instruction:'اقرأ آية قصيرة من المصحف وفق أحكامها، ثم لاحظ وضوح آخر كلمة والوقف الصحيح. المؤشر يعرض الطبقة فقط.',steps:['اختر آية قصيرة تعرف أحكامها.','اقرأها دون تقليد طبقة قارئ آخر.','استمع إلى التسجيل وراجع وضوح الحروف والوقف.','اعرض المقطع على معلّمك عند الحاجة.']},
+ listen:{duration:120,title:'استماع ثم ترديد ومقارنة',phase:'استماع ومقارنة',instruction:'استمع إلى مرجع موثوق تملكه أو لديك إذن باستخدامه، ثم سجل محاولتك بصوت مريح وقارن الوضوح والوقفات.',steps:['استمع إلى المرجع مرة دون ترديد.','حدد مواضع الوقف والجمل.','ردد المقطع مع الحفاظ على طبقتك المريحة.','قارن التسجيلين سمعيًا ولا تعتمد على نسبة آلية.']}
+};
+function fmtTime(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0')}
+function setDrillUI(){const d=drillConfig[$('lacDrillType').value],left=Math.max(0,d.duration-drillElapsed);$('lacDrillTitle').textContent=d.title;$('lacDrillInstruction').textContent=d.instruction;$('lacDrillSteps').innerHTML=d.steps.map(x=>'<li>'+x+'</li>').join('');$('lacDrillClock').textContent=fmtTime(drillElapsed)+' / '+fmtTime(d.duration);$('lacDrillProgress').style.width=(drillElapsed/d.duration*100)+'%';$('lacDrillPhase').textContent=activeDrill?'جارٍ التدريب — '+d.phase:drillElapsed>=d.duration?'اكتمل التمرين':'جاهز للتمرين';$('lacDrillStart').disabled=!!activeDrill||drillElapsed>=d.duration;$('lacDrillPause').disabled=!activeDrill;$('lacDrillPause').textContent=activeDrill?'إيقاف مؤقت':'متوقف'}
+function finishDrill(){if(drillTick)clearInterval(drillTick);drillTick=null;activeDrill=false;setDrillUI();$('lacLiveCoach').textContent='أحسنت. انتهت الجلسة. خذ راحة قصيرة وراجع التلاوة مع معلّم؛ مدة التدريب لا تعني صحة الأداء.'}
+function startDrill(){if(!analyser){$('lacLiveCoach').textContent='ابدأ «التسجيل والتحليل» واسمح بالميكروفون أولًا، ثم ابدأ التمرين.';return}if(drillElapsed>=drillConfig[$('lacDrillType').value].duration)drillElapsed=0;activeDrill=true;drillLastTime=Date.now();setDrillUI();drillTick=setInterval(()=>{if(!activeDrill)return;const now=Date.now();drillElapsed+=(now-drillLastTime)/1000;drillLastTime=now;const d=drillConfig[$('lacDrillType').value];if(drillElapsed>=d.duration){drillElapsed=d.duration;finishDrill()}else setDrillUI()},250);$('lacLiveCoach').textContent='ابدأ بهدوء. راقب المؤشر، ولا تحاول تثبيت التردد بالقوة.'}
+$('lacDrillType').addEventListener('change',()=>{if(drillTick)clearInterval(drillTick);drillTick=null;activeDrill=false;drillElapsed=0;drillHistory=[];setDrillUI();$('lacLiveCoach').textContent='اختر التمرين ثم ابدأ الميكروفون.'});
+$('lacDrillStart').addEventListener('click',startDrill);
+$('lacDrillPause').addEventListener('click',()=>{if(activeDrill){activeDrill=false;if(drillTick)clearInterval(drillTick);drillTick=null;setDrillUI();$('lacLiveCoach').textContent='توقف مؤقت. استرح ثم اضغط استئناف.'}else startDrill()});
+$('lacDrillReset').addEventListener('click',()=>{if(drillTick)clearInterval(drillTick);drillTick=null;activeDrill=false;drillElapsed=0;drillHistory=[];setDrillUI();$('lacLiveCoach').textContent='تمت إعادة التمرين. ابدأ عندما تكون مستعدًا.'});
+function updatePracticeMeter(hz,clarity,now){if(!$('lacLivePitch'))return;
+ $('lacLivePitch').textContent=hz?hz.toFixed(1)+' Hz':'—';
+ $('lacLiveNote').textContent=hz?note(hz)+' • '+(clarity>=.75?'تتبع واضح':'تتبع متوسط'):'بانتظار قراءة صوتية واضحة';
+ if(!comfortRange){$('lacLiveZone').textContent='غير مقاسة';$('lacLiveZoneHint').textContent='قِس مداك المريح أولًا'}else if(hz){const span=comfortRange.max-comfortRange.min,ratio=span>0?(hz-comfortRange.min)/span:0;$('lacLiveZone').textContent=hz<comfortRange.min?'أقل من المدى':hz>comfortRange.max?'أعلى من المدى':ratio<.33?'قرار':ratio<.67?'وسط':'جواب';$('lacLiveZoneHint').textContent='مدى مرصود '+comfortRange.min+'–'+comfortRange.max+' Hz'}
+ if(hz){drillHistory.push({hz,t:now});drillHistory=drillHistory.filter(x=>now-x.t<2200);if(drillHistory.length>5){const vals=drillHistory.map(x=>x.hz),avg=vals.reduce((a,b)=>a+b,0)/vals.length,cv=Math.sqrt(vals.reduce((a,b)=>a+(b-avg)**2,0)/vals.length)/avg*100;$('lacLiveStability').textContent=cv<6?'ثابت نسبيًا':cv<13?'تذبذب بسيط':'متغير';$('lacLiveStabilityHint').textContent='تغير طبقة العينة '+cv.toFixed(1)+'%'}}
+ if(activeDrill&&hz&&clarity>=.68){drillGood++;drillTotal++;if(drillTotal%18===0){$('lacLiveCoach').textContent=clarity>.82?'الإشارة واضحة. حافظ على الراحة ووضوح الحروف.':'خفف الضوضاء أو قرب الميكروفون باعتدال؛ لا ترفع الصوت.'}}
+ else if(activeDrill&&now%5000<120){$('lacLiveCoach').textContent='إذا لم يظهر المؤشر، تحقق من إذن الميكروفون والهدوء المحيط.'}
+}
+setDrillUI();
 window.addEventListener('beforeunload',()=>{if(recorder&&recorder.state!=='inactive')recorder.stop();cleanup();if(url)URL.revokeObjectURL(url)});
 })();
