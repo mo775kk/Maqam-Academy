@@ -44,7 +44,8 @@ const style=document.createElement('style');style.textContent=`
 #recitationStudio canvas{width:100%;height:110px;display:block;margin-top:10px;background:#ffffff0d;border-radius:10px}
 @media(max-width:600px){#recitationStudio .rec-grid{grid-template-columns:1fr}#recitationStudio .ayah{font-size:1.35rem}#recitationStudio .pitch-top strong{font-size:.95rem}}
 `;document.head.appendChild(style);
-const $=s=>box.querySelector(s),API='https://api.alquran.cloud/v1',DB='maqam-quran-cache-v1',STORE='surahs';\nfunction esc(v){return String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+const $=s=>box.querySelector(s),API='https://api.alquran.cloud/v1',DB='maqam-quran-cache-v1',STORE='surahs';
+function esc(v){return String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 let db=null,allSurahs=[],currentData=null,selectedAyah=1,hideText=false,stream=null,recorder=null,chunks=[],audioCtx=null,analyser=null,raf=0,blobUrl=null,pitchValues=[],minHz=Infinity,maxHz=0,startedAt=0;
 function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(STORE))req.result.createObjectStore(STORE,{keyPath:'number'})};req.onsuccess=()=>{db=req.result;resolve(db)};req.onerror=()=>reject(req.error)})}
 function dbGet(n){return new Promise((resolve,reject)=>{const r=db.transaction(STORE).objectStore(STORE).get(n);r.onsuccess=()=>resolve(r.result||null);r.onerror=()=>reject(r.error)})}
@@ -66,6 +67,13 @@ async function start(){try{if(!navigator.mediaDevices?.getUserMedia)throw Error(
 function stop(){if(recorder&&recorder.state!=='inactive')recorder.stop();if(stream)stream.getTracks().forEach(t=>t.stop());if(raf)cancelAnimationFrame(raf);if(audioCtx)audioCtx.close();analyser=null;stream=null;$('#micState').textContent='الميكروفون متوقف';$('#startRecitation').disabled=false;$('#stopRecitation').disabled=true;if(startedAt){const mins=Math.max(1,Math.round((Date.now()-startedAt)/60000));try{const key='maqamAcademy_v2',s=JSON.parse(localStorage.getItem(key)||'{"done":[],"minutes":0,"hifz":null}');s.minutes=(s.minutes||0)+mins;localStorage.setItem(key,JSON.stringify(s))}catch(e){}}}
 $('#startRecitation').onclick=start;$('#stopRecitation').onclick=stop;
 $('#downloadRecitation').onclick=()=>{if(!blobUrl)return;const a=document.createElement('a');a.href=blobUrl;a.download='maqam-recitation-'+Date.now()+'.webm';a.click()};
+
+const REVIEW_KEY='maqamAyahReview_v1';
+function readReviews(){try{return JSON.parse(localStorage.getItem(REVIEW_KEY)||'[]')}catch(e){return []}}
+function renderReviews(){const items=readReviews();$('#ayahReviewList').innerHTML=items.length?items.map((r,i)=>'<div class="lessonrow"><div><b>'+esc(r.surahName)+' — الآية '+Number(r.ayah)+'</b><small>'+esc(r.type)+(r.note?' • '+esc(r.note):'')+'</small></div><button class="btn light" data-review="'+i+'">فتح</button></div>').join(''):'لا توجد مواضع مراجعة محفوظة.';$('#ayahReviewList').querySelectorAll('[data-review]').forEach(b=>b.onclick=()=>{const r=readReviews()[+b.dataset.review];$('#recSurah').value=r.surah;loadSurah().then(()=>goAyah(r.ayah))})}
+$('#addAyahReview').onclick=()=>{const items=readReviews();items.push({surah:Number($('#recSurah').value),surahName:currentData?.name||'السورة',ayah:selectedAyah,type:$('#reviewType').value,note:$('#reviewNote').value.trim(),createdAt:new Date().toISOString()});localStorage.setItem(REVIEW_KEY,JSON.stringify(items));$('#reviewNote').value='';renderReviews();$('#readerGuidance').textContent='تم حفظ موضع للمراجعة مع المعلّم، ولم يصدر النظام حكمًا على القراءة.'};
+$('#showAyahReviews').onclick=renderReviews;renderReviews();
+
 window.addEventListener('beforeunload',()=>{if(stream)stream.getTracks().forEach(t=>t.stop());if(blobUrl)URL.revokeObjectURL(blobUrl)});
 init();
 })();
