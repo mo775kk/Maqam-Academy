@@ -28,6 +28,9 @@ jobs:
           node --check academy-voice-tutor.js
           node --check academy-study-hub.js
           node --check academy-motivation.js
+          node --check academy-foundation-course.js
+          node --check academy-runtime-repair.js
+          node --check tests/interaction-smoke.mjs
           node --check supabase/validate-schema.js
           node supabase/validate-schema.js
       - name: Validate manifest and local script references
@@ -41,12 +44,28 @@ jobs:
           for (const file of scripts) {
             if (!fs.existsSync(file)) throw new Error('Missing local script: ' + file);
           }
-          for (const required of ['curriculum.js','recitation-studio.js','academy-plus.js','academy-assessment.js','academy-articulation.js','academy-skills-lab.js','academy-voice-tutor.js','academy-study-hub.js','academy-motivation.js']) {
+          for (const required of ['curriculum.js','recitation-studio.js','academy-plus.js','academy-assessment.js','academy-articulation.js','academy-skills-lab.js','academy-voice-tutor.js','academy-study-hub.js','academy-motivation.js','academy-foundation-course.js','academy-runtime-repair.js']) {
             if (!scripts.includes(required)) throw new Error('Required module not linked: ' + required);
           }
           const sw = fs.readFileSync('sw.js','utf8');
-          for (const file of ['academy-plus.js','academy-assessment.js','academy-articulation.js','academy-skills-lab.js','academy-voice-tutor.js','academy-study-hub.js','academy-motivation.js','icon.svg']) {
+          for (const file of ['academy-plus.js','academy-assessment.js','academy-articulation.js','academy-skills-lab.js','academy-voice-tutor.js','academy-study-hub.js','academy-motivation.js','academy-foundation-course.js','academy-runtime-repair.js','icon.svg']) {
             if (!sw.includes(file)) throw new Error('Offline shell missing: ' + file);
           }
           console.log('Manifest, local scripts and offline shell references are valid.');
           NODE
+
+  browser-interaction:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Run browser interaction tests
+        run: node tests/interaction-smoke.mjs
