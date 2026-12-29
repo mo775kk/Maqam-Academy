@@ -111,6 +111,16 @@ await page.waitForFunction(()=>document.querySelector('#mushafPageStatus')?.text
 await page.locator('#addAyahReview').click();
 assert((await page.locator('#ayahReviewList').textContent()).includes('الفاتحة'),'Ayah review add failed');
 
+await page.setViewportSize({width:390,height:844});
+await page.reload({waitUntil:'domcontentloaded'});
+await page.waitForSelector('#maqamFoundationCourse',{state:'attached'});
+for(const id of ['home','learn','identify','imitate','hifz','voice','tajweed','progress']){
+  await page.locator('.bottomnav [data-view="'+id+'"]').click();
+  assert(await page.locator('.view.active').first().getAttribute('id')===id,'Mobile navigation failed: '+id);
+}
+await page.locator('.bottomnav [data-view="assessment"]').click();
+assert(await page.locator('#maqamAssessment').evaluate(e=>e.classList.contains('active')),'Mobile assessment navigation failed');
+
 assert(errors.length===0,'Browser JavaScript errors:\n'+errors.join('\n'));
 console.log('PASS: navigation, lessons, quizzes, tajweed, study hub, assessment, articulation, skills lab, Quran loading and review actions.');
 await browser.close();
