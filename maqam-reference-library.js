@@ -2,7 +2,6 @@
 'use strict';
 const ROOT = document.querySelector('#learn');
 if (!ROOT || document.querySelector('#maqamReferenceLibrary')) return;
-const KEY = 'maqamReferenceLibrary_v1';
 const items = [
  {id:'bayati',name:'البياتي',family:'أساسي',mood:'دافئ ومتدرّج',about:'مدخل شائع للتعلم السمعي. ركّز على مسار الجملة ومواضع الاستقرار، مع تقديم صحة الحروف والتجويد على الزخرفة.',steps:['استمع إلى المثال أكثر من مرة دون تقليد.','لاحظ بداية الجملة وموضع الاستقرار والعودة.','اقرأ مقطعًا قصيرًا بصوتك الطبيعي بعد مراجعة التجويد.'],link:'https://www.youtube.com/watch?v=iDT3inZGZNc',source:'درس تعليمي من قناة Bayyinah؛ راجع تصنيف المثال مع معلّمك.'},
  {id:'rast',name:'الرست',family:'أساسي',mood:'متزن وواضح',about:'يُدرَس من خلال الاستقرار والتنقل بين درجات الجملة. لا يكفي وصفه بالكلمات لإتقانه؛ يلزم مثال موثوق وتوجيه مباشر.',steps:['استمع إلى جملة قصيرة موثقة.','دوّن مواضع الاستقرار والتحول.','راجع أداءك مع معلّم قبل اعتماد النتيجة.']},
@@ -30,7 +29,6 @@ section.innerHTML = `
 `;
 ROOT.append(section);
 let saved = {};
-try { const parsed = JSON.parse(localStorage.getItem(KEY) || '{}'); if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) saved = parsed; } catch (_) {}
 const objectUrls = new Map();
 const safe = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function status(item){ return saved[item.id]?.name ? 'local' : item.link ? 'linked' : 'empty'; }
@@ -50,13 +48,12 @@ document.querySelector('#mrlStatus').addEventListener('change',draw);
 section.addEventListener('click', e=>{
  const detail=e.target.closest('[data-detail]'); if(detail){const box=document.querySelector('#mrl-detail-'+detail.dataset.detail);box.hidden=!box.hidden;return;}
  const upload=e.target.closest('[data-upload]'); if(upload){const input=section.querySelector('[data-file="'+upload.dataset.upload+'"]');input.click();return;}
- const remove=e.target.closest('[data-remove]'); if(remove){const id=remove.dataset.remove;if(objectUrls.has(id)){URL.revokeObjectURL(objectUrls.get(id));objectUrls.delete(id);}delete saved[id];try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(_){}draw();return;}
+ const remove=e.target.closest('[data-remove]'); if(remove){const id=remove.dataset.remove;if(objectUrls.has(id)){URL.revokeObjectURL(objectUrls.get(id));objectUrls.delete(id);}delete saved[id];draw();return;}
 });
 section.addEventListener('change',e=>{
  const input=e.target.closest('[data-file]');if(!input)return;const file=input.files?.[0];if(!file)return;
  const id=input.dataset.file;if(objectUrls.has(id))URL.revokeObjectURL(objectUrls.get(id));
  const url=URL.createObjectURL(file);objectUrls.set(id,url);saved[id]={name:file.name.slice(0,180),type:file.type||'audio/unknown',selectedAt:new Date().toISOString()};
- try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(_){}
  const audio=document.querySelector('#mrl-audio-'+id);audio.src=url;audio.hidden=false;
  const statusNode=document.querySelector('#mrl-file-status-'+id);statusNode.textContent='تم اختيار الملف محليًا: '+file.name+' — الصوت نفسه لا يُرفع ولا يُخزن دائمًا.';
  const remove=document.querySelector('[data-remove="'+id+'"]');if(remove)remove.hidden=false;
