@@ -22,11 +22,11 @@ page.on('pageerror',e=>errors.push(e.message));
 page.on('console',m=>{if(m.type()==='error'&&!/favicon|manifest/i.test(m.text()))errors.push('console: '+m.text())});
 await page.route('https://api.alquran.cloud/v1/**',async route=>{
   const u=new URL(route.request().url()),p=u.pathname;
-  if(quranApiOffline && /^\\/v1\\/page\\/\\d+\\/quran-uthmani$/.test(p)) return route.abort();
+  if(quranApiOffline && p.startsWith('/v1/page/') && p.endsWith('/quran-uthmani')) return route.abort();
   let data={};
   if(p==='/v1/surah')data=Array.from({length:114},(_,i)=>({number:i+1,name:i===0?'الفاتحة':'سورة '+(i+1),numberOfAyahs:i===0?7:5}));
   else if(p==='/v1/surah/1/quran-uthmani')data={number:1,name:'الفاتحة',ayahs:Array.from({length:7},(_,i)=>({numberInSurah:i+1,text:'آية تجريبية '+(i+1)}))};
-  else if(/^\\/v1\\/page\\/\\d+\\/quran-uthmani$/.test(p)){const pageNo=Number(p.split('/')[3]);data={number:pageNo,ayahs:[{numberInSurah:1,text:'آية تجريبية للصفحة '+pageNo,surah:{number:1,name:'الفاتحة'}}]};}
+  else if(p.startsWith('/v1/page/') && p.endsWith('/quran-uthmani')){const pageNo=Number(p.split('/')[3]);data={number:pageNo,ayahs:[{numberInSurah:1,text:'آية تجريبية للصفحة '+pageNo,surah:{number:1,name:'الفاتحة'}}]};}
   else if(p.includes('/search/'))data={matches:[{numberInSurah:1,text:'الحمد لله رب العالمين',surah:{number:1,name:'الفاتحة'}}]};
   else data={};
   await route.fulfill({status:200,headers:{'access-control-allow-origin':'*'},contentType:'application/json',body:JSON.stringify({code:200,data})});
