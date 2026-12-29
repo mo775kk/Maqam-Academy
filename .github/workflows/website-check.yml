@@ -23,6 +23,7 @@ jobs:
           node --check recitation-studio.js
           node --check academy-plus.js
           node --check academy-assessment.js
+          node --check academy-voice-tutor.js
       - name: Validate manifest and local script references
         run: |
           node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8'))"
@@ -34,11 +35,11 @@ jobs:
           for (const file of scripts) {
             if (!fs.existsSync(file)) throw new Error('Missing local script: ' + file);
           }
-          for (const required of ['curriculum.js','recitation-studio.js','academy-plus.js','academy-assessment.js']) {
+          for (const required of ['curriculum.js','recitation-studio.js','academy-plus.js','academy-assessment.js','academy-voice-tutor.js']) {
             if (!scripts.includes(required)) throw new Error('Required module not linked: ' + required);
           }
           const sw = fs.readFileSync('sw.js','utf8');
-          for (const file of ['academy-plus.js','academy-assessment.js','icon.svg']) {
+          for (const file of ['academy-plus.js','academy-assessment.js','academy-voice-tutor.js','icon.svg']) {
             if (!sw.includes(file)) throw new Error('Offline shell missing: ' + file);
           }
           console.log('Manifest, local scripts and offline shell references are valid.');
