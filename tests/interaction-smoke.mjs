@@ -33,6 +33,11 @@ await page.addInitScript(()=>{try{localStorage.clear()}catch{}});
 await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
 await page.waitForSelector('#maqamFoundationCourse',{state:'attached'});
 await page.waitForSelector('#maqamAssessment',{state:'attached'});
+await page.locator('#maqamTutorFab').click();
+await page.locator('#mtExplainBtn').click();
+assert((await page.locator('#mtExplain').textContent()).trim().length>0,'Voice tutor explanation did not render');
+await page.locator('#mtNextBtn').click();
+await page.locator('#mtClose').click();
 const assert=(condition,message)=>{if(!condition)throw new Error(message)};
 for(const id of ['home','learn','identify','imitate','hifz','voice','tajweed','progress']){
   await page.locator('[data-view="'+id+'"]').first().click();
