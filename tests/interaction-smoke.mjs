@@ -283,8 +283,8 @@ assert(await page.locator('#mrmList .mrm-row').count()===1,'Review manager must 
 await page.locator('#mrmSearch').fill('لا يوجد تطابق');
 assert((await page.locator('#mrmList').textContent()).includes('لا توجد مواضع مطابقة'),'Review search filter did not apply');
 await page.locator('#mrmSearch').fill('');
-await page.locator('#mrmList [data-remove]').click();
 page.once('dialog',dialog=>dialog.accept());
+await page.locator('#mrmList [data-remove]').click();
 await page.waitForFunction(()=>document.querySelector('#mrmTotal')?.textContent.includes('0 موضع'));
 
 await navigate('home');
