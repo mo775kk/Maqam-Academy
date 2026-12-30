@@ -1,0 +1,29 @@
+import fs from "node:fs";
+import assert from "node:assert/strict";
+
+const sw = fs.readFileSync(new URL("../sw.js", import.meta.url), "utf8");
+const manifest = JSON.parse(fs.readFileSync(new URL("../manifest.webmanifest", import.meta.url), "utf8"));
+const androidManifest = fs.readFileSync(new URL("../app/src/main/AndroidManifest.xml", import.meta.url), "utf8");
+
+const coreMatch = sw.match(/const CORE = \[([\s\S]*?)\];/);
+assert(coreMatch, "Service worker CORE list is missing");
+const corePaths = [...coreMatch[1].matchAll(/"([^"]+)"/g)].map(match => match[1]);
+assert(corePaths.length >= 10, "Offline shell unexpectedly has too few resources");
+for (const path of corePaths) {
+  assert(!/^https?:\/\//i.test(path), `Third-party URL must not be precached: ${path}`);
+  const localPath = path === "./" ? "index.html" : path.replace(/^\.\//, "");
+  assert(fs.existsSync(new URL("../" + localPath, import.meta.url)), `Missing offline shell asset: ${path}`);
+}
+
+assert.match(sw, /const CACHE = "maqam-academy-v\d+"/, "Cache must use a versioned namespace");
+assert.match(sw, /url\.origin !== self\.location\.origin/, "Third-party requests must bypass the service worker");
+assert.match(sw, /request\.mode === "navigate"/, "Navigation must have an offline fallback");
+assert.match(sw, /await fetch\(request\)/, "Navigation should prefer the network while online");
+assert.match(sw, /await cache\.addAll\(CORE\)/, "Core shell installation must be atomic");
+assert.match(sw, /key\.startsWith\("maqam-academy-"\)/, "Only academy-owned old caches should be cleaned up");
+
+assert.equal(manifest.display, "standalone", "PWA must remain installable as a standalone app");
+assert.ok(manifest.start_url, "PWA start_url is required");
+assert.match(androidManifest, /android:allowBackup="false"/, "Android backup must stay disabled for local learner data");
+
+console.log(`PWA policy checks passed: ${corePaths.length} local shell assets, same-origin caching, offline navigation fallback, and Android backup privacy.`);
