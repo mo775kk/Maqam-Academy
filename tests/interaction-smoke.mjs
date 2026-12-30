@@ -275,6 +275,18 @@ await page.locator('#mstSpeed').selectOption('0.85');
 await page.locator('#mstStop').click();
 assert((await page.locator('#mstStatus').textContent()).includes('إيقاف'),'Segment trainer stop action did not respond');
 
+await navigate('hifz');
+assert(await page.locator('#maqamReviewManager').count()===1,'Review management center must render in the Mushaf workspace');
+await page.locator('#addAyahReview').click();
+await page.waitForFunction(()=>document.querySelector('#mrmTotal')?.textContent.includes('1 موضع'));
+assert(await page.locator('#mrmList .mrm-row').count()===1,'Review manager must show newly saved review item');
+await page.locator('#mrmSearch').fill('لا يوجد تطابق');
+assert((await page.locator('#mrmList').textContent()).includes('لا توجد مواضع مطابقة'),'Review search filter did not apply');
+await page.locator('#mrmSearch').fill('');
+await page.locator('#mrmList [data-remove]').click();
+page.once('dialog',dialog=>dialog.accept());
+await page.waitForFunction(()=>document.querySelector('#mrmTotal')?.textContent.includes('0 موضع'));
+
 await navigate('home');
 assert(await page.locator('#academyGlobalSearch').isVisible(),'Global academy search must be visible');
 await page.locator('#agsQuery').fill('مصحف');
