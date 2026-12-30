@@ -22,15 +22,9 @@
 <button class="navbtn" data-view="hifz"><span>٢</span>المصحف والحفظ</button>
 <button class="navbtn" data-view="voice"><span>٣</span>تدريب الصوت</button>
 <button class="navbtn" data-view="learn"><span>٤</span>مدرسة المقامات</button>
-<button class="navbtn" data-view="imitate"><span>٥</span>الاستماع والمقارنة</button>
 <button class="navbtn" data-view="identify"><span>🎙</span>مختبر الصوت</button>
 <button class="navbtn" data-view="progress"><span>◷</span>إنجازاتي</button>
-<button class="navbtn" data-view="curriculum"><span>📚</span>المنهج الكامل</button>
-<button class="navbtn" data-view="studycenter"><span>▦</span>مركز الدراسة</button>
-<button class="navbtn" data-view="recitation"><span>📖</span>استوديو التلاوة</button>
-<button class="navbtn" data-view="audiolab"><span>🎙</span>مختبر التحليل الحي</button>
-<button class="navbtn" data-view="references"><span>🎧</span>مراجع المقامات</button>
-<button class="navbtn" data-view="reviewcenter"><span>🗂</span>سجل الحفظ والمراجعة</button>
+<button class="navbtn" data-view="more"><span>☷</span>المزيد من الأدوات</button>
 </aside>
 <main class="main">
 <section class="view active" id="home">
@@ -95,8 +89,18 @@
 <section class="view" id="audiolab"><div class="sectionhead"><div><h2>مختبر الصوت والتحليل الحي</h2><div class="muted">المايكروفون ومؤشرات الطبقة والرسم الصوتي في مساحة مستقلة.</div></div></div></section>
 <section class="view" id="references"><div class="sectionhead"><div><h2>مكتبة المراجع السمعية للمقامات</h2><div class="muted">مصادر الاستماع والمقارنة منفصلة عن دروس المقامات.</div></div></div></section>
 <section class="view" id="reviewcenter"><div class="sectionhead"><div><h2>سجل الحفظ والمراجعة</h2><div class="muted">الجلسات والعلامات والأسئلة والتقارير في مساحة واحدة.</div></div></div></section>
+<section class="view" id="more"><div class="sectionhead"><div><h2>المزيد من أدوات الأكاديمية</h2><div class="muted">اختر الأداة المطلوبة؛ كل أداة تفتح في صفحة مستقلة.</div></div></div>
+<div class="grid">
+<button class="card more-tool" data-go="imitate"><h3>الاستماع والمقارنة</h3><p>قارن تسجيلك بمرجع تختاره.</p></button>
+<button class="card more-tool" data-go="curriculum"><h3>المنهج الكامل</h3><p>المراحل والدروس والاختبارات.</p></button>
+<button class="card more-tool" data-go="studycenter"><h3>مركز الدراسة</h3><p>الخطة الأسبوعية وتنظيم التعلم.</p></button>
+<button class="card more-tool" data-go="recitation"><h3>استوديو التلاوة</h3><p>المصحف والتسجيل وأدوات القراءة.</p></button>
+<button class="card more-tool" data-go="audiolab"><h3>مختبر التحليل الحي</h3><p>مؤشرات الطبقة والرسم الصوتي.</p></button>
+<button class="card more-tool" data-go="references"><h3>مكتبة المراجع السمعية</h3><p>مصادر الاستماع للمقامات.</p></button>
+<button class="card more-tool" data-go="reviewcenter"><h3>سجل الحفظ والمراجعة</h3><p>جلسات الحفظ وعلامات الآيات والأسئلة.</p></button>
+</div></section>
 </main></div>
-<nav class="bottomnav" aria-label="تنقل سريع"><button class="active" data-view="home">⌂<br>الرئيسية</button><button data-view="tajweed">١<br>التأسيس</button><button data-view="hifz">٢<br>المصحف</button><button data-view="voice">٣<br>الصوت</button><button data-view="identify">🎙<br>المختبر</button><button data-view="learn">٤<br>المقامات</button><button data-view="imitate">٥<br>المقارنة</button><button data-view="progress">◷<br>تقدمي</button><button data-view="curriculum">📚<br>المنهج</button><button data-view="studycenter">▦<br>الدراسة</button><button data-view="recitation">📖<br>التلاوة</button><button data-view="audiolab">🎙<br>الصوت الحي</button><button data-view="references">🎧<br>المراجع</button><button data-view="reviewcenter">🗂<br>المراجعة</button></nav>
+<nav class="bottomnav" aria-label="تنقل سريع"><button class="active" data-view="home">⌂<br>الرئيسية</button><button data-view="tajweed">١<br>التأسيس</button><button data-view="hifz">٢<br>المصحف</button><button data-view="voice">٣<br>الصوت</button><button data-view="identify">🎙<br>المختبر</button><button data-view="learn">٤<br>المقامات</button><button data-view="progress">◷<br>تقدمي</button><button data-view="more">☷<br>المزيد</button></nav>
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const STORE='maqamAcademy_v2';
