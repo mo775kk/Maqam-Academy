@@ -290,7 +290,7 @@ await page.waitForFunction(()=>document.querySelector('#mrmTotal')?.textContent.
 
 await navigate('home');
 assert(await page.locator('#maqamDashboard').isVisible(),'Professional learning dashboard must render');
-assert(/^\\d+%$/.test((await page.locator('#maProgressValue').textContent()).trim()),'Progress ring must display a valid percentage');
+assert(/^\d+%$/.test((await page.locator('#maProgressValue').textContent()).trim()),'Progress ring must display a valid percentage');
 await page.locator('#maqamDashboard [data-go="tajweed"]').click();
 assert(await page.locator('#tajweed').isVisible(),'Dashboard path must navigate to Tajweed');
 await navigate('home');
