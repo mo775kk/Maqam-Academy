@@ -273,9 +273,7 @@ for(const id of ['home','learn','identify','imitate','hifz','progress']){
   assert(await page.locator('.view.active').first().getAttribute('id')===id,'Mobile navigation failed: '+id);
 }
 
-assert(errors.length===0,'Browser JavaScript errors:
-'+errors.join('
-'));
+assert(errors.length===0,'Browser JavaScript errors:\n'+errors.join('\n'));
 console.log('PASS: navigation, lessons, quizzes, tajweed, study hub, assessment, articulation, skills lab, Quran loading, review actions, and live audio capture.');
 await browser.close();
 server.close();
