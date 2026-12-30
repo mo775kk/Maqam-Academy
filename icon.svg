@@ -1,10 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="112" fill="#103d32"/>
-<circle cx="256" cy="238" r="154" fill="none" stroke="#c7a35a" stroke-width="8" opacity=".7"/>
-<path d="M256 92l24 48 52 8-38 37 9 52-47-25-47 25 9-52-38-37 52-8z" fill="#e8cf91"/>
-<path d="M133 252c42-22 83-22 123 0v130c-40-22-81-22-123 0z" fill="#fff8e8" stroke="#c7a35a" stroke-width="9" stroke-linejoin="round"/>
-<path d="M379 252c-42-22-83-22-123 0v130c40-22 81-22 123 0z" fill="#fff8e8" stroke="#c7a35a" stroke-width="9" stroke-linejoin="round"/>
-<path d="M256 252v130" stroke="#c7a35a" stroke-width="8"/>
-<path d="M165 289c24-9 48-8 69 3M165 322c24-9 48-8 69 3M347 289c-24-9-48-8-69 3M347 322c-24-9-48-8-69 3" fill="none" stroke="#236b54" stroke-width="6" stroke-linecap="round"/>
-<path d="M256 58v22M245 69h22" stroke="#f4dfae" stroke-width="5" stroke-linecap="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="t d"><title id="t">شعار أكاديمية مقام القرآنية</title><desc id="d">محراب أخضر يحتضن مصحفًا مفتوحًا بخطوط ذهبية</desc><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b2b22"/><stop offset="1" stop-color="#24664d"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3dfa5"/><stop offset="1" stop-color="#b58a3c"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#g)"/><path d="M256 54 278 92 320 75 324 122 369 130 345 170 377 201 334 220 338 265 294 252 256 286 218 252 174 265 178 220 135 201 167 170 143 130 188 122 192 75 234 92Z" fill="none" stroke="url(#gold)" stroke-width="5" opacity=".72"/><path d="M256 108c-70 0-126 56-126 126v160h252V234c0-70-56-126-126-126Z" fill="#0b2b22" stroke="url(#gold)" stroke-width="8"/><path d="M256 245c-42-35-91-38-132-15v132c44-20 88-15 132 18 44-33 88-38 132-18V230c-41-23-90-20-132 15Z" fill="#fff8e8" stroke="#d5b46c" stroke-width="8" stroke-linejoin="round"/><path d="M256 245v135M147 274c31-11 64-5 91 12m-91 18c31-11 64-5 91 12m128-42c-31-11-64-5-91 12m91 18c-31-11-64-5-91 12" fill="none" stroke="#39735a" stroke-width="7" stroke-linecap="round"/><path d="M256 192v26m-13-13h26" stroke="#f0d99e" stroke-width="7" stroke-linecap="round"/><circle cx="256" cy="55" r="8" fill="#f0d99e"/></svg>
