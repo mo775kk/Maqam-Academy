@@ -10,6 +10,7 @@ panel.innerHTML=`<div class="sectionhead"><div><h2>إدارة المراجعة �
 <div class="rec-actions"><button class="btn light" id="mrmExport" type="button">تصدير قائمة المراجعة CSV</button><button class="btn light" id="mrmRefresh" type="button">تحديث القائمة</button></div>
 <div class="grid" id="mrmStats" aria-live="polite"></div><div id="mrmList" aria-live="polite"><p class="muted">جارٍ تجهيز القائمة…</p></div><p class="muted" id="mrmStatus" role="status">تُحفظ بياناتك محليًا على هذا الجهاز.</p>`;
 host.after(panel);
+const style=document.createElement('style');style.textContent='#maqamReviewManager .mrm-grades{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}#maqamReviewManager .mrm-grades .btn{font-size:.78rem;padding:6px 9px}#maqamReviewManager .mrm-row{align-items:flex-start}#maqamReviewManager .mrm-row>div{min-width:0;flex:1}#maqamReviewManager .mrm-row>button{flex:0 0 auto}@media(max-width:520px){#maqamReviewManager .mrm-grades .btn{flex:1 1 calc(50% - 6px)}}';document.head.append(style);
 const $=s=>panel.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function read(){try{const x=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(x)?x.filter(v=>v&&typeof v==='object'):[]}catch(_){return []}}
