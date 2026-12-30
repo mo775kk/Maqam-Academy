@@ -119,3 +119,12 @@ for (const control of ["mpcAnalyzeRef", "mpcAnalyzeStudent", "mpcCompare", "mpcC
 assert.match(phraseContourCoach, /decodeAudioData/, "Phrase coach must decode audio locally for pitch analysis");
 assert.match(phraseContourCoach, /Math\.log2/, "Phrase coach must calculate relative pitch movement");
 assert.match(phraseContourCoach, /CORS/, "Phrase coach must explain cross-origin audio analysis fallback");
+
+
+const segmentTrainer = fs.readFileSync(new URL("../academy-segment-practice.js", import.meta.url), "utf8");
+assert.ok(indexHtml.includes("academy-segment-practice.js"), "Manual segment practice must be integrated");
+assert.ok(sw.includes("./academy-segment-practice.js"), "Manual segment practice must be available offline");
+for (const control of ["mstStart", "mstEnd", "mstMarkStart", "mstMarkEnd", "mstCount", "mstSpeed", "mstPlay", "mstStop"]) assert.ok(segmentTrainer.includes(control), "Missing segment practice control: " + control);
+assert.match(segmentTrainer, /timeupdate/, "Segment trainer must monitor playback boundaries");
+assert.match(segmentTrainer, /preservesPitch/, "Segment trainer must request pitch preservation when supported");
+assert.match(segmentTrainer, /يدويًا/, "Segment boundaries must be clearly described as manual, not automatic verse alignment");
