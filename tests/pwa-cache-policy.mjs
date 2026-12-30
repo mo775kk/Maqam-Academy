@@ -109,3 +109,13 @@ assert.match(inclusiveLearning, /عرض '\+filtered\.length\+' من '\+catalogue
 assert.match(inclusiveLearning, /data-audience="child"/, "Learning paths must include children");
 assert.match(inclusiveLearning, /data-audience="senior"/, "Learning paths must include older learners");
 assert.match(inclusiveLearning, /maqam_audience_mode_v1/, "Learner display preference must persist locally");
+
+const phraseContourCoach = fs.readFileSync(new URL("../academy-phrase-contour-coach.js", import.meta.url), "utf8");
+assert.ok(indexHtml.includes("academy-phrase-contour-coach.js"), "Guided phrase contour coach must be integrated");
+assert.ok(sw.includes("./academy-phrase-contour-coach.js"), "Guided phrase contour coach must be cached offline");
+for (const control of ["mpcAnalyzeRef", "mpcAnalyzeStudent", "mpcCompare", "mpcChart", "mpcGuide"]) {
+  assert.ok(phraseContourCoach.includes('id="' + control + '"'), "Missing guided contour control: " + control);
+}
+assert.match(phraseContourCoach, /decodeAudioData/, "Phrase coach must decode audio locally for pitch analysis");
+assert.match(phraseContourCoach, /Math\.log2/, "Phrase coach must calculate relative pitch movement");
+assert.match(phraseContourCoach, /CORS/, "Phrase coach must explain cross-origin audio analysis fallback");
