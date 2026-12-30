@@ -55,3 +55,12 @@ assert.match(recitationStudio, /reader-current/, "Current ayah must be visually 
 assert.match(recitationStudio, /mixerWindCut/, "Mixer must expose adjustable low-cut wind/rumble reduction");
 assert.match(recitationStudio, /noiseSuppression:\$('#mixerNoise'\)\.value==='browser'/, "Noise suppression preference must be passed to microphone capture");
 assert.match(recitationStudio, /originalBlob=blob/, "Original recording must be preserved separately from the processed master");
+
+const learningCenter = fs.readFileSync(new URL("../academy-learning-center.js", import.meta.url), "utf8");
+const indexHtml = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
+assert.match(indexHtml, /academy-learning-center\.js/, "Integrated learning center must be loaded by the academy");
+assert.match(sw, /\.\/academy-learning-center\.js/, "Learning center must be included in the offline PWA shell");
+assert.match(learningCenter, /const stages=\[/, "Learning center must define an ordered educational roadmap");
+assert.equal((learningCenter.match(/\['(?:التهيئة|الحروف العربية|الحركات|مخارج الحروف|أحكام التجويد|المصحف والقراءة|الحفظ والمراجعة|الصوت والتنفس|المقامات والتحليل|التطبيق والتقييم)/g)||[]).length, 10, "Learning center must expose ten ordered educational stages");
+assert.match(learningCenter, /const tools=\[/, "Learning center must provide a directory of learning tools");
+assert.match(learningCenter, /maqamLearningCenter_v1/, "Weekly learning plan must persist locally");
