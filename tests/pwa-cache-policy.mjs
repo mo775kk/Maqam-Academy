@@ -72,6 +72,14 @@ assert.ok(indexHtml.includes("history.pushState"), "Section navigation must supp
 assert.ok(cinematicCss.includes("body.academy-page-mode .side"), "Side navigation must be hidden inside a focused section");
 assert.ok(cinematicCss.includes("#mushafPageView.quran-verses"), "Mushaf page must use a dedicated ornate reading frame");
 assert.ok(sw.includes("./academy-cinematic-pages.css"), "Cinematic page stylesheet must be cached for offline use");
+const accessibilityCss = fs.readFileSync(new URL("../academy-accessibility-mushaf.css", import.meta.url), "utf8");
+assert.ok(indexHtml.includes("academy-accessibility-mushaf.css"), "Accessible typography and Mushaf styles must be linked");
+assert.ok(sw.includes("./academy-accessibility-mushaf.css"), "Accessible typography and Mushaf styles must be cached");
+for (const control of ["fontDown", "fontUp", "fontReset"]) assert.ok(indexHtml.includes('id="' + control + '"'), "Missing accessible font-size control: " + control);
+assert.match(indexHtml, /maqam_accessible_font_scale_v1/, "Accessible font size must persist locally");
+assert.match(accessibilityCss, /--maqam-font-scale/, "Accessible typography must use a shared scale");
+assert.match(accessibilityCss, /mushaf-page-nav/, "Mushaf page number footer must be styled");
+
 
 
 const reciterPractice = fs.readFileSync(new URL("../academy-reciter-practice.js", import.meta.url), "utf8");
@@ -85,3 +93,8 @@ assert.match(reciterPractice, /beforeunload/, "Practice recording tracks and tem
 assert.ok(reciterPractice.includes("api.mp3quran.net/v4"), "Reciter audio catalog API must be integrated");
 
 assert.match(recitationStudio, /originalBlob=null/, "Original recording blob must be initialized before capture");
+assert.match(recitationStudio, /mushafPageNumber/, "Mushaf must expose a page number control below the page");
+assert.match(recitationStudio, /mushafFlipPrev/, "Mushaf must support previous-page flipping");
+assert.match(recitationStudio, /mushafFlipNext/, "Mushaf must support next-page flipping");
+assert.match(recitationStudio, /touchend/, "Mushaf must support touch swipe page turning");
+
