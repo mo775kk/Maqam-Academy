@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE = "maqam-academy-v63";
+const CACHE = "maqam-academy-v64";
 const CORE = [
   "./",
   "./index.html",
@@ -32,7 +32,9 @@ const CORE = [
   "./maqam-visual-studio.js",
   "./maqam-academy-ui.css",
   "./academy-cinematic-pages.css",
-  "./academy-accessibility-mushaf.css"
+  "./academy-accessibility-mushaf.css",
+  "./academy-premium-interface.css",
+  "./academy-global-search.js"
 ];
 
 self.addEventListener("install", event => {
