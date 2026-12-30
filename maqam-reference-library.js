@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const ROOT = document.querySelector('#learn');
+const ROOT = document.querySelector('#references');
 if (!ROOT || document.querySelector('#maqamReferenceLibrary')) return;
 const items = [
  {id:'bayati',name:'البياتي',family:'أساسي',mood:'دافئ ومتدرّج',about:'مدخل شائع للتعلم السمعي. ركّز على مسار الجملة ومواضع الاستقرار، مع تقديم صحة الحروف والتجويد على الزخرفة.',steps:['استمع إلى المثال أكثر من مرة دون تقليد.','لاحظ بداية الجملة وموضع الاستقرار والعودة.','اقرأ مقطعًا قصيرًا بصوتك الطبيعي بعد مراجعة التجويد.'],link:'https://www.youtube.com/watch?v=iDT3inZGZNc',source:'درس تعليمي من قناة Bayyinah؛ راجع تصنيف المثال مع معلّمك.'},
