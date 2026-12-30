@@ -1,4 +1,4 @@
-const CACHE = "maqam-academy-v44";
+const CACHE = "maqam-academy-v45";
 const CORE = [
   "./",
   "./index.html",
