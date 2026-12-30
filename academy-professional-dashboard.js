@@ -12,6 +12,7 @@ dash.innerHTML=`<section class="ma-welcome" aria-labelledby="maWelcomeTitle">
  <button class="ma-path-card" type="button" data-go="hifz"><span class="ma-path-icon">۩</span><span class="ma-path-step">02 · المصحف</span><strong>المصحف والحفظ</strong><small>تثبيت المحفوظ وتنظيم المراجعة</small><span class="ma-path-arrow">افتح المصحف ←</span></button>
  <button class="ma-path-card" type="button" data-go="voice"><span class="ma-path-icon">♫</span><span class="ma-path-step">03 · الأداء</span><strong>التدريب الصوتي</strong><small>التنفس والنبرة والراحة الصوتية</small><span class="ma-path-arrow">ابدأ التدريب ←</span></button>
  <button class="ma-path-card" type="button" data-go="learn"><span class="ma-path-icon">◉</span><span class="ma-path-step">04 · المقامات</span><strong>مدرسة المقامات</strong><small>التعرّف السمعي والتطبيق المتدرج</small><span class="ma-path-arrow">اكتشف المقامات ←</span></button>
+ <button class="ma-path-card" type="button" data-go="practice"><span class="ma-path-icon">◷</span><span class="ma-path-step">05 · التطبيق</span><strong>استوديو التدريب الموجّه</strong><small>جلسة عملية بخمس خطوات ومؤقت وسجل متابعة</small><span class="ma-path-arrow">ابدأ جلسة اليوم ←</span></button>
  </div>`;
 if(search)search.insertAdjacentElement('afterend',dash);else home.insertBefore(dash,home.querySelector('.sectionhead'));
 const side=document.querySelector('.side');
