@@ -67,10 +67,16 @@ assert.match(indexHtml, /id="curriculum"/, "Complete curriculum needs its own in
 assert.match(indexHtml, /id="studycenter"/, "Study center needs its own independent view");
 assert.match(indexHtml, /id="recitation"/, "Recitation studio needs its own independent view");
 assert.match(indexHtml, /id="audiolab"/, "Live audio lab needs its own independent view");
+assert.match(indexHtml, /id="references"/, "Maqam audio references need their own independent view");
+assert.match(indexHtml, /id="reviewcenter"/, "Memorization review center needs its own independent view");
 assert.match(completePath, /getElementById\(\x27curriculum\x27\)/, "Complete curriculum must mount only in its dedicated page");
 assert.match(learningCenter, /getElementById\(\x27studycenter\x27\)/, "Study center must mount only in its dedicated page");
 assert.match(liveAudioLab, /querySelector\(\x27#audiolab\x27\)/, "Live audio lab must mount only in its dedicated page");
 assert.match(recitationStudio, /querySelector\(\x27#recitation\x27\)/, "Recitation studio must mount only in its dedicated page");
+const maqamReferences = fs.readFileSync(new URL("../maqam-reference-library.js", import.meta.url), "utf8");
+const studyHub = fs.readFileSync(new URL("../academy-study-hub.js", import.meta.url), "utf8");
+assert.match(maqamReferences, /querySelector\(\x27#references\x27\)/, "Maqam reference library must mount only in its dedicated page");
+assert.match(studyHub, /getElementById\(\x27reviewcenter\x27\)/, "Review center must mount only in its dedicated page");
 assert.equal((learningCenter.match(/\['(?:التهيئة|الحروف العربية|الحركات|مخارج الحروف|أحكام التجويد|المصحف والقراءة|الحفظ والمراجعة|الصوت والتنفس|المقامات والتحليل|التطبيق والتقييم)/g)||[]).length, 10, "Learning center must expose ten ordered educational stages");
 assert.match(learningCenter, /const tools=\[/, "Learning center must provide a directory of learning tools");
 assert.match(learningCenter, /maqamLearningCenter_v1/, "Weekly learning plan must persist locally");
