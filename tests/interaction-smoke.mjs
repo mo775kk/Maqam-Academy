@@ -348,6 +348,21 @@ for(const id of ['home','learn','identify','imitate','hifz','progress']){
   assert(await page.locator('.view.active').first().getAttribute('id')===id,'Mobile navigation failed: '+id);
 }
 
+await navigate('learn');
+assert(await page.locator('#academyMaqamAtlas').isVisible(),'Expanded maqam atlas must render');
+assert(await page.locator('#amaCards .ama-card').count()===8,'Maqam atlas must contain eight maqam profiles');
+await page.locator('#amaCards [data-id="bayati"]').click();
+assert(await page.locator('#amaDetail').isVisible(),'Maqam lesson detail must open');
+assert((await page.locator('#amaDetail').textContent()).includes('تدريب الأذن'),'Maqam lesson must include ear-training steps');
+await page.locator('#amaDetail input[name="ama-check"][value="yes"]').check();
+await page.locator('#amaComplete').click();
+assert((await page.locator('#amaStatus').textContent()).includes('حُفظ'),'Maqam lesson progress must save locally');
+await page.locator('#amaSearch').fill('الحجاز');
+assert(await page.locator('#amaCards .ama-card').count()===1,'Maqam atlas search must filter profiles');
+await page.locator('#amaSearch').fill('');
+await page.locator('#amaLevel').selectOption('متقدم');
+assert(await page.locator('#amaCards .ama-card').count()===1,'Maqam atlas level filter must work');
+
 assert(errors.length===0,'Browser JavaScript errors:\n'+errors.join('\n'));
 console.log('PASS: navigation, lessons, quizzes, tajweed, study hub, assessment, articulation, skills lab, Quran loading, review actions, and live audio capture.');
 await browser.close();
