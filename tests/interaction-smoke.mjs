@@ -95,6 +95,7 @@ assert(await page.locator('#mrl-audio-bayati').evaluate(e=>!e.hidden&&!!e.src),'
 assert((await page.locator('#mrl-file-status-bayati').textContent()).includes('لا يُرفع'),'Local-only audio privacy note missing');
 await page.locator('#mrlGrid [data-remove="bayati"]').click();
 assert(await page.locator('#mrlGrid [data-remove="bayati"]').evaluateAll(nodes=>nodes.every(node=>node.hidden)),'Local maqam reference removal failed');
+await navigate('learn');
 await page.waitForSelector('#learn.active #maqamList .openLesson',{state:'attached',timeout:10000});
 await page.locator('#maqamList .openLesson').first().click();
 assert(!(await page.locator('#lessonPanel').evaluate(e=>e.hidden)),'Maqam lesson did not open');
@@ -173,9 +174,9 @@ await page.waitForFunction(()=>document.querySelector('#mushafPageStatus')?.text
 assert((await page.locator('#mushafPageView').textContent()).includes('آية تجريبية للصفحة 604'),'Last Mushaf page did not load from local IndexedDB while API was offline');
 
 // Visual maqam route and guided memorization path.
-await navigate('identify');
+await navigate('audiolab');
 assert(await page.locator('#maqamVisualStudio').count()===1,'Visual maqam studio did not render');
-assert(await page.locator('#maqamVisualStudio').isVisible(),'Visual maqam studio must be visible in the voice lab');
+assert(await page.locator('#maqamVisualStudio').isVisible(),'Visual maqam studio must be visible in the audio analysis workspace');
 assert(await page.locator('#mvsChart').count()===1,'Pitch route chart missing');
 assert((await page.locator('#mvsTargetPath').getAttribute('d')).startsWith('M'),'Maqam guide path was not drawn');
 await page.locator('#mvsMaqam').selectOption('hijaz');
