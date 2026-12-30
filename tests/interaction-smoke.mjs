@@ -272,8 +272,14 @@ assert(await page.locator('#agent-team').evaluate(e=>e.classList.contains('activ
 assert(await page.locator('#maoAgents .mao-agent').count()===9,'Expert center must render nine specialist roles');
 await page.locator('#maoBuildPlan').click();
 assert((await page.locator('#maoPlan').textContent()).includes('خطة اليوم'),'Daily learning plan did not generate');
+await page.evaluate(()=>localStorage.setItem('maqamAyahReview_v1',JSON.stringify([{surah:1,surahName:'الفاتحة',ayah:1,type:'مراجعة',note:'اختبار خطة مستحقة',createdAt:new Date(Date.now()-86400000).toISOString(),dueAt:new Date(Date.now()-86400000).toISOString(),status:'جديد'}])));
+await page.locator('#maoBuildPlan').click();
+assert((await page.locator('#maoPlan').textContent()).includes('مراجعة 1 موضع'),'Daily plan did not prioritize a due Quran review');
+const savedExpertPlan=await page.evaluate(()=>JSON.parse(localStorage.getItem('maqamAgentOrchestra_v1')||'{}'));
+assert(savedExpertPlan.target==='hifz'&&savedExpertPlan.dueReviews===1,'Due-review plan was not saved with the correct destination and count');
 await page.locator('#maoOpenTask').click();
-assert(['tajweed','hifz','identify'].includes(await page.locator('.view.active').first().getAttribute('id')),'Daily plan did not route to a valid learning task');
+assert(await page.locator('#hifz').evaluate(e=>e.classList.contains('active')),'Due-review plan did not route to Quran memorization');
+await page.evaluate(()=>localStorage.removeItem('maqamAyahReview_v1'));
 await navigate('agent-team');
 await page.locator('#maoAgents [data-agent="maqam"]').click();
 assert(await page.locator('#learn').evaluate(e=>e.classList.contains('active')),'Maqam specialist did not route to the maqam school');
