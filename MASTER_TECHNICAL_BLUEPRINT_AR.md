@@ -219,3 +219,7 @@
 - Quran Foundation quickstart: https://api-docs.quran.foundation/docs/quickstart/
 - Tanzil download and version information: https://tanzil.net/download/
 - W3C WCAG 2.2: https://www.w3.org/TR/WCAG22/
+
+
+### قيد إضافي لمحتوى Quran Foundation والذكاء الاصطناعي
+شروط المطورين الحالية تحظر استخدام محتوى Quran Foundation أو بيانات المستخدم لبناء ملفات إعلانية أو معرّفات حيوية، وكذلك لتدريب النماذج أو ضبطها أو تقييمها أو تطويرها. لذلك يجب أن يبقى نص الآية في مسار العرض/المصحف، ولا يُرسل إلى وكيل الذكاء الاصطناعي لمجرد شرح الدرس. يمكن للوكيل التعامل مع معرّف الدرس أو رقم الآية ومصدرها، ثم يطلب التطبيق النص من مصدره المصرح به ويعرضه خارج سياق النموذج. لا يُنفذ أي تكامل حتى تتم مراجعة الشروط القانونية الحالية. المرجع: https://api-docs.quran.foundation/legal/developer-terms/
