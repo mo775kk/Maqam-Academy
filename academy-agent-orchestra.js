@@ -61,7 +61,28 @@ section.querySelectorAll('[data-agent]').forEach(b=>b.addEventListener('click',(
 const checks=[['مصحف وتصفح','hifz'],['تدريب صوت','identify'],['مكتبة المقامات','learn'],['منهج تدريجي','maqamCompletePath'],['مدرس صوتي','maqamAudioTeacher']];
 $('#maoChecks').innerHTML=checks.map(([n,id])=>'<div style="display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line,#e5ddc9)"><span>'+n+'</span><b data-check="'+id+'">جارٍ الفحص</b></div>').join('');
 checks.forEach(([n,id])=>{const el=document.getElementById(id);const b=$('[data-check="'+id+'"]');b.textContent=el?'متاح في الواجهة':'غير موجود';b.style.color=el?'#28754b':'#9a5a35';});
-$('#maoBuildPlan').addEventListener('click',()=>{let completed=0;try{const s=JSON.parse(localStorage.getItem('maqamAcademy_v2')||'{}');completed=Array.isArray(s.done)?s.done.length:0}catch(e){}let plan;if(completed===0){plan={target:'tajweed',text:'خطة اليوم: ابدأ بتأسيس الحروف أو درسًا واحدًا من التجويد. اسمع الشرح، ثم نفّذ تمرينًا قصيرًا واطلب تصحيحًا من معلم.'}}else if(completed<4){plan={target:'hifz',text:'خطة اليوم: راجع ما تعلمته، ثم احفظ مقطعًا صغيرًا بالاستماع والترديد والاسترجاع. لا تزد الحمل قبل ثبات السابق.'}}else{plan={target:'identify',text:'خطة اليوم: جلسة قصيرة بصوت مريح، راقب وضوح القراءة وراحة النفس، ثم اعرض موضعًا واحدًا على معلمك.'}}suggested=plan.target;$('#maoPlan').textContent=plan.text+' (الدروس المكتملة المسجلة محليًا: '+completed+')';try{localStorage.setItem('maqamAgentOrchestra_v1',JSON.stringify({date:new Date().toISOString().slice(0,10),...plan}))}catch(e){}});
+$('#maoBuildPlan').addEventListener('click',()=>{
+ const read=(key,fallback)=>{try{const value=JSON.parse(localStorage.getItem(key)||'null');return value??fallback}catch(_){return fallback}};
+ const progress=read('maqamAcademy_v2',{});
+ const completed=Array.isArray(progress.done)?progress.done.filter(Number.isInteger).filter(n=>n>=0&&n<8).length:0;
+ const reviews=read('maqamAyahReview_v1',[]);
+ const today=new Date();today.setHours(0,0,0,0);
+ const due=Array.isArray(reviews)?reviews.filter(item=>{if(!item||item.status==='مكتمل'||item.status==='done')return false;const date=new Date(item.dueAt||item.createdAt||0);return Number.isFinite(date.getTime())&&date<=today}):[];
+ let plan;
+ if(due.length){
+  plan={target:'hifz',priority:'مراجعة مستحقة',text:'خطة اليوم: ابدأ بمراجعة '+due.length+' موضعًا مستحقًا. استمع أو اقرأ من المصحف، استرجع دون نظر، ثم حدّد ما يحتاج إلى تصحيح مع معلمك.'};
+ }else if(completed===0){
+  plan={target:'tajweed',priority:'تأسيس',text:'خطة اليوم: ابدأ بدرس تأسيسي واحد في الحروف أو التجويد. استمع للنموذج، نفّذ التمرين، ثم اطلب تصحيحًا مباشرًا من معلم.'};
+ }else if(completed<4){
+  plan={target:'hifz',priority:'تثبيت التعلم',text:'خطة اليوم: ثبّت ما تعلمته بمراجعة قصيرة، ثم احفظ مقطعًا صغيرًا بالاستماع والترديد والاسترجاع دون استعجال.'};
+ }else{
+  plan={target:'identify',priority:'تطبيق صوتي آمن',text:'خطة اليوم: نفّذ جلسة صوتية قصيرة ومريحة، راقب وضوح الإشارة وثبات الأداء، ثم اعرض موضعًا واحدًا على معلمك. لا ترفع طبقتك لإرضاء المؤشر.'};
+ }
+ suggested=plan.target;
+ const result={date:new Date().toISOString().slice(0,10),generatedAt:new Date().toISOString(),completedLessons:completed,dueReviews:due.length,...plan};
+ $('#maoPlan').textContent=plan.text+' (الدروس المكتملة: '+completed+' • المراجعات المستحقة: '+due.length+' • الأولوية: '+plan.priority+')';
+ try{localStorage.setItem('maqamAgentOrchestra_v1',JSON.stringify(result))}catch(_){}
+});
 $('#maoOpenTask').addEventListener('click',()=>go(suggested));
 document.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b&&b.dataset.view!=='agent-team'){const id=b.dataset.view;const viewId=id==='assessment'?'maqamAssessment':id;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===viewId));document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===id));}});
 })();
