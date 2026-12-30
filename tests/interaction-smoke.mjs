@@ -240,6 +240,26 @@ await page.waitForTimeout(500);
 await page.locator('#stopRecitation').click();
 await page.waitForFunction(()=>document.querySelector('#downloadRecitation')?.disabled===false,{timeout:8000});
 assert(await page.locator('#recitationPlayback').evaluate(e=>!e.hidden),'Enhanced main recitation recording did not become playable');
+for(const id of ['mixerGain','mixerPresence','mixerCompression','mixerThreshold','mixerLow','mixerAir','mixerWindCut','mixerNoise','mixerReset']) assert(await page.locator('#'+id).count()===1,'Missing recording mixer control: '+id);
+await page.locator('#mixerGain').fill('3');
+assert((await page.locator('#mixerGainValue').textContent()).includes('3.0'),'Mixer gain readout did not update');
+await page.locator('#mixerPresence').fill('2');
+assert((await page.locator('#mixerPresenceValue').textContent()).includes('2.0'),'Mixer presence readout did not update');
+await page.locator('#mixerReset').click();
+assert((await page.locator('#mixerGainValue').textContent()).includes('0.0'),'Mixer reset did not restore neutral gain');
+assert(await page.locator('#exportMasterWav').isEnabled(),'Mastering export did not unlock after recording');
+await page.locator('#trimStart').fill('0');
+await page.locator('#trimEnd').fill('0.25');
+await page.locator('#masterFormat').selectOption('44100');
+const wavDownloadPromise=page.waitForEvent('download');
+await page.locator('#exportMasterWav').click();
+const wavDownload=await wavDownloadPromise;
+assert(wavDownload.suggestedFilename().endsWith('.wav'),'Mastering export did not create a WAV file');
+const wavPath=await wavDownload.path();
+assert(wavPath&&fs.statSync(wavPath).size>44,'Mastering WAV file is empty or incomplete');
+assert(fs.readFileSync(wavPath).subarray(0,4).toString()==='RIFF','Mastering output is not a valid RIFF/WAV container');
+assert((await page.locator('#masteringState').textContent()).includes('تم تجهيز'),'Mastering status did not confirm WAV export');
+
 
 
 // Local expert orchestration center: honest local routing, plan generation and role handoffs.
