@@ -275,6 +275,13 @@ await page.locator('#mstSpeed').selectOption('0.85');
 await page.locator('#mstStop').click();
 assert((await page.locator('#mstStatus').textContent()).includes('إيقاف'),'Segment trainer stop action did not respond');
 
+await navigate('home');
+assert(await page.locator('#academyGlobalSearch').isVisible(),'Global academy search must be visible');
+await page.locator('#agsQuery').fill('مصحف');
+assert(await page.locator('#agsResults .ags-result').count()>0,'Global academy search must return matching learning sections');
+await page.locator('#agsResults .ags-result').first().click();
+assert(await page.locator('.view.active').first().getAttribute('id')==='hifz','Global search must open the relevant Quran memorization section');
+
 await page.setViewportSize({width:390,height:844});
 await page.reload({waitUntil:'domcontentloaded'});
 await page.waitForSelector('#maqamFoundationCourse',{state:'attached'});
