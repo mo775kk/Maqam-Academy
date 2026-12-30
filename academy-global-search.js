@@ -8,8 +8,9 @@ const synonyms=[['مصحف','hifz'],['قرآن','hifz'],['حفظ','hifz'],['مر
 const input=document.getElementById('agsQuery'),results=document.getElementById('agsResults');
 function show(query){const q=query.trim().toLocaleLowerCase('ar');results.replaceChildren();if(!q){results.innerHTML='<div class="ags-empty">ابدأ بالكتابة للوصول السريع إلى القسم أو الدرس المطلوب.</div>';return}
 const ids=new Set();for(const [word,id] of synonyms)if(word.includes(q)||q.includes(word))ids.add(id);
-const matches=views.filter(v=>v.title.toLocaleLowerCase('ar').includes(q)||v.body.toLocaleLowerCase('ar').includes(q)||ids.has(v.id));
-const unique=[...new Map(matches.map(v=>[v.id,v])).values()].slice(0,8);
+const mapped=views.filter(v=>ids.has(v.id));
+const matches=views.filter(v=>v.title.toLocaleLowerCase('ar').includes(q)||v.body.toLocaleLowerCase('ar').includes(q));
+const unique=[...new Map([...mapped,...matches].map(v=>[v.id,v])).values()].slice(0,8);
 if(!unique.length){results.innerHTML='<div class="ags-empty">لم نجد نتيجة مطابقة. جرّب كلمة مثل: الحفظ، التجويد، البياتي، الصوت.</div>';return}
 unique.forEach(v=>{const b=document.createElement('button');b.type='button';b.className='ags-result';const t=document.createElement('span');t.textContent=v.title;const arrow=document.createElement('span');arrow.textContent='فتح ←';b.append(t,arrow);b.addEventListener('click',()=>{if(typeof window.go==='function')window.go(v.id);else{document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===v.id));}box.scrollIntoView({behavior:'smooth',block:'start'});});results.append(b)});
 }
