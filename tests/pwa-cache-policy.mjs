@@ -48,3 +48,10 @@ assert.match(recitationStudio, /wavBlob\(rendered\)/, "Mastering must export a P
 assert.match(recitationStudio, /downloadOriginalRecitation/, "The unmodified original recording must remain downloadable");
 
 console.log(`PWA policy checks passed: ${corePaths.length} local shell assets, same-origin caching, offline navigation fallback, and Android backup privacy.`);
+
+assert.match(recitationStudio, /readerNextAyah/, "Reading cursor must provide manual next-ayah navigation");
+assert.match(recitationStudio, /readerPrevAyah/, "Reading cursor must provide previous-ayah navigation");
+assert.match(recitationStudio, /reader-current/, "Current ayah must be visually highlighted");
+assert.match(recitationStudio, /mixerWindCut/, "Mixer must expose adjustable low-cut wind/rumble reduction");
+assert.match(recitationStudio, /noiseSuppression:\$('#mixerNoise'\)\.value==='browser'/, "Noise suppression preference must be passed to microphone capture");
+assert.match(recitationStudio, /originalBlob=blob/, "Original recording must be preserved separately from the processed master");
