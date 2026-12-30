@@ -20,6 +20,7 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           node --check curriculum.js
+          node --check academy-complete-learning-path.js
           node --check recitation-studio.js
           node --check academy-live-audio-lab.js
           node --check academy-plus.js
@@ -46,7 +47,7 @@ jobs:
           for (const file of scripts) {
             if (!fs.existsSync(file)) throw new Error('Missing local script: ' + file);
           }
-          for (const required of ['curriculum.js','recitation-studio.js','academy-live-audio-lab.js','academy-plus.js','academy-assessment.js','academy-articulation.js','academy-skills-lab.js','academy-voice-tutor.js','academy-study-hub.js','academy-motivation.js','academy-foundation-course.js','academy-runtime-repair.js','maqam-visual-studio.js']) {
+          for (const required of ['curriculum.js','academy-complete-learning-path.js','recitation-studio.js','academy-live-audio-lab.js','academy-complete-learning-path.js','academy-plus.js','academy-assessment.js','academy-articulation.js','academy-skills-lab.js','academy-voice-tutor.js','academy-study-hub.js','academy-motivation.js','academy-foundation-course.js','academy-runtime-repair.js','maqam-visual-studio.js']) {
             if (!scripts.includes(required)) throw new Error('Required module not linked: ' + required);
           }
           const sw = fs.readFileSync('sw.js','utf8');
