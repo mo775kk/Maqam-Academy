@@ -106,6 +106,8 @@ assert(await page.locator('#mrlGrid [data-remove="bayati"]').evaluateAll(nodes=>
 await navigate('learn');
 assert(await page.locator('#academyMaqamAtlas').isVisible(),'The focused maqam atlas must be the single visible maqam learning interface');
 assert(!(await page.locator('#maqamList').isVisible()),'Legacy duplicate maqam cards must remain hidden to avoid duplicate learning interfaces');
+await page.locator('#amaLevel').selectOption('all');
+await page.locator('#amaSearch').fill('');
 await page.locator('#amaCards [data-id="bayati"]').click();
 assert(!(await page.locator('#amaDetail').evaluate(e=>e.hidden)),'Focused maqam lesson details did not open');
 
