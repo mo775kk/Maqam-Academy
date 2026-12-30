@@ -1,0 +1,25 @@
+/* Accessible reading and realistic open-Mushaf presentation. */
+:root{--maqam-font-scale:1}
+.brand{display:flex;align-items:center;gap:10px}.academy-brand-mark{width:48px;height:48px;flex:0 0 48px;object-fit:contain;filter:drop-shadow(0 3px 5px #102f2420)}.brand>span{display:block;line-height:1.35}
+.top-actions{flex-wrap:wrap}.font-tools{display:flex;gap:5px;align-items:center}.font-tools .iconbtn{min-width:42px;padding:7px 9px;font-weight:800}.font-tools .iconbtn:disabled{opacity:.45}
+body{font-size:calc(1rem * var(--maqam-font-scale,1))}
+p,li,label,.muted,.notice,.navbtn,.btn,.field,.card,.hero{font-size:calc(1em * var(--maqam-font-scale,1))}
+button,input,select,textarea{font-size:inherit}
+.hero p,.card p,.notice,.muted{line-height:1.9}
+#mushafPageView.quran-verses{position:relative;isolation:isolate;max-width:860px;min-height:66svh;margin:18px auto 10px;padding:clamp(28px,5vw,58px) clamp(22px,6vw,70px);border:1px solid #b69a60;border-radius:7px 16px 16px 7px;background:linear-gradient(90deg,#d8c69c 0,#eee3c7 2%,#fffdf4 7%,#fffdf8 49%,#f5edda 100%);box-shadow:-8px 9px 0 -4px #bba477,-15px 17px 0 -9px #d4c39d,0 22px 42px #2d281b30,inset 10px 0 20px #78613b13,inset 0 0 0 7px #fffdf5,inset 0 0 0 8px #d5bd83;transform-origin:center;transition:transform .28s ease,box-shadow .28s ease}
+#mushafPageView.quran-verses:before{content:"";position:absolute;z-index:-1;inset:15px;border:1px solid #c7a45d;border-radius:2px;pointer-events:none}
+#mushafPageView.quran-verses:after{content:"۞";position:absolute;top:17px;left:50%;transform:translateX(-50%);font:24px Georgia,serif;color:#a27d3d88;pointer-events:none}
+#mushafPageView .ayah{font-size:calc(clamp(1.65rem,3.5vw,2.35rem) * var(--maqam-font-scale,1))!important;line-height:2.45!important;padding:0 0 8px;margin:8px 0 14px;text-align:justify;text-align-last:center}
+#mushafPageView .muted{font-size:calc(.94rem * var(--maqam-font-scale,1));font-weight:700;color:#876b35;text-align:center;border-bottom:1px solid #c8b27b55;padding:4px 0}
+#mushafPageView.reader-focus{max-width:100%;min-height:72svh;padding:clamp(30px,6vw,76px)}
+#mushafPageView.page-turn-next{animation:mushafTurnNext .36s ease}.mushaf-pages.page-turn-prev #mushafPageView{animation:mushafTurnPrev .36s ease}
+@keyframes mushafTurnNext{0%{transform:perspective(1200px) rotateY(-4deg);opacity:.65}100%{transform:perspective(1200px) rotateY(0);opacity:1}}
+@keyframes mushafTurnPrev{0%{transform:perspective(1200px) rotateY(4deg);opacity:.65}100%{transform:perspective(1200px) rotateY(0);opacity:1}}
+.mushaf-page-nav{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px auto 20px;padding:11px 14px;max-width:860px;border:1px solid #cdbb91;border-radius:14px;background:linear-gradient(180deg,#f8f1df,#e9dec3);box-shadow:0 7px 18px #46351c16}
+.mushaf-page-nav label{font-weight:800;color:#4e432e}.mushaf-page-nav input{width:88px;min-height:44px;text-align:center;font-size:1.15rem;font-weight:800;border:1px solid #b9a475;border-radius:10px;background:#fffdf5;color:#263d31;direction:ltr}
+.mushaf-page-nav button{min-height:44px;min-width:48px;border:1px solid #b59a60;border-radius:10px;background:#fffdf5;color:#244b3a;font-weight:800;padding:7px 12px}
+.mushaf-page-nav .page-number-label{font-size:.92rem;color:#75613a;min-width:90px;text-align:center}
+.mushaf-pages .rec-actions{gap:8px;align-items:center}
+.mushaf-pages .rec-actions button{white-space:normal}
+@media(max-width:760px){.academy-brand-mark{width:40px;height:40px;flex-basis:40px}.brand{font-size:.88rem}.brand small{font-size:.66rem}.top-actions{gap:5px}.font-tools .iconbtn{min-width:35px;padding:6px;font-size:.78rem}.top-actions>.badge{display:none}#mushafPageView.quran-verses{min-height:60svh;padding:34px 22px 30px;border-radius:6px 12px 12px 6px}#mushafPageView .ayah{font-size:calc(1.65rem * var(--maqam-font-scale,1))!important;line-height:2.55!important}.mushaf-page-nav{gap:7px;padding:9px}.mushaf-page-nav .page-number-label{order:4;flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){#mushafPageView.quran-verses,.mushaf-page-nav button{transition:none}.mushaf-pages.page-turn-prev #mushafPageView,#mushafPageView.page-turn-next{animation:none}}
