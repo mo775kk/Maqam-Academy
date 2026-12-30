@@ -49,6 +49,8 @@ const assert=(condition,message)=>{if(!condition)throw new Error(message)};
 const navigate=async id=>{if(id==='assessment'){await page.evaluate(()=>window.go&&window.go('home'));await page.locator('.side [data-view="assessment"]').click();return;}await page.evaluate(id=>window.go&&window.go(id),id)};
 
 await page.waitForSelector('#maqamCompletePath',{state:'attached'});
+await navigate('curriculum');
+assert(await page.locator('#curriculum').isVisible(),'Complete curriculum must have its own page');
 assert(await page.locator('#mcpStages .mcp-stage').count()===10,'Complete learning path must contain ten ordered stages');
 await page.locator('#mcpStages [data-stage="0"]').click();
 assert(await page.locator('#mcpLesson .mcp-lesson').count()===3,'Beginner foundation stage must show three lessons');
@@ -68,7 +70,7 @@ await page.locator('#mtExplainBtn').click();
 assert((await page.locator('#mtExplain').textContent()).trim().length>0,'Voice tutor explanation did not render');
 await page.locator('#mtNextBtn').click();
 await page.locator('#mtClose').click();
-for(const id of ['home','learn','identify','imitate','hifz','voice','tajweed','progress']){
+for(const id of ['home','learn','identify','imitate','hifz','voice','tajweed','progress','curriculum','studycenter','recitation','audiolab']){
   await navigate(id);
   assert(await page.locator('.view.active').first().getAttribute('id')===id,'Navigation failed: '+id);
 }
@@ -149,7 +151,8 @@ await page.locator('#qualityNote').fill('تدريب');
 await page.locator('#qualityDone').check();
 await page.locator('#saveQuality').click();
 
-await navigate('hifz');
+await navigate('recitation');
+assert(await page.locator('#recitationStudio').isVisible(),'Recitation studio must have its own page');
 await page.locator('#loadSurah').click();
 await page.waitForFunction(()=>document.querySelector('#quranStatus')?.textContent.includes('تم عرض'));
 await page.locator('#loadMushafPage').click();
@@ -182,8 +185,8 @@ await navigate('hifz');
 assert(await page.locator('#mvsHifzPath').count()===1,'Guided memorization roadmap missing');
 await page.locator('#mvsHifzDone').click();
 assert((await page.locator('#mvsHifzProgress').textContent()).includes('١'),'Memorization roadmap progress did not update');
-await navigate('identify');
-assert(await page.locator('#identify').evaluate(e=>e.classList.contains('active')),'Voice lab workspace did not reopen');
+await navigate('audiolab');
+assert(await page.locator('#audiolab').evaluate(e=>e.classList.contains('active')),'Live audio lab must have its own page');
 
 // Live audio lab: UI, tone examples, microphone capture, and local recording.
 assert(await page.locator('#liveAudioCoach').count()===1,'Live audio coach did not render');
