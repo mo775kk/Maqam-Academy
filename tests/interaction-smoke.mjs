@@ -168,6 +168,8 @@ await page.locator('[data-view="hifz"]').first().click();
 assert(await page.locator('#mvsHifzPath').count()===1,'Guided memorization roadmap missing');
 await page.locator('#mvsHifzDone').click();
 assert((await page.locator('#mvsHifzProgress').textContent()).includes('١'),'Memorization roadmap progress did not update');
+await page.locator('[data-view="identify"]').first().click();
+assert(await page.locator('#identify').evaluate(e=>e.classList.contains('active')),'Voice lab workspace did not reopen');
 
 // Live audio lab: UI, tone examples, microphone capture, and local recording.
 assert(await page.locator('#liveAudioCoach').count()===1,'Live audio coach did not render');
