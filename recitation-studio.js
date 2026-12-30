@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 if(document.querySelector('#recitationStudio'))return;
-const host=document.querySelector('#hifz');if(!host)return;
+const host=document.querySelector('#recitation');if(!host)return;
 const box=document.createElement('section');box.id='recitationStudio';box.className='card';box.style.marginTop='14px';
 box.innerHTML=`
 <div class="sectionhead"><div><h2>مصحف الحفظ والتلاوة</h2><div class="muted">اختر السورة، اعرض الآيات بالتشكيل، وسجّل قراءتك مع مؤشر طبقة الصوت.</div></div><span class="badge">114 سورة</span></div>
