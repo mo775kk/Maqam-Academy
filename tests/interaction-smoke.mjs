@@ -31,6 +31,16 @@ await page.route('https://api.alquran.cloud/v1/**',async route=>{
   else data={};
   await route.fulfill({status:200,headers:{'access-control-allow-origin':'*'},contentType:'application/json',body:JSON.stringify({code:200,data})});
 });
+await page.route('https://api.mp3quran.net/v4/**',async route=>{
+  const u=new URL(route.request().url()),p=u.pathname;
+  let data={};
+  if(p==='/v4/recitations')data={data:[{code:'mahmoud-husary/r1',style:'murattal',has_ayah_timings:true,coverage:{surahs:[1,2]},riwayahs:[{name:'حَفْص عَن عَاصِم'}]}]};
+  else if(p==='/v4/recitations/mahmoud-husary/r1/surahs/1')data={data:{surah:1,files:{original:{url:'https://audio.test/husary-001.mp3'}}}};
+  else if(p==='/v4/recitations/mahmoud-husary/r1/surahs/1/ayah-timings')data={data:{ayahs:[[1,0,1000],[2,1000,2000],[3,2000,3000],[4,3000,4000],[5,4000,5000],[6,5000,6000],[7,6000,7000]]}};
+  else data={data:[]};
+  await route.fulfill({status:200,headers:{'access-control-allow-origin':'*'},contentType:'application/json',body:JSON.stringify(data)});
+});
+
 await page.addInitScript(()=>{try{localStorage.clear()}catch{}});
 await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
 const assert=(condition,message)=>{if(!condition)throw new Error(message)};
@@ -80,7 +90,8 @@ assert(await page.locator('#mrl-audio-bayati').evaluate(e=>!e.hidden&&!!e.src),'
 assert((await page.locator('#mrl-file-status-bayati').textContent()).includes('لا يُرفع'),'Local-only audio privacy note missing');
 await page.locator('#mrlGrid [data-remove="bayati"]').click();
 assert(await page.locator('#mrlGrid [data-remove="bayati"]').evaluateAll(nodes=>nodes.every(node=>node.hidden)),'Local maqam reference removal failed');
-await page.locator('#learn').locator('.openLesson').first().click();
+await page.waitForSelector('#learn.active #maqamList .openLesson',{state:'attached',timeout:10000});
+await page.locator('#maqamList .openLesson').first().click();
 assert(!(await page.locator('#lessonPanel').evaluate(e=>e.hidden)),'Maqam lesson did not open');
 await page.locator('#completeLesson').click();
 await page.locator('#learn').locator('.openMaqamDetail').first().click();
@@ -241,6 +252,17 @@ await page.locator('#maoAgents [data-agent="maqam"]').click();
 assert(await page.locator('#learn').evaluate(e=>e.classList.contains('active')),'Maqam specialist did not route to the maqam school');
 await page.locator('[data-view="agent-team"]').first().click();
 assert((await page.locator('#maoChecks').textContent()).includes('متاح في الواجهة'),'Feature readiness checks did not run');
+
+
+await page.evaluate(()=>window.go&&window.go('reciters'));
+assert(await page.locator('#reciters').evaluate(e=>e.classList.contains('active')),'Reciter practice page did not open');
+assert(await page.locator('#mrpReciter option').count()===8,'Known reciter catalogue must render');
+await page.waitForFunction(()=>document.querySelectorAll('#mrpStyle option').length>0,{timeout:10000});
+await page.locator('#mrpLoad').click();
+await page.waitForFunction(()=>document.querySelector('#mrpVerses')?.children.length===7,{timeout:10000});
+assert((await page.locator('#mrpSource').textContent()).includes('MP3Quran API'),'Reciter source attribution missing');
+await page.locator('#mrpVerses [data-verse="2"]').click();
+assert((await page.locator('#mrpCurrentAyah').textContent()).includes('الآية 3'),'Ayah selection did not update current verse');
 
 await page.setViewportSize({width:390,height:844});
 await page.reload({waitUntil:'domcontentloaded'});
