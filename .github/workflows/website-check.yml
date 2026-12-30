@@ -21,6 +21,7 @@ jobs:
         run: |
           node --check curriculum.js
           node --check academy-complete-learning-path.js
+          node --check academy-learning-center.js
           node --check recitation-studio.js
           node --check academy-live-audio-lab.js
           node --check academy-plus.js
@@ -52,11 +53,11 @@ jobs:
           for (const file of scripts) {
             if (!fs.existsSync(file)) throw new Error('Missing local script: ' + file);
           }
-          for (const required of ['curriculum.js','academy-complete-learning-path.js','recitation-studio.js','academy-live-audio-lab.js','academy-complete-learning-path.js','academy-plus.js','academy-assessment.js','academy-articulation.js','academy-skills-lab.js','academy-voice-tutor.js','academy-study-hub.js','academy-motivation.js','academy-foundation-course.js','academy-runtime-repair.js','maqam-visual-studio.js','academy-audio-scenarios.js','academy-audio-teacher.js','academy-agent-orchestra.js']) {
+          for (const required of ['curriculum.js','academy-complete-learning-path.js','academy-learning-center.js','recitation-studio.js','academy-live-audio-lab.js','academy-complete-learning-path.js','academy-plus.js','academy-assessment.js','academy-articulation.js','academy-skills-lab.js','academy-voice-tutor.js','academy-study-hub.js','academy-motivation.js','academy-foundation-course.js','academy-runtime-repair.js','maqam-visual-studio.js','academy-audio-scenarios.js','academy-audio-teacher.js','academy-agent-orchestra.js']) {
             if (!scripts.includes(required)) throw new Error('Required module not linked: ' + required);
           }
           const sw = fs.readFileSync('sw.js','utf8');
-          for (const file of ['academy-live-audio-lab.js','academy-plus.js','academy-assessment.js','academy-articulation.js','academy-skills-lab.js','academy-voice-tutor.js','academy-study-hub.js','academy-motivation.js','academy-foundation-course.js','academy-runtime-repair.js','icon.svg','maqam-visual-studio.js','maqam-academy-ui.css','academy-audio-scenarios.js','academy-audio-teacher.js','academy-agent-orchestra.js']) {
+          for (const file of ['academy-learning-center.js','academy-live-audio-lab.js','academy-plus.js','academy-assessment.js','academy-articulation.js','academy-skills-lab.js','academy-voice-tutor.js','academy-study-hub.js','academy-motivation.js','academy-foundation-course.js','academy-runtime-repair.js','icon.svg','maqam-visual-studio.js','maqam-academy-ui.css','academy-audio-scenarios.js','academy-audio-teacher.js','academy-agent-orchestra.js']) {
             if (!sw.includes(file)) throw new Error('Offline shell missing: ' + file);
           }
           console.log('Manifest, local scripts and offline shell references are valid.');
