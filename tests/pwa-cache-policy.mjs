@@ -57,10 +57,20 @@ assert.ok(recitationStudio.includes("noiseSuppression:$('#mixerNoise').value==='
 assert.match(recitationStudio, /originalBlob=blob/, "Original recording must be preserved separately from the processed master");
 
 const learningCenter = fs.readFileSync(new URL("../academy-learning-center.js", import.meta.url), "utf8");
+const completePath = fs.readFileSync(new URL("../academy-complete-learning-path.js", import.meta.url), "utf8");
+const liveAudioLab = fs.readFileSync(new URL("../academy-live-audio-lab.js", import.meta.url), "utf8");
 const indexHtml = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
 assert.match(indexHtml, /academy-learning-center\.js/, "Integrated learning center must be loaded by the academy");
 assert.match(sw, /\.\/academy-learning-center\.js/, "Learning center must be included in the offline PWA shell");
 assert.match(learningCenter, /const stages=\[/, "Learning center must define an ordered educational roadmap");
+assert.match(indexHtml, /id="curriculum"/, "Complete curriculum needs its own independent view");
+assert.match(indexHtml, /id="studycenter"/, "Study center needs its own independent view");
+assert.match(indexHtml, /id="recitation"/, "Recitation studio needs its own independent view");
+assert.match(indexHtml, /id="audiolab"/, "Live audio lab needs its own independent view");
+assert.match(completePath, /getElementById\(\x27curriculum\x27\)/, "Complete curriculum must mount only in its dedicated page");
+assert.match(learningCenter, /getElementById\(\x27studycenter\x27\)/, "Study center must mount only in its dedicated page");
+assert.match(liveAudioLab, /querySelector\(\x27#audiolab\x27\)/, "Live audio lab must mount only in its dedicated page");
+assert.match(recitationStudio, /querySelector\(\x27#recitation\x27\)/, "Recitation studio must mount only in its dedicated page");
 assert.equal((learningCenter.match(/\['(?:التهيئة|الحروف العربية|الحركات|مخارج الحروف|أحكام التجويد|المصحف والقراءة|الحفظ والمراجعة|الصوت والتنفس|المقامات والتحليل|التطبيق والتقييم)/g)||[]).length, 10, "Learning center must expose ten ordered educational stages");
 assert.match(learningCenter, /const tools=\[/, "Learning center must provide a directory of learning tools");
 assert.match(learningCenter, /maqamLearningCenter_v1/, "Weekly learning plan must persist locally");
