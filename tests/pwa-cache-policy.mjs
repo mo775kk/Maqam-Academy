@@ -40,5 +40,11 @@ assert.match(recitationStudio, /createDynamicsCompressor\(\)/, "Recording chain 
 assert.match(recitationStudio, /limiter\.threshold\.value=-3/, "Recording chain must include a peak limiter");
 assert.match(recitationStudio, /limiter\.connect\(recordOut\)/, "Processed mixer output must feed the saved recording");
 assert.match(recitationStudio, /makeup\.gain\.setTargetAtTime/, "Mixer gain changes must update the live recording chain");
+assert.match(recitationStudio, /mixerLow/, "Studio must expose low-frequency EQ");
+assert.match(recitationStudio, /mixerAir/, "Studio must expose high-frequency EQ");
+assert.match(recitationStudio, /exportMasterWav/, "Studio must expose post-recording WAV mastering");
+assert.match(recitationStudio, /OfflineAudioContext/, "WAV mastering must render an offline processed copy");
+assert.match(recitationStudio, /wavBlob\(rendered\)/, "Mastering must export a PCM WAV file");
+assert.match(recitationStudio, /downloadOriginalRecitation/, "The unmodified original recording must remain downloadable");
 
 console.log(`PWA policy checks passed: ${corePaths.length} local shell assets, same-origin caching, offline navigation fallback, and Android backup privacy.`);
