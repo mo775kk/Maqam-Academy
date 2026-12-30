@@ -1,0 +1,43 @@
+#maqamGuidedPractice{color:#1a382e}
+#maqamGuidedPractice .mgp-hero{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:clamp(20px,4vw,34px);border:1px solid #c8ad7255;border-radius:24px;background:radial-gradient(circle at 12% 18%,#d5b66b22,transparent 35%),linear-gradient(120deg,#10372c,#1b5945 68%,#285e47);color:#fff8e8;box-shadow:0 18px 45px #102f2424}
+#maqamGuidedPractice .mgp-kicker{display:block;color:#c4a15f;font-size:.76rem;font-weight:900;letter-spacing:.04em}
+#maqamGuidedPractice .mgp-hero h2{margin:7px 0;font:700 clamp(1.7rem,4vw,2.55rem)/1.4 "Amiri","Noto Naskh Arabic",serif;color:#fff4d8}
+#maqamGuidedPractice .mgp-hero p{margin:0;max-width:700px;color:#e1e9df}
+#maqamGuidedPractice .mgp-seal{display:grid;place-items:center;width:104px;height:104px;flex:0 0 104px;border:1px solid #e4d0a355;border-radius:50%;color:#e2c889;font:70px/1 Georgia,serif;background:#ffffff0c}
+#maqamGuidedPractice .mgp-layout{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
+#maqamGuidedPractice .mgp-card{min-width:0;padding:clamp(15px,2.4vw,22px);border:1px solid #e0e5db;border-radius:20px;background:#fffefa;box-shadow:0 9px 26px #18392a09;margin:14px 0}
+#maqamGuidedPractice .mgp-card-head{display:flex;align-items:start;justify-content:space-between;gap:12px;margin-bottom:12px}
+#maqamGuidedPractice .mgp-card h3{margin:4px 0;color:#174b39;font:700 1.35rem/1.5 "Amiri","Noto Naskh Arabic",serif}
+#maqamGuidedPractice .mgp-card-head p{margin:0;color:#6b7b70;font-size:.88rem}
+#maqamGuidedPractice .mgp-pill{display:inline-flex;padding:6px 11px;border-radius:99px;background:#edf3e9;color:#275840;font-size:.75rem;font-weight:800;white-space:nowrap}
+#maqamGuidedPractice label{display:block;margin:10px 0 5px;color:#455e4d;font-weight:800;font-size:.86rem}
+#maqamGuidedPractice input,#maqamGuidedPractice select,#maqamGuidedPractice textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid #dce4da;border-radius:12px;background:#fff;color:#19372f;font:inherit}
+#maqamGuidedPractice textarea{min-height:80px;resize:vertical}
+#maqamGuidedPractice button{font:inherit;cursor:pointer}
+#maqamGuidedPractice .mgp-primary,#maqamGuidedPractice .mgp-secondary{min-height:44px;border-radius:12px;padding:9px 15px;font-weight:800}
+#maqamGuidedPractice .mgp-primary{border:0;background:linear-gradient(135deg,#174b39,#23664d);color:#fff;box-shadow:0 5px 14px #123d3218}
+#maqamGuidedPractice .mgp-secondary{border:1px solid #d7dfd4;background:#f5f6f0;color:#28523f}
+#maqamGuidedPractice .mgp-setup>.mgp-primary{margin-top:15px;width:100%}
+#maqamGuidedPractice .mgp-small{font-size:.78rem;line-height:1.8;color:#77847a;margin:10px 0 0}
+#maqamGuidedPractice .mgp-progress{height:9px;border-radius:99px;background:#e9ede6;overflow:hidden}
+#maqamGuidedPractice .mgp-progress i{display:block;width:20%;height:100%;border-radius:99px;background:linear-gradient(90deg,#b89452,#dec47f);transition:width .2s}
+#maqamGuidedPractice .mgp-stage{display:flex;align-items:start;gap:14px;padding:clamp(16px,3vw,24px);margin:16px 0;border:1px solid #e8dfc8;border-radius:17px;background:linear-gradient(130deg,#faf7ed,#fffefa)}
+#maqamGuidedPractice .mgp-stage>span{display:grid;place-items:center;width:45px;height:45px;flex:0 0 45px;border-radius:13px;background:#174b39;color:#f0dba8;font-weight:900}
+#maqamGuidedPractice .mgp-stage h3{margin:0 0 5px;font:700 1.4rem "Amiri",serif;color:#174b39}
+#maqamGuidedPractice .mgp-stage p{margin:0;color:#52675a;line-height:1.9}
+#maqamGuidedPractice .mgp-timer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;border-radius:15px;background:#103d32;color:#fff}
+#maqamGuidedPractice .mgp-timer small,#maqamGuidedPractice .mgp-timer strong{display:block}
+#maqamGuidedPractice .mgp-timer small{color:#d9e4d8;font-size:.75rem}
+#maqamGuidedPractice .mgp-timer strong{font-size:2rem;color:#f0d79f;font-variant-numeric:tabular-nums;line-height:1.3}
+#maqamGuidedPractice .mgp-timer-actions,#maqamGuidedPractice .mgp-actions{display:flex;gap:8px;flex-wrap:wrap}
+#maqamGuidedPractice .mgp-timer .mgp-secondary{background:#ffffff15;border-color:#ffffff36;color:#fff}
+#maqamGuidedPractice .mgp-actions{justify-content:space-between;margin-top:14px}
+#maqamGuidedPractice .mgp-history-list{display:grid;gap:8px}
+#maqamGuidedPractice .mgp-history-item{padding:12px;border:1px solid #e6e9e1;border-radius:13px;background:#fbfcf8}
+#maqamGuidedPractice .mgp-history-item b,#maqamGuidedPractice .mgp-history-item small{display:block}
+#maqamGuidedPractice .mgp-history-item small{color:#8a7951;font-size:.75rem}
+#maqamGuidedPractice .mgp-history-item p{margin:5px 0 0;color:#68786d;font-size:.85rem}
+#maqamGuidedPractice .mgp-empty{padding:12px;color:#77847a}
+#maqamGuidedPractice .mgp-safety{padding:13px 15px;border-right:4px solid #b89452;border-radius:12px;background:#f7f1e3;color:#675832;font-size:.82rem;line-height:1.9}
+@media(max-width:650px){#maqamGuidedPractice .mgp-hero{padding:20px 16px}#maqamGuidedPractice .mgp-seal{width:66px;height:66px;flex-basis:66px;font-size:45px}#maqamGuidedPractice .mgp-card-head{display:block}#maqamGuidedPractice .mgp-pill{margin-top:6px}#maqamGuidedPractice .mgp-timer{display:block}#maqamGuidedPractice .mgp-timer-actions{margin-top:10px}#maqamGuidedPractice .mgp-actions{display:grid;grid-template-columns:1fr}#maqamGuidedPractice .mgp-actions button{width:100%}}
+@media(prefers-reduced-motion:reduce){#maqamGuidedPractice *{transition:none!important}}
