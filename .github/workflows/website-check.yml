@@ -39,7 +39,7 @@ jobs:
           node --check tests/interaction-smoke.mjs
           node --check supabase/validate-schema.js
           node supabase/validate-schema.js
-      - name: Validate manifest and local script references
+      - name: Validate PWA cache and privacy policy\n        run: node tests/pwa-cache-policy.mjs\n      - name: Validate manifest and local script references
         run: |
           node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8'))"
           node <<'NODE'
