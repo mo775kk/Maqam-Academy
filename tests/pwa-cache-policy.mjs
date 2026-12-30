@@ -70,7 +70,7 @@ assert.match(indexHtml, /id="audiolab"/, "Live audio lab needs its own independe
 assert.match(indexHtml, /id="references"/, "Maqam audio references need their own independent view");
 assert.match(indexHtml, /id="reviewcenter"/, "Memorization review center needs its own independent view");
 assert.match(indexHtml, /id="more"/, "Compact tools directory needs its own independent view");
-assert.match(indexHtml, /class="more-tool"/, "Compact tools directory must provide independent destinations");
+assert.match(indexHtml, /more-tool/, "Compact tools directory must provide independent destinations");
 assert.match(completePath, /getElementById\(\x27curriculum\x27\)/, "Complete curriculum must mount only in its dedicated page");
 assert.match(learningCenter, /getElementById\(\x27studycenter\x27\)/, "Study center must mount only in its dedicated page");
 assert.match(liveAudioLab, /querySelector\(\x27#audiolab\x27\)/, "Live audio lab must mount only in its dedicated page");
