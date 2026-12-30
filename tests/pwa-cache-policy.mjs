@@ -64,3 +64,11 @@ assert.match(learningCenter, /const stages=\[/, "Learning center must define an 
 assert.equal((learningCenter.match(/\['(?:التهيئة|الحروف العربية|الحركات|مخارج الحروف|أحكام التجويد|المصحف والقراءة|الحفظ والمراجعة|الصوت والتنفس|المقامات والتحليل|التطبيق والتقييم)/g)||[]).length, 10, "Learning center must expose ten ordered educational stages");
 assert.match(learningCenter, /const tools=\[/, "Learning center must provide a directory of learning tools");
 assert.match(learningCenter, /maqamLearningCenter_v1/, "Weekly learning plan must persist locally");
+
+const cinematicCss = fs.readFileSync(new URL("../academy-cinematic-pages.css", import.meta.url), "utf8");
+assert.match(indexHtml, /academy-cinematic-pages\\.css/, "Cinematic section stylesheet must be linked");
+assert.match(indexHtml, /academy-page-mode/, "Section navigation must switch to a focused page mode");
+assert.match(indexHtml, /history\\.pushState/, "Section navigation must support browser history");
+assert.match(cinematicCss, /body\\.academy-page-mode \\.side/, "Side navigation must be hidden inside a focused section");
+assert.match(cinematicCss, /#mushafPageView\\.quran-verses/, "Mushaf page must use a dedicated ornate reading frame");
+assert.match(sw, /\\.\\/academy-cinematic-pages\\.css/, "Cinematic page stylesheet must be cached for offline use");
