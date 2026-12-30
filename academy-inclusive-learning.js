@@ -44,7 +44,6 @@ function addAudiencePath(){
 }
 async function addLiveReciterCatalogue(){
  const root=document.getElementById('maqamReciterPractice');if(!root||root.dataset.catalogEnhanced)return;root.dataset.catalogEnhanced='1';
- const select=$('#',root); // intentionally unused selector guard
  const reciterSelect=root.querySelector('#mrpReciter');if(!reciterSelect)return;
  const tools=document.createElement('div');tools.className='mrp-catalog-tools';
  const search=document.createElement('input');search.type='search';search.id='mrpReciterSearch';search.placeholder='ابحث باسم الشيخ أو بالاسم اللاتيني…';search.setAttribute('aria-label','البحث في أسماء القراء');search.autocomplete='off';
