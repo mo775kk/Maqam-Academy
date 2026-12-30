@@ -26,4 +26,10 @@ assert.equal(manifest.display, "standalone", "PWA must remain installable as a s
 assert.ok(manifest.start_url, "PWA start_url is required");
 assert.match(androidManifest, /android:allowBackup="false"/, "Android backup must stay disabled for local learner data");
 
+
+const androidActivity = fs.readFileSync(new URL("../app/src/main/java/com/maqam/academy/MainActivity.java", import.meta.url), "utf8");
+assert.match(androidActivity, /"https"\.equalsIgnoreCase\(origin\.getScheme\(\)\)/, "Android microphone permission must require HTTPS");
+assert.match(androidActivity, /"mo775kk\.github\.io"\.equalsIgnoreCase\(origin\.getHost\(\)\)/, "Android microphone permission must be restricted to the academy origin");
+assert.match(androidActivity, /request\.getResources\(\)\.length != 1/, "Android microphone permission must reject unexpected permission bundles");
+
 console.log(`PWA policy checks passed: ${corePaths.length} local shell assets, same-origin caching, offline navigation fallback, and Android backup privacy.`);
