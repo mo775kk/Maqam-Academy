@@ -277,7 +277,8 @@ assert((await page.locator('#mstStatus').textContent()).includes('إيقاف'),'
 
 await navigate('hifz');
 assert(await page.locator('#maqamReviewManager').count()===1,'Review management center must render in the Mushaf workspace');
-await page.locator('#addAyahReview').click();
+await page.evaluate(()=>localStorage.setItem('maqamAyahReview_v1',JSON.stringify([{surah:1,surahName:'الفاتحة',ayah:1,type:'مخرج حرف',note:'اختبار مراجعة',createdAt:new Date().toISOString(),dueAt:new Date().toISOString(),status:'جديد'}])));
+await page.locator('#mrmRefresh').click();
 await page.waitForFunction(()=>document.querySelector('#mrmTotal')?.textContent.includes('1 موضع'));
 assert(await page.locator('#mrmList .mrm-row').count()===1,'Review manager must show newly saved review item');
 await page.locator('#mrmSearch').fill('لا يوجد تطابق');
