@@ -83,3 +83,5 @@ for (const control of ["mrpReciter", "mrpStyle", "mrpSurah", "mrpLoad", "mrpRefe
 assert.match(reciterPractice, /getUserMedia/, "Practical recitation recording must request microphone access only on user action");
 assert.match(reciterPractice, /beforeunload/, "Practice recording tracks and temporary object URLs must be cleaned up");
 assert.ok(reciterPractice.includes("api.mp3quran.net/v4"), "Reciter audio catalog API must be integrated");
+
+assert.match(recitationStudio, /originalBlob=null/, "Original recording blob must be initialized before capture");
