@@ -104,15 +104,10 @@ assert((await page.locator('#mrl-file-status-bayati').textContent()).includes('Ù
 await page.locator('#mrlGrid [data-remove="bayati"]').click();
 assert(await page.locator('#mrlGrid [data-remove="bayati"]').evaluateAll(nodes=>nodes.every(node=>node.hidden)),'Local maqam reference removal failed');
 await navigate('learn');
-await page.waitForSelector('#learn.active #maqamList .openLesson',{state:'attached',timeout:10000});
-await page.locator('#maqamList .openLesson').first().click();
-assert(!(await page.locator('#lessonPanel').evaluate(e=>e.hidden)),'Maqam lesson did not open');
-await page.locator('#completeLesson').click();
-await page.locator('#learn').locator('.openMaqamDetail').first().click();
-assert(!(await page.locator('#maqamEncyclopediaDetail').evaluate(e=>e.hidden)),'Maqam detail did not open');
-await page.locator('#maqamQuizChoices button').first().click();
-assert((await page.locator('#maqamQuizFeedback').textContent()).trim().length>0,'Maqam quiz did not respond');
-await page.locator('#maqamQuizNext').click();
+assert(await page.locator('#academyMaqamAtlas').isVisible(),'The focused maqam atlas must be the single visible maqam learning interface');
+assert(!(await page.locator('#maqamList').isVisible()),'Legacy duplicate maqam cards must remain hidden to avoid duplicate learning interfaces');
+await page.locator('#amaCards [data-id="bayati"]').click();
+assert(!(await page.locator('#amaDetail').evaluate(e=>e.hidden)),'Focused maqam lesson details did not open');
 
 await navigate('tajweed');
 await page.waitForFunction(()=>document.querySelector('#tajweed')?.classList.contains('active'));
