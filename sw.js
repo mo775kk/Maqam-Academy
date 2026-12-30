@@ -1,4 +1,4 @@
-const CACHE = "maqam-academy-v41";
+const CACHE = "maqam-academy-v42";
 const CORE = [
   "./",
   "./index.html",
@@ -8,6 +8,7 @@ const CORE = [
   "./academy-complete-learning-path.js",
   "./academy-audio-teacher.js",
   "./academy-audio-scenarios.js",
+  "./academy-agent-orchestra.js",
   "./recitation-studio.js",
   "./academy-live-audio-lab.js",
   "./academy-pitch-worklet.js",
