@@ -73,7 +73,11 @@ await page.locator('#mtClose').click();
 for(const id of ['home','learn','identify','imitate','hifz','voice','tajweed','progress','curriculum','studycenter','recitation','audiolab','references','reviewcenter']){
   await navigate(id);
   assert(await page.locator('.view.active').first().getAttribute('id')===id,'Navigation failed: '+id);
+  assert(await page.locator('.view.active').count()===1,'More than one section is visible after navigation: '+id);
 }
+await navigate('studycenter');
+assert(await page.locator('#maqamLearningCenter').isVisible(),'Study center must have its own page');
+assert(await page.locator('#lcStages .lc-stage').count()===10,'Study center must show ten learning stages');
 await navigate('assessment');
 assert(await page.locator('#maqamAssessment').evaluate(e=>e.classList.contains('active')),'Assessment navigation failed');
 
