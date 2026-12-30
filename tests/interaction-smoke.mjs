@@ -266,6 +266,14 @@ await page.waitForFunction(()=>document.querySelector('#mrpVerses')?.children.le
 assert((await page.locator('#mrpSource').textContent()).includes('MP3Quran API'),'Reciter source attribution missing');
 await page.locator('#mrpVerses [data-verse="2"]').click();
 assert((await page.locator('#mrpCurrentAyah').textContent()).includes('الآية 3'),'Ayah selection did not update current verse');
+assert(await page.locator('#maqamSegmentTrainer').isVisible(),'Manual phrase segment trainer must appear in reciter practice');
+for(const id of ['mstStart','mstEnd','mstCount','mstSpeed','mstMarkStart','mstMarkEnd','mstPlay','mstStop']) assert(await page.locator('#'+id).count()===1,'Missing segment trainer control: '+id);
+await page.locator('#mstStart').fill('0.2');
+await page.locator('#mstEnd').fill('0.8');
+await page.locator('#mstCount').selectOption('3');
+await page.locator('#mstSpeed').selectOption('0.85');
+await page.locator('#mstStop').click();
+assert((await page.locator('#mstStatus').textContent()).includes('إيقاف'),'Segment trainer stop action did not respond');
 
 await page.setViewportSize({width:390,height:844});
 await page.reload({waitUntil:'domcontentloaded'});
