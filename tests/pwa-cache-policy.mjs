@@ -134,3 +134,19 @@ assert.ok(indexHtml.includes("academy-premium-interface.css"), "Unified premium 
 assert.ok(indexHtml.includes("academy-global-search.js"), "Global academy search must be integrated");
 assert.ok(sw.includes("./academy-premium-interface.css"), "Premium interface stylesheet must be cached offline");
 assert.ok(sw.includes("./academy-global-search.js"), "Global search must be cached offline");
+
+
+const guidedPractice = fs.readFileSync(new URL("../academy-practice-path.js", import.meta.url), "utf8");
+const guidedPracticeCss = fs.readFileSync(new URL("../academy-practice-path.css", import.meta.url), "utf8");
+assert.ok(indexHtml.includes("academy-practice-path.js"), "Guided practice module must be linked");
+assert.ok(indexHtml.includes("academy-practice-path.css"), "Guided practice stylesheet must be linked");
+assert.ok(sw.includes("./academy-practice-path.js"), "Guided practice module must be cached offline");
+assert.ok(sw.includes("./academy-practice-path.css"), "Guided practice stylesheet must be cached offline");
+for (const control of ["mgpTrack","mgpDuration","mgpGoal","mgpStart","mgpPause","mgpResetTimer","mgpOpenTool","mgpNext","mgpReflection","mgpSave","mgpClear","mgpHistory"]) {
+  assert.ok(guidedPractice.includes('id="' + control + '"'), "Missing guided practice control: " + control);
+}
+assert.match(guidedPractice, /maqamGuidedPractice_v1/, "Guided practice progress must use a dedicated local key");
+assert.match(guidedPractice, /setInterval/, "Guided practice must provide a working timer");
+assert.match(guidedPractice, /clearInterval/, "Guided practice must release its timer");
+assert.match(guidedPractice, /tracks\[current\.track\]/, "Guided practice must load the selected learning path");
+assert.match(guidedPracticeCss, /prefers-reduced-motion/, "Guided practice must respect reduced-motion preferences");
