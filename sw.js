@@ -1,4 +1,6 @@
-const CACHE = "maqam-academy-v46";
+"use strict";
+
+const CACHE = "maqam-academy-v47";
 const CORE = [
   "./",
   "./index.html",
@@ -25,61 +27,74 @@ const CORE = [
   "./maqam-visual-studio.js",
   "./maqam-academy-ui.css"
 ];
+
 self.addEventListener("install", event => {
-  event.waitUntil(
-    caches.open(CACHE)
-      .then(async cache => {
-        await cache.addAll(CORE);
-        try {
-          const background = await fetch("https://upload.wikimedia.org/wikipedia/commons/1/10/Al-Kaaba_in_Mecca.jpg", {mode:"no-cors"});
-          if (background && (background.ok || background.type === "opaque")) await cache.put("kaaba-background-image", background);
-        } catch (error) { /* Background remains network-loaded when available. */ }
-      })
-      .then(() => self.skipWaiting())
-  );
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    // addAll is intentionally atomic: an incomplete shell must not be marked as installed.
+    await cache.addAll(CORE);
+    await self.skipWaiting();
+  })());
 });
+
 self.addEventListener("activate", event => {
-  event.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key))))
-      .then(() => self.clients.claim())
-  );
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(
+      keys
+        .filter(key => key.startsWith("maqam-academy-") && key !== CACHE)
+        .map(key => caches.delete(key))
+    );
+    await self.clients.claim();
+  })());
 });
+
 self.addEventListener("fetch", event => {
-  const requestUrl = new URL(event.request.url);
-  if (requestUrl.href === "https://upload.wikimedia.org/wikipedia/commons/1/10/Al-Kaaba_in_Mecca.jpg") {
+  const request = event.request;
+  if (request.method !== "GET") return;
+
+  const url = new URL(request.url);
+  // Never intercept or persist third-party requests (Quran API, media, fonts, etc.).
+  if (url.origin !== self.location.origin) return;
+
+  if (request.mode === "navigate") {
+    // Prefer the latest page when online; fall back to the installed shell offline.
     event.respondWith((async () => {
       const cache = await caches.open(CACHE);
-      const cached = await cache.match("kaaba-background-image");
-      if (cached) return cached;
-      try { const response = await fetch(event.request); if (response && (response.ok || response.type === "opaque")) await cache.put("kaaba-background-image", response.clone()); return response; }
-      catch (error) { return new Response("", {status: 504, statusText: "Background unavailable offline"}); }
+      try {
+        const response = await fetch(request);
+        if (response && response.ok) {
+          await cache.put("./index.html", response.clone());
+        }
+        return response;
+      } catch (error) {
+        return (await cache.match(request)) ||
+          (await cache.match("./index.html")) ||
+          new Response("الأكاديمية غير متاحة دون اتصال بعد. افتحها مرة أثناء الاتصال بالإنترنت.", {
+            status: 503,
+            statusText: "Offline shell unavailable",
+            headers: { "Content-Type": "text/plain; charset=utf-8" }
+          });
+      }
     })());
     return;
   }
-  const req = event.request;
-  if (req.method !== "GET") return;
-  const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
+
+  // Same-origin static assets: cache-first for instant repeat visits, refresh in background.
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    const cached = await cache.match(req);
+    const cached = await cache.match(request);
+    const refresh = fetch(request).then(async response => {
+      if (response && response.ok && response.type !== "opaque") {
+        await cache.put(request, response.clone());
+      }
+      return response;
+    });
+
     if (cached) {
-      fetch(req).then(response => {
-        if (response && response.ok) cache.put(req, response.clone());
-      }).catch(() => {});
+      event.waitUntil(refresh.then(() => undefined).catch(() => undefined));
       return cached;
     }
-    try {
-      const response = await fetch(req);
-      if (response && response.ok) cache.put(req, response.clone());
-      return response;
-    } catch (error) {
-      if (req.mode === "navigate") {
-        const shell = await cache.match("./index.html");
-        if (shell) return shell;
-      }
-      throw error;
-    }
+    return refresh;
   })());
 });
