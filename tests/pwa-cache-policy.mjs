@@ -53,7 +53,7 @@ assert.match(recitationStudio, /readerNextAyah/, "Reading cursor must provide ma
 assert.match(recitationStudio, /readerPrevAyah/, "Reading cursor must provide previous-ayah navigation");
 assert.match(recitationStudio, /reader-current/, "Current ayah must be visually highlighted");
 assert.match(recitationStudio, /mixerWindCut/, "Mixer must expose adjustable low-cut wind/rumble reduction");
-assert.match(recitationStudio, /noiseSuppression:\$('#mixerNoise'\)\.value==='browser'/, "Noise suppression preference must be passed to microphone capture");
+assert.ok(recitationStudio.includes("noiseSuppression:$('#mixerNoise').value==='browser'"), "Noise suppression preference must be passed to microphone capture");
 assert.match(recitationStudio, /originalBlob=blob/, "Original recording must be preserved separately from the processed master");
 
 const learningCenter = fs.readFileSync(new URL("../academy-learning-center.js", import.meta.url), "utf8");
