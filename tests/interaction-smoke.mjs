@@ -216,6 +216,8 @@ assert((await page.locator('#mvsUserPath').getAttribute('d')).length>0,'Live use
 await page.locator('#lacStop').click();
 await page.waitForFunction(()=>document.querySelector('#lacDownload')?.disabled===false,{timeout:8000});
 assert(await page.locator('#lacPlayback').evaluate(e=>!e.hidden),'Processed local audio playback did not appear');
+await page.locator('[data-view="hifz"]').first().click();
+assert(await page.locator('#startRecitation').isVisible(),'Main recitation recorder must remain in the Mushaf workspace');
 await page.locator('#startRecitation').click();
 await page.waitForFunction(()=>document.querySelector('#micState')?.textContent.includes('معالجة خفيفة'),{timeout:8000});
 await page.waitForTimeout(500);
