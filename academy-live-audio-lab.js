@@ -1,6 +1,6 @@
 (()=>{
 'use strict';
-const host=document.querySelector('#identify')||document.querySelector('#recitationStudio');
+const host=document.querySelector('#audiolab');
 if(!host||document.querySelector('#liveAudioCoach'))return;
 const panel=document.createElement('section');
 panel.id='liveAudioCoach';
