@@ -317,6 +317,16 @@ await page.locator('#mrmSearch').fill('');
 page.once('dialog',dialog=>dialog.accept());
 await page.locator('#mrmList [data-remove]').click();
 await page.waitForFunction(()=>document.querySelector('#mrmTotal')?.textContent.includes('0 موضع'));
+await page.evaluate(()=>localStorage.setItem('maqamAyahReview_v1',JSON.stringify([{surah:1,surahName:'الفاتحة',ayah:2,type:'حفظ',note:'اختبار الجدولة التكيفية',createdAt:new Date().toISOString(),dueAt:new Date().toISOString(),status:'جديد'}])));
+await page.locator('#mrmRefresh').click();
+await page.locator('#mrmList [data-grade="3"]').click();
+const adaptiveReview=await page.evaluate(()=>JSON.parse(localStorage.getItem('maqamAyahReview_v1'))[0]);
+assert(adaptiveReview.lastRecall===3&&adaptiveReview.intervalDays===4&&adaptiveReview.repetitions===1,'Adaptive review rating did not schedule the next interval');
+assert(Date.parse(adaptiveReview.dueAt)>Date.now(),'Adaptive review due date was not moved into the future');
+await page.locator('#mrmList [data-grade="1"]').click();
+const resetReview=await page.evaluate(()=>JSON.parse(localStorage.getItem('maqamAyahReview_v1'))[0]);
+assert(resetReview.intervalDays===1&&resetReview.repetitions===0,'Difficult recall must reset the interval safely');
+await page.evaluate(()=>localStorage.removeItem('maqamAyahReview_v1'));
 
 await navigate('home');
 assert(await page.locator('#maqamDashboard').isVisible(),'Professional learning dashboard must render');
