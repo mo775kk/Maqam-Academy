@@ -289,6 +289,11 @@ await page.locator('#mrmList [data-remove]').click();
 await page.waitForFunction(()=>document.querySelector('#mrmTotal')?.textContent.includes('0 موضع'));
 
 await navigate('home');
+assert(await page.locator('#maqamDashboard').isVisible(),'Professional learning dashboard must render');
+assert(await page.locator('#maProgressValue').textContent()==='0%','Progress ring must show real initial progress');
+await page.locator('#maqamDashboard [data-go="tajweed"]').click();
+assert(await page.locator('#tajweed').isVisible(),'Dashboard path must navigate to Tajweed');
+await navigate('home');
 assert(await page.locator('#academyGlobalSearch').isVisible(),'Global academy search must be visible');
 await page.locator('#agsQuery').fill('مصحف');
 assert(await page.locator('#agsResults .ags-result').count()>0,'Global academy search must return matching learning sections');
