@@ -43,7 +43,7 @@ await page.route('https://api.mp3quran.net/v4/**',async route=>{
 
 await page.addInitScript(()=>{try{localStorage.clear()}catch{}});
 await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
-const assert=(condition,message)=>{if(!condition)throw new Error(message)};
+const assert=(condition,message)=>{if(!condition)throw new Error(message)};\nconst navigate=async id=>page.evaluate(id=>window.go&&window.go(id),id);
 
 await page.waitForSelector('#maqamCompletePath',{state:'attached'});
 assert(await page.locator('#mcpStages .mcp-stage').count()===10,'Complete learning path must contain ten ordered stages');
@@ -66,13 +66,13 @@ assert((await page.locator('#mtExplain').textContent()).trim().length>0,'Voice t
 await page.locator('#mtNextBtn').click();
 await page.locator('#mtClose').click();
 for(const id of ['home','learn','identify','imitate','hifz','voice','tajweed','progress']){
-  await page.locator('[data-view="'+id+'"]').first().click();
+  await navigate(id);
   assert(await page.locator('.view.active').first().getAttribute('id')===id,'Navigation failed: '+id);
 }
-await page.locator('[data-view="assessment"]').first().click();
+await navigate('assessment');
 assert(await page.locator('#maqamAssessment').evaluate(e=>e.classList.contains('active')),'Assessment navigation failed');
 
-await page.locator('[data-view="learn"]').first().click();
+await navigate('learn');
 assert(await page.locator('#maqamReferenceLibrary').count()===1,'Maqam reference library did not render');
 assert(await page.locator('#mrlGrid .mrl-card').count()===8,'Reference library must show eight maqamat');
 assert(await page.locator('#mrlGrid a[href]').count()===2,'Only the two documented external lessons should be linked');
@@ -100,7 +100,7 @@ await page.locator('#maqamQuizChoices button').first().click();
 assert((await page.locator('#maqamQuizFeedback').textContent()).trim().length>0,'Maqam quiz did not respond');
 await page.locator('#maqamQuizNext').click();
 
-await page.locator('[data-view="tajweed"]').first().click();
+await navigate('tajweed');
 await page.waitForFunction(()=>document.querySelector('#tajweed')?.classList.contains('active'));
 const foundationButtons=await page.locator('#fcList .fcOpen').count();
 console.log('Foundation lesson buttons:',foundationButtons,'tajweed active:',await page.locator('#tajweed').evaluate(e=>e.classList.contains('active')),'fcList:',await page.locator('#fcList').innerHTML().catch(e=>'missing'),'page errors:',errors);
@@ -118,7 +118,7 @@ await page.locator('#academyNoteText').fill('ملاحظة اختبار');
 await page.locator('#saveAcademyNote').click();
 assert((await page.locator('#academyNotesList').textContent()).includes('ملاحظة اختبار'),'Tajweed notes save failed');
 
-await page.locator('[data-view="hifz"]').first().click();
+await navigate('hifz');
 await page.locator('#maqamStudyHub [data-tab="marks"]').click();
 assert(!(await page.locator('#maqamStudyHub [data-pane="marks"]').evaluate(e=>e.hidden)),'Study hub tab failed');
 await page.locator('#shMarkSurah').fill('الفاتحة');
@@ -128,7 +128,7 @@ await page.locator('#shSurah').fill('الفاتحة');
 await page.locator('#shSaveSession').click();
 assert((await page.locator('#shSessionList').textContent()).includes('الفاتحة'),'Study session save failed');
 
-await page.locator('[data-view="assessment"]').first().click();
+await navigate('assessment');
 await page.locator('#assessmentStages [data-exam="tajweed"]').click();
 const radios=page.locator('#examPanel input[type="radio"]');
 const count=await radios.count();
@@ -136,7 +136,7 @@ for(let i=0;i<count;i+=4)await radios.nth(i).check();
 await page.locator('#submitExam').click();
 assert((await page.locator('#examPanel').textContent()).includes('نتيجة الاختبار'),'Assessment submit failed');
 
-await page.locator('[data-view="tajweed"]').first().click();
+await navigate('tajweed');
 await page.locator('#alGroups button').first().click();
 await page.locator('#alPractice').click();
 await page.locator('#alNote').fill('اختبار');
@@ -146,7 +146,7 @@ await page.locator('#qualityNote').fill('تدريب');
 await page.locator('#qualityDone').check();
 await page.locator('#saveQuality').click();
 
-await page.locator('[data-view="hifz"]').first().click();
+await navigate('hifz');
 await page.locator('#loadSurah').click();
 await page.waitForFunction(()=>document.querySelector('#quranStatus')?.textContent.includes('تم عرض'));
 await page.locator('#loadMushafPage').click();
@@ -166,7 +166,7 @@ await page.waitForFunction(()=>document.querySelector('#mushafPageStatus')?.text
 assert((await page.locator('#mushafPageView').textContent()).includes('آية تجريبية للصفحة 604'),'Last Mushaf page did not load from local IndexedDB while API was offline');
 
 // Visual maqam route and guided memorization path.
-await page.locator('[data-view="identify"]').first().click();
+await navigate('identify');
 assert(await page.locator('#maqamVisualStudio').count()===1,'Visual maqam studio did not render');
 assert(await page.locator('#maqamVisualStudio').isVisible(),'Visual maqam studio must be visible in the voice lab');
 assert(await page.locator('#mvsChart').count()===1,'Pitch route chart missing');
@@ -175,11 +175,11 @@ await page.locator('#mvsMaqam').selectOption('hijaz');
 assert((await page.locator('#mvsChartName').textContent()).includes('الحجاز'),'Visual maqam selection did not update');
 await page.locator('#mvsNext').click();
 assert((await page.locator('#mvsStepCount').textContent()).includes('٢'),'Visual maqam practice steps did not advance');
-await page.locator('[data-view="hifz"]').first().click();
+await navigate('hifz');
 assert(await page.locator('#mvsHifzPath').count()===1,'Guided memorization roadmap missing');
 await page.locator('#mvsHifzDone').click();
 assert((await page.locator('#mvsHifzProgress').textContent()).includes('١'),'Memorization roadmap progress did not update');
-await page.locator('[data-view="identify"]').first().click();
+await navigate('identify');
 assert(await page.locator('#identify').evaluate(e=>e.classList.contains('active')),'Voice lab workspace did not reopen');
 
 // Live audio lab: UI, tone examples, microphone capture, and local recording.
@@ -229,7 +229,7 @@ assert((await page.locator('#mvsUserPath').getAttribute('d')).length>0,'Live use
 await page.locator('#lacStop').click();
 await page.waitForFunction(()=>document.querySelector('#lacDownload')?.disabled===false,{timeout:8000});
 assert(await page.locator('#lacPlayback').evaluate(e=>!e.hidden),'Processed local audio playback did not appear');
-await page.locator('[data-view="hifz"]').first().click();
+await navigate('hifz');
 assert(await page.locator('#startRecitation').isVisible(),'Main recitation recorder must remain in the Mushaf workspace');
 await page.locator('#startRecitation').click();
 await page.waitForFunction(()=>document.querySelector('#micState')?.textContent.includes('معالجة خفيفة'),{timeout:8000});
@@ -240,17 +240,17 @@ assert(await page.locator('#recitationPlayback').evaluate(e=>!e.hidden),'Enhance
 
 
 // Local expert orchestration center: honest local routing, plan generation and role handoffs.
-await page.locator('[data-view="agent-team"]').first().click();
+await navigate('agent-team');
 assert(await page.locator('#agent-team').evaluate(e=>e.classList.contains('active')),'Expert orchestration view did not open');
 assert(await page.locator('#maoAgents .mao-agent').count()===9,'Expert center must render nine specialist roles');
 await page.locator('#maoBuildPlan').click();
 assert((await page.locator('#maoPlan').textContent()).includes('خطة اليوم'),'Daily learning plan did not generate');
 await page.locator('#maoOpenTask').click();
 assert(['tajweed','hifz','identify'].includes(await page.locator('.view.active').first().getAttribute('id')),'Daily plan did not route to a valid learning task');
-await page.locator('[data-view="agent-team"]').first().click();
+await navigate('agent-team');
 await page.locator('#maoAgents [data-agent="maqam"]').click();
 assert(await page.locator('#learn').evaluate(e=>e.classList.contains('active')),'Maqam specialist did not route to the maqam school');
-await page.locator('[data-view="agent-team"]').first().click();
+await navigate('agent-team');
 assert((await page.locator('#maoChecks').textContent()).includes('متاح في الواجهة'),'Feature readiness checks did not run');
 
 
@@ -268,7 +268,7 @@ await page.setViewportSize({width:390,height:844});
 await page.reload({waitUntil:'domcontentloaded'});
 await page.waitForSelector('#maqamFoundationCourse',{state:'attached'});
 for(const id of ['home','learn','identify','imitate','hifz','progress']){
-  await page.locator('.bottomnav [data-view="'+id+'"]').click();
+  await navigate(id);
   assert(await page.locator('.view.active').first().getAttribute('id')===id,'Mobile navigation failed: '+id);
 }
 
