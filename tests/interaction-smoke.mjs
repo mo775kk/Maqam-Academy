@@ -33,6 +33,19 @@ await page.route('https://api.alquran.cloud/v1/**',async route=>{
 });
 await page.addInitScript(()=>{try{localStorage.clear()}catch{}});
 await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
+await page.waitForSelector('#maqamCompletePath',{state:'attached'});
+assert(await page.locator('#mcpStages .mcp-stage').count()===10,'Complete learning path must contain ten ordered stages');
+await page.locator('#mcpStages [data-stage="0"]').click();
+assert(await page.locator('#mcpLesson .mcp-lesson').count()===3,'Beginner foundation stage must show three lessons');
+for(let i=0;i<3;i++)await page.locator('#mcpLesson [data-done="'+i+'"]').click();
+await page.locator('#mcpStartQuiz').click();
+await page.locator('#mcpQuiz input[name="mcpq0"][value="1"]').check();
+await page.locator('#mcpQuiz input[name="mcpq1"][value="2"]').check();
+await page.locator('#mcpQuiz input[name="mcpq2"][value="0"]').check();
+await page.locator('#mcpSubmit').click();
+assert((await page.locator('#mcpResult').textContent()).includes('اجتزت المرحلة'),'Learning path stage quiz did not unlock the next stage');
+assert(await page.locator('#mcpStages [data-stage="1"]').isEnabled(),'Second stage did not unlock after first stage quiz');
+
 await page.waitForSelector('#maqamFoundationCourse',{state:'attached'});
 await page.waitForSelector('#maqamAssessment',{state:'attached'});
 const assert=(condition,message)=>{if(!condition)throw new Error(message)};
@@ -122,7 +135,6 @@ await page.locator('#qualityDone').check();
 await page.locator('#saveQuality').click();
 
 await page.locator('[data-view="hifz"]').first().click();
-await page.locator('#saveDailyProgress').click();
 await page.locator('#loadSurah').click();
 await page.waitForFunction(()=>document.querySelector('#quranStatus')?.textContent.includes('تم عرض'));
 await page.locator('#loadMushafPage').click();
