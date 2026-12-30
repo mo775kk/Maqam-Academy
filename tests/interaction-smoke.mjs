@@ -44,7 +44,7 @@ await page.route('https://api.mp3quran.net/v4/**',async route=>{
 await page.addInitScript(()=>{try{localStorage.clear()}catch{}});
 await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
 const assert=(condition,message)=>{if(!condition)throw new Error(message)};
-const navigate=async id=>page.evaluate(id=>window.go&&window.go(id),id);
+const navigate=async id=>{if(id==='assessment'){await page.evaluate(()=>window.go&&window.go('home'));await page.locator('.side [data-view="assessment"]').click();return;}await page.evaluate(id=>window.go&&window.go(id),id)};
 
 await page.waitForSelector('#maqamCompletePath',{state:'attached'});
 assert(await page.locator('#mcpStages .mcp-stage').count()===10,'Complete learning path must contain ten ordered stages');
