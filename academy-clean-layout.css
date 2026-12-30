@@ -83,3 +83,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 }
 @media(max-width:390px){#maqamDashboard .ma-path-grid,#academyMaqamAtlas .ama-cards{grid-template-columns:1fr}.font-tools .iconbtn{padding-inline:5px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Compact tools directory: large tap targets without card stacking effects. */
+#more .more-tool{width:100%;text-align:right;cursor:pointer;display:block;background:var(--ma-clean-paper);border:1px solid var(--ma-clean-line);}
+#more .more-tool h3{margin:0 0 4px;color:var(--ma-clean-ink)}
+#more .more-tool p{margin:0;color:#68776e}
+#more .more-tool:focus-visible{outline:2px solid #b89452;outline-offset:3px}
