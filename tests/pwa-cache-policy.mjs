@@ -72,3 +72,14 @@ assert.ok(indexHtml.includes("history.pushState"), "Section navigation must supp
 assert.ok(cinematicCss.includes("body.academy-page-mode .side"), "Side navigation must be hidden inside a focused section");
 assert.ok(cinematicCss.includes("#mushafPageView.quran-verses"), "Mushaf page must use a dedicated ornate reading frame");
 assert.ok(sw.includes("./academy-cinematic-pages.css"), "Cinematic page stylesheet must be cached for offline use");
+
+
+const reciterPractice = fs.readFileSync(new URL("../academy-reciter-practice.js", import.meta.url), "utf8");
+assert.match(indexHtml, /academy-reciter-practice\\.js/, "Reciter practice studio must be integrated");
+assert.match(sw, /\\.\\/academy-reciter-practice\\.js/, "Reciter practice studio must be included in the offline shell");
+for (const control of ["mrpReciter", "mrpAudioUrl", "mrpAudioFile", "mrpRepeatStart", "mrpRepeatStop", "mrpRecord", "mrpStopRecord", "mrpStudent"]) {
+  assert.match(reciterPractice, new RegExp('id="' + control + '"'), `Missing reciter practice control: ${control}`);
+}
+assert.match(reciterPractice, /getUserMedia/, "Practical recitation recording must request microphone access only on user action");
+assert.match(reciterPractice, /beforeunload/, "Practice recording tracks and temporary object URLs must be cleaned up");
+assert.match(reciterPractice, /quran.com\\/reciters/, "Learners must have a path to the official reciter directory");
