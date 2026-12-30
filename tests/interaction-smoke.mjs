@@ -222,6 +222,20 @@ await page.waitForFunction(()=>document.querySelector('#downloadRecitation')?.di
 assert(await page.locator('#recitationPlayback').evaluate(e=>!e.hidden),'Enhanced main recitation recording did not become playable');
 
 
+// Local expert orchestration center: honest local routing, plan generation and role handoffs.
+await page.locator('[data-view="agent-team"]').first().click();
+assert(await page.locator('#agent-team').evaluate(e=>e.classList.contains('active')),'Expert orchestration view did not open');
+assert(await page.locator('#maoAgents .mao-agent').count()===9,'Expert center must render nine specialist roles');
+await page.locator('#maoBuildPlan').click();
+assert((await page.locator('#maoPlan').textContent()).includes('خطة اليوم'),'Daily learning plan did not generate');
+await page.locator('#maoOpenTask').click();
+assert(['tajweed','hifz','identify'].includes(await page.locator('.view.active').first().getAttribute('id')),'Daily plan did not route to a valid learning task');
+await page.locator('[data-view="agent-team"]').first().click();
+await page.locator('#maoAgents [data-agent="maqam"]').click();
+assert(await page.locator('#learn').evaluate(e=>e.classList.contains('active')),'Maqam specialist did not route to the maqam school');
+await page.locator('[data-view="agent-team"]').first().click();
+assert((await page.locator('#maoChecks').textContent()).includes('متاح في الواجهة'),'Feature readiness checks did not run');
+
 await page.setViewportSize({width:390,height:844});
 await page.reload({waitUntil:'domcontentloaded'});
 await page.waitForSelector('#maqamFoundationCourse',{state:'attached'});
