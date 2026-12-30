@@ -33,6 +33,8 @@ await page.route('https://api.alquran.cloud/v1/**',async route=>{
 });
 await page.addInitScript(()=>{try{localStorage.clear()}catch{}});
 await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
+const assert=(condition,message)=>{if(!condition)throw new Error(message)};
+
 await page.waitForSelector('#maqamCompletePath',{state:'attached'});
 assert(await page.locator('#mcpStages .mcp-stage').count()===10,'Complete learning path must contain ten ordered stages');
 await page.locator('#mcpStages [data-stage="0"]').click();
@@ -48,7 +50,6 @@ assert(await page.locator('#mcpStages [data-stage="1"]').isEnabled(),'Second sta
 
 await page.waitForSelector('#maqamFoundationCourse',{state:'attached'});
 await page.waitForSelector('#maqamAssessment',{state:'attached'});
-const assert=(condition,message)=>{if(!condition)throw new Error(message)};
 await page.locator('#maqamTutorFab').click();
 await page.locator('#mtExplainBtn').click();
 assert((await page.locator('#mtExplain').textContent()).trim().length>0,'Voice tutor explanation did not render');
