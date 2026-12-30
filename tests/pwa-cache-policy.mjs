@@ -66,9 +66,9 @@ assert.match(learningCenter, /const tools=\[/, "Learning center must provide a d
 assert.match(learningCenter, /maqamLearningCenter_v1/, "Weekly learning plan must persist locally");
 
 const cinematicCss = fs.readFileSync(new URL("../academy-cinematic-pages.css", import.meta.url), "utf8");
-assert.match(indexHtml, /academy-cinematic-pages\\.css/, "Cinematic section stylesheet must be linked");
-assert.match(indexHtml, /academy-page-mode/, "Section navigation must switch to a focused page mode");
-assert.match(indexHtml, /history\\.pushState/, "Section navigation must support browser history");
-assert.match(cinematicCss, /body\\.academy-page-mode \\.side/, "Side navigation must be hidden inside a focused section");
-assert.match(cinematicCss, /#mushafPageView\\.quran-verses/, "Mushaf page must use a dedicated ornate reading frame");
-assert.match(sw, /\\.\\/academy-cinematic-pages\\.css/, "Cinematic page stylesheet must be cached for offline use");
+assert.ok(indexHtml.includes("academy-cinematic-pages.css"), "Cinematic section stylesheet must be linked");
+assert.ok(indexHtml.includes("academy-page-mode"), "Section navigation must switch to a focused page mode");
+assert.ok(indexHtml.includes("history.pushState"), "Section navigation must support browser history");
+assert.ok(cinematicCss.includes("body.academy-page-mode .side"), "Side navigation must be hidden inside a focused section");
+assert.ok(cinematicCss.includes("#mushafPageView.quran-verses"), "Mushaf page must use a dedicated ornate reading frame");
+assert.ok(sw.includes("./academy-cinematic-pages.css"), "Cinematic page stylesheet must be cached for offline use");
