@@ -128,3 +128,9 @@ for (const control of ["mstStart", "mstEnd", "mstMarkStart", "mstMarkEnd", "mstC
 assert.match(segmentTrainer, /timeupdate/, "Segment trainer must monitor playback boundaries");
 assert.match(segmentTrainer, /preservesPitch/, "Segment trainer must request pitch preservation when supported");
 assert.match(segmentTrainer, /يدويًا/, "Segment boundaries must be clearly described as manual, not automatic verse alignment");
+
+
+assert.ok(indexHtml.includes("academy-premium-interface.css"), "Unified premium interface stylesheet must be integrated");
+assert.ok(indexHtml.includes("academy-global-search.js"), "Global academy search must be integrated");
+assert.ok(sw.includes("./academy-premium-interface.css"), "Premium interface stylesheet must be cached offline");
+assert.ok(sw.includes("./academy-global-search.js"), "Global search must be cached offline");
