@@ -77,8 +77,11 @@ assert.match(liveAudioLab, /querySelector\(\x27#audiolab\x27\)/, "Live audio lab
 assert.match(recitationStudio, /querySelector\(\x27#recitation\x27\)/, "Recitation studio must mount only in its dedicated page");
 const maqamReferences = fs.readFileSync(new URL("../maqam-reference-library.js", import.meta.url), "utf8");
 const studyHub = fs.readFileSync(new URL("../academy-study-hub.js", import.meta.url), "utf8");
+const maqamAtlas = fs.readFileSync(new URL("../academy-maqam-atlas.js", import.meta.url), "utf8");
 assert.match(maqamReferences, /querySelector\(\x27#references\x27\)/, "Maqam reference library must mount only in its dedicated page");
 assert.match(studyHub, /getElementById\(\x27reviewcenter\x27\)/, "Review center must mount only in its dedicated page");
+assert.match(maqamAtlas, /getElementById\(\x27learn\x27\)/, "Maqam atlas must remain in the dedicated maqam learning page");
+assert.match(maqamAtlas, /host\.prepend\(section\)/, "Maqam atlas must not mount inside the separate audio references page");
 assert.equal((learningCenter.match(/\['(?:التهيئة|الحروف العربية|الحركات|مخارج الحروف|أحكام التجويد|المصحف والقراءة|الحفظ والمراجعة|الصوت والتنفس|المقامات والتحليل|التطبيق والتقييم)/g)||[]).length, 10, "Learning center must expose ten ordered educational stages");
 assert.match(learningCenter, /const tools=\[/, "Learning center must provide a directory of learning tools");
 assert.match(learningCenter, /maqamLearningCenter_v1/, "Weekly learning plan must persist locally");
