@@ -157,6 +157,7 @@ assert((await page.locator('#mushafPageView').textContent()).includes('آية ت
 // Visual maqam route and guided memorization path.
 await page.locator('[data-view="identify"]').first().click();
 assert(await page.locator('#maqamVisualStudio').count()===1,'Visual maqam studio did not render');
+assert(await page.locator('#maqamVisualStudio').isVisible(),'Visual maqam studio must be visible in the voice lab');
 assert(await page.locator('#mvsChart').count()===1,'Pitch route chart missing');
 assert((await page.locator('#mvsTargetPath').getAttribute('d')).startsWith('M'),'Maqam guide path was not drawn');
 await page.locator('#mvsMaqam').selectOption('hijaz');
@@ -170,6 +171,7 @@ assert((await page.locator('#mvsHifzProgress').textContent()).includes('١'),'Me
 
 // Live audio lab: UI, tone examples, microphone capture, and local recording.
 assert(await page.locator('#liveAudioCoach').count()===1,'Live audio coach did not render');
+assert(await page.locator('#liveAudioCoach').isVisible(),'Live audio coach must be visible in the voice lab');
 assert(await page.locator('#lacMaqamPanel').count()===1,'Live maqam monitor did not render');
 assert(await page.locator('#lacSpectrum').count()===1,'Live audio spectrum display did not render');
 assert(await page.locator('.lac-example-grid').count()===1,'Verified specialist audio lessons did not render');
