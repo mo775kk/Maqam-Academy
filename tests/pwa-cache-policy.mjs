@@ -32,4 +32,13 @@ assert.match(androidActivity, /"https"\.equalsIgnoreCase\(origin\.getScheme\(\)\
 assert.match(androidActivity, /"mo775kk\.github\.io"\.equalsIgnoreCase\(origin\.getHost\(\)\)/, "Android microphone permission must be restricted to the academy origin");
 assert.match(androidActivity, /request\.getResources\(\)\.length != 1/, "Android microphone permission must reject unexpected permission bundles");
 
+const recitationStudio = fs.readFileSync(new URL("../recitation-studio.js", import.meta.url), "utf8");
+for (const control of ["mixerGain", "mixerPresence", "mixerCompression", "mixerThreshold", "mixerReset"]) {
+  assert.match(recitationStudio, new RegExp('id="' + control + '"'), `Missing live audio mixer control: ${control}`);
+}
+assert.match(recitationStudio, /createDynamicsCompressor\(\)/, "Recording chain must use dynamic compression");
+assert.match(recitationStudio, /limiter\.threshold\.value=-3/, "Recording chain must include a peak limiter");
+assert.match(recitationStudio, /limiter\.connect\(recordOut\)/, "Processed mixer output must feed the saved recording");
+assert.match(recitationStudio, /makeup\.gain\.setTargetAtTime/, "Mixer gain changes must update the live recording chain");
+
 console.log(`PWA policy checks passed: ${corePaths.length} local shell assets, same-origin caching, offline navigation fallback, and Android backup privacy.`);
