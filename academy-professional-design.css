@@ -106,7 +106,7 @@ body.academy-page-mode .main>.view.active>.sectionhead:first-child .muted{font-s
 .ma-progress-card{display:flex;align-items:center;justify-content:center;gap:15px;padding:14px 17px;border:1px solid #e4e9df;border-radius:17px;background:#fff}
 .ma-progress-card b{display:block;color:#244d3b;font-size:.91rem}
 .ma-progress-card small{display:block;margin-top:4px;color:#7b877e;font-size:.78rem}
-.ma-progress-ring{--ma-pct:0;display:grid;place-items:center;width:68px;height:68px;flex:0 0 68px;border-radius:50%;background:conic-gradient(#b89452 calc(var(--ma-pct)*1%),#e8eee6 0);position:relative}
+.ma-progress-ring{--ma-pct:0;display:grid;place-items:center;width:68px;height:68px;flex:0 0 68px;border-radius:50%;background:conic-gradient(#b89452 var(--ma-progress,0%),#e8eee6 0);position:relative}
 .ma-progress-ring:before{content:"";position:absolute;inset:6px;border-radius:50%;background:#fff}
 .ma-progress-ring strong{position:relative;z-index:1;color:#204b39;font-size:.9rem}
 .ma-path-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:30px 0 14px}
