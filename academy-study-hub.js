@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 if(document.getElementById('maqamStudyHub'))return;
-const host=document.getElementById('hifz');if(!host)return;
+const host=document.getElementById('reviewcenter');if(!host)return;
 const KEY='maqamStudyHub_v1',safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const day=()=>new Date().toISOString().slice(0,10);
 let data={sessions:[],marks:[],notes:[]};
