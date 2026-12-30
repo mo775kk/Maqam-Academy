@@ -1,0 +1,93 @@
+import fs from "node:fs";
+import assert from "node:assert/strict";
+
+const sw = fs.readFileSync(new URL("../sw.js", import.meta.url), "utf8");
+const manifest = JSON.parse(fs.readFileSync(new URL("../manifest.webmanifest", import.meta.url), "utf8"));
+const androidManifest = fs.readFileSync(new URL("../app/src/main/AndroidManifest.xml", import.meta.url), "utf8");
+
+const coreMatch = sw.match(/const CORE = \[([\s\S]*?)\];/);
+assert(coreMatch, "Service worker CORE list is missing");
+const corePaths = [...coreMatch[1].matchAll(/"([^"]+)"/g)].map(match => match[1]);
+assert(corePaths.length >= 10, "Offline shell unexpectedly has too few resources");
+for (const path of corePaths) {
+  assert(!/^https?:\/\//i.test(path), `Third-party URL must not be precached: ${path}`);
+  const localPath = path === "./" ? "index.html" : path.replace(/^\.\//, "");
+  assert(fs.existsSync(new URL("../" + localPath, import.meta.url)), `Missing offline shell asset: ${path}`);
+}
+
+assert.match(sw, /const CACHE = "maqam-academy-v\d+"/, "Cache must use a versioned namespace");
+assert.match(sw, /url\.origin !== self\.location\.origin/, "Third-party requests must bypass the service worker");
+assert.match(sw, /request\.mode === "navigate"/, "Navigation must have an offline fallback");
+assert.match(sw, /await fetch\(request\)/, "Navigation should prefer the network while online");
+assert.match(sw, /await cache\.addAll\(CORE\)/, "Core shell installation must be atomic");
+assert.match(sw, /key\.startsWith\("maqam-academy-"\)/, "Only academy-owned old caches should be cleaned up");
+
+assert.equal(manifest.display, "standalone", "PWA must remain installable as a standalone app");
+assert.ok(manifest.start_url, "PWA start_url is required");
+assert.match(androidManifest, /android:allowBackup="false"/, "Android backup must stay disabled for local learner data");
+
+
+const androidActivity = fs.readFileSync(new URL("../app/src/main/java/com/maqam/academy/MainActivity.java", import.meta.url), "utf8");
+assert.match(androidActivity, /"https"\.equalsIgnoreCase\(origin\.getScheme\(\)\)/, "Android microphone permission must require HTTPS");
+assert.match(androidActivity, /"mo775kk\.github\.io"\.equalsIgnoreCase\(origin\.getHost\(\)\)/, "Android microphone permission must be restricted to the academy origin");
+assert.match(androidActivity, /request\.getResources\(\)\.length != 1/, "Android microphone permission must reject unexpected permission bundles");
+
+const recitationStudio = fs.readFileSync(new URL("../recitation-studio.js", import.meta.url), "utf8");
+for (const control of ["mixerGain", "mixerPresence", "mixerCompression", "mixerThreshold", "mixerReset"]) {
+  assert.match(recitationStudio, new RegExp('id="' + control + '"'), `Missing live audio mixer control: ${control}`);
+}
+assert.match(recitationStudio, /createDynamicsCompressor\(\)/, "Recording chain must use dynamic compression");
+assert.match(recitationStudio, /limiter\.threshold\.value=-3/, "Recording chain must include a peak limiter");
+assert.match(recitationStudio, /limiter\.connect\(recordOut\)/, "Processed mixer output must feed the saved recording");
+assert.match(recitationStudio, /makeup\.gain\.setTargetAtTime/, "Mixer gain changes must update the live recording chain");
+assert.match(recitationStudio, /mixerLow/, "Studio must expose low-frequency EQ");
+assert.match(recitationStudio, /mixerAir/, "Studio must expose high-frequency EQ");
+assert.match(recitationStudio, /exportMasterWav/, "Studio must expose post-recording WAV mastering");
+assert.match(recitationStudio, /OfflineAudioContext/, "WAV mastering must render an offline processed copy");
+assert.match(recitationStudio, /wavBlob\(rendered\)/, "Mastering must export a PCM WAV file");
+assert.match(recitationStudio, /downloadOriginalRecitation/, "The unmodified original recording must remain downloadable");
+
+console.log(`PWA policy checks passed: ${corePaths.length} local shell assets, same-origin caching, offline navigation fallback, and Android backup privacy.`);
+
+assert.match(recitationStudio, /readerNextAyah/, "Reading cursor must provide manual next-ayah navigation");
+assert.match(recitationStudio, /readerPrevAyah/, "Reading cursor must provide previous-ayah navigation");
+assert.match(recitationStudio, /reader-current/, "Current ayah must be visually highlighted");
+assert.match(recitationStudio, /mixerWindCut/, "Mixer must expose adjustable low-cut wind/rumble reduction");
+assert.ok(recitationStudio.includes("noiseSuppression:$('#mixerNoise').value==='browser'"), "Noise suppression preference must be passed to microphone capture");
+assert.match(recitationStudio, /originalBlob=blob/, "Original recording must be preserved separately from the processed master");
+
+const learningCenter = fs.readFileSync(new URL("../academy-learning-center.js", import.meta.url), "utf8");
+const indexHtml = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
+assert.match(indexHtml, /academy-learning-center\.js/, "Integrated learning center must be loaded by the academy");
+assert.match(sw, /\.\/academy-learning-center\.js/, "Learning center must be included in the offline PWA shell");
+assert.match(learningCenter, /const stages=\[/, "Learning center must define an ordered educational roadmap");
+assert.equal((learningCenter.match(/\['(?:التهيئة|الحروف العربية|الحركات|مخارج الحروف|أحكام التجويد|المصحف والقراءة|الحفظ والمراجعة|الصوت والتنفس|المقامات والتحليل|التطبيق والتقييم)/g)||[]).length, 10, "Learning center must expose ten ordered educational stages");
+assert.match(learningCenter, /const tools=\[/, "Learning center must provide a directory of learning tools");
+assert.match(learningCenter, /maqamLearningCenter_v1/, "Weekly learning plan must persist locally");
+
+const cinematicCss = fs.readFileSync(new URL("../academy-cinematic-pages.css", import.meta.url), "utf8");
+assert.ok(indexHtml.includes("academy-cinematic-pages.css"), "Cinematic section stylesheet must be linked");
+assert.ok(indexHtml.includes("academy-page-mode"), "Section navigation must switch to a focused page mode");
+assert.ok(indexHtml.includes("history.pushState"), "Section navigation must support browser history");
+assert.ok(cinematicCss.includes("body.academy-page-mode .side"), "Side navigation must be hidden inside a focused section");
+assert.ok(cinematicCss.includes("#mushafPageView.quran-verses"), "Mushaf page must use a dedicated ornate reading frame");
+assert.ok(sw.includes("./academy-cinematic-pages.css"), "Cinematic page stylesheet must be cached for offline use");
+
+
+const reciterPractice = fs.readFileSync(new URL("../academy-reciter-practice.js", import.meta.url), "utf8");
+assert.ok(indexHtml.includes("academy-reciter-practice.js"), "Reciter practice studio must be integrated");
+assert.ok(sw.includes("./academy-reciter-practice.js"), "Reciter practice studio must be included in the offline shell");
+for (const control of ["mrpReciter", "mrpStyle", "mrpSurah", "mrpLoad", "mrpReference", "mrpPrev", "mrpNext", "mrpVerses", "mrpRepeatStart", "mrpRepeatStop", "mrpRecord", "mrpStopRecord", "mrpStudent"]) {
+  assert.match(reciterPractice, new RegExp('id="' + control + '"'), `Missing reciter practice control: ${control}`);
+}
+assert.match(reciterPractice, /getUserMedia/, "Practical recitation recording must request microphone access only on user action");
+assert.match(reciterPractice, /beforeunload/, "Practice recording tracks and temporary object URLs must be cleaned up");
+assert.ok(reciterPractice.includes("api.mp3quran.net/v4"), "Reciter audio catalog API must be integrated");
+for (const control of ["mrpDownloadCurrent", "mrpBuildDownloads", "mrpDownloads", "mrpDownloadStatus"]) {
+  assert.match(reciterPractice, new RegExp('id="' + control + '"'), `Missing reciter download control: ${control}`);
+}
+assert.match(reciterPractice, /files\?\.original\?\.url/, "Downloads must use the source-provided original audio URL");
+assert.match(reciterPractice, /coverage/, "Full Quran downloads must be limited to the selected recitation's available surahs");
+
+
+assert.match(recitationStudio, /originalBlob=null/, "Original recording blob must be initialized before capture");
