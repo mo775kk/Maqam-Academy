@@ -117,11 +117,22 @@ public class MainActivity extends Activity {
     }
 
     private void handleWebPermission(PermissionRequest request) {
+        // Grant microphone access only to the academy's own HTTPS origin.
+        // A page loaded from an unexpected origin must never inherit app-level audio permission.
+        Uri origin = request.getOrigin();
+        boolean trustedOrigin = origin != null
+                && "https".equalsIgnoreCase(origin.getScheme())
+                && "mo775kk.github.io".equalsIgnoreCase(origin.getHost());
+        if (!trustedOrigin) {
+            request.deny();
+            return;
+        }
+
         boolean wantsAudio = false;
         for (String resource : request.getResources()) {
             if (PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(resource)) wantsAudio = true;
         }
-        if (!wantsAudio) {
+        if (!wantsAudio || request.getResources().length != 1) {
             request.deny();
             return;
         }
