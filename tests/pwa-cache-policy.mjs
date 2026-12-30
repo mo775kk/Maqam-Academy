@@ -98,3 +98,14 @@ assert.match(recitationStudio, /mushafFlipPrev/, "Mushaf must support previous-p
 assert.match(recitationStudio, /mushafFlipNext/, "Mushaf must support next-page flipping");
 assert.match(recitationStudio, /touchend/, "Mushaf must support touch swipe page turning");
 
+
+
+const inclusiveLearning = fs.readFileSync(new URL("../academy-inclusive-learning.js", import.meta.url), "utf8");
+assert.ok(indexHtml.includes("academy-inclusive-learning.js"), "Inclusive learner paths and live reciter catalogue must be integrated");
+assert.ok(sw.includes("./academy-inclusive-learning.js"), "Inclusive learner paths and live reciter catalogue must be cached offline");
+assert.match(inclusiveLearning, /reciters\?all=true&limit=200/, "Reciter directory must request the full paginated catalogue");
+assert.match(inclusiveLearning, /mrpReciterSearch/, "Reciter directory must provide accessible search");
+assert.match(inclusiveLearning, /عرض '\+filtered\.length\+' من '\+catalogue\.length/, "Reciter directory must show filtered and total counts");
+assert.match(inclusiveLearning, /data-audience="child"/, "Learning paths must include children");
+assert.match(inclusiveLearning, /data-audience="senior"/, "Learning paths must include older learners");
+assert.match(inclusiveLearning, /maqam_audience_mode_v1/, "Learner display preference must persist locally");
