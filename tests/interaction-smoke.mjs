@@ -343,7 +343,7 @@ assert(await page.locator('.view.active').first().getAttribute('id')==='hifz','G
 await page.setViewportSize({width:390,height:844});
 await page.reload({waitUntil:'domcontentloaded'});
 await page.waitForSelector('#maqamFoundationCourse',{state:'attached'});
-for(const id of ['home','learn','identify','imitate','hifz','progress']){
+for(const id of ['home','learn','identify','imitate','hifz','progress','practice']){
   await navigate(id);
   assert(await page.locator('.view.active').first().getAttribute('id')===id,'Mobile navigation failed: '+id);
 }
@@ -384,6 +384,7 @@ await page.locator('#mgpReflection').fill('تم اختبار مسار التدر
 await page.locator('#mgpSave').click();
 const guidedHistory=await page.evaluate(()=>JSON.parse(localStorage.getItem('maqamGuidedPractice_v1')||'[]'));
 assert(guidedHistory.length===1&&guidedHistory[0].track==='maqam','Guided practice session did not persist locally');
+assert((await page.locator('#minutesCount').textContent()).trim()==='10','Guided practice minutes must update the academy progress dashboard');
 assert((await page.locator('#mgpHistory').textContent()).includes('اختبار جلسة المقامات'),'Guided practice history did not render');
 page.once('dialog',dialog=>dialog.accept());
 await page.locator('#mgpClear').click();
