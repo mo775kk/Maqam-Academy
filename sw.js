@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE = "maqam-academy-v47";
+const CACHE = "maqam-academy-v48";
 const CORE = [
   "./",
   "./index.html",
@@ -31,7 +31,7 @@ const CORE = [
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    // addAll is intentionally atomic: an incomplete shell must not be marked as installed.
+    // addAll is atomic: an incomplete shell must not be marked as installed.
     await cache.addAll(CORE);
     await self.skipWaiting();
   })());
@@ -80,21 +80,16 @@ self.addEventListener("fetch", event => {
     return;
   }
 
-  // Same-origin static assets: cache-first for instant repeat visits, refresh in background.
+  // Cache-first for same-origin assets. A new cache version refreshes the shell on release.
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     const cached = await cache.match(request);
-    const refresh = fetch(request).then(async response => {
-      if (response && response.ok && response.type !== "opaque") {
-        await cache.put(request, response.clone());
-      }
-      return response;
-    });
+    if (cached) return cached;
 
-    if (cached) {
-      event.waitUntil(refresh.then(() => undefined).catch(() => undefined));
-      return cached;
+    const response = await fetch(request);
+    if (response && response.ok && response.type !== "opaque") {
+      await cache.put(request, response.clone());
     }
-    return refresh;
+    return response;
   })());
 });
