@@ -70,14 +70,14 @@ await page.locator('#mtExplainBtn').click();
 assert((await page.locator('#mtExplain').textContent()).trim().length>0,'Voice tutor explanation did not render');
 await page.locator('#mtNextBtn').click();
 await page.locator('#mtClose').click();
-for(const id of ['home','learn','identify','imitate','hifz','voice','tajweed','progress','curriculum','studycenter','recitation','audiolab']){
+for(const id of ['home','learn','identify','imitate','hifz','voice','tajweed','progress','curriculum','studycenter','recitation','audiolab','references','reviewcenter']){
   await navigate(id);
   assert(await page.locator('.view.active').first().getAttribute('id')===id,'Navigation failed: '+id);
 }
 await navigate('assessment');
 assert(await page.locator('#maqamAssessment').evaluate(e=>e.classList.contains('active')),'Assessment navigation failed');
 
-await navigate('learn');
+await navigate('references');
 assert(await page.locator('#maqamReferenceLibrary').count()===1,'Maqam reference library did not render');
 assert(await page.locator('#mrlGrid .mrl-card').count()===8,'Reference library must show eight maqamat');
 assert(await page.locator('#mrlGrid a[href]').count()===2,'Only the two documented external lessons should be linked');
@@ -123,7 +123,8 @@ await page.locator('#academyNoteText').fill('ملاحظة اختبار');
 await page.locator('#saveAcademyNote').click();
 assert((await page.locator('#academyNotesList').textContent()).includes('ملاحظة اختبار'),'Tajweed notes save failed');
 
-await navigate('hifz');
+await navigate('reviewcenter');
+assert(await page.locator('#maqamStudyHub').isVisible(),'Review center must have its own page');
 await page.locator('#maqamStudyHub [data-tab="marks"]').click();
 assert(!(await page.locator('#maqamStudyHub [data-pane="marks"]').evaluate(e=>e.hidden)),'Study hub tab failed');
 await page.locator('#shMarkSurah').fill('الفاتحة');
