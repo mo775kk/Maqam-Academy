@@ -1,0 +1,85 @@
+/* Clean, single-purpose layout layer. Keeps every learning module and its behavior intact. */
+:root{--ma-clean-bg:#f5f6f2;--ma-clean-paper:#fffefa;--ma-clean-ink:#20382e;--ma-clean-line:#e3e8df}
+body{background:var(--ma-clean-bg)!important;background-image:none!important;color:var(--ma-clean-ink)}
+body:before{display:none!important}
+.top{min-height:64px;padding:8px clamp(12px,3vw,30px);box-shadow:0 2px 12px #19372f0a}
+.brand{font-size:1.05rem;gap:9px}.academy-brand-mark{width:38px;height:38px;padding:2px}
+.top-actions{gap:6px}.top .iconbtn{min-height:36px;padding:6px 9px}.top .badge{font-size:.7rem}
+.layout{max-width:1320px;grid-template-columns:220px minmax(0,1fr);gap:18px;padding:18px 16px 70px}
+.side{top:78px;max-height:calc(100svh - 94px);padding:9px;border-radius:16px;box-shadow:none}
+.side:before{padding:4px 10px 8px;font-size:.68rem}
+.navbtn{min-height:42px;padding:8px 10px;margin:2px 0;border-radius:10px;font-size:.88rem;box-shadow:none!important;transform:none!important}
+.navbtn span:first-child{width:25px;height:25px;flex-basis:25px;border-radius:8px}
+.main{max-width:1050px}
+.view{min-height:0}.view.active{animation:none!important}
+.hero{min-height:0;padding:clamp(20px,3vw,34px);border-radius:18px;box-shadow:none}
+.hero:before{display:none}.hero:after{font-size:150px;bottom:-60px}
+.hero h1{font-size:clamp(1.8rem,4vw,2.65rem);margin:10px 0}
+.hero p{font-size:.96rem;line-height:1.9}
+.statrow{margin-top:16px;gap:8px}.stat{padding:10px 12px;border-radius:12px;box-shadow:none;backdrop-filter:none}
+.stat b{font-size:1.35rem}
+.sectionhead{margin:20px 0 10px}.sectionhead h2{font-size:1.35rem}
+.grid{gap:10px}.card{padding:15px;border-radius:14px;box-shadow:none!important;transform:none!important;transition:none!important}
+.card:hover{border-color:var(--ma-clean-line);box-shadow:none;transform:none}
+.card h3{font-size:1.12rem}.card p{font-size:.9rem;line-height:1.75}
+.btn{min-height:40px;padding:8px 13px;border-radius:10px;box-shadow:none!important;transform:none!important}
+.notice{padding:11px 13px;border-radius:10px;font-size:.85rem}
+.field{min-height:42px;padding:9px 11px;border-radius:10px}
+#academyGlobalSearch{margin:12px 0 16px;padding:13px 15px;border-radius:14px;box-shadow:none}
+#academyGlobalSearch .ags-results{grid-template-columns:1fr 1fr}
+#maqamDashboard{margin-top:14px}
+#maqamDashboard .ma-welcome{padding:18px;border-radius:16px;box-shadow:none}
+#maqamDashboard .ma-path-head{margin:17px 0 9px}
+#maqamDashboard .ma-path-grid{gap:9px}
+#maqamDashboard .ma-path-card{min-height:130px;padding:14px;border-radius:13px;box-shadow:none;transform:none}
+#maqamDashboard .ma-path-icon{width:34px;height:34px}
+#home>.sectionhead,#home>.grid{display:none!important}
+#learn>#maqamList,#learn>#lessonPanel{display:none!important}
+#academyMaqamAtlas{margin:10px 0}
+#academyMaqamAtlas .ama-hero{padding:18px;border-radius:15px;box-shadow:none}
+#academyMaqamAtlas .ama-toolbar{margin:10px 0}
+#academyMaqamAtlas .ama-cards{gap:9px}
+#academyMaqamAtlas .ama-card{padding:13px;border-radius:13px;box-shadow:none;transform:none}
+#academyMaqamAtlas .ama-detail{padding:15px;border-radius:14px;box-shadow:none}
+#maqamGuidedPractice .mgp-hero{padding:18px;border-radius:15px;box-shadow:none}
+#maqamGuidedPractice .mgp-card{padding:15px;border-radius:14px;box-shadow:none}
+#maqamGuidedPractice .mgp-layout{gap:8px}
+#maqamGuidedPractice .mgp-stage{margin:10px 0;padding:15px}
+#maqamGuidedPractice .mgp-timer{padding:12px;border-radius:12px}
+#maqamGuidedPractice .mgp-primary,#maqamGuidedPractice .mgp-secondary{box-shadow:none}
+body.academy-page-mode .layout{max-width:1120px;padding:14px 14px 45px;min-height:calc(100svh - 64px)}
+body.academy-page-mode .main{max-width:100%}
+body.academy-page-mode .main>.view.active{min-height:0;animation:none!important}
+body.academy-page-mode .main>.view.active:before{display:none}
+body.academy-page-mode .main>.view.active>.sectionhead:first-child{margin:0 0 13px;padding:17px 18px;border-radius:15px;box-shadow:none}
+body.academy-page-mode .main>.view.active>.sectionhead:first-child:after{display:none}
+body.academy-page-mode .main>.view.active>.sectionhead:first-child h2{font-size:clamp(1.45rem,3.5vw,2rem)}
+body.academy-page-mode .card{box-shadow:none}
+body.academy-page-mode .card:hover{transform:none}
+.view>section,.view>.card,.view>.grid,.view>#recitationStudio,.view>#academyMaqamAtlas{margin-block:10px}
+.view>section+section,.view>.card+.card{margin-top:12px}
+.bottomnav{gap:2px;padding:5px 4px calc(5px + env(safe-area-inset-bottom));box-shadow:0 -2px 12px #19372f0d}
+.bottomnav button{min-width:48px;min-height:42px;padding:4px 7px;font-size:.68rem}
+.bottomnav button.active{box-shadow:none}
+.audio{display:block;max-width:100%}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #b89452;outline-offset:2px}
+@media(max-width:760px){
+ .top{min-height:58px;padding:7px 9px}.brand{font-size:.86rem}.brand small{font-size:.65rem}.academy-brand-mark{width:32px;height:32px}
+ .top-actions{gap:4px}.top .badge{display:none}.top .iconbtn{min-height:33px;padding:5px 7px;font-size:.75rem}
+ .layout{padding:10px 10px 76px}.hero{padding:19px 15px;border-radius:15px}
+ .hero h1{font-size:clamp(1.65rem,7vw,2.15rem)}.hero p{font-size:.88rem}
+ .statrow{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.stat{padding:8px 6px}.stat b{font-size:1.05rem}.stat span{font-size:.7rem}
+ .grid{grid-template-columns:1fr;gap:9px}.card{padding:13px}
+ #academyGlobalSearch{padding:11px}.bottomnav{justify-content:flex-start}
+ #maqamDashboard .ma-path-grid{grid-template-columns:1fr 1fr}
+ #maqamDashboard .ma-path-card{min-height:116px;padding:11px}
+ #academyMaqamAtlas .ama-hero{grid-template-columns:1fr}
+ #academyMaqamAtlas .ama-hero-art{display:none}
+ #academyMaqamAtlas .ama-toolbar{grid-template-columns:1fr}
+ #academyMaqamAtlas .ama-cards{grid-template-columns:1fr 1fr}
+ #academyMaqamAtlas .ama-learning-grid{grid-template-columns:1fr}
+ body.academy-page-mode .layout{padding:10px 9px 28px}
+ body.academy-page-mode .main>.view.active>.sectionhead:first-child{padding:15px;border-radius:13px}
+}
+@media(max-width:390px){#maqamDashboard .ma-path-grid,#academyMaqamAtlas .ama-cards{grid-template-columns:1fr}.font-tools .iconbtn{padding-inline:5px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
