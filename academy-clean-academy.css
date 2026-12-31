@@ -1,0 +1,125 @@
+/* Maqam Academy — unified learning interface. Replaces the previous stacked theme layers. */
+:root{color-scheme:light;--ma-bg:#f4f6f2;--ma-surface:#fff;--ma-surface-soft:#edf3ed;--ma-ink:#20372e;--ma-muted:#68786e;--ma-green:#174b3b;--ma-green-2:#236b52;--ma-gold:#b99652;--ma-line:#dfe7df;--ma-radius:16px;--ma-shadow:0 8px 28px rgba(20,55,42,.07);font-family:Tahoma,Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ma-bg)!important;background-image:none!important;color:var(--ma-ink);font-family:Tahoma,Arial,sans-serif;line-height:1.75;overflow-x:hidden}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{color:var(--ma-green)}
+.top{position:sticky;top:0;z-index:40;min-height:64px;padding:8px clamp(12px,3vw,32px);display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:0;border-bottom:1px solid var(--ma-line);box-shadow:0 2px 12px rgba(20,55,42,.04);backdrop-filter:none}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ma-green);font-size:1rem;font-weight:800}
+.brand small{display:block;color:var(--ma-muted);font-size:.72rem;font-weight:400}
+.academy-brand-mark{width:40px;height:40px}
+.top-actions{display:flex;align-items:center;gap:7px}
+.iconbtn{min-height:38px;padding:6px 10px;border:1px solid var(--ma-line);border-radius:10px;background:#fff;color:var(--ma-green)}
+.layout{width:min(100%,1360px);margin:0 auto;padding:20px 16px 70px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:20px}
+.side{position:sticky;top:82px;align-self:start;max-height:calc(100svh - 100px);overflow:auto;padding:10px;border:1px solid var(--ma-line);border-radius:var(--ma-radius);background:var(--ma-surface);box-shadow:var(--ma-shadow)}
+.side:before{content:"مسارات الأكاديمية";display:block;padding:8px 10px 10px;color:var(--ma-muted);font-size:.72rem;font-weight:700}
+.navbtn{width:100%;min-height:44px;margin:2px 0;padding:8px 11px;display:flex;align-items:center;gap:10px;text-align:right;border:0;border-radius:10px;background:transparent;color:var(--ma-ink)}
+.navbtn span:first-child{width:25px;flex:0 0 25px;text-align:center;color:var(--ma-green)}
+.navbtn.active,.navbtn:hover{background:var(--ma-surface-soft);color:var(--ma-green);font-weight:700}
+.main{min-width:0;max-width:1080px;width:100%;margin:0 auto}
+.view{display:none;min-width:0}
+.view.active{display:block}
+.hero{padding:clamp(22px,4vw,38px);border:1px solid #245b4930;border-radius:20px;background:linear-gradient(120deg,#123c30,#1d5a45);color:#fff;box-shadow:var(--ma-shadow)}
+.hero h1{margin:7px 0;font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.4}
+.hero p{max-width:720px;color:#e6eee8}
+.eyebrow,.ma-kicker{color:#e7d39e;font-size:.78rem;font-weight:700}
+.btn{min-height:42px;padding:9px 15px;border:1px solid transparent;border-radius:10px;background:var(--ma-green);color:#fff;font-weight:700}
+.btn.gold{background:var(--ma-gold);color:#172d24}
+.btn.light{border-color:var(--ma-line);background:#fff;color:var(--ma-green)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:17px 18px;border:1px solid var(--ma-line);border-radius:14px;background:#fff}
+.sectionhead h1,.sectionhead h2{margin:0;color:var(--ma-green);font-size:clamp(1.25rem,3vw,1.8rem);line-height:1.5}
+.sectionhead p,.sectionhead .muted{margin:3px 0 0;color:var(--ma-muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{min-width:0;padding:16px;border:1px solid var(--ma-line);border-radius:14px;background:var(--ma-surface);box-shadow:none}
+.card h3{margin:0 0 6px;color:var(--ma-green)}
+.card p{color:var(--ma-muted);line-height:1.8}
+.muted{color:var(--ma-muted);font-size:.88rem}
+.badge,.tag{display:inline-flex;align-items:center;padding:3px 9px;border:1px solid #dce8dc;border-radius:99px;background:var(--ma-surface-soft);color:var(--ma-green);font-size:.74rem}
+.notice{padding:12px 14px;border:1px solid #eadfbd;border-right:4px solid var(--ma-gold);border-radius:10px;background:#fbf7e9;color:#5e5135;font-size:.88rem}
+.field{width:100%;min-height:43px;margin:5px 0 12px;padding:9px 11px;border:1px solid #d7e1d8;border-radius:10px;background:#fff;color:var(--ma-ink)}
+.audio{display:block;width:100%;max-width:100%;margin:10px 0}
+.progress{height:9px;overflow:hidden;border-radius:99px;background:#e5ebe4}
+.progress i{display:block;height:100%;border-radius:inherit;background:var(--ma-green-2)}
+.statrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:18px}
+.stat{padding:11px;border:1px solid #ffffff30;border-radius:12px;background:#ffffff12}
+.stat b{display:block;color:#f0d99f;font-size:1.25rem}
+.paneltitle{color:var(--ma-green)}
+.lessonrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--ma-line)}
+.lessonrow:last-child{border-bottom:0}
+.choice{display:block;width:100%;margin:8px 0;padding:12px;text-align:right;border:1px solid var(--ma-line);border-radius:10px;background:#fff;color:var(--ma-ink)}
+.choice.selected{border-color:var(--ma-green);background:var(--ma-surface-soft)}
+.bottomnav{display:none}
+/* Main learning dashboard */
+#maqamDashboard{margin:0 0 16px}
+#maqamDashboard .ma-welcome{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(190px,.6fr);gap:18px;align-items:center;padding:clamp(20px,3vw,30px);border-radius:18px;background:linear-gradient(120deg,#123c30,#1d5a45);color:#fff}
+#maqamDashboard .ma-welcome h2{margin:5px 0;color:#fff;font-size:clamp(1.45rem,3vw,2.1rem)}
+#maqamDashboard .ma-welcome p{margin:0;color:#e5eee8}
+#maqamDashboard .ma-progress-card{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid #ffffff35;border-radius:14px;background:#ffffff12}
+#maqamDashboard .ma-progress-card b,#maqamDashboard .ma-progress-card small{display:block}
+#maqamDashboard .ma-progress-card small{color:#e2eae3}
+#maqamDashboard .ma-progress-ring{display:grid;place-items:center;width:68px;height:68px;flex:0 0 68px;border-radius:50%;background:conic-gradient(#e4c779 var(--ma-progress,0%),#ffffff30 0);position:relative}
+#maqamDashboard .ma-progress-ring:before{content:"";position:absolute;inset:6px;border-radius:50%;background:#1a513e}
+#maqamDashboard .ma-progress-ring strong{position:relative;color:#fff;font-size:.9rem}
+#maqamDashboard .ma-path-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:20px 0 10px}
+#maqamDashboard .ma-path-head h2{margin:2px 0;color:var(--ma-green);font-size:1.3rem}
+#maqamDashboard .ma-path-head>span{color:var(--ma-muted);font-size:.78rem}
+#maqamDashboard .ma-path-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#maqamDashboard .ma-path-card{min-height:150px;display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:15px;text-align:right;border:1px solid var(--ma-line);border-radius:14px;background:#fff;color:var(--ma-ink)}
+#maqamDashboard .ma-path-card:hover{border-color:#a8bea9;background:#fbfdf9}
+#maqamDashboard .ma-path-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--ma-surface-soft);color:var(--ma-green);font-size:1.1rem}
+#maqamDashboard .ma-path-step{color:var(--ma-muted);font-size:.7rem}
+#maqamDashboard .ma-path-card strong{color:var(--ma-green);font-size:1rem}
+#maqamDashboard .ma-path-card small{color:var(--ma-muted);line-height:1.55}
+#maqamDashboard .ma-path-arrow{margin-top:auto;padding-top:8px;color:#94743b;font-size:.78rem;font-weight:700}
+#maqamDashboard .ma-side-foot{display:flex;align-items:center;gap:8px;margin:14px 4px 3px;padding:12px 5px 3px;border-top:1px solid var(--ma-line)}
+#maqamDashboard .ma-side-seal{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--ma-surface-soft);color:var(--ma-green)}
+#maqamDashboard .ma-side-foot b,#maqamDashboard .ma-side-foot small{display:block}
+#maqamDashboard .ma-side-foot small{color:var(--ma-muted);font-size:.7rem}
+/* Keep dynamic learning modules readable without theme overlays */
+#recitationStudio,#academyMaqamAtlas,#maqamGuidedPractice,#liveAudioCoach,#maqamPhraseCoach,#maqamSegmentTrainer,#maqamDashboard{min-width:0}
+#recitationStudio .card,#academyMaqamAtlas .ama-card,#academyMaqamAtlas .ama-detail{box-shadow:none}
+#agent-team .expert-intro{background:linear-gradient(120deg,#123c30,#1d5a45)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--ma-gold);outline-offset:3px}
+@media(max-width:780px){
+ .top{min-height:58px;padding:7px 10px}
+ .brand{font-size:.86rem}.brand small{font-size:.65rem}.academy-brand-mark{width:34px;height:34px}
+ .top-actions{gap:4px}.top .badge{display:none}.top .iconbtn{min-height:34px;padding:5px 7px;font-size:.75rem}
+ .layout{display:block;padding:11px 10px 82px}
+ .side{display:none}
+ .bottomnav{position:fixed;z-index:60;right:0;bottom:0;left:0;display:flex;justify-content:flex-start;gap:2px;overflow-x:auto;padding:6px 4px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--ma-line);background:#fff}
+ .bottomnav button{flex:0 0 auto;min-width:50px;min-height:43px;padding:4px 7px;border:0;border-radius:9px;background:transparent;color:var(--ma-muted);font-size:.68rem}
+ .bottomnav button.active{background:var(--ma-surface-soft);color:var(--ma-green);font-weight:700}
+ .grid{grid-template-columns:1fr;gap:9px}
+ .sectionhead{padding:14px;border-radius:12px}
+ .card{padding:13px}
+ #maqamDashboard .ma-welcome{grid-template-columns:1fr;gap:12px;padding:19px 15px}
+ #maqamDashboard .ma-path-grid{grid-template-columns:1fr 1fr;gap:8px}
+ #maqamDashboard .ma-path-card{min-height:145px;padding:12px}
+ #maqamDashboard .ma-path-head{align-items:start;flex-direction:column}
+ .hero{padding:21px 16px;border-radius:15px}
+ .statrow{gap:5px}.stat{padding:8px 6px}.stat b{font-size:1rem}.stat span{font-size:.7rem}
+}
+@media(max-width:390px){
+ #maqamDashboard .ma-path-grid{grid-template-columns:1fr}
+ .font-tools .iconbtn{padding-inline:5px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+body.academy-page-mode .top{min-height:48px;height:48px;padding:4px 12px;justify-content:flex-start;background:#123c30;border:0;border-bottom:1px solid #b9965260}
+body.academy-page-mode .top .brand{display:none!important}
+body.academy-page-mode .top-actions{width:100%;justify-content:flex-start}
+body.academy-page-mode .top-actions>*:not(#academyPageBack){display:none!important}
+body.academy-page-mode #academyPageBack{display:inline-flex!important;align-items:center;min-height:36px;padding:5px 13px;border:1px solid #d5b66b80;border-radius:9px;background:#fff;color:var(--ma-green);font-weight:700}
+body.academy-page-mode .layout{display:block;width:100%;max-width:1280px;min-height:calc(100svh - 48px);padding:14px 16px 28px!important}
+body.academy-page-mode .side,body.academy-page-mode .bottomnav{display:none!important}
+body.academy-page-mode .main{display:block;width:100%;max-width:none}
+body.academy-page-mode .main>.view{display:none!important}
+body.academy-page-mode .main>.view.active{display:block!important;min-height:calc(100svh - 80px);width:100%;padding:0;margin:0}
+body.academy-page-mode .main>.view.active~*{display:none!important}
+body.academy-page-mode .main>:not(.view){display:none!important}
+body.academy-page-mode .main>.view.active>.sectionhead:first-child{margin:0 0 13px;padding:16px 18px;border-color:#d7dfd5;background:#fff}
+body.academy-page-mode .main>.view.active>.sectionhead:first-child h1,body.academy-page-mode .main>.view.active>.sectionhead:first-child h2{color:var(--ma-green)}
+body.academy-page-mode .main>.view.active .card{box-shadow:none!important}
+@media(max-width:780px){body.academy-page-mode .top{height:44px;min-height:44px;padding:3px 9px}body.academy-page-mode .layout{min-height:calc(100svh - 44px);padding:9px 9px 20px!important}body.academy-page-mode .main>.view.active{min-height:calc(100svh - 64px)}body.academy-page-mode .main>.view.active>.sectionhead:first-child{padding:13px;margin-bottom:10px}}
