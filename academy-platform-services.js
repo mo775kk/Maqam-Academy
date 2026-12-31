@@ -33,9 +33,9 @@ if(home&&!home.querySelector('#maqamPlatformServices')){
  function renderResume(){
   const read=(key)=>{try{return JSON.parse(localStorage.getItem(key)||'null')}catch(_){return null}};
   const q=read('maqamQuranPosition'),m=read('maqamMushafPosition');
-  const parts=[];if(q&&Number(q.surah)>0)parts.push('السورة رقم '+ar(q.surah)+' · الآية '+ar(q.ayah||1));if(m&&Number(m.page)>0)parts.push('صفحة '+ar(m.page));
-  $('mpsResumeTitle').textContent=parts.length?'استأنف من آخر موضع محفوظ':'ابدأ رحلتك من المصحف';
-  $('mpsResumeDetail').textContent=parts.length?parts.join(' — ')+' · محفوظ على هذا الجهاز':'احفظ موضعك من داخل المصحف وسيظهر هنا للعودة إليه بسهولة.';
+  const parts=[];if(q&&Number(q.surah)>0)parts.push('السورة رقم '+Number(q.surah).toLocaleString('ar-EG')+' · الآية '+Number(q.ayah||1).toLocaleString('ar-EG'));if(m&&Number(m.page)>0)parts.push('صفحة '+Number(m.page).toLocaleString('ar-EG'));
+  document.getElementById('mpsResumeTitle').textContent=parts.length?'استأنف من آخر موضع محفوظ':'ابدأ رحلتك من المصحف';
+  document.getElementById('mpsResumeDetail').textContent=parts.length?parts.join(' — ')+' · محفوظ على هذا الجهاز':'احفظ موضعك من داخل المصحف وسيظهر هنا للعودة إليه بسهولة.';
  }
  document.addEventListener('click',e=>{if(e.target.closest('#saveMushafPosition,#saveQuranPosition'))setTimeout(renderResume,0)});
  renderResume();
