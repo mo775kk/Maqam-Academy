@@ -52,6 +52,9 @@ const navigate=async id=>{if(id==='assessment'){await page.evaluate(()=>window.g
 
 await page.waitForSelector('#maqamCompletePath',{state:'attached'});
 await page.waitForSelector('#maqamDailyAyah',{state:'attached'});
+const homeOrder=await page.locator('#home').evaluate(el=>['maqamDashboard','mpsResumeReading','maqamPlatformServices','academyGlobalSearch'].map(id=>[id,[...el.children].findIndex(node=>node.id===id)]));
+assert(homeOrder.every((item,index)=>item[1]>=0&&(index===0||item[1]>homeOrder[index-1][1])),'Home must show the learning dashboard, reading resume, daily services, then search in a clear order');
+assert(await page.locator('#maqamDashboard .ma-path-card').first().getAttribute('data-go')==='recitation','The Mushaf must be the first primary learning path');
 await page.waitForFunction(()=>document.querySelector('#maqamDailyAyah [data-ayah-text]')?.textContent==='آية اليوم التجريبية');
 assert((await page.locator('#maqamDailyAyah [data-ayah-meta]').textContent()).includes('الفاتحة'),'Daily ayah must show its surah attribution');
 assert(await page.locator('#maqamDailyAyah a[href*="alquran.cloud"]').count()===1,'Daily ayah must attribute the Quran text API source');
