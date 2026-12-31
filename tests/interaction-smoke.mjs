@@ -460,6 +460,13 @@ await navigate('radio');
 assert(await page.locator('#radio a[href="https://misrquran.gov.eg/home"]').count()===1,'Radio screen must link to the official broadcaster without rehosting its stream');
 await navigate('home');
 assert(await page.locator('#maqamPlatformServices .mps-home-grid button').count()===4,'Home must expose the four daily service shortcuts');
+await navigate('adhan');
+assert(await page.locator('#adhan').evaluate(e=>e.classList.contains('active')),'Adhan and Qibla must open as a dedicated section');
+assert(await page.locator('#maqamAdhanCenter #adLessons .ad-lesson').count()===7,'Adhan lessons must render all seven learning steps');
+assert(await page.locator('#maqamAdhanCenter #adMaqams .ad-lesson').count()===6,'Adhan maqam practice must render six guided maqam notes');
+assert((await page.locator('#maqamAdhanCenter #adTimes').textContent()).includes('04:30'),'Adhan center must render fetched prayer times');
+assert((await page.locator('#maqamAdhanCenter #adBearing').textContent()).includes('اتجاه القبلة'),'Qibla direction must be calculated and displayed');
+assert(await page.locator('#maqamAdhanCenter #adRecord').isVisible(),'Local self-recording control must be available');
 
 // Home resume card must recover the last saved Mushaf and ayah positions.
 await page.evaluate(()=>{localStorage.setItem('maqamQuranPosition',JSON.stringify({surah:18,ayah:1}));localStorage.setItem('maqamMushafPosition',JSON.stringify({page:293}));sessionStorage.setItem('maqamKeepResumeTest','1')});
