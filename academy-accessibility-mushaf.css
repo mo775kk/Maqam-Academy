@@ -16,5 +16,5 @@
 .mushaf-page-nav .page-number-label{font-size:.92rem;color:#75613a;min-width:90px;text-align:center}
 .mushaf-pages .rec-actions{gap:8px;align-items:center}
 .mushaf-pages .rec-actions button{white-space:normal}
-@media(max-width:760px){.academy-brand-mark{width:40px;height:40px;flex-basis:40px}.brand{font-size:.88rem}.brand small{font-size:.66rem}.top-actions{gap:5px}.font-tools .iconbtn{min-width:35px;padding:6px;font-size:.78rem}.top-actions>.badge{display:none}#mushafPageView.quran-verses{min-height:60svh;padding:34px 22px 30px;border-radius:6px 12px 12px 6px}#mushafPageView .ayah{font-size:1.65rem!important;line-height:2.55!important}.mushaf-page-nav{gap:7px;padding:9px}.mushaf-page-nav .page-number-label{order:4;flex-basis:100%}}
+@media(max-width:760px){.font-tools .iconbtn{min-width:35px;padding:6px;font-size:.78rem}#mushafPageView.quran-verses{min-height:60svh;padding:34px 22px 30px;border-radius:6px 12px 12px 6px}#mushafPageView .ayah{font-size:1.65rem!important;line-height:2.55!important}.mushaf-page-nav{gap:7px;padding:9px}.mushaf-page-nav .page-number-label{order:4;flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){#mushafPageView.quran-verses,.mushaf-page-nav button{transition:none}.mushaf-pages.page-turn-prev #mushafPageView,#mushafPageView.page-turn-next{animation:none}}
