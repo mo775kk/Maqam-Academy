@@ -1,0 +1,28 @@
+/* A calm, consistent learning guide: no replacement of existing page layouts. */
+.maqam-journey-welcome{margin:0 0 18px;padding:clamp(20px,4vw,32px);border:1px solid #d9c99f;border-radius:18px;background:linear-gradient(135deg,#123d32,#1b5142);color:#fff;box-shadow:0 12px 30px #153c2b18}
+.maqam-journey-welcome>span{display:inline-block;color:#f0d58a;font-size:.82rem;font-weight:800}
+.maqam-journey-welcome h1{margin:9px 0;font-size:clamp(1.45rem,4vw,2.1rem);line-height:1.5;color:#fff}
+.maqam-journey-welcome p{max-width:720px;margin:0;color:#e8eee9;line-height:2}
+.mj-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px}
+.mj-actions button{min-height:43px;padding:9px 15px;border:1px solid #d8bd78;border-radius:11px;background:#e5c879;color:#173b30;font:inherit;font-weight:800;cursor:pointer}
+.mj-actions button:nth-child(n+2){background:transparent;color:#fff;border-color:#a9c1b1}
+.maqam-understanding-guide{margin:14px 0 18px;padding:16px 18px;border:1px solid #e2dccb;border-radius:15px;background:#fffdf7;color:#263b31}
+.mug-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mug-kicker{font-size:.78rem;font-weight:800;color:#236b54}
+.mug-count{font-size:.78rem;color:#68766d;font-variant-numeric:tabular-nums}
+.maqam-understanding-guide h2{margin:7px 0;color:#164d3e;font-size:1.12rem}
+.mug-intro{margin:4px 0 9px;line-height:1.95;color:#4d5e53}
+.mug-steps{margin:8px 0 12px;padding-right:22px;line-height:1.9}
+.mug-steps li{padding:2px 0}
+.mug-reflect{border-top:1px solid #e9e3d4;padding-top:10px}
+.mug-reflect summary{cursor:pointer;color:#164d3e;font-weight:800}
+.mug-reflect>p{font-size:.86rem;color:#657369}
+.mug-checks{display:grid;gap:8px}
+.mug-checks label{display:flex;align-items:flex-start;gap:9px;padding:8px 10px;border:1px solid #e9e3d4;border-radius:10px;background:#fff}
+.mug-checks input{width:19px;height:19px;margin:3px 0 0;flex:0 0 auto;accent-color:#236b54}
+.mug-checks span{line-height:1.7}
+.mug-note-label{display:block;margin:12px 0 5px;font-weight:700;color:#164d3e}
+.mug-reflect textarea{box-sizing:border-box;width:100%;min-height:64px;padding:10px;border:1px solid #d9d3c5;border-radius:10px;background:#fff;color:#25392f;font:inherit;line-height:1.7}
+.mug-feedback{min-height:1.4em;margin:6px 0 0;color:#236b54;font-size:.84rem}
+@media(max-width:600px){.maqam-journey-welcome{padding:19px 16px}.mj-actions{display:grid;grid-template-columns:1fr}.mj-actions button{width:100%}.maqam-understanding-guide{padding:14px}.mug-steps{padding-right:20px}}
+@media(prefers-reduced-motion:reduce){.maqam-journey-welcome *{scroll-behavior:auto!important}}
