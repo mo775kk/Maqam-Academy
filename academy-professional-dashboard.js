@@ -9,10 +9,10 @@ dash.innerHTML=`<section class="ma-welcome" aria-labelledby="maWelcomeTitle">
   <p>ابدأ من المصحف، تعلّم أحكام التلاوة على مهل، ثم انتقل إلى التدريب الصوتي والمقامات بخطوات متدرجة.</p>
   <div class="ma-welcome-actions"><button type="button" class="ma-cta-primary" data-go="recitation">افتح المصحف الشريف <span aria-hidden="true">←</span></button><button type="button" class="ma-cta-secondary" data-go="tajweed">ابدأ التعلّم</button></div>
  </div>
- <div class="ma-welcome-art" aria-hidden="true"><div class="ma-art-orbit ma-art-orbit-one"></div><div class="ma-art-orbit ma-art-orbit-two"></div><div class="ma-art-book"><span>۞</span><b>القرآن الكريم</b><small>تلاوة · تدبّر · حفظ</small></div></div>
+ 
  <div class="ma-progress-card"><div class="ma-progress-ring" id="maProgressRing"><strong id="maProgressValue">0%</strong></div><div><b>تقدمك في مسار التعلم</b><small id="maProgressCaption">ابدأ بأول درس وسيتحدث تقدمك تلقائيًا</small></div></div>
  </section>
- <section class="ma-continue" aria-label="متابعة التعلم"><div class="ma-continue-symbol" aria-hidden="true">۩</div><div><span class="ma-kicker">ابدأ من المكان الصحيح</span><h3>المصحف والحفظ والمراجعة</h3><p>اقرأ، استمع، احفظ موضعك، وعد إليه في أي وقت.</p></div><button type="button" data-go="recitation">متابعة القراءة <span aria-hidden="true">←</span></button></section>
+
  <div class="ma-path-head"><div><span class="ma-kicker">مسارات واضحة بلا تشتيت</span><h2>ماذا تريد أن تتعلّم اليوم؟</h2></div><span>اختر مسارًا واحدًا للبدء</span></div>
  <div class="ma-path-grid">
  <button class="ma-path-card ma-path-tajweed" type="button" data-go="tajweed"><span class="ma-path-icon">۞</span><span class="ma-path-step">01 · التأسيس</span><strong>التجويد ومخارج الحروف</strong><small>ابدأ بالحروف والصفات وأحكام التلاوة.</small><span class="ma-path-arrow">افتح المسار ←</span></button>
