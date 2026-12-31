@@ -1,0 +1,65 @@
+/* 2027 calm learning redesign — single source of truth for page composition */
+:root{--bg:#f5f6f1;--paper:#fffefa;--ink:#263b32;--green:#174b3b;--green2:#24644e;--gold:#b89550;--line:#e4e8df;--muted:#718078}
+html{background:var(--bg)}
+body{background:var(--bg)!important;background-image:none!important;color:var(--ink);font-family:"Tajawal","Noto Sans Arabic",Tahoma,sans-serif}
+body:before{display:none!important}
+.top{position:sticky;top:0;z-index:40;min-height:66px;padding:8px clamp(14px,4vw,48px);background:#123e32;border:0;border-bottom:1px solid #c4a15b55;box-shadow:none;backdrop-filter:none}
+.brand{color:#f6f0dc;font-size:1.02rem}.brand small{color:#d8dfd4}.academy-brand-mark{width:40px;height:40px}
+.top-actions{gap:6px}.top-actions .iconbtn{border-color:#ffffff30;background:#ffffff12;color:#fff8e8}
+.layout{display:block!important;width:min(100% - 28px,1120px);max-width:1120px;margin:0 auto;padding:24px 0 54px!important}
+.side,.bottomnav{display:none!important}
+.main{width:100%;max-width:none!important;margin:0;min-width:0}
+.main>.view{display:none!important}
+.main>.view.active{display:block!important;min-height:calc(100svh - 110px);width:100%;animation:calmPageIn .22s ease both}
+@keyframes calmPageIn{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}
+/* Home: one introduction, then a small set of distinct learning destinations. */
+#home{display:block}
+#home>#recitationStudio,#home>#maqamDashboard,#home>#academyMaqamAtlas,#home>#maqamGuidedPractice,#home>#academyReviewManager,#home>#academyGlobalSearch{display:none!important}
+#home>.hero{min-height:0;margin:0;padding:clamp(22px,4vw,42px);border:1px solid #245e4b;border-radius:20px;background:linear-gradient(125deg,#123e32,#1d6049);box-shadow:none}
+#home>.hero:before{display:none!important}
+#home>.hero:after{opacity:.035;pointer-events:none}
+#home>.hero .eyebrow{color:#e4ce9c}
+#home>.hero h1{max-width:760px;margin:9px 0 10px;font:700 clamp(1.8rem,4vw,2.8rem)/1.45 "Amiri","Noto Naskh Arabic",serif;color:#fff8e9}
+#home>.hero p{max-width:720px;margin:0 0 18px;color:#e1e9e2;font-size:1rem;line-height:2}
+#home>.hero .statrow{max-width:590px;margin-top:22px}
+#home>.hero .stat{background:#ffffff0b;border:1px solid #ffffff20;box-shadow:none}
+#home>.hero .stat b{font-family:"Amiri",serif;font-size:1.45rem;color:#e7cf98}
+#home>.sectionhead{margin:26px 0 12px;align-items:center}
+#home>.sectionhead h2{font:700 1.45rem/1.5 "Amiri","Noto Naskh Arabic",serif;color:var(--green)}
+#home>.sectionhead .muted{font-size:.85rem}
+#home>.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#home>.grid>.card{min-width:0;min-height:0;padding:18px;border:1px solid var(--line);border-radius:15px;background:var(--paper);box-shadow:none;display:flex;flex-direction:column;align-items:flex-start}
+#home>.grid>.card .tag{margin-bottom:7px;background:#edf2e9;color:#55705e}
+#home>.grid>.card h3{font:700 1.18rem/1.6 "Amiri","Noto Naskh Arabic",serif;color:var(--green)}
+#home>.grid>.card p{flex:1;color:#68766d;line-height:1.85;font-size:.9rem}
+#home>.grid>.card .btn{margin-top:10px;min-height:40px;padding:8px 14px;border-radius:10px;background:#174b3b;color:white;box-shadow:none}
+#home>.notice{margin-top:16px!important;background:#f1eee4;border:1px solid #e5dcc4;border-right:3px solid var(--gold);color:#625b4b}
+/* Inner sections: independent workspace, no side panels or unrelated cards. */
+body:not(.academy-page-mode) .main>.view.active:not(#home)>.sectionhead:first-child{margin:0 0 16px;padding:17px 20px;border:1px solid #d9dfd5;border-radius:15px;background:#fffefa;box-shadow:none}
+body:not(.academy-page-mode) .main>.view.active:not(#home)>.sectionhead:first-child h1,
+body:not(.academy-page-mode) .main>.view.active:not(#home)>.sectionhead:first-child h2{font:700 clamp(1.45rem,3vw,2rem)/1.5 "Amiri","Noto Naskh Arabic",serif;color:var(--green)}
+body:not(.academy-page-mode) .main>.view.active:not(#home) .card{border:1px solid var(--line);border-radius:14px;background:#fffefa;box-shadow:none}
+body:not(.academy-page-mode) .main>.view.active:not(#home) .grid{gap:12px}
+#academyPageBack{background:#f7f2e5!important;color:#214a39!important;border:1px solid #cbb77e!important}
+@media(max-width:760px){
+ .top{min-height:58px;padding:6px 10px}.brand{font-size:.88rem}.brand small{font-size:.63rem}.academy-brand-mark{width:35px;height:35px}
+ .top-actions .iconbtn{padding:6px 8px;font-size:.76rem}.top-actions #saveState{display:none}
+ .layout{width:calc(100% - 22px);padding:13px 0 26px!important}
+ #home>.hero{padding:22px 17px;border-radius:16px}
+ #home>.hero h1{font-size:1.85rem;line-height:1.55}
+ #home>.hero p{font-size:.9rem;line-height:1.95}
+ #home>.statrow{gap:7px}
+ #home>.statrow .stat{padding:9px 7px}
+ #home>.statrow .stat b{font-size:1.2rem}
+ #home>.statrow .stat span{font-size:.7rem}
+ #home>.sectionhead{display:block;margin:20px 2px 10px}
+ #home>.sectionhead h2{font-size:1.3rem}
+ #home>.sectionhead .muted{display:block;margin-top:3px}
+ #home>.grid{grid-template-columns:1fr;gap:9px}
+ #home>.grid>.card{padding:14px 15px}
+ #home>.grid>.card p{margin:3px 0 7px}
+ #home>.grid>.card .btn{margin-top:5px}
+ body:not(.academy-page-mode) .main>.view.active:not(#home)>.sectionhead:first-child{padding:14px 13px;margin-bottom:11px}
+}
+@media(min-width:761px) and (max-width:1050px){#home>.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.main>.view.active{animation:none!important}}
