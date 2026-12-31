@@ -185,7 +185,61 @@ function dbGet(n){if(!db)return Promise.resolve(memorySurahs.get(Number(n))||nul
 function dbPut(v){if(!db){memorySurahs.set(Number(v.number),v);return Promise.resolve()}return new Promise((resolve,reject)=>{const t=db.transaction(STORE,'readwrite');t.objectStore(STORE).put(v);t.oncomplete=()=>resolve();t.onerror=()=>reject(t.error)})}
 function dbGetPage(n){if(!db)return Promise.resolve(memoryPages.get(Number(n))||null);return new Promise((resolve,reject)=>{const r=db.transaction('pages').objectStore('pages').get(n);r.onsuccess=()=>resolve(r.result||null);r.onerror=()=>reject(r.error)})}
 function dbPutPage(v){if(!db){memoryPages.set(Number(v.number),v);return Promise.resolve()}return new Promise((resolve,reject)=>{const t=db.transaction('pages','readwrite');t.objectStore('pages').put(v);t.oncomplete=()=>resolve();t.onerror=()=>reject(t.error)})}
-let pageCurrentAyahs=[];async function loadMushafPage(){const n=Math.max(1,Math.min(604,Number($('#mushafPage').value)||1));$('#mushafPageStatus').textContent='جارٍ تحميل الصفحة '+n+'…';try{let d=await dbGetPage(n);if(!d){d=await getJson(API+'/page/'+n+'/quran-uthmani');await dbPutPage(d)}const view=$('#mushafPageView');view.innerHTML='';const ayahs=d.ayahs||[];pageCurrentAyahs=ayahs;ayahs.forEach(a=>{const head=document.createElement('div');head.className='muted';head.style.margin='10px 0 0';head.textContent=(a.surah?.name||'السورة')+' — الآية '+a.numberInSurah;view.appendChild(head);const line=document.createElement('p');line.className='ayah';line.dataset.ayah=String(a.numberInSurah);line.dataset.surah=String(a.surah?.number||1);line.style.display='block';line.style.cursor='pointer';line.textContent=a.text;line.title='اضغط لحفظ موضع المراجعة';line.addEventListener('click',()=>{const pos={page:n,surah:Number(a.surah?.number)||1,ayah:Number(a.numberInSurah)||1,surahName:a.surah?.name||'السورة'};selectedReviewSurahName=pos.surahName;selectedAyah=pos.ayah;readerPosition={page:n,surah:pos.surah,ayah:pos.ayah};$('#recSurah').value=pos.surah;$('#recAyah').value=pos.ayah;localStorage.setItem('maqamMushafPosition',JSON.stringify(pos));$('#mushafPageStatus').textContent='تم تحديد موضع المراجعة: '+pos.surahName+' — الآية '+pos.ayah+' — الصفحة '+n+'. يمكنك الآن إضافة ملاحظة لهذا الموضع.';});view.appendChild(line)});const previous=JSON.parse(localStorage.getItem('maqamMushafPosition')||'{}');localStorage.setItem('maqamMushafPosition',JSON.stringify({...previous,page:n}));applyMushafVisibility();$('#mushafPageNumber').value=String(n);$('#mushafPageLabel').textContent='صفحة '+n+' من ٦٠٤';$('#mushafFlipPrev').disabled=n<=1;$('#mushafFlipNext').disabled=n>=604;$('#mushafPageStatus').textContent='الصفحة '+n+' — '+ayahs.length+' آية. '+(d.ayahs?.[0]?.surah?.name||'')+' • تم حفظ الصفحة الأخيرة.';$('#mushafPageView').classList.remove('page-turn-next');void $('#mushafPageView').offsetWidth;$('#mushafPageView').classList.add('page-turn-next');const saved=JSON.parse(localStorage.getItem('maqamMushafPosition')||'{}');readerPosition={page:n,surah:Number(saved.surah)||Number(ayahs[0]?.surah?.number)||1,ayah:Number(saved.ayah)||Number(ayahs[0]?.numberInSurah)||1};updateReaderCursor();}catch(e){$('#mushafPageStatus').textContent='تعذر تحميل الصفحة: '+e.message}}
+let pageCurrentAyahs=[];async function loadMushafPage(){
+ const n=Math.max(1,Math.min(604,Number($('#mushafPage').value)||1));
+ $('#mushafPageStatus').textContent='جارٍ تحميل الصفحة '+n+'…';
+ try{
+  let d=await dbGetPage(n);
+  if(!d){d=await getJson(API+'/page/'+n+'/quran-uthmani');await dbPutPage(d)}
+  const view=$('#mushafPageView');view.replaceChildren();
+  const ayahs=d.ayahs||[];pageCurrentAyahs=ayahs;
+  if(!ayahs.length)throw Error('لا توجد آيات في بيانات الصفحة');
+  let currentSurah=0,flow=null;
+  const surahName=a=>a.surah?.name||FALLBACK_SURAH_NAMES[(Number(a.surah?.number)||1)-1]||'سورة';
+  const addSurahHeading=a=>{
+   const surahNo=Number(a.surah?.number)||1;
+   const header=document.createElement('header');header.className='mushaf-surah-heading';
+   const ornament=document.createElement('span');ornament.className='mushaf-surah-ornament';ornament.setAttribute('aria-hidden','true');ornament.textContent='۞';
+   const title=document.createElement('strong');title.textContent='سُورَةُ '+surahName(a);
+   const meta=document.createElement('small');meta.textContent=(a.surah?.revelationType==='Meccan'?'مكيّة':a.surah?.revelationType==='Medinan'?'مدنيّة':'')+' • '+(Number(a.surah?.numberOfAyahs)||'')+' آية';
+   header.append(ornament,title,meta);view.appendChild(header);
+   if(Number(a.numberInSurah)===1&&surahNo!==1&&surahNo!==9){
+    const basmala=document.createElement('div');basmala.className='mushaf-basmala';basmala.lang='ar';basmala.textContent='بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ';view.appendChild(basmala);
+   }
+   flow=document.createElement('p');flow.className='mushaf-ayah-flow';flow.setAttribute('dir','rtl');view.appendChild(flow);
+  };
+  ayahs.forEach(a=>{
+   const surahNo=Number(a.surah?.number)||1;
+   if(surahNo!==currentSurah){currentSurah=surahNo;addSurahHeading(a)}
+   const line=document.createElement('span');line.className='ayah';line.dataset.ayah=String(a.numberInSurah);line.dataset.surah=String(surahNo);line.dataset.globalAyah=String(a.number||'');line.tabIndex=0;line.setAttribute('role','button');line.setAttribute('aria-label','سورة '+surahName(a)+'، الآية '+a.numberInSurah);line.textContent=a.text;line.title='اضغط لتحديد موضع الحفظ والمراجعة';
+   const mark=document.createElement('span');mark.className='mushaf-ayah-marker';mark.setAttribute('aria-hidden','true');mark.textContent=' ۞'+toArabicDigits(Number(a.numberInSurah)||0)+' ';
+   const selectAyah=()=>{
+    const pos={page:n,surah:surahNo,ayah:Number(a.numberInSurah)||1,surahName:surahName(a)};
+    selectedReviewSurahName=pos.surahName;selectedAyah=pos.ayah;readerPosition={page:n,surah:surahNo,ayah:pos.ayah};
+    $('#recSurah').value=String(surahNo);$('#recAyah').value=String(pos.ayah);
+    localStorage.setItem('maqamMushafPosition',JSON.stringify(pos));
+    view.querySelectorAll('.ayah.selected').forEach(el=>el.classList.remove('selected'));line.classList.add('selected');
+    $('#mushafPageStatus').textContent='موضعك: سورة '+pos.surahName+' — الآية '+pos.ayah+' — الصفحة '+n+'.';
+    updateReaderCursor();
+   };
+   line.addEventListener('click',selectAyah);line.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectAyah()}});
+   flow.append(line,mark,document.createTextNode(' '));
+  });
+  const footer=document.createElement('footer');footer.className='mushaf-page-footer';footer.innerHTML='<span>القرآن الكريم • رواية حفص عن عاصم</span><b>'+toArabicDigits(n)+'</b><span>أكاديمية مقام</span>';view.appendChild(footer);
+  const previous=JSON.parse(localStorage.getItem('maqamMushafPosition')||'{}');
+  localStorage.setItem('maqamMushafPosition',JSON.stringify({...previous,page:n}));
+  applyMushafVisibility();
+  $('#mushafPageNumber').value=String(n);$('#mushafPageLabel').textContent='صفحة '+toArabicDigits(n)+' من ٦٠٤';
+  $('#mushafFlipPrev').disabled=n<=1;$('#mushafFlipNext').disabled=n>=604;
+  $('#mushafPageStatus').textContent='الصفحة '+toArabicDigits(n)+' — '+ayahs.length+' آية — '+[...new Set(ayahs.map(a=>surahName(a)))].join('، ');
+  view.classList.remove('page-turn-next');void view.offsetWidth;view.classList.add('page-turn-next');
+  const saved=JSON.parse(localStorage.getItem('maqamMushafPosition')||'{}');
+  readerPosition={page:n,surah:Number(saved.surah)||Number(ayahs[0]?.surah?.number)||1,ayah:Number(saved.ayah)||Number(ayahs[0]?.numberInSurah)||1};
+  const current=view.querySelector('.ayah[data-surah="'+readerPosition.surah+'"][data-ayah="'+readerPosition.ayah+'"]');if(current)current.classList.add('selected');
+  updateReaderCursor();
+ }catch(e){$('#mushafPageStatus').textContent='تعذر تحميل الصفحة: '+e.message}
+}
+function toArabicDigits(value){return String(value).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[Number(d)])}
 
 
 async function searchQuran(){const input=$('#mushafSearchInput'),q=input.value.trim(),out=$('#mushafSearchResults');if(q.length<2){out.textContent='اكتب حرفين على الأقل للبحث.';return}out.textContent='جارٍ البحث في نص المصحف…';$('#mushafSearchBtn').disabled=true;try{const d=await getJson(API+'/search/'+encodeURIComponent(q)+'/all/quran-uthmani'),matches=d.matches||[];if(!matches.length){out.textContent='لم نعثر على نتائج مطابقة.';return}out.innerHTML='<div class="notice">نتائج البحث: '+matches.length+' موضعًا. البحث يحتاج اتصالًا بالإنترنت.</div>'+matches.slice(0,30).map((m,i)=>'<button type="button" class="choice" data-result="'+i+'"><b>'+esc(m.surah?.name||'السورة')+' — الآية '+Number(m.numberInSurah||0)+'</b><br>'+esc(m.text||'')+'</button>').join('');out.querySelectorAll('[data-result]').forEach(b=>b.onclick=async()=>{const m=matches[Number(b.dataset.result)];if(!m)return;$('#recSurah').value=Number(m.surah?.number)||1;await loadSurah();goAyah(Number(m.numberInSurah)||1);$('#quranStatus').textContent='تم فتح موضع نتيجة البحث في السورة '+(m.surah?.name||'')+' — الآية '+Number(m.numberInSurah||0)+'.'});}catch(e){out.textContent='تعذر البحث: '+e.message+'. تحقق من الاتصال ثم أعد المحاولة.'}finally{$('#mushafSearchBtn').disabled=false}}
