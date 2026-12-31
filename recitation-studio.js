@@ -95,6 +95,7 @@ host.prepend(box);
  if(quranVerses)surahFold.appendChild(quranVerses);
  const surahPicker=document.createElement('div');surahPicker.className='mushaf-surah-picker';
  const pickerGrid=surahSelect;if(pickerGrid){const labels=pickerGrid.querySelectorAll('label');if(labels[0])labels[0].textContent='فهرس السور الـ١١٤';surahPicker.appendChild(pickerGrid)}
+  const surahLoadButton=byId('loadSurah');if(surahLoadButton){const loadRow=surahLoadButton.closest('.rec-actions');if(loadRow)surahPicker.appendChild(loadRow)}
  for(const id of ['hideQuranText','showQuranText','saveQuranPosition']){
   const button=byId(id);if(button){const row=button.closest('.rec-actions');if(row&&!surahFold.contains(row))surahFold.appendChild(row)}
  }
