@@ -99,8 +99,17 @@ host.prepend(box);
  for(const id of ['hideQuranText','showQuranText','saveQuranPosition']){
   const button=byId(id);if(button){const row=button.closest('.rec-actions');if(row&&!surahFold.contains(row))surahFold.appendChild(row)}
  }
+ const reviewFold=fold('مراجعة الآيات وملاحظات المعلّم','أضف موضعًا يحتاج إلى مراجعة، وحدد نوع الملاحظة ثم اعرضها على معلمك.');
+ reviewFold.classList.add('maqam-review-fold');
+ const reviewIds=['reviewType','reviewNote','addAyahReview','showAyahReviews','ayahReviewList','reviewScheduler'];
+ const reviewNodes=original.filter(el=>el!==heading&&(
+  reviewIds.some(id=>el.id===id||el.querySelector?.('#'+id))
+  ||(el.classList.contains('sectionhead')&&el.textContent.includes('ملاحظات مراجعة الآيات'))
+  ||(el.classList.contains('notice')&&el.textContent.includes('لا نقوم بتغيير طبقة التلاوة'))
+ ));
+ reviewNodes.forEach(el=>reviewFold.appendChild(el));
  const pageExtras=fold('خيارات المصحف والتحميل','أدوات إضافية للبحث والتحميل وحفظ الموضع.');
- const excluded=new Set([heading,notice,progress,pageReader,surahSelect,quranVerses]);
+ const excluded=new Set([heading,notice,progress,pageReader,surahSelect,quranVerses,...reviewNodes]);
  if(pitchIndex>=0)for(const el of original.slice(pitchIndex))excluded.add(el);
  for(const el of original){if(!excluded.has(el)&&el.parentElement===box)pageExtras.appendChild(el)}
  const tail=fold('التسجيل ومؤشرات الصوت','أدوات الميكروفون والتسجيل والتحليل تظهر عند الطلب فقط.');
@@ -118,7 +127,7 @@ host.prepend(box);
   movable.forEach(el=>pageTools.appendChild(el));
   if(pageNav&&pageView)pageReader.replaceChildren(...[pageHeading,pageControls,pageNav,pageView,pageTools].filter(Boolean));
  }
- box.replaceChildren(heading,surahPicker,pageReader,surahFold,progressFold,pageExtras,tail,disclaimer);
+ box.replaceChildren(heading,surahPicker,pageReader,surahFold,reviewFold,progressFold,pageExtras,tail,disclaimer);
 })();
 const style=document.createElement('style');style.textContent=`
 #recitationStudio .rec-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
