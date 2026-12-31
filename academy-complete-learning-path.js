@@ -132,8 +132,12 @@ function openQuiz(i){
   let score=0;
   for(let j=0;j<qs.length;j++){const value=$('input[name="mcpq'+j+'"]:checked',el);if(!value){$('#mcpResult').textContent='أكمل الإجابات الثلاثة أولًا.';return}if(+value.value===qs[j][2])score++}
   const pct=Math.round(score/qs.length*100);
-  if(pct>=80){state.passed[stage.id]={score:pct,date:new Date().toISOString()};save();$('#mcpResult').textContent='نتيجتك '+pct+'% — اجتزت المرحلة. أصبحت المرحلة التالية متاحة.'}
-  else{$('#mcpResult').textContent='نتيجتك '+pct+'%. راجع الدرس الذي أخطأت فيه ثم أعد الاختبار.'}
+  if(pct>=80){
+   state.passed[stage.id]={score:pct,date:new Date().toISOString()};
+   try{localStorage.setItem(KEY,JSON.stringify(state))}catch(_){}
+   $('#mcpResult').textContent='نتيجتك '+pct+'% — اجتزت المرحلة.';
+   const nextButton=document.createElement('button');nextButton.className='btn gold';nextButton.type='button';nextButton.textContent='انتقل إلى المرحلة التالية';nextButton.onclick=()=>render();$('#mcpResult').append(' ',nextButton);
+  }else{$('#mcpResult').textContent='نتيجتك '+pct+'%. راجع الدروس ثم أعد الاختبار.'}
  };
 }
 
