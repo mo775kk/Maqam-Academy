@@ -58,11 +58,11 @@ jobs:
           for (const required of ['academy-practice-path.js','academy-maqam-atlas.js','academy-global-search.js','academy-professional-dashboard.js']) {
             if (!scripts.includes(required)) throw new Error('Required script not linked: ' + required);
           }
-          for (const required of ['academy-practice-path.css','academy-maqam-atlas.css','academy-premium-interface.css']) {
+          for (const required of ['academy-practice-path.css','academy-maqam-atlas.css','academy-clean-academy.css']) {
             if (!styles.includes(required)) throw new Error('Required stylesheet not linked: ' + required);
           }
           const sw = fs.readFileSync('sw.js','utf8');
-          for (const file of ['academy-learning-center.js','academy-live-audio-lab.js','academy-plus.js','academy-assessment.js','academy-articulation.js','academy-skills-lab.js','academy-voice-tutor.js','academy-study-hub.js','academy-motivation.js','academy-foundation-course.js','academy-runtime-repair.js','icon.svg','maqam-visual-studio.js','maqam-academy-ui.css','academy-cinematic-pages.css','academy-audio-scenarios.js','academy-audio-teacher.js','academy-agent-orchestra.js','academy-maqam-atlas.js','academy-practice-path.js','academy-practice-path.css']) {
+          for (const file of ['academy-learning-center.js','academy-live-audio-lab.js','academy-plus.js','academy-assessment.js','academy-articulation.js','academy-skills-lab.js','academy-voice-tutor.js','academy-study-hub.js','academy-motivation.js','academy-foundation-course.js','academy-runtime-repair.js','icon.svg','maqam-visual-studio.js','maqam-academy-ui.css','academy-clean-academy.css','academy-audio-scenarios.js','academy-audio-teacher.js','academy-agent-orchestra.js','academy-maqam-atlas.js','academy-practice-path.js','academy-practice-path.css']) {
             if (!sw.includes(file)) throw new Error('Offline shell missing: ' + file);
           }
           console.log('Manifest, local scripts and offline shell references are valid.');
