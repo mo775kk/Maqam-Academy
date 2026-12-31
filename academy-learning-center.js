@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const host=document.getElementById('studycenter');if(!host)return;
 const existing=document.getElementById('maqamLearningCenter');
-if(existing&&existing.querySelector('#lcWeek'))return;
+if(existing&&existing.querySelectorAll('#lcWeek .lc-day').length===7)return;
 const KEY='maqamLearningCenter_v1';
 let state={week:{},goal:5};
 try{const saved=JSON.parse(localStorage.getItem(KEY)||'{}');if(saved&&typeof saved==='object'){state.week=saved.week&&typeof saved.week==='object'?saved.week:{};if([3,5,7].includes(Number(saved.goal)))state.goal=Number(saved.goal)}}catch(_){}
