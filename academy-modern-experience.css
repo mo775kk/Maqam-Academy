@@ -1,0 +1,94 @@
+/* Maqam Academy — 2027 responsive visual system.
+   Scoped visual refinement: preserves existing routes, lessons, storage and controls. */
+:root{
+ --ma-bg:#f3f6f1;--ma-surface:#fff;--ma-surface-soft:#eaf1eb;--ma-ink:#19392e;
+ --ma-muted:#68796f;--ma-green:#124b3b;--ma-green-2:#1d6650;--ma-gold:#c8a65c;
+ --ma-line:#dce6dd;--ma-radius:20px;--ma-shadow:0 12px 34px rgba(16,57,43,.075);
+ --ma-shadow-hover:0 18px 42px rgba(16,57,43,.13);
+}
+html{scroll-padding-top:90px}
+body{background:linear-gradient(180deg,#edf3ed 0,#f6f7f3 340px,var(--ma-bg) 100%)!important;color:var(--ma-ink)}
+.top{min-height:70px;padding:10px clamp(14px,3vw,34px);background:rgba(255,255,255,.92);border-bottom:1px solid rgba(220,230,221,.9);box-shadow:0 5px 24px rgba(16,57,43,.045);backdrop-filter:blur(16px)}
+.brand{gap:12px;font-size:1.04rem;letter-spacing:-.02em}.academy-brand-mark{width:42px;height:42px;filter:drop-shadow(0 4px 8px #164b3b20)}
+.brand small{margin-top:1px;font-size:.72rem;letter-spacing:.02em}
+.top-actions{gap:6px}.top .iconbtn{border-radius:12px;background:#f8faf7;border-color:#e3ebe4;transition:background .2s,border-color .2s,transform .2s}
+.top .iconbtn:hover{background:#edf4ee;border-color:#c8d8ca;transform:translateY(-1px)}
+.layout{max-width:1440px;grid-template-columns:248px minmax(0,1fr);gap:24px;padding:24px 22px 90px}
+.side{top:88px;max-height:calc(100svh - 110px);padding:12px;border:1px solid var(--ma-line);border-radius:22px;background:rgba(255,255,255,.88);box-shadow:var(--ma-shadow);backdrop-filter:blur(12px)}
+.side:before{padding:10px 12px 12px;font-size:.7rem;letter-spacing:.04em}
+.navbtn{min-height:48px;margin:3px 0;padding:9px 12px;border-radius:13px;font-size:.9rem;transition:background .2s,color .2s,transform .2s}
+.navbtn:hover{transform:translateX(-2px)}.navbtn.active{background:linear-gradient(100deg,#e8f1e9,#f5f8f3);box-shadow:inset -3px 0 var(--ma-gold)}
+.main{max-width:1120px}
+.hero.academy-home-hero{position:relative;isolation:isolate;overflow:hidden;min-height:260px;padding:clamp(26px,4vw,46px);border:1px solid #ffffff18;border-radius:26px;background:radial-gradient(ellipse at 8% 8%,rgba(211,181,111,.2),transparent 36%),radial-gradient(ellipse at 90% 110%,rgba(84,151,116,.22),transparent 42%),linear-gradient(128deg,#0d382d 0%,#15513e 56%,#1d624a 100%);box-shadow:0 20px 48px rgba(14,62,46,.17)}
+.hero.academy-home-hero:after{content:"";position:absolute;z-index:-1;left:-60px;bottom:-155px;width:330px;height:330px;border:1px solid #e5d09a26;border-radius:50%;box-shadow:0 0 0 26px #e5d09a08,0 0 0 54px #e5d09a06}
+.hero .eyebrow{display:inline-flex;padding:5px 11px;border:1px solid #e9d7a54a;border-radius:99px;background:#ffffff0c;color:#ead7a5;font-size:.75rem}
+.hero h1{max-width:700px;margin:12px 0 5px;font-size:clamp(1.8rem,4.5vw,2.8rem);line-height:1.32;letter-spacing:-.02em}
+.hero p{max-width:580px;margin:8px 0 0;color:#e3eee7;font-size:1.02rem;line-height:1.9}
+.hero .btn.gold{min-height:48px;margin-top:18px;padding:10px 19px;border:1px solid #f2dfac80;border-radius:14px;background:linear-gradient(135deg,#e2c77f,#bd984e);color:#18392e;box-shadow:0 8px 20px #091f1738}
+.hero .statrow{max-width:360px;gap:9px;margin-top:18px}.hero .stat{padding:10px 13px;border:1px solid #ffffff28;border-radius:14px;background:#ffffff0c;backdrop-filter:blur(8px)}
+.hero .stat b{font-size:1.35rem}.hero .stat span{color:#e3eee7;font-size:.78rem}
+#maqamDashboard{margin:18px 0 24px}
+#maqamDashboard .ma-welcome{position:relative;isolation:isolate;overflow:hidden;grid-template-columns:minmax(0,1.5fr) minmax(230px,.7fr);gap:22px;padding:clamp(22px,3.2vw,34px);border:1px solid #ffffff20;border-radius:24px;background:radial-gradient(circle at 100% 0,#b79a5730,transparent 32%),linear-gradient(125deg,#123e31,#1b5a45 72%,#246b51);box-shadow:0 16px 38px rgba(15,62,46,.13)}
+#maqamDashboard .ma-welcome:after{content:"";position:absolute;z-index:-1;left:-50px;bottom:-120px;width:250px;height:250px;border:1px solid #e5d09a22;border-radius:50%;box-shadow:0 0 0 22px #e5d09a08,0 0 0 44px #e5d09a05}
+#maqamDashboard .ma-kicker{color:#e7ce8c;font-size:.76rem;letter-spacing:.03em}
+#maqamDashboard .ma-welcome h2{margin:8px 0;font-size:clamp(1.45rem,3vw,2rem);line-height:1.5}
+#maqamDashboard .ma-welcome p{max-width:660px;font-size:.95rem;line-height:1.9;color:#e4eee7}
+#maqamDashboard .ma-progress-card{min-height:100px;padding:17px;border:1px solid #ffffff2b;border-radius:18px;background:rgba(255,255,255,.09);backdrop-filter:blur(8px)}
+#maqamDashboard .ma-progress-ring{width:76px;height:76px;flex-basis:76px;background:conic-gradient(#e8ce83 var(--ma-progress,0%),#ffffff2c 0);filter:drop-shadow(0 4px 10px #081f1830)}
+#maqamDashboard .ma-progress-ring:before{inset:7px;background:#194d3b}
+#maqamDashboard .ma-progress-card b{font-size:.95rem;color:#fff}
+#maqamDashboard .ma-progress-card small{margin-top:4px;font-size:.8rem;color:#dbe8df}
+#maqamDashboard .ma-path-head{align-items:end;margin:27px 2px 13px}
+#maqamDashboard .ma-path-head h2{font-family:"Amiri","Noto Naskh Arabic",serif;font-size:1.65rem;line-height:1.4}
+#maqamDashboard .ma-path-head>span{padding:5px 10px;border:1px solid var(--ma-line);border-radius:99px;background:#ffffff9c;font-size:.72rem}
+#maqamDashboard .ma-path-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+#maqamDashboard .ma-path-card{position:relative;isolation:isolate;overflow:hidden;min-height:176px;gap:7px;padding:18px;border:1px solid #e0e9e1;border-radius:19px;background:linear-gradient(145deg,#fff 0%,#fbfdfb 100%);box-shadow:0 5px 20px rgba(20,61,43,.035);transition:transform .22s,border-color .22s,box-shadow .22s}
+#maqamDashboard .ma-path-card:after{content:"";position:absolute;z-index:-1;left:-38px;bottom:-48px;width:125px;height:125px;border:1px solid #1c624a0c;border-radius:50%;box-shadow:0 0 0 15px #1c624a05}
+#maqamDashboard .ma-path-card:hover{transform:translateY(-3px);border-color:#b8cdbb;box-shadow:var(--ma-shadow-hover)}
+#maqamDashboard .ma-path-icon{width:42px;height:42px;border:1px solid #dce9de;border-radius:14px;background:linear-gradient(145deg,#edf5ee,#e3eee5);color:var(--ma-green);font-size:1.25rem}
+#maqamDashboard .ma-path-step{margin-top:3px;font-size:.69rem;letter-spacing:.02em}
+#maqamDashboard .ma-path-card strong{font-family:"Amiri","Noto Naskh Arabic",serif;font-size:1.25rem;line-height:1.4}
+#maqamDashboard .ma-path-card small{font-size:.83rem;line-height:1.65}
+#maqamDashboard .ma-path-arrow{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:9px;color:#96763d;font-size:.78rem}
+#maqamDashboard .ma-side-foot{margin-top:18px}
+.sectionhead{margin:20px 0 14px;padding:16px 19px;border-radius:17px;box-shadow:0 4px 16px #163d2b08}
+.sectionhead h1,.sectionhead h2{font-family:"Amiri","Noto Naskh Arabic",serif;font-size:1.55rem}
+.card{border-radius:18px;box-shadow:0 5px 18px rgba(20,55,42,.04);transition:border-color .2s,box-shadow .2s}
+.card:hover{border-color:#cdddcf}
+.btn{border-radius:13px}.btn.gold{background:linear-gradient(135deg,#e1c77f,#bd984e)}
+.field,select,input,textarea{border-radius:12px}
+.bottomnav{justify-content:space-around;gap:3px;padding:8px 6px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #dfe8df;background:rgba(255,255,255,.94);box-shadow:0 -8px 28px rgba(17,54,39,.09);backdrop-filter:blur(18px)}
+.bottomnav button{position:relative;min-width:0;flex:1 1 0;min-height:52px;padding:5px 3px;border-radius:13px;font-size:.68rem;line-height:1.35;white-space:nowrap;transition:background .2s,color .2s}
+.bottomnav button.active{background:#edf4ee;color:var(--ma-green);font-weight:800}
+.bottomnav button.active:after{content:"";position:absolute;top:3px;left:calc(50% - 10px);width:20px;height:2px;border-radius:9px;background:var(--ma-gold)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #d0ae62!important;outline-offset:3px!important}
+@media(max-width:780px){
+ .top{min-height:62px;padding:7px 11px}.brand{font-size:.9rem}.academy-brand-mark{width:36px;height:36px}
+ .layout{display:block;padding:12px 10px 104px}.main{max-width:none}
+ .hero.academy-home-hero{min-height:0;padding:23px 19px;border-radius:21px}
+ .hero h1{font-size:clamp(1.75rem,6vw,2.25rem)}
+ .hero p{font-size:.93rem}
+ #maqamDashboard{margin:13px 0 20px}
+ #maqamDashboard .ma-welcome{grid-template-columns:1fr;gap:15px;padding:21px 18px;border-radius:21px}
+ #maqamDashboard .ma-progress-card{min-height:86px}
+ #maqamDashboard .ma-progress-ring{width:65px;height:65px;flex-basis:65px}
+ #maqamDashboard .ma-path-head{align-items:flex-start;flex-direction:column;gap:5px;margin:22px 3px 12px}
+ #maqamDashboard .ma-path-head h2{font-size:1.5rem}
+ #maqamDashboard .ma-path-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ #maqamDashboard .ma-path-card{min-height:168px;padding:13px;border-radius:16px}
+ #maqamDashboard .ma-path-card strong{font-size:1.08rem}
+ #maqamDashboard .ma-path-card small{font-size:.76rem}
+ .bottomnav{overflow-x:auto;justify-content:flex-start}
+ .bottomnav button{flex:1 0 57px;min-width:57px;max-width:90px}
+}
+@media(max-width:390px){
+ .top-actions .iconbtn{min-height:32px;padding:4px 6px;font-size:.7rem}
+ #maqamDashboard .ma-path-grid{gap:7px}
+ #maqamDashboard .ma-path-card{min-height:158px;padding:11px}
+ #maqamDashboard .ma-path-card strong{font-size:1rem}
+ #maqamDashboard .ma-path-card small{font-size:.72rem}
+ .hero .statrow{max-width:none}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
