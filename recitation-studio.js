@@ -94,8 +94,7 @@ host.prepend(box);
  const surahFold=fold('قراءة السورة كاملة','افتح هذا القسم لعرض السورة كاملة بالتشكيل مع التنقل بين الآيات.');
  if(quranVerses)surahFold.appendChild(quranVerses);
  const surahPicker=document.createElement('div');surahPicker.className='mushaf-surah-picker';
- const pickerLabel=document.createElement('label');pickerLabel.htmlFor='recSurah';pickerLabel.textContent='فهرس السور الـ١١٤';
- surahPicker.append(pickerLabel);if(surahSelect)surahPicker.appendChild(surahSelect);
+ const pickerGrid=surahSelect;if(pickerGrid){const labels=pickerGrid.querySelectorAll('label');if(labels[0])labels[0].textContent='فهرس السور الـ١١٤';surahPicker.appendChild(pickerGrid)}
  for(const id of ['hideQuranText','showQuranText','saveQuranPosition']){
   const button=byId(id);if(button){const row=button.closest('.rec-actions');if(row&&!surahFold.contains(row))surahFold.appendChild(row)}
  }
