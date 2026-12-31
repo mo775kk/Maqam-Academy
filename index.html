@@ -16,7 +16,7 @@
 <button class="navbtn" data-view="tajweed"><span>١</span>التجويد</button>
 <button class="navbtn" data-view="learn"><span>٢</span>المقامات</button>
 <button class="navbtn" data-view="voice"><span>٣</span>تدريب الصوت</button>
-<button class="navbtn" data-view="identify"><span>🎙</span>مختبر الصوت</button>
+<button class="navbtn" data-view="audiolab"><span>🎙</span>مختبر الصوت التفاعلي</button>
 <button class="navbtn" data-view="progress"><span>◷</span>إنجازاتي</button>
 <button class="navbtn" data-view="more"><span>☷</span>أدوات إضافية</button>
 </aside>
@@ -30,7 +30,7 @@
 <div class="card" id="lessonPanel" hidden style="margin-top:14px"><button class="btn light" id="closeLesson">رجوع للقائمة</button><h2 id="lessonName" class="paneltitle"></h2><p id="lessonDesc"></p><h3>خطوات الدرس</h3><ol id="lessonSteps"></ol><div class="notice">لا يوجد تسجيل مرجعي مرفق لهذا الدرس بعد. أضف تسجيلًا تملكه أو لديك إذن باستخدامه من خلال أداة الاستماع، ولا تعتمد على نغمات مصطنعة باعتبارها تلاوة قرآنية.</div><button class="btn" id="completeLesson">تسجيل إكمال الدرس</button></div>
 </section>
 <section class="view" id="identify">
-<div class="sectionhead"><div><h2>مختبر الصوت</h2><div class="muted">سجّل تلاوتك أو اختر ملفًا صوتيًا من جهازك.</div></div></div>
+<div class="sectionhead"><div><h2>تحليل ملف صوتي مسجل</h2><div class="muted">أداة مساعدة لتحليل خصائص ملف موجود؛ لا تستبدل غرفة التحليل الحي والاختبارات العملية.</div></div></div>
 <div class="card"><h3>تسجيل مباشر</h3><p>يطلب المتصفح إذن الميكروفون. التسجيل يبقى في جهازك ولا يُرفع إلى خادم.</p><button class="btn" id="recordBtn">● بدء التسجيل</button> <span id="recordStatus" class="muted">لم يبدأ التسجيل</span><audio id="recordedAudio" class="audio" controls hidden></audio></div>
 <div class="card" style="margin-top:12px"><h3>تحليل ملف صوتي</h3><input class="field" type="file" id="audioFile" accept="audio/*"><audio id="fileAudio" class="audio" controls hidden></audio><button class="btn" id="analyzeBtn" disabled>تحليل خصائص الصوت</button><div id="analysisResult" aria-live="polite"></div></div>
 <p class="notice" style="margin-top:12px">النتيجة التقنية تعرض نطاق تردد تقريبيًا واستقرارًا عامًا عند توفر عينة مناسبة. لا تتعرف هذه النسخة على المقام القرآني ولا تقيم مخارج الحروف أو أحكام التجويد.</p>
@@ -71,7 +71,7 @@
 <section class="view" id="curriculum"><div class="sectionhead"><div><h2>المنهج الكامل</h2><div class="muted">المراحل والدروس والاختبارات مرتبة في مساحة مستقلة.</div></div></div></section>
 <section class="view" id="studycenter"><div class="sectionhead"><div><h2>مركز الدراسة</h2><div class="muted">الخطة الأسبوعية وأدوات تنظيم التعلم في مكان واحد.</div></div></div></section>
 <section class="view active" id="recitation"><div class="sectionhead"><div><h2>استوديو المصحف والتلاوة</h2><div class="muted">المصحف والقراءة والتسجيل ومتابعة الحفظ في مساحة مستقلة.</div></div></div></section>
-<section class="view" id="audiolab"><div class="sectionhead"><div><h2>مختبر الصوت والتحليل الحي</h2><div class="muted">المايكروفون ومؤشرات الطبقة والرسم الصوتي في مساحة مستقلة.</div></div></div></section>
+<section class="view" id="audiolab"><div class="sectionhead"><div><h2>مختبر الصوت والاختبارات العملية</h2><div class="muted">تحليل مباشر للطبقة والإشارة، اختبارات ثبات وانتقال، ونتائج قابلة للمراجعة.</div></div><div class="lac-entry-actions"><button class="btn light" type="button" data-go="voice">تدريبات الصوت الأساسية</button><button class="btn light" type="button" data-go="identify">تحليل ملف صوتي</button></div></div></section>
 <section class="view" id="references"><div class="sectionhead"><div><h2>مكتبة المراجع السمعية للمقامات</h2><div class="muted">مصادر الاستماع والمقارنة منفصلة عن دروس المقامات.</div></div></div></section>
 <section class="view" id="reviewcenter"><div class="sectionhead"><div><h2>سجل الحفظ والمراجعة</h2><div class="muted">الجلسات والعلامات والأسئلة والتقارير في مساحة واحدة.</div></div></div></section>
 <section class="view" id="more"><div class="sectionhead"><div><h2>المزيد من أدوات الأكاديمية</h2><div class="muted">اختر الأداة المطلوبة؛ كل أداة تفتح في صفحة مستقلة.</div></div></div>
@@ -88,7 +88,7 @@
 <button class="card more-tool" data-go="reciters"><h3>مجلس القرّاء والتدريب</h3><p>الاستماع إلى القرّاء ومتابعة التلاوة والتدريب.</p></button>
 </div></section>
 </main></div>
-<nav class="bottomnav" aria-label="التنقل الرئيسي"><button data-view="home">⌂<br>الرئيسية</button><button data-view="recitation">📖<br>المصحف</button><button data-view="tajweed">التجويد</button><button data-view="learn">المقامات</button><button data-view="voice">الصوت</button><button data-view="more">المزيد</button></nav>
+<nav class="bottomnav" aria-label="التنقل الرئيسي"><button data-view="home">⌂<br>الرئيسية</button><button data-view="recitation">📖<br>المصحف</button><button data-view="tajweed">التجويد</button><button data-view="learn">المقامات</button><button data-view="audiolab">المختبر</button><button data-view="more">المزيد</button></nav>
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const STORE='maqamAcademy_v2';
@@ -133,6 +133,7 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addE
 <script src="./academy-learning-center.js" defer></script>
 <script src="./recitation-studio.js" defer></script>
 <script src="./academy-live-audio-lab.js" defer></script>
+<script src="./academy-live-audio-tests.js" defer></script>
 <script src="./academy-plus.js" defer></script>
 <script src="./academy-assessment.js" defer></script>
 <script src="./academy-articulation.js" defer></script>
