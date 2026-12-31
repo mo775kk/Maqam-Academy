@@ -473,6 +473,7 @@ assert(await page.locator('#maqamAdhanCenter #adRecord').isVisible(),'Local self
 // Home resume card must recover the last saved Mushaf and ayah positions.
 await page.evaluate(()=>{localStorage.setItem('maqamQuranPosition',JSON.stringify({surah:18,ayah:1}));localStorage.setItem('maqamMushafPosition',JSON.stringify({page:293}));sessionStorage.setItem('maqamKeepResumeTest','1')});
 await page.reload({waitUntil:'domcontentloaded'});
+await navigate('home');
 await page.waitForSelector('#mpsResumeReading');
 assert((await page.locator('#mpsResumeTitle').textContent()).includes('استأنف'),'Home must offer to resume the last reading position');
 assert((await page.locator('#mpsResumeDetail').textContent()).includes('٢٩٣'),'Home resume card must show the saved Mushaf page');
