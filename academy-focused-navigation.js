@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const destinations={
- academyGlobalSearch:'more',
+ academyGlobalSearch:'home',
  maqamDashboard:'home',
  academyMaqamAtlas:'learn',
  maqamGuidedPractice:'practice',
