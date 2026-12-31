@@ -267,6 +267,7 @@ await page.locator('#lacStop').click();
 await page.waitForFunction(()=>document.querySelector('#lacDownload')?.disabled===false,{timeout:8000});
 assert(await page.locator('#lacPlayback').evaluate(e=>!e.hidden),'Processed local audio playback did not appear');
 await navigate('recitation');
+await page.locator('#recitationStudio details.maqam-reader-fold').filter({has:page.locator('#startRecitation')}).locator('summary').click();
 assert(await page.locator('#startRecitation').isVisible(),'Main recitation recorder must remain in the dedicated Mushaf workspace');
 await page.locator('#startRecitation').click();
 await page.waitForFunction(()=>document.querySelector('#micState')?.textContent.includes('معالجة خفيفة'),{timeout:8000});
