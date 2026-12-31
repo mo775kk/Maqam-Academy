@@ -27,7 +27,18 @@ const home=document.getElementById('home');
 if(home&&!home.querySelector('#maqamPlatformServices')){
  const panel=document.createElement('section');panel.id='maqamPlatformServices';panel.className='mps-home';
  panel.innerHTML='<div class="mps-home-head"><div><strong>خدماتك اليومية</strong><p>اقرأ، استمع، نظّم وردك، وتابع مواقيت الصلاة.</p></div><button type="button" class="btn light" data-go="more">كل الخدمات</button></div><div class="mps-home-grid">'+services.map(([id,icon,title,desc])=>'<button type="button" data-go="'+id+'"><span>'+icon+'</span><b>'+title+'</b><small>'+desc+'</small></button>').join('')+'</div>';
- const dashboard=home.querySelector('#maqamDashboard');if(dashboard)dashboard.after(panel);else home.append(panel);
+ const resume=document.createElement('section');resume.id='mpsResumeReading';resume.className='mps-resume';
+ resume.innerHTML='<div><span class="mps-resume-kicker">متابعة القراءة</span><strong id="mpsResumeTitle">ابدأ رحلتك من المصحف</strong><p id="mpsResumeDetail">احفظ موضعك من داخل المصحف وسيظهر هنا للعودة إليه بسهولة.</p></div><button type="button" class="btn gold" data-go="recitation">فتح المصحف</button>';
+ if(dashboard)dashboard.after(resume,panel);else home.append(resume,panel);
+ function renderResume(){
+  const read=(key)=>{try{return JSON.parse(localStorage.getItem(key)||'null')}catch(_){return null}};
+  const q=read('maqamQuranPosition'),m=read('maqamMushafPosition');
+  const parts=[];if(q&&Number(q.surah)>0)parts.push('السورة رقم '+ar(q.surah)+' · الآية '+ar(q.ayah||1));if(m&&Number(m.page)>0)parts.push('صفحة '+ar(m.page));
+  $('mpsResumeTitle').textContent=parts.length?'استأنف من آخر موضع محفوظ':'ابدأ رحلتك من المصحف';
+  $('mpsResumeDetail').textContent=parts.length?parts.join(' — ')+' · محفوظ على هذا الجهاز':'احفظ موضعك من داخل المصحف وسيظهر هنا للعودة إليه بسهولة.';
+ }
+ document.addEventListener('click',e=>{if(e.target.closest('#saveMushafPosition,#saveQuranPosition'))setTimeout(renderResume,0)});
+ renderResume();
 }
 const $=id=>document.getElementById(id);
 const ar=n=>Number(n||0).toLocaleString('ar-EG');
