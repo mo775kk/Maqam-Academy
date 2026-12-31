@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const home=document.getElementById('home');if(!home||document.getElementById('academyGlobalSearch'))return;
-const box=document.createElement('section');box.id='academyGlobalSearch';box.setAttribute('aria-label','البحث في الأكاديمية');
+const box=document.createElement('section');box.id='academyGlobalSearch';box.setAttribute('aria-label','البحث في الأكاديمية');box.style.setProperty('display','block','important');
 box.innerHTML='<div class="ags-head"><h2>ابحث في الأكاديمية</h2><span class="ags-hint">درس • تجويد • مقام • حفظ • تدريب</span></div><div class="ags-row"><input id="agsQuery" class="field" type="search" autocomplete="off" placeholder="اكتب ما تريد تعلمه أو الوصول إليه..." aria-label="ابحث في دروس وأقسام الأكاديمية"><button id="agsClear" class="btn light" type="button">مسح</button></div><div id="agsResults" class="ags-results" aria-live="polite"></div>';
 const hero=home.querySelector('.hero');if(hero)hero.insertAdjacentElement('afterend',box);else home.prepend(box);
 const getViews=()=>[...document.querySelectorAll('.view')].map(v=>({id:v.id,title:v.querySelector('h1,h2')?.textContent?.trim()||v.id,body:v.innerText||''}));
