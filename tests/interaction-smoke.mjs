@@ -331,9 +331,9 @@ await page.locator('#mstSpeed').selectOption('0.85');
 await page.locator('#mstStop').click();
 assert((await page.locator('#mstStatus').textContent()).includes('إيقاف'),'Segment trainer stop action did not respond');
 
-await navigate('recitation');
-assert(await page.locator('#recitation').evaluate(e=>e.classList.contains('active')),'Review management must open in the dedicated Mushaf workspace');
-assert(await page.locator('#maqamReviewManager').count()===1,'Review management center must render in the Mushaf workspace');
+await navigate('reviewcenter');
+assert(await page.locator('#reviewcenter').evaluate(e=>e.classList.contains('active')),'Review management must open in its dedicated review center');
+assert(await page.locator('#maqamReviewManager').count()===1,'Review management center must render in its dedicated page');
 await page.evaluate(()=>localStorage.setItem('maqamAyahReview_v1',JSON.stringify([{surah:1,surahName:'الفاتحة',ayah:1,type:'مخرج حرف',note:'اختبار مراجعة',createdAt:new Date().toISOString(),dueAt:new Date().toISOString(),status:'جديد'}])));
 await page.locator('#mrmRefresh').click();
 await page.waitForFunction(()=>document.querySelector('#mrmTotal')?.textContent.includes('1 موضع'));
