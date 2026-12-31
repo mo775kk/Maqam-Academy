@@ -87,7 +87,7 @@ await page.locator('#more [data-go="curriculum"]').click();
 assert(await page.locator('#curriculum').isVisible(),'More tools directory must open its selected tool');
 await navigate('studycenter');
 assert(await page.locator('#maqamLearningCenter').isVisible(),'Study center must have its own page');
-assert(await page.locator('#lcStages .lc-stage').count()===10,'Study center must show ten learning stages');
+assert(await page.locator('#lcWeek .lc-day').count()===7,'Study center must show seven days in the weekly planner');
 await navigate('assessment');
 assert(await page.locator('#maqamAssessment').evaluate(e=>e.classList.contains('active')),'Assessment navigation failed');
 
