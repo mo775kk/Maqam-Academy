@@ -21,6 +21,7 @@ body{background:var(--bg)!important;background-image:none!important;color:var(--
 .main>.view.active .btn{box-shadow:none;transform:none}
 .main>.view.active :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .main>.view.active .notice{box-shadow:none}
+#home>#maqamDashboard,#home>#academyGlobalSearch,#home>#recitationStudio,#home>#maqamInclusivePath{display:none!important}
 #home>.hero{margin:0;padding:clamp(22px,4vw,40px);border:1px solid #285b49;border-radius:18px;background:linear-gradient(125deg,#123e32,#1f6049);box-shadow:none}
 #home>.hero:after{opacity:.035;pointer-events:none}
 #home>.hero .eyebrow{color:#e6d19e}
