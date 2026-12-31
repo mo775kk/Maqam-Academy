@@ -173,6 +173,7 @@ await page.locator('#loadSurah').click();
 await page.waitForFunction(()=>document.querySelector('#quranStatus')?.textContent.includes('تم عرض'));
 await page.locator('#loadMushafPage').click();
 await page.waitForFunction(()=>document.querySelector('#mushafPageStatus')?.textContent.includes('الصفحة 1'));
+await page.locator('#recitationStudio .maqam-review-fold > summary').click();
 await page.locator('#addAyahReview').click();
 assert((await page.locator('#ayahReviewList').textContent()).includes('الفاتحة'),'Ayah review add failed');
 
