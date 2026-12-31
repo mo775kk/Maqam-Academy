@@ -11,8 +11,8 @@
 <header class="top"><div class="brand"><img class="academy-brand-mark" src="./icon.svg" alt="" width="48" height="48"><span>أكاديمية مقام القرآنية<small>تعلّم • تلاوة • تدبّر</small></span></div><div class="top-actions"><div class="font-tools" role="group" aria-label="إعدادات وضوح الخط"><button class="iconbtn" id="fontDown" type="button" aria-label="تصغير الخط">A−</button><button class="iconbtn" id="fontUp" type="button" aria-label="تكبير الخط">A+</button><button class="iconbtn" id="fontReset" type="button" aria-label="إعادة حجم الخط الافتراضي">عادي</button></div><span id="saveState" class="badge">يحفظ تقدمك على جهازك</span><button class="iconbtn" id="installBtn" hidden>تثبيت التطبيق</button></div></header>
 <div class="layout">
 <aside class="side" aria-label="القائمة">
-<button class="navbtn" data-view="home"><span>⌂</span>الرئيسية</button>
-<button class="navbtn active" data-view="recitation"><span>📖</span>المصحف الشريف</button>
+<button class="navbtn active" data-view="home"><span>⌂</span>الرئيسية</button>
+<button class="navbtn" data-view="recitation"><span>📖</span>المصحف الشريف</button>
 <button class="navbtn" data-view="tajweed"><span>١</span>التجويد</button>
 <button class="navbtn" data-view="learn"><span>٢</span>المقامات</button>
 <button class="navbtn" data-view="voice"><span>٣</span>تدريب الصوت</button>
@@ -21,7 +21,7 @@
 <button class="navbtn" data-view="more"><span>☷</span>أدوات إضافية</button>
 </aside>
 <main class="main">
-<section class="view" id="home">
+<section class="view active" id="home">
 <div class="hero academy-home-hero"><span class="eyebrow">أكاديمية مقام</span><h1>تعلّم التلاوة خطوة بخطوة</h1><p>ابدأ من مستواك، تعلّم، طبّق، ثم راجع.</p><button class="btn gold" data-go="curriculum">تابع درسك التالي</button><div class="statrow"><div class="stat"><b id="doneCount">0</b><span>دروس مكتملة</span></div><div class="stat"><b id="minutesCount">0</b><span>دقائق تدريب</span></div></div></div>
 </section>
 <section class="view" id="learn">
@@ -70,7 +70,7 @@
 </section>
 <section class="view" id="curriculum"><div class="sectionhead"><div><h2>المنهج الكامل</h2><div class="muted">المراحل والدروس والاختبارات مرتبة في مساحة مستقلة.</div></div></div></section>
 <section class="view" id="studycenter"><div class="sectionhead"><div><h2>مركز الدراسة</h2><div class="muted">الخطة الأسبوعية وأدوات تنظيم التعلم في مكان واحد.</div></div></div></section>
-<section class="view active" id="recitation"><div class="sectionhead"><div><h2>استوديو المصحف والتلاوة</h2><div class="muted">المصحف والقراءة والتسجيل ومتابعة الحفظ في مساحة مستقلة.</div></div></div></section>
+<section class="view" id="recitation"><div class="sectionhead"><div><h2>استوديو المصحف والتلاوة</h2><div class="muted">المصحف والقراءة والتسجيل ومتابعة الحفظ في مساحة مستقلة.</div></div></div></section>
 <section class="view" id="audiolab"><div class="sectionhead"><div><h2>مختبر الصوت والاختبارات العملية</h2><div class="muted">تحليل مباشر للطبقة والإشارة، اختبارات ثبات وانتقال، ونتائج قابلة للمراجعة.</div></div><div class="lac-entry-actions"><button class="btn light" type="button" data-go="voice">تدريبات الصوت الأساسية</button><button class="btn light" type="button" data-go="identify">تحليل ملف صوتي</button></div></div></section>
 <section class="view" id="references"><div class="sectionhead"><div><h2>مكتبة المراجع السمعية للمقامات</h2><div class="muted">مصادر الاستماع والمقارنة منفصلة عن دروس المقامات.</div></div></div></section>
 <section class="view" id="reviewcenter"><div class="sectionhead"><div><h2>سجل الحفظ والمراجعة</h2><div class="muted">الجلسات والعلامات والأسئلة والتقارير في مساحة واحدة.</div></div></div></section>
