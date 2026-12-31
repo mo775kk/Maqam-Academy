@@ -35,7 +35,8 @@ await page.route('https://api.alquran.cloud/v1/**',async route=>{
 await page.route('https://api.mp3quran.net/v4/**',async route=>{
   const u=new URL(route.request().url()),p=u.pathname;
   let data={};
-  if(p==='/v4/recitations')data={data:[{code:'mahmoud-husary/r1',style:'murattal',has_ayah_timings:true,coverage:{surahs:[1,2]},riwayahs:[{name:'حَفْص عَن عَاصِم'}]}]};
+  if(p==='/v4/reciters')data={data:Array.from({length:110},(_,i)=>({slug:'test-reciter-'+(i+1),name:'قارئ تجريبي '+(i+1),english_name:'Test Reciter '+(i+1)}))};
+  else if(p==='/v4/recitations')data={data:[{code:'mahmoud-husary/r1',style:'murattal',has_ayah_timings:true,coverage:{surahs:[1,2]},riwayahs:[{name:'حَفْص عَن عَاصِم'}]}]};
   else if(p==='/v4/recitations/mahmoud-husary/r1/surahs/1')data={data:{surah:1,files:{original:{url:'https://audio.test/husary-001.mp3'}}}};
   else if(p==='/v4/recitations/mahmoud-husary/r1/surahs/1/ayah-timings')data={data:{ayahs:[[1,0,1000],[2,1000,2000],[3,2000,3000],[4,3000,4000],[5,4000,5000],[6,5000,6000],[7,6000,7000]]}};
   else data={data:[]};
@@ -377,6 +378,13 @@ assert(await page.locator('#agsResults .ags-result').count()>0,'Global search mu
 await page.locator('#agsResults .ags-result').first().click();
 assert(await page.locator('.view.active').first().getAttribute('id')==='prayer-times','Global search must open the prayer times service');
 
+await navigate('reciters');
+await page.waitForFunction(()=>document.querySelector('#mrpCatalogStatus')?.textContent.includes('100 قارئًا'));
+assert(await page.locator('#mrpReciter option').count()===100,'Reciter directory must cap the visible live catalogue at 100 entries');
+await page.locator('#mrpReciterSearch').fill('قارئ تجريبي 42');
+assert(await page.locator('#mrpReciter option').count()===1,'Reciter directory search must filter the live catalogue');
+assert((await page.locator('#mrpReciter option').first().textContent()).includes('42'),'Reciter search returned the wrong result');
+await page.locator('#mrpReciterSearch').fill('');
 await page.setViewportSize({width:390,height:844});
 await page.reload({waitUntil:'domcontentloaded'});
 await page.waitForSelector('#maqamFoundationCourse',{state:'attached'});
