@@ -37,3 +37,6 @@ body.academy-page-mode #mushafPageView.quran-verses{max-width:920px;margin:16px 
  body.academy-page-mode .main>.view.active .grid{grid-template-columns:1fr;gap:9px}
 }
 @media(prefers-reduced-motion:reduce){body.academy-page-mode .main>.view.active{animation:none!important}}
+
+/* Anything not belonging to a declared section is excluded from the focused workspace. */
+body.academy-page-mode .main>:not(.view){display:none!important}
