@@ -3,7 +3,7 @@ const destinations={
  academyGlobalSearch:'more',
  maqamDashboard:'home',
  academyMaqamAtlas:'learn',
- maqamGuidedPractice:'studycenter',
+ maqamGuidedPractice:'practice',
  recitationStudio:'recitation',
  maqamReviewManager:'reviewcenter',
  maqamStudyHub:'reviewcenter',
