@@ -1,0 +1,35 @@
+/* MAQAM ACADEMY — visual refresh: restrained Islamic geometry and clear learning hierarchy. */
+:root{--maqam-forest:#10392f;--maqam-gold:#b89550;--maqam-line:#e4dfd0}
+body{background:radial-gradient(ellipse at 92% 4%,rgba(190,168,112,.13),transparent 27%),radial-gradient(ellipse at 3% 92%,rgba(34,105,78,.07),transparent 30%),#f4f5ef!important}
+.top{border-bottom:1px solid rgba(184,149,80,.38)!important;box-shadow:0 5px 22px rgba(19,54,41,.08)!important}
+.academy-brand-mark{filter:drop-shadow(0 3px 7px rgba(0,0,0,.13))}
+.side{border-color:#e1e4d9!important;background:rgba(255,254,249,.96)!important;box-shadow:0 12px 30px rgba(24,55,41,.055)!important}
+.navbtn{transition:background .18s ease,color .18s ease,border-color .18s ease!important}
+.navbtn.active{position:relative}.navbtn.active:after{content:"";position:absolute;inset:9px auto 9px 0;width:3px;border-radius:4px;background:var(--maqam-gold)}
+.hero,.ahe-resume{isolation:isolate;background:radial-gradient(circle at 14% 18%,rgba(224,194,125,.16),transparent 24%),radial-gradient(circle at 84% 110%,rgba(255,255,255,.08),transparent 34%),linear-gradient(122deg,#0d3027 0%,#174b3b 55%,#23644b 100%)!important;border:1px solid rgba(184,149,80,.42)!important;box-shadow:0 18px 44px rgba(15,55,39,.15)!important}
+.hero:before,.ahe-resume:before{content:"";position:absolute;inset:13px;border:1px solid rgba(235,215,166,.18);border-radius:inherit;pointer-events:none;z-index:-1}
+.hero:after,.ahe-resume:after{color:rgba(236,215,169,.075)!important;text-shadow:0 0 42px rgba(232,204,139,.12)}
+.hero h1,.ahe-resume h2,.sectionhead h1,.sectionhead h2,.paneltitle{font-family:"Amiri","Noto Naskh Arabic",serif!important;letter-spacing:0!important}
+.ahe-seal{border-color:rgba(232,210,158,.55)!important;background:radial-gradient(circle,rgba(232,210,158,.16),rgba(255,255,255,.035) 70%)!important;box-shadow:inset 0 0 0 6px rgba(255,255,255,.035),0 0 28px rgba(221,190,119,.08)!important}
+.card,.ahe-path,.ahe-last-read,.ahe-progress-card{border-color:var(--maqam-line)!important;box-shadow:0 7px 22px rgba(28,57,43,.045)!important}
+.card{transition:border-color .18s ease,box-shadow .18s ease!important}.card:hover{border-color:#cdb77e!important;box-shadow:0 10px 26px rgba(28,57,43,.075)!important}
+.btn,.ahe-actions button,.ahe-open-read{transition:transform .16s ease,filter .16s ease,box-shadow .16s ease!important}
+.btn:hover,.ahe-actions button:hover,.ahe-open-read:hover{filter:brightness(1.045);transform:translateY(-1px)}
+.btn.gold,.ahe-primary{background:linear-gradient(135deg,#9b783d,#c4a15c)!important;color:#fffdf4!important;border:1px solid rgba(255,255,255,.18)!important}
+.notice{border-radius:13px!important}
+#maqamLearningCenter .lc-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:14px 0}
+#maqamLearningCenter .lc-day{display:grid;justify-items:center;gap:8px;min-width:0;padding:12px 5px;border:1px solid #e4dfd0;border-radius:13px;background:#fffdf8;color:#355344;font-size:.83rem;font-weight:800}
+#maqamLearningCenter .lc-day:has(input:checked){background:#eaf1e9;border-color:#8eaa91;color:#164d3e}
+#maqamLearningCenter .lc-day input{width:20px;height:20px;accent-color:#1b684e}
+#maqamLearningCenter .progress{height:10px;background:#e8e9df}#maqamLearningCenter .progress i{background:linear-gradient(90deg,#1a5a43,#b89550)}
+#academyMaqamAtlas .ama-hero-art{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 42%,rgba(224,195,128,.17),rgba(255,255,255,.035) 68%)!important}
+#academyMaqamAtlas .ama-hero-art:before{content:"";position:absolute;inset:9px;border:1px solid rgba(232,210,158,.22);border-radius:13px;pointer-events:none}
+#academyMaqamAtlas .ama-mini-route{background:linear-gradient(135deg,#f2f4ee,#e9eee7)!important;border:1px solid #e0e6dc}
+#maqamVisualStudio,#liveAudioCoach{border-color:#d9dfd4!important}
+#mvsChart,#lacSpectrum{border-radius:15px;overflow:hidden;background:linear-gradient(180deg,#f8faf6,#eef2eb);border:1px solid #e1e7dc}
+#recitationStudio #mushafPageView.quran-verses{background:radial-gradient(circle at 50% 0,rgba(199,174,117,.08),transparent 45%),#fffdf5!important;border-color:#b99a5b!important;box-shadow:0 12px 32px rgba(46,49,35,.07),inset 0 0 0 5px #fff,inset 0 0 0 6px #e9ddbd!important}
+#recitationStudio .mushaf-page-nav{box-shadow:0 4px 14px rgba(28,57,43,.035)!important}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid rgba(184,149,80,.8)!important;outline-offset:3px!important}
+@media(max-width:760px){#maqamLearningCenter .lc-week{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#maqamLearningCenter .lc-day{padding:9px 3px;font-size:.75rem}.hero:before,.ahe-resume:before{inset:8px}}
+@media(max-width:420px){#maqamLearningCenter .lc-week{grid-template-columns:repeat(4,minmax(0,1fr))}.ahe-seal{flex-basis:82px;width:82px;height:82px}.ahe-seal span{font-size:2.2rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
