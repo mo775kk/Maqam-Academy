@@ -27,7 +27,7 @@ dash.innerHTML=`<section class="ma-hero" aria-labelledby="maWelcomeTitle">
  </section>
  <section class="ma-journey">
   <div><span class="ma-section-kicker">رحلة متكاملة</span><h2>من أول حرف إلى تلاوة متقنة</h2><p>كل مساحة لها هدف واضح، وتنتقل بينها عندما تكون مستعدًا.</p></div>
-  <div class="ma-journey-steps"><button type="button" data-go="recitation"><span>١</span><b>اقرأ</b><small>المصحف</small></button><i>←</i><button type="button" data-go="tajweed"><span>٢</span><b>تعلّم</b><small>التجويد</small></button><i>←</i><button type="button" data-go="voice"><span>٣</span><b>تدرّب</b><small>الصوت</small></button><i>←</i><button type="button" data-go="learn"><span>٤</span><b>ارتقِ</b><small>المقامات</small></button></div>
+  <div class="ma-journey-steps"><button type="button" data-go="recitation"><span>١</span><b>اقرأ</b><small>المصحف</small></button><i>←</i><button type="button" data-go="tajweed"><span>٢</span><b>تعلّم</b><small>التجويد</small></button><i>←</i><button type="button" data-go="voice"><span>٣</span><b>تدرّب</b><small>الصوت</small></button><i>←</i><button type="button" data-go="learn"><span>٤</span><b>ارتقِ</b><small>المقامات</small></button><i>←</i><button type="button" data-go="practice"><span>٥</span><b>طبّق</b><small>تدريب موجّه</small></button></div>
  </section>
  <section class="ma-progress-strip"><div class="ma-progress-emblem">✧</div><div class="ma-progress-copy"><b>رحلتك محفوظة، وتقدمك يخصك</b><small id="maProgressCaption">ابدأ بأول درس وسيتحدث تقدمك تلقائيًا</small></div><div class="ma-progress-meter"><strong id="maProgressValue">0%</strong><div><span id="maProgressBar"></span></div></div><button type="button" data-go="progress">عرض إنجازاتي ←</button></section>`;
 
