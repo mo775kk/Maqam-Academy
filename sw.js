@@ -48,6 +48,8 @@ const CORE = [
   "./academy-focused-navigation.js",
   "./academy-platform-services.js",
   "./academy-platform-services.css",
+  "./academy-daily-ayah.js",
+  "./academy-daily-ayah.css",
   "./academy-reading-focus.css",
 ];
 
