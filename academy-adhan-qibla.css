@@ -1,0 +1,19 @@
+/* Dedicated Adhan and Qibla learning space — no floating overlays. */
+#maqamAdhanCenter{display:grid;gap:14px}
+#maqamAdhanCenter .ad-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#maqamAdhanCenter .ad-card{padding:17px;border:1px solid var(--ma-line);border-radius:15px;background:var(--ma-surface)}
+#maqamAdhanCenter h3{margin:0 0 8px;color:var(--ma-green)}
+#maqamAdhanCenter .ad-muted{color:var(--ma-muted);font-size:.88rem}
+#maqamAdhanCenter .ad-prayers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#maqamAdhanCenter .ad-prayer{padding:11px;text-align:center;border:1px solid var(--ma-line);border-radius:11px;background:var(--ma-surface-soft)}
+#maqamAdhanCenter .ad-prayer b{display:block;color:var(--ma-green)}
+#maqamAdhanCenter .ad-prayer strong{font-size:1.12rem}
+#maqamAdhanCenter .ad-compass{width:min(230px,70vw);aspect-ratio:1;margin:12px auto;display:grid;place-items:center;border:9px solid #dce7dc;border-radius:50%;background:radial-gradient(circle,#fff 0 54%,#edf3ed 55% 100%);position:relative}
+#maqamAdhanCenter .ad-needle{font-size:3rem;color:#a47d32;transform-origin:50% 50%;line-height:1}
+#maqamAdhanCenter .ad-bearing{font-weight:700;color:var(--ma-green);text-align:center}
+#maqamAdhanCenter .ad-actions{display:flex;gap:8px;flex-wrap:wrap}
+#maqamAdhanCenter .ad-lesson{padding:12px 0;border-top:1px solid var(--ma-line)}
+#maqamAdhanCenter .ad-lesson:first-of-type{border-top:0}
+#maqamAdhanCenter .ad-lesson p{margin:4px 0;color:var(--ma-muted)}
+#maqamAdhanCenter .ad-audio{width:100%;margin-top:10px}
+@media(max-width:600px){#maqamAdhanCenter .ad-grid{grid-template-columns:1fr}#maqamAdhanCenter .ad-prayers{grid-template-columns:repeat(2,minmax(0,1fr))}}
