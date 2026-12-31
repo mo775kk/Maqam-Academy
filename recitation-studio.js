@@ -110,6 +110,7 @@ host.prepend(box);
  /* Keep only page-turn controls and the Quran text in the first viewport. */
  const pageView=byId('mushafPageView'),pageNav=box.querySelector('.mushaf-page-nav');
  const pageTools=fold('البحث وأدوات القراءة','ابحث داخل الآيات أو استخدم خيارات المتابعة وإخفاء النص.');
+ pageTools.open=false;
  if(pageReader){
   const movable=[...pageReader.children].filter(el=>el!==pageView&&el!==pageNav);
   movable.forEach(el=>pageTools.appendChild(el));
