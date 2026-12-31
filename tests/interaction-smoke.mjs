@@ -377,7 +377,7 @@ assert(await page.locator('.view.active').first().getAttribute('id')==='prayer-t
 await page.setViewportSize({width:390,height:844});
 await page.reload({waitUntil:'domcontentloaded'});
 await page.waitForSelector('#maqamFoundationCourse',{state:'attached'});
-for(const id of ['home','learn','identify','imitate','hifz','progress','practice']){
+for(const id of ['home','learn','identify','imitate','hifz','progress','practice','prayer-times','khatmah','azkar','radio','reciters']){
   await navigate(id);
   assert(await page.locator('.view.active').first().getAttribute('id')===id,'Mobile navigation failed: '+id);
 }
