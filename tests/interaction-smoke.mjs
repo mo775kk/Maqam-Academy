@@ -82,7 +82,9 @@ for(const id of ['home','learn','identify','imitate','hifz','voice','tajweed','p
   assert(await page.locator('.view.active').count()===1,'More than one section is visible after navigation: '+id);
 }
 await navigate('more');
-assert(await page.locator('#more .more-tool').count()===10,'More tools directory must contain ten independent destinations');
+const moreDestinations=await page.locator('#more .more-tool').evaluateAll(items=>[...new Set(items.map(item=>item.dataset.go).filter(Boolean))]);
+const requiredMoreDestinations=['practice','imitate','curriculum','studycenter','recitation','audiolab','references','reviewcenter','maqamAssessment','reciters'];
+assert(requiredMoreDestinations.every(id=>moreDestinations.includes(id))&&moreDestinations.length===10,'More tools directory must expose ten unique destinations; found: '+moreDestinations.join(', '));
 await page.locator('#more [data-go="curriculum"]').click();
 assert(await page.locator('#curriculum').isVisible(),'More tools directory must open its selected tool');
 await navigate('studycenter');
@@ -228,8 +230,23 @@ assert(await page.locator('#lacClearReference').isEnabled(),'Reference clear con
 await page.locator('#lacClearReference').click();
 assert((await page.locator('#lacReferenceStatus').textContent()).includes('إزالة المرجع'),'Reference removal did not complete');
 await page.locator('#liveAudioCoach [data-tone="196"]').click();
+assert(await page.locator('#lacObjectiveTests').isVisible(),'Practical live audio tests must be visible in the main lab');
+assert(await page.locator('#lacTestSteady').count()===1,'Steady-pitch test control missing');
+assert(await page.locator('#lacTestGlide').count()===1,'Register-transition test control missing');
+assert(await page.locator('#lacTestSignal').count()===1,'Signal quality test control missing');
+assert(await page.locator('.side [data-view="audiolab"]').count()===1,'Main navigation must open the actual live audio lab');
+assert(await page.locator('.bottomnav [data-view="audiolab"]').count()===1,'Mobile navigation must open the actual live audio lab');
 await page.locator('#lacStart').click();
 await page.waitForFunction(()=>document.querySelector('#lacState')?.textContent==='الميكروفون يعمل',{timeout:8000});
+await page.locator('#lacTestSteady').click();
+await page.waitForFunction(()=>document.querySelector('#lacTestResult')?.textContent.includes('العينات الصالحة'),{timeout:12000});
+assert((await page.locator('#lacTestResult').textContent()).includes('متوسط الطبقة'),'Steady-pitch test must calculate frequency measurements');
+await page.locator('#lacTestGlide').click();
+await page.waitForFunction(()=>document.querySelector('#lacTestResult')?.textContent.includes('العودة'),{timeout:14000});
+assert((await page.locator('#lacTestResult').textContent()).includes('الجواب'),'Register transition test must report all four stages');
+await page.locator('#lacTestSignal').click();
+await page.waitForFunction(()=>document.querySelector('#lacTestResult')?.textContent.includes('متوسط مستوى الإشارة'),{timeout:10000});
+assert((await page.locator('#lacTestResult').textContent()).includes('عينات الطبقة الصالحة'),'Signal test must report captured signal measurements');
 assert(await page.locator('#lacPracticalTraining').count()===1,'Practical voice training room did not render');
 assert(await page.locator('#lacDrillType option').count()===4,'Four guided practical drills are not available');
 await page.locator('#lacDrillType').selectOption('steady');
