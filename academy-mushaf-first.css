@@ -40,3 +40,38 @@
  #recitationStudio .maqam-reader-fold{margin:8px 0}
 }
 @media(prefers-reduced-motion:reduce){#recitationStudio *{scroll-behavior:auto!important;transition:none!important}}
+
+/* Surah index and Madinah-style Uthmani reading page */
+#recitationStudio .mushaf-surah-picker{display:grid;grid-template-columns:1fr;gap:5px;margin:0 0 12px;padding:12px 14px;border:1px solid #d9d0b9;border-radius:13px;background:#fffdf6}
+#recitationStudio .mushaf-surah-picker label{font-weight:800;color:#174b3b;font-size:.95rem}
+#recitationStudio .mushaf-surah-picker #recSurah{width:100%;min-height:48px;margin:0;font-size:1rem;font-weight:700;color:#174b3b;background:#fff;border:1px solid #d9d0b9;border-radius:10px}
+#recitationStudio .mushaf-pages{background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important}
+#recitationStudio .mushaf-page-nav{order:0;margin:0 0 10px!important}
+#recitationStudio #mushafPageView.quran-verses{position:relative;display:block;max-width:100%;width:100%;min-height:72svh;max-height:none;overflow:visible;margin:0;padding:clamp(26px,5vw,48px) clamp(17px,5vw,50px) 20px;border:7px double #b69a60;border-radius:9px;background:#fffdf4;box-shadow:inset 0 0 0 5px #fffef9,inset 0 0 0 7px #e8dcc0,0 6px 20px #233b2e0c}
+#recitationStudio #mushafPageView.quran-verses:before{content:"۞";position:absolute;top:10px;right:13px;color:#b69a60;font-size:1rem}
+#recitationStudio #mushafPageView .mushaf-surah-heading{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;margin:5px 0 15px;padding:9px 14px;border:1px solid #c5aa70;border-radius:8px;background:linear-gradient(90deg,#f7f0df,#fffdf4 50%,#f7f0df);text-align:center;color:#6d5527}
+#recitationStudio #mushafPageView .mushaf-surah-heading:before,#recitationStudio #mushafPageView .mushaf-surah-heading:after{content:"۞";position:absolute;top:50%;transform:translateY(-50%);color:#b69a60;font-size:1.05rem}
+#recitationStudio #mushafPageView .mushaf-surah-heading:before{right:9px}
+#recitationStudio #mushafPageView .mushaf-surah-heading:after{left:9px}
+#recitationStudio #mushafPageView .mushaf-surah-heading strong{font:700 clamp(1.2rem,3vw,1.55rem)/1.5 "Amiri Quran","Amiri","Noto Naskh Arabic",serif}
+#recitationStudio #mushafPageView .mushaf-surah-heading small{font:normal .73rem Tahoma,Arial,sans-serif;color:#85734e}
+#recitationStudio #mushafPageView .mushaf-basmala{margin:7px 0 12px;text-align:center;font:1.55rem/2 "Amiri Quran","Amiri","Noto Naskh Arabic",serif;color:#214b39}
+#recitationStudio #mushafPageView .mushaf-ayah-flow{margin:0 0 20px;text-align:justify;text-align-last:center;line-height:2.45;color:#183d31;font:1.85rem/2.45 "Amiri Quran","Amiri","Noto Naskh Arabic",serif;word-spacing:.03em}
+#recitationStudio #mushafPageView .mushaf-ayah-flow .ayah{display:inline;cursor:pointer;font:inherit;line-height:inherit;padding:1px 2px;border-radius:5px;color:inherit}
+#recitationStudio #mushafPageView .mushaf-ayah-flow .ayah.selected{background:#f3e7c7;outline:1px solid #c8ab6d}
+#recitationStudio #mushafPageView .mushaf-ayah-marker{display:inline-block;white-space:nowrap;color:#96783f;font: .88rem/1.4 Tahoma,Arial,sans-serif;vertical-align:middle}
+#recitationStudio #mushafPageView .mushaf-page-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:16px;padding-top:10px;border-top:1px solid #d9c99f;color:#88744c;font-size:.68rem}
+#recitationStudio #mushafPageView .mushaf-page-footer b{display:grid;place-items:center;min-width:34px;height:28px;border:1px solid #c4a76a;border-radius:50%;font-size:.8rem;color:#6e5528}
+#recitationStudio .maqam-reader-fold>summary{background:#fffefa}
+#recitationStudio .maqam-reader-fold:not([open])>*:not(summary){display:none!important}
+#recitationStudio .maqam-reader-fold[open]>*:not(summary){display:block}
+#recitationStudio .maqam-reader-fold[open]>.rec-actions{display:flex!important}
+@media(max-width:760px){
+ #recitationStudio .mushaf-surah-picker{margin-bottom:9px;padding:10px}
+ #recitationStudio #mushafPageView.quran-verses{min-height:78svh;padding:29px 15px 18px;border-width:5px}
+ #recitationStudio #mushafPageView .mushaf-ayah-flow{font-size:1.58rem;line-height:2.5;text-align:justify;text-align-last:center}
+ #recitationStudio #mushafPageView .mushaf-basmala{font-size:1.35rem}
+ #recitationStudio #mushafPageView .mushaf-surah-heading{margin:4px 0 12px;padding:8px}
+ #recitationStudio #mushafPageView .mushaf-surah-heading strong{font-size:1.2rem}
+ #recitationStudio #mushafPageView .mushaf-page-footer{font-size:.62rem}
+}
