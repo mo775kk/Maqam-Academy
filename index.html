@@ -19,14 +19,12 @@
 <div class="layout">
 <aside class="side" aria-label="القائمة">
 <button class="navbtn active" data-view="recitation"><span>📖</span>المصحف الشريف</button>
-<button class="navbtn" data-view="home"><span>⌂</span>الرئيسية</button>
-<button class="navbtn" data-view="tajweed"><span>١</span>التأسيس والتجويد</button>
-<button class="navbtn" data-view="recitation"><span>٢</span>المصحف والحفظ</button>
+<button class="navbtn" data-view="tajweed"><span>١</span>التجويد</button>
+<button class="navbtn" data-view="learn"><span>٢</span>المقامات</button>
 <button class="navbtn" data-view="voice"><span>٣</span>تدريب الصوت</button>
-<button class="navbtn" data-view="learn"><span>٤</span>مدرسة المقامات</button>
 <button class="navbtn" data-view="identify"><span>🎙</span>مختبر الصوت</button>
 <button class="navbtn" data-view="progress"><span>◷</span>إنجازاتي</button>
-<button class="navbtn" data-view="more"><span>☷</span>المزيد من الأدوات</button>
+<button class="navbtn" data-view="more"><span>☷</span>أدوات إضافية</button>
 </aside>
 <main class="main">
 <section class="view" id="home">
@@ -96,7 +94,7 @@
 <button class="card more-tool" data-go="reciters"><h3>مجلس القرّاء والتدريب</h3><p>الاستماع إلى القرّاء ومتابعة التلاوة والتدريب.</p></button>
 </div></section>
 </main></div>
-<nav class="bottomnav" aria-label="تنقل سريع"><button class="active" data-view="recitation">📖<br>المصحف</button><button data-view="home">⌂<br>الرئيسية</button><button data-view="tajweed">١<br>التأسيس</button><button data-view="recitation">٢<br>المصحف</button><button data-view="voice">٣<br>الصوت</button><button data-view="identify">🎙<br>المختبر</button><button data-view="learn">٤<br>المقامات</button><button data-view="progress">◷<br>تقدمي</button><button data-view="more">☷<br>المزيد</button></nav>
+<nav class="bottomnav" aria-label="التنقل الرئيسي"><button class="active" data-view="recitation">📖<br>المصحف</button><button data-view="tajweed">التجويد</button><button data-view="learn">المقامات</button><button data-view="voice">الصوت</button><button data-view="more">المزيد</button></nav>
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const STORE='maqamAcademy_v2';
