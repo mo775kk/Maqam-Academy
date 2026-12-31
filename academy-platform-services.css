@@ -1,0 +1,31 @@
+/* Reference-inspired daily services. Scoped to avoid altering existing learning modules. */
+.mps-home{margin:14px 0 0;padding:16px;border:1px solid var(--ma-line);border-radius:16px;background:#fff}
+.mps-home-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.mps-home-head strong{color:var(--ma-green);font-size:1.1rem}.mps-home-head p{margin:2px 0 0;color:var(--ma-muted);font-size:.85rem}
+.mps-home-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.mps-home-grid button{min-width:0;padding:13px 10px;text-align:right;border:1px solid var(--ma-line);border-radius:12px;background:#fbfcf9;color:var(--ma-ink)}
+.mps-home-grid button>span{display:block;font-size:1.35rem}.mps-home-grid b{display:block;color:var(--ma-green);margin:4px 0}.mps-home-grid small{display:block;color:var(--ma-muted);line-height:1.5}
+.mps-card{padding:18px;border:1px solid var(--ma-line);border-radius:16px;background:#fff}
+.mps-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}
+.mps-form label,.mps-card>label{display:block;color:var(--ma-green);font-weight:700;font-size:.9rem}
+.mps-form input,.mps-form select,.mps-card>label input{display:block;width:100%;min-height:44px;margin-top:5px;padding:9px 11px;border:1px solid var(--ma-line);border-radius:10px;background:#fff;color:var(--ma-ink)}
+.mps-form button{min-height:44px}
+.mps-prayer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.mps-prayer-time{padding:15px;border:1px solid var(--ma-line);border-radius:12px;background:#f8faf6}
+.mps-prayer-time span,.mps-prayer-time b{display:block}.mps-prayer-time span{color:var(--ma-muted)}.mps-prayer-time b{margin-top:5px;color:var(--ma-green);font-size:1.35rem;font-variant-numeric:tabular-nums}
+.mps-muted,.mps-source,.mps-status{color:var(--ma-muted);font-size:.85rem;line-height:1.8}.mps-status{min-height:24px;color:var(--ma-green)}
+.mps-k-summary{margin:16px 0;padding:14px;border-radius:12px;background:var(--ma-surface-soft);color:var(--ma-green)}
+.mps-k-summary strong,.mps-k-summary small{display:block}.mps-k-summary small{margin-top:6px;color:var(--ma-muted)}
+.mps-progress{height:9px;margin-top:9px;overflow:hidden;border-radius:99px;background:#e2e9e1}.mps-progress i{display:block;height:100%;background:var(--ma-green-2);border-radius:inherit}
+.mps-k-plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.mps-k-day{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid var(--ma-line);border-radius:10px;background:#fff}
+.mps-k-day input{width:19px;height:19px;accent-color:var(--ma-green)}.mps-k-day b,.mps-k-day small{display:block}.mps-k-day b{color:var(--ma-green)}.mps-k-day small{color:var(--ma-muted);font-size:.8rem}
+.mps-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.mps-counter{margin:16px 0;padding:22px;border:1px solid var(--ma-line);border-radius:16px;background:#f8faf6;text-align:center}
+.mps-counter>strong{display:block;color:var(--ma-green);font-size:clamp(3rem,10vw,5rem);line-height:1.2;font-variant-numeric:tabular-nums}
+.mps-counter>span{display:block;margin:8px 0;color:var(--ma-ink);font-size:1.15rem}
+.mps-counter>small{display:block;margin-top:9px;color:var(--ma-muted)}
+.mps-counter .mps-progress{max-width:440px;margin:12px auto}
+.mps-radio{text-align:center;padding:clamp(24px,5vw,50px)}.mps-radio-mark{font-size:3rem}.mps-radio h3{font-size:1.5rem;color:var(--ma-green)}.mps-radio p{max-width:620px;margin:10px auto 20px;color:var(--ma-muted);line-height:2}.mps-radio .btn{display:inline-flex;align-items:center;justify-content:center}
+@media(max-width:760px){.mps-home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mps-prayer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.mps-form,.mps-k-plan{grid-template-columns:1fr}.mps-home{padding:12px}.mps-home-head{align-items:flex-start;flex-direction:column}.mps-prayer-grid{gap:7px}.mps-prayer-time{padding:11px}.mps-card{padding:13px}}
