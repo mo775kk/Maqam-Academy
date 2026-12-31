@@ -27,6 +27,7 @@ await page.route('https://api.alquran.cloud/v1/**',async route=>{
   if(p==='/v1/surah')data=Array.from({length:114},(_,i)=>({number:i+1,name:i===0?'الفاتحة':'سورة '+(i+1),numberOfAyahs:i===0?7:5}));
   else if(p==='/v1/surah/1/quran-uthmani')data={number:1,name:'الفاتحة',ayahs:Array.from({length:7},(_,i)=>({numberInSurah:i+1,text:'آية تجريبية '+(i+1)}))};
   else if(p.startsWith('/v1/page/') && p.endsWith('/quran-uthmani')){const pageNo=Number(p.split('/')[3]);data={number:pageNo,ayahs:[{numberInSurah:1,text:'آية تجريبية للصفحة '+pageNo,surah:{number:1,name:'الفاتحة'}}]};}
+  else if(/^\/v1\/ayah\/\d+\/quran-uthmani$/.test(p)){const n=Number(p.split('/')[3]);data={number:n,numberInSurah:((n-1)%7)+1,text:'آية اليوم التجريبية',surah:{number:1,name:'الفاتحة'},page:1,juz:1};}
   else if(p.includes('/search/'))data={matches:[{numberInSurah:1,text:'الحمد لله رب العالمين',surah:{number:1,name:'الفاتحة'}}]};
   else data={};
   await route.fulfill({status:200,headers:{'access-control-allow-origin':'*'},contentType:'application/json',body:JSON.stringify({code:200,data})});
@@ -43,12 +44,16 @@ await page.route('https://api.mp3quran.net/v4/**',async route=>{
 
 const reciterSampleRate=8000,reciterSampleFrames=800,reciterSampleAudio=Buffer.alloc(44+reciterSampleFrames*2);reciterSampleAudio.write('RIFF',0);reciterSampleAudio.writeUInt32LE(36+reciterSampleFrames*2,4);reciterSampleAudio.write('WAVE',8);reciterSampleAudio.write('fmt ',12);reciterSampleAudio.writeUInt32LE(16,16);reciterSampleAudio.writeUInt16LE(1,20);reciterSampleAudio.writeUInt16LE(1,22);reciterSampleAudio.writeUInt32LE(reciterSampleRate,24);reciterSampleAudio.writeUInt32LE(reciterSampleRate*2,28);reciterSampleAudio.writeUInt16LE(2,32);reciterSampleAudio.writeUInt16LE(16,34);reciterSampleAudio.write('data',36);reciterSampleAudio.writeUInt32LE(reciterSampleFrames*2,40);for(let n=0;n<reciterSampleFrames;n++)reciterSampleAudio.writeInt16LE(Math.round(Math.sin(2*Math.PI*220*n/reciterSampleRate)*2500),44+n*2);
 await page.route('https://audio.test/**',route=>route.fulfill({status:200,contentType:'audio/wav',body:reciterSampleAudio}));
-await page.addInitScript(()=>{try{localStorage.clear()}catch{}});
+await page.addInitScript(()=>{try{if(sessionStorage.getItem('maqamKeepResumeTest')==='1')sessionStorage.removeItem('maqamKeepResumeTest');else localStorage.clear()}catch{}});
 await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
 const assert=(condition,message)=>{if(!condition)throw new Error(message)};
 const navigate=async id=>{if(id==='assessment'){await page.evaluate(()=>window.go&&window.go('home'));await page.locator('.side [data-view="assessment"]').click();return;}await page.evaluate(id=>window.go&&window.go(id),id)};
 
 await page.waitForSelector('#maqamCompletePath',{state:'attached'});
+await page.waitForSelector('#maqamDailyAyah',{state:'attached'});
+await page.waitForFunction(()=>document.querySelector('#maqamDailyAyah [data-ayah-text]')?.textContent==='آية اليوم التجريبية');
+assert((await page.locator('#maqamDailyAyah [data-ayah-meta]').textContent()).includes('الفاتحة'),'Daily ayah must show its surah attribution');
+assert(await page.locator('#maqamDailyAyah a[href*="alquran.cloud"]').count()===1,'Daily ayah must attribute the Quran text API source');
 await navigate('curriculum');
 assert(await page.locator('#curriculum').isVisible(),'Complete curriculum must have its own page');
 assert(await page.locator('#mcpStages .mcp-stage').count()===10,'Complete learning path must contain ten ordered stages');
@@ -366,6 +371,7 @@ await page.locator('#agsQuery').fill('مصحف');
 assert(await page.locator('#agsResults .ags-result').count()>0,'Global academy search must return matching learning sections');
 await page.locator('#agsResults .ags-result').first().click();
 assert(await page.locator('.view.active').first().getAttribute('id')==='hifz','Global search must open the relevant Quran memorization section');
+await navigate('home');
 await page.locator('#agsQuery').fill('مواقيت الصلاة');
 assert(await page.locator('#agsResults .ags-result').count()>0,'Global search must discover dynamically added prayer services');
 await page.locator('#agsResults .ags-result').first().click();
@@ -447,7 +453,7 @@ await navigate('home');
 assert(await page.locator('#maqamPlatformServices .mps-home-grid button').count()===4,'Home must expose the four daily service shortcuts');
 
 // Home resume card must recover the last saved Mushaf and ayah positions.
-await page.evaluate(()=>{localStorage.setItem('maqamQuranPosition',JSON.stringify({surah:18,ayah:1}));localStorage.setItem('maqamMushafPosition',JSON.stringify({page:293}));});
+await page.evaluate(()=>{localStorage.setItem('maqamQuranPosition',JSON.stringify({surah:18,ayah:1}));localStorage.setItem('maqamMushafPosition',JSON.stringify({page:293}));sessionStorage.setItem('maqamKeepResumeTest','1')});
 await page.reload({waitUntil:'domcontentloaded'});
 await page.waitForSelector('#mpsResumeReading');
 assert((await page.locator('#mpsResumeTitle').textContent()).includes('استأنف'),'Home must offer to resume the last reading position');
