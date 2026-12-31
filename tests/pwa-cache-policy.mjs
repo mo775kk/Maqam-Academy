@@ -113,6 +113,18 @@ assert.match(accessibilityCss, /mushaf-page-nav/, "Mushaf page number footer mus
 
 
 
+const platformServices = fs.readFileSync(new URL("../academy-platform-services.js", import.meta.url), "utf8");
+assert.ok(indexHtml.includes("academy-platform-services.js"), "Daily platform services must be integrated");
+assert.ok(indexHtml.includes("academy-platform-services.css"), "Daily platform services styles must be integrated");
+assert.ok(sw.includes("./academy-platform-services.js"), "Daily platform services must be cached offline");
+assert.ok(sw.includes("./academy-platform-services.css"), "Daily platform service styles must be cached offline");
+for (const control of ["mpsPrayerForm", "mpsPrayerTimes", "mpsKCreate", "mpsKPlan", "mpsZTap", "mpsZReset"]) {
+  assert.ok(platformServices.includes('id="' + control + '"'), "Missing daily platform service control: " + control);
+}
+assert.match(platformServices, /api\.aladhan\.com\/v1\/timingsByCity/, "Prayer times must use a live provider rather than fixed sample times");
+assert.match(platformServices, /maqamKhatmah_v1/, "Khatmah plan must persist locally");
+assert.match(platformServices, /maqamTasbih_v1/, "Tasbih count must persist locally");
+assert.match(platformServices, /misrquran\.gov\.eg/, "Radio must link to the official broadcaster rather than an unverified stream");
 const reciterPractice = fs.readFileSync(new URL("../academy-reciter-practice.js", import.meta.url), "utf8");
 assert.ok(indexHtml.includes("academy-reciter-practice.js"), "Reciter practice studio must be integrated");
 assert.ok(sw.includes("./academy-reciter-practice.js"), "Reciter practice studio must be included in the offline shell");
