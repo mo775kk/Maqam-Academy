@@ -1,88 +1,65 @@
 (()=>{'use strict';
-if(document.getElementById('maqamAgentOrchestra'))return;
+const main=document.querySelector('main.main');
+if(!main||document.getElementById('agent-team'))return;
 const agents=[
-{id:'curriculum',icon:'📚',name:'وكيل هندسة المنهج',role:'يرتب الدروس من التأسيس إلى الإتقان ويقترح الخطوة التعليمية التالية.',target:'tajweed',task:'راجع درسًا واحدًا ثم نفّذ تمرينه. لا تنتقل قبل فهم الأساس.'},
-{id:'quran',icon:'📖',name:'وكيل المصحف والمصادر',role:'يتابع مصدر النص والصفحات والمواضع والتنزيل دون اتصال.',target:'hifz',task:'افتح المصحف، وتأكد من السورة والموضع ومصدر النص قبل الحفظ.'},
-{id:'tajweed',icon:'🧭',name:'وكيل التجويد والمخارج',role:'ينظم موضوعات المخارج والصفات والأحكام ويجهز أسئلة مراجعة.',target:'tajweed',task:'اختر حكمًا أو مخرجًا واحدًا، واستمع إلى نموذج موثوق ثم اعرض أداءك على معلم.'},
-{id:'voice',icon:'🎙️',name:'وكيل هندسة الصوت',role:'يساعدك على فهم الطبقة والتردد والاستقرار وحدود القياس الرقمي.',target:'identify',task:'سجل عينة قصيرة في مكان هادئ، وراقب المؤشر دون مطاردة طبقة أعلى.'},
-{id:'maqam',icon:'🎼',name:'وكيل المقامات',role:'يرتب التعرف السمعي على المقامات ويمنع الخلط بين النغمة وصحة التلاوة.',target:'learn',task:'اختر مثالًا موثقًا، واكتب ما تسمعه، ثم راجع وصفك مع متخصص.'},
-{id:'hifz',icon:'🧠',name:'وكيل الحفظ والمراجعة',role:'يبني جلسة تجمع الاستماع والترديد والاسترجاع والمراجعة المتباعدة.',target:'hifz',task:'ابدأ بمقطع صغير، استرجعه دون نظر، ثم راجع مواضع النسيان.'},
-{id:'mentor',icon:'🤝',name:'وكيل متابعة المعلم',role:'يجهز نقاطًا واضحة لعرضها على معلمك ويؤكد أن التقييم العملي بشري.',target:'progress',task:'سجل سؤالًا محددًا أو موضعًا يحتاج تصحيحًا واعرضه على معلم مؤهل.'},
-{id:'quality',icon:'🛡️',name:'وكيل الجودة والخصوصية',role:'يراجع حدود الأدوات، وحفظ التسجيلات محليًا، ووضوح التنبيهات.',target:'progress',task:'تأكد من أن الميكروفون متوقف بعد التسجيل وأن ملفاتك لم تُشارك دون إذنك.'},
-{id:'access',icon:'⚡',name:'وكيل الأداء وتجربة الاستخدام',role:'يركز على سهولة الوصول، سرعة الهاتف، العمل دون إنترنت، وسلامة التنقل.',target:'home',task:'جرّب التطبيق على هاتفك، وتأكد أن النص والأزرار واضحة وسهلة الاستخدام.'}
+{id:'curriculum',icon:'📚',name:'خبير المنهج',role:'يرتب التعلم من الحروف والتجويد إلى الحفظ والتطبيق.',task:'ابدأ بدرس تأسيسي واحد، نفّذ تمرينه، ثم دوّن السؤال الذي يحتاج إلى مراجعة مع المعلم.',target:'tajweed',targetName:'التأسيس والتجويد'},
+{id:'quran',icon:'📖',name:'خبير المصحف',role:'يساعد في الوصول إلى السورة والآية والصفحة ومصدر النص.',task:'افتح المصحف، اقرأ مقدارًا صغيرًا، وتأكد من موضعك ومصدر النص قبل الحفظ.',target:'recitation',targetName:'المصحف والتلاوة'},
+{id:'tajweed',icon:'🧭',name:'خبير التجويد والمخارج',role:'ينظم دراسة المخارج والصفات وأحكام التلاوة.',task:'اختر مخرجًا أو حكمًا واحدًا، استمع إلى نموذج موثوق، واطلب تصحيح الأداء من معلم.',target:'tajweed',targetName:'التأسيس والتجويد'},
+{id:'voice',icon:'🎙️',name:'خبير الصوت',role:'يفسر مؤشرات الطبقة والتردد والاستقرار وحدود القياس.',task:'سجل عينة قصيرة بصوت مريح، وراقب المؤشر دون رفع طبقتك أو إجهاد صوتك.',target:'identify',targetName:'مختبر الصوت'},
+{id:'maqam',icon:'🎼',name:'خبير المقامات',role:'يرتب التعرف السمعي على المقامات ويشرح الفروق بينها.',task:'اختر مقامًا واحدًا، استمع إلى مثال موثوق، وسجل ما لاحظته عن مسار الجملة ثم راجعه مع متخصص.',target:'learn',targetName:'مدرسة المقامات'},
+{id:'hifz',icon:'🧠',name:'خبير الحفظ والمراجعة',role:'ينظم الاستماع والترديد والاسترجاع والمراجعة المتباعدة.',task:'ابدأ بمقطع صغير، استرجعه دون نظر، ثم سجل موضعًا واحدًا يحتاج إلى إعادة.',target:'recitation',targetName:'المصحف والتلاوة'},
+{id:'mentor',icon:'🤝',name:'خبير متابعة المعلم',role:'يساعد على تنظيم الأسئلة ومواضع التصحيح ومتابعة التقدم.',task:'حدد موضعًا واحدًا لا تتقنه، واكتب سؤالك بوضوح لعرضه على معلم مؤهل.',target:'progress',targetName:'إنجازاتي'},
+{id:'quality',icon:'🛡️',name:'خبير الجودة والخصوصية',role:'يراجع وضوح الأدوات وخصوصية التسجيلات وحدود النتائج.',task:'تحقق من إيقاف الميكروفون بعد التسجيل، ولا تشارك أي ملف صوتي دون موافقتك.',target:'progress',targetName:'إنجازاتي'},
+{id:'access',icon:'⚡',name:'خبير سهولة الاستخدام',role:'يركز على سهولة القراءة والتنقل وسرعة الاستخدام على الهاتف.',task:'اختر قسمًا واحدًا، أكمل مهمته دون فتح نوافذ إضافية، ثم ارجع للرئيسية.',target:'home',targetName:'الرئيسية'}
 ];
-const style=document.createElement('style');style.textContent=`
-#maqamAgentOrchestra{--mao-ink:#153c32;--mao-gold:#b78d43;margin:16px 0}
-#maqamAgentOrchestra .mao-hero{background:linear-gradient(130deg,#102f29,#1c5946);color:#fff;border-radius:22px;padding:22px;position:relative;overflow:hidden}
-#maqamAgentOrchestra .mao-hero:after{content:'۞';position:absolute;left:12px;bottom:-68px;font-size:180px;color:#ffffff0d;pointer-events:none}
-#maqamAgentOrchestra .mao-kicker{color:#efd49a;font-size:.82rem}
-#maqamAgentOrchestra .mao-hero h2{margin:4px 0 8px;font-size:1.45rem}
-#maqamAgentOrchestra .mao-hero p{max-width:720px;color:#e1eee6;margin:0}
-#maqamAgentOrchestra .mao-status{display:inline-flex;align-items:center;gap:7px;border:1px solid #ffffff3a;background:#ffffff12;border-radius:99px;padding:5px 10px;font-size:.76rem;margin-top:12px}
-#maqamAgentOrchestra .mao-dot{width:8px;height:8px;border-radius:50%;background:#e8c979;display:inline-block}
-#maqamAgentOrchestra .mao-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-top:14px}
-#maqamAgentOrchestra .mao-agent{background:var(--paper,#fffdf7);border:1px solid var(--line,#e5ddc9);border-radius:16px;padding:14px;min-width:0}
-#maqamAgentOrchestra .mao-agent h3{font-size:1rem;margin:5px 0;color:var(--mao-ink)}
-#maqamAgentOrchestra .mao-agent p{font-size:.84rem;color:var(--muted,#66766d);margin:5px 0 10px;min-height:48px}
-#maqamAgentOrchestra .mao-icon{font-size:1.5rem}
-#maqamAgentOrchestra .mao-chip{display:inline-block;font-size:.7rem;border-radius:99px;padding:3px 8px;background:#edf2e9;color:#27543e}
-#maqamAgentOrchestra .mao-agent button{font-size:.82rem;padding:8px 11px}
-#maqamAgentOrchestra .mao-board{display:grid;grid-template-columns:1.2fr .8fr;gap:12px;margin-top:14px}
-#maqamAgentOrchestra .mao-panel{background:var(--paper,#fffdf7);border:1px solid var(--line,#e5ddc9);border-radius:16px;padding:16px}
-#maqamAgentOrchestra .mao-panel h3{margin:0 0 8px;color:var(--mao-ink)}
-#maqamAgentOrchestra .mao-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
-#maqamAgentOrchestra .mao-step{border:1px solid var(--line,#e5ddc9);border-radius:12px;padding:9px;text-align:center;font-size:.78rem}
-#maqamAgentOrchestra .mao-step b{display:block;color:var(--mao-gold);font-size:1rem}
-#maqamAgentOrchestra .mao-task{background:#f4f0e4;border-right:3px solid var(--mao-gold);border-radius:10px;padding:12px;margin:9px 0;font-size:.9rem}
-#maqamAgentOrchestra .mao-disclaimer{font-size:.78rem;color:var(--muted,#66766d);margin-top:10px}
-@media(max-width:800px){#maqamAgentOrchestra .mao-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#maqamAgentOrchestra .mao-board{grid-template-columns:1fr}}
-@media(max-width:420px){#maqamAgentOrchestra .mao-grid{grid-template-columns:1fr}#maqamAgentOrchestra .mao-steps{grid-template-columns:repeat(2,1fr)}#maqamAgentOrchestra .mao-agent p{min-height:0}}
-`;document.head.appendChild(style);
-const section=document.createElement('section');section.className='view';section.id='agent-team';section.innerHTML=`
-<div id="maqamAgentOrchestra">
- <div class="mao-hero"><span class="mao-kicker">مركز قيادة الأكاديمية</span><h2>مجلس الخبراء وتنسيق المهام</h2><p>تسع تخصصات تعمل وفق مسار واحد: فهم احتياج الطالب، توجيهه إلى الأداة المناسبة، حماية خصوصيته، ثم مراجعة التقدم. الوظائف الحالية إرشادية ومحلية؛ لا ندّعي اتصال وكلاء ذكاء اصطناعي سحابيين قبل إعداد خادم آمن.</p><span class="mao-status"><i class="mao-dot"></i> التنسيق المحلي متاح • الاتصال الذكي السحابي غير مفعّل</span></div>
- <div class="sectionhead"><h2>فريق التخصصات</h2><span class="muted">اختر التخصص لتنفيذ مهمته الإرشادية</span></div>
- <div class="mao-grid" id="maoAgents"></div>
- <div class="mao-board">
-  <div class="mao-panel"><h3>سير العمل الموحد</h3><div class="mao-steps"><div class="mao-step"><b>01</b>فهم المستوى</div><div class="mao-step"><b>02</b>اختيار المهمة</div><div class="mao-step"><b>03</b>تنفيذ وتدريب</div><div class="mao-step"><b>04</b>مراجعة التقدم</div></div><div class="mao-task" id="maoPlan" aria-live="polite">اضغط «جهّز خطة اليوم» ليقترح النظام خطوة عملية من بيانات التقدم المحفوظة على جهازك.</div><button class="btn gold" id="maoBuildPlan">جهّز خطة اليوم</button> <button class="btn light" id="maoOpenTask">افتح المهمة المقترحة</button></div>
-  <div class="mao-panel"><h3>مؤشرات الجاهزية</h3><p class="muted">هذه مؤشرات توفر المزايا في نسخة الويب، وليست تقرير تدقيق أمني أو اعتمادًا علميًا.</p><div id="maoChecks"></div><p class="mao-disclaimer">لا يوجد رفع تلقائي للتسجيلات. لا يصدر النظام حكمًا آليًا بصحة التلاوة أو يمنح إجازة. أي وكيل متصل بخدمة خارجية سيحتاج موافقة واضحة وسياسة خصوصية وخادمًا يحتفظ بالأسرار.</p></div>
- </div>
-</div>`;
-const main=document.querySelector('main.main');if(!main)return;const home=document.getElementById('home');if(home)home.insertAdjacentElement('afterend',section);else main.appendChild(section);
-const side=document.querySelector('.side');if(side&&!side.querySelector('[data-view="agent-team"]')){const b=document.createElement('button');b.className='navbtn';b.dataset.view='agent-team';b.innerHTML='<span>✦</span>مجلس الخبراء';side.appendChild(b)}
-const bottom=document.querySelector('.bottomnav');if(bottom&&!bottom.querySelector('[data-view="agent-team"]')){const b=document.createElement('button');b.dataset.view='agent-team';b.innerHTML='✦<br>الفريق';bottom.appendChild(b)}
-const homeHero=home?.querySelector('.hero');if(homeHero&&!home.querySelector('[data-go="agent-team"]')){const b=document.createElement('button');b.className='btn light';b.dataset.go='agent-team';b.textContent='مجلس الخبراء';b.style.marginInlineStart='7px';homeHero.querySelector('button')?.insertAdjacentElement('afterend',b)}
-const $=s=>section.querySelector(s);let suggested='home';
-function go(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'});}
-document.querySelectorAll('[data-view="agent-team"]').forEach(b=>b.addEventListener('click',()=>go('agent-team')));
-home?.querySelectorAll('[data-go="agent-team"]').forEach(b=>b.addEventListener('click',()=>go('agent-team')));
-$('#maoAgents').innerHTML=agents.map(a=>'<article class="mao-agent"><span class="mao-icon">'+a.icon+'</span><h3>'+a.name+'</h3><p>'+a.role+'</p><span class="mao-chip">مسار: '+a.target+'</span><div style="margin-top:10px"><button class="btn" type="button" data-agent="'+a.id+'">تنفيذ المهمة</button></div></article>').join('');
-section.querySelectorAll('[data-agent]').forEach(b=>b.addEventListener('click',()=>{const a=agents.find(x=>x.id===b.dataset.agent);if(!a)return;suggested=a.target;$('#maoPlan').textContent=a.name+': '+a.task;go(a.target);}));
-const checks=[['مصحف وتصفح','hifz'],['تدريب صوت','identify'],['مكتبة المقامات','learn'],['منهج تدريجي','maqamCompletePath'],['مدرس صوتي','maqamAudioTeacher']];
-$('#maoChecks').innerHTML=checks.map(([n,id])=>'<div style="display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line,#e5ddc9)"><span>'+n+'</span><b data-check="'+id+'">جارٍ الفحص</b></div>').join('');
-checks.forEach(([n,id])=>{const el=document.getElementById(id);const b=$('[data-check="'+id+'"]');b.textContent=el?'متاح في الواجهة':'غير موجود';b.style.color=el?'#28754b':'#9a5a35';});
-$('#maoBuildPlan').addEventListener('click',()=>{
- const read=(key,fallback)=>{try{const value=JSON.parse(localStorage.getItem(key)||'null');return value??fallback}catch(_){return fallback}};
- const progress=read('maqamAcademy_v2',{});
- const completed=Array.isArray(progress.done)?progress.done.filter(Number.isInteger).filter(n=>n>=0&&n<8).length:0;
- const reviews=read('maqamAyahReview_v1',[]);
- const today=new Date();today.setHours(0,0,0,0);
- const due=Array.isArray(reviews)?reviews.filter(item=>{if(!item||item.status==='مكتمل'||item.status==='done')return false;const date=new Date(item.dueAt||item.createdAt||0);return Number.isFinite(date.getTime())&&date<=today}):[];
- let plan;
- if(due.length){
-  plan={target:'hifz',priority:'مراجعة مستحقة',text:'خطة اليوم: ابدأ بمراجعة '+due.length+' موضعًا مستحقًا. استمع أو اقرأ من المصحف، استرجع دون نظر، ثم حدّد ما يحتاج إلى تصحيح مع معلمك.'};
- }else if(completed===0){
-  plan={target:'tajweed',priority:'تأسيس',text:'خطة اليوم: ابدأ بدرس تأسيسي واحد في الحروف أو التجويد. استمع للنموذج، نفّذ التمرين، ثم اطلب تصحيحًا مباشرًا من معلم.'};
- }else if(completed<4){
-  plan={target:'hifz',priority:'تثبيت التعلم',text:'خطة اليوم: ثبّت ما تعلمته بمراجعة قصيرة، ثم احفظ مقطعًا صغيرًا بالاستماع والترديد والاسترجاع دون استعجال.'};
- }else{
-  plan={target:'identify',priority:'تطبيق صوتي آمن',text:'خطة اليوم: نفّذ جلسة صوتية قصيرة ومريحة، راقب وضوح الإشارة وثبات الأداء، ثم اعرض موضعًا واحدًا على معلمك. لا ترفع طبقتك لإرضاء المؤشر.'};
- }
- suggested=plan.target;
- const result={date:new Date().toISOString().slice(0,10),generatedAt:new Date().toISOString(),completedLessons:completed,dueReviews:due.length,...plan};
- $('#maoPlan').textContent=plan.text+' (الدروس المكتملة: '+completed+' • المراجعات المستحقة: '+due.length+' • الأولوية: '+plan.priority+')';
- try{localStorage.setItem('maqamAgentOrchestra_v1',JSON.stringify(result))}catch(_){}
-});
-$('#maoOpenTask').addEventListener('click',()=>go(suggested));
-document.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b&&b.dataset.view!=='agent-team'){const id=b.dataset.view;const viewId=id==='assessment'?'maqamAssessment':id;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===viewId));document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===id));}});
+const style=document.createElement('style');
+style.textContent=`
+#agent-team{max-width:920px;margin:0 auto}
+#agent-team .expert-intro{padding:22px 20px;border-radius:16px;background:#174b3b;color:#fffdf2}
+#agent-team .expert-intro h2{margin:0 0 7px;font:700 clamp(1.5rem,3vw,2rem)/1.5 "Amiri",serif}
+#agent-team .expert-intro p{margin:0;color:#e5eee7;line-height:1.9}
+#agent-team .expert-list{display:grid;grid-template-columns:1fr;gap:8px;margin-top:14px}
+#agent-team .expert-row{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;border:1px solid #e3e8e0;border-radius:12px;background:#fffefa;text-align:right;color:#263a32}
+#agent-team .expert-row:focus-visible{outline:3px solid #b89550;outline-offset:2px}
+#agent-team .expert-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:11px;background:#edf3ed;font-size:1.25rem}
+#agent-team .expert-copy{flex:1;min-width:0}
+#agent-team .expert-copy strong{display:block;color:#174b3b;font-size:1rem}
+#agent-team .expert-copy small{display:block;margin-top:2px;color:#718078;line-height:1.6}
+#agent-team .expert-open{color:#98783c;font-size:.8rem;font-weight:800;white-space:nowrap}
+#maqamExpertReader{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:18px;background:#102c25d9}
+#maqamExpertReader.is-open{display:flex}
+#maqamExpertReader .expert-reader-sheet{width:min(100%,680px);max-height:min(88svh,900px);overflow:auto;padding:clamp(22px,5vw,42px);border:1px solid #c5a765;border-radius:18px;background:#fffdf5;color:#263a32;box-shadow:0 20px 70px #0005}
+#maqamExpertReader .expert-reader-close{display:flex;justify-content:flex-start;width:100%;margin-bottom:18px}
+#maqamExpertReader h2{margin:10px 0 12px;color:#174b3b;font:700 clamp(1.8rem,5vw,2.6rem)/1.5 "Amiri",serif}
+#maqamExpertReader p{font-size:clamp(1.08rem,2.6vw,1.3rem);line-height:2.15;color:#364b40}
+#maqamExpertReader .expert-task{margin:20px 0;padding:17px;border-right:4px solid #b89550;border-radius:10px;background:#f3f1e8;font-size:clamp(1.05rem,2.5vw,1.25rem);line-height:2}
+#maqamExpertReader .expert-reader-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+@media(max-width:560px){#agent-team .expert-row{padding:11px 10px;gap:9px}#agent-team .expert-icon{flex-basis:38px;width:38px;height:38px}#agent-team .expert-copy small{font-size:.78rem}#agent-team .expert-open{font-size:.72rem}#maqamExpertReader{padding:9px}#maqamExpertReader .expert-reader-sheet{max-height:92svh;padding:21px 17px}}
+`;
+document.head.append(style);
+const section=document.createElement('section');
+section.className='view';section.id='agent-team';
+section.innerHTML=`
+<div class="sectionhead"><div><h2>مجلس الخبراء</h2><p class="muted">دليل متخصصين يساعدك على اختيار الخطوة التعليمية التالية.</p></div></div>
+<div class="expert-intro"><h2>مجلس الخبراء في مقام</h2><p>اختر خبيرًا واحدًا لقراءة مهمته كاملة. ستظهر التفاصيل وحدها بخط واضح، ثم يمكنك الانتقال مباشرة إلى القسم المطلوب.</p></div>
+<div class="expert-list" id="maqamExpertList"></div>`;
+main.append(section);
+const side=document.querySelector('.side');
+if(side&&!side.querySelector('[data-view="agent-team"]')){const b=document.createElement('button');b.className='navbtn';b.dataset.view='agent-team';b.innerHTML='<span>✦</span>مجلس الخبراء';side.append(b)}
+const bottom=document.querySelector('.bottomnav');
+if(bottom&&!bottom.querySelector('[data-view="agent-team"]')){const b=document.createElement('button');b.dataset.view='agent-team';b.innerHTML='✦<br>الخبراء';bottom.append(b)}
+const more=document.getElementById('more');
+if(more&&!more.querySelector('[data-go="agent-team"]')){const b=document.createElement('button');b.className='card more-tool';b.type='button';b.dataset.go='agent-team';b.innerHTML='<h3>مجلس الخبراء</h3><p>افتح دليل الخبراء واختر المهمة التي تحتاجها.</p>';more.querySelector('.grid')?.append(b)}
+const list=section.querySelector('#maqamExpertList');
+list.innerHTML=agents.map(a=>`<button class="expert-row" type="button" data-expert="${a.id}"><span class="expert-icon" aria-hidden="true">${a.icon}</span><span class="expert-copy"><strong>${a.name}</strong><small>${a.role}</small></span><span class="expert-open">اقرأ المهمة ←</span></button>`).join('');
+const reader=document.createElement('div');reader.id='maqamExpertReader';reader.setAttribute('role','dialog');reader.setAttribute('aria-modal','true');reader.setAttribute('aria-labelledby','maqamExpertTitle');
+reader.innerHTML='<div class="expert-reader-sheet"><div class="expert-reader-close"><button type="button" class="btn light" data-expert-close>إغلاق ×</button></div><div id="maqamExpertIcon" class="expert-icon"></div><h2 id="maqamExpertTitle"></h2><p id="maqamExpertRole"></p><div id="maqamExpertTask" class="expert-task"></div><div class="expert-reader-actions"><button type="button" class="btn gold" id="maqamExpertGo">افتح القسم المطلوب</button><button type="button" class="btn light" data-expert-close>عودة إلى المجلس</button></div></div>';
+document.body.append(reader);
+let selected=agents[0],returnFocus=null;
+function close(){reader.classList.remove('is-open');reader.setAttribute('aria-hidden','true');document.body.style.overflow='';returnFocus?.focus?.()}
+function open(a,trigger){selected=a;returnFocus=trigger;reader.querySelector('#maqamExpertIcon').textContent=a.icon;reader.querySelector('#maqamExpertTitle').textContent=a.name;reader.querySelector('#maqamExpertRole').textContent=a.role;reader.querySelector('#maqamExpertTask').textContent=a.task;reader.querySelector('#maqamExpertGo').textContent='افتح '+a.targetName;reader.classList.add('is-open');reader.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';reader.querySelector('[data-expert-close]').focus()}
+list.addEventListener('click',e=>{const b=e.target.closest('[data-expert]');if(b){const a=agents.find(x=>x.id===b.dataset.expert);if(a)open(a,b)}});
+reader.addEventListener('click',e=>{if(e.target===reader||e.target.closest('[data-expert-close]'))close()});
+reader.querySelector('#maqamExpertGo').addEventListener('click',()=>{const target=selected.target;close();if(typeof window.go==='function')window.go(target);else{const page=document.getElementById(target);if(page){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v===page));window.scrollTo(0,0)}}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&reader.classList.contains('is-open'))close()});
 })();
