@@ -64,7 +64,6 @@
 #recitationStudio #mushafPageView .mushaf-page-footer b{display:grid;place-items:center;min-width:34px;height:28px;border:1px solid #c4a76a;border-radius:50%;font-size:.8rem;color:#6e5528}
 #recitationStudio .maqam-reader-fold>summary{background:#fffefa}
 #recitationStudio .maqam-reader-fold:not([open])>*:not(summary){display:none!important}
-#recitationStudio .maqam-reader-fold[open]>*:not(summary){display:block}
 #recitationStudio .maqam-reader-fold[open]>.rec-actions{display:flex!important}
 @media(max-width:760px){
  #recitationStudio .mushaf-surah-picker{margin-bottom:9px;padding:10px}
