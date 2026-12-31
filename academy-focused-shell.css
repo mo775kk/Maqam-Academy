@@ -1,0 +1,39 @@
+/* Focused single-section shell — final cascade layer. */
+body.academy-page-mode{background:#f4f3ec!important;background-image:none!important;overflow-x:hidden}
+body.academy-page-mode .top{position:sticky;top:0;z-index:50;min-height:48px;height:48px;padding:4px 12px;display:flex;justify-content:flex-start;background:#10372c;border:0;border-bottom:1px solid #b9955060;box-shadow:none;backdrop-filter:none}
+body.academy-page-mode .top .brand{display:none!important}
+body.academy-page-mode .top-actions{width:100%;display:flex;justify-content:flex-start;gap:0}
+body.academy-page-mode .top-actions>*:not(#academyPageBack){display:none!important}
+body.academy-page-mode #academyPageBack{display:inline-flex!important;align-items:center;min-height:36px;padding:5px 13px;border:1px solid #d5b66b80;border-radius:10px;background:#f8f3e7;color:#173d31;font-weight:800}
+body.academy-page-mode .layout{display:block!important;width:100%;max-width:1240px;min-height:calc(100svh - 48px);margin:0 auto;padding:14px clamp(10px,2.2vw,28px) 28px!important}
+body.academy-page-mode .side,body.academy-page-mode .bottomnav{display:none!important}
+body.academy-page-mode .main{display:block!important;width:100%;max-width:none!important;min-width:0;margin:0}
+body.academy-page-mode .main>.view{display:none!important}
+body.academy-page-mode .main>.view.active{display:block!important;width:100%;max-width:100%;min-height:calc(100svh - 80px);margin:0;padding:0;position:relative;animation:maqamFocusedEnter .28s ease both}
+body.academy-page-mode .main>.view.active~*{display:none!important}
+body.academy-page-mode .main>.view.active>.sectionhead:first-child{margin:0 0 14px;padding:18px clamp(15px,3vw,30px);border:1px solid #b9955060;border-radius:16px;background:linear-gradient(120deg,#10372c,#1c5945);color:#fff9e9;box-shadow:none;overflow:hidden}
+body.academy-page-mode .main>.view.active>.sectionhead:first-child:after{display:none!important}
+body.academy-page-mode .main>.view.active>.sectionhead:first-child h1,
+body.academy-page-mode .main>.view.active>.sectionhead:first-child h2{margin:0;color:#fff2d1;font-family:"Amiri","Noto Naskh Arabic",serif;font-size:clamp(1.4rem,3.5vw,2.15rem);line-height:1.5}
+body.academy-page-mode .main>.view.active>.sectionhead:first-child .muted{color:#e4e9dc}
+body.academy-page-mode .main>.view.active>.sectionhead:first-child .badge{background:#ffffff18;color:#f5e4b7;border-color:#d5b66b66}
+body.academy-page-mode .main>.view.active .card{box-shadow:none!important;transform:none!important}
+body.academy-page-mode .main>.view.active .card:hover{box-shadow:none!important;transform:none!important}
+body.academy-page-mode .main>.view.active .grid{gap:12px}
+body.academy-page-mode .main>.view.active .btn{box-shadow:none!important;transform:none!important}
+body.academy-page-mode .main>.view.active .notice{box-shadow:none!important}
+body.academy-page-mode .main>.view.active [style*="position:fixed"]{max-width:min(94vw,560px)}
+body.academy-page-mode .main>.view.active :focus-visible{outline:2px solid #b99550;outline-offset:3px}
+body.academy-page-mode #academyGlobalSearch{margin:0 0 14px}
+body.academy-page-mode #recitationStudio{width:100%;max-width:100%;margin:0}
+body.academy-page-mode #mushafPageView.quran-verses{max-width:920px;margin:16px auto}
+@keyframes maqamFocusedEnter{from{opacity:.45;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:760px){
+ body.academy-page-mode .top{height:44px;min-height:44px;padding:3px 9px}
+ body.academy-page-mode .layout{min-height:calc(100svh - 44px);padding:9px 9px 20px!important}
+ body.academy-page-mode .main>.view.active{min-height:calc(100svh - 64px)}
+ body.academy-page-mode .main>.view.active>.sectionhead:first-child{padding:15px 13px;margin-bottom:11px;border-radius:13px}
+ body.academy-page-mode .main>.view.active .card{padding:13px;border-radius:13px}
+ body.academy-page-mode .main>.view.active .grid{grid-template-columns:1fr;gap:9px}
+}
+@media(prefers-reduced-motion:reduce){body.academy-page-mode .main>.view.active{animation:none!important}}
