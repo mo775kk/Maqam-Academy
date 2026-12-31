@@ -20,6 +20,15 @@ const destinations={
  academyPlus:'more'
 };
 const $=id=>document.getElementById(id);
+const aliases={assessment:'maqamAssessment',expertCouncil:'agent-team',experts:'agent-team',council:'agent-team'};
+function resolvePage(id){
+ const wanted=aliases[id]||id;
+ const direct=$(wanted);
+ if(direct?.classList.contains('view'))return direct;
+ const owner=destinations[wanted]||destinations[id];
+ const page=owner&&$(owner);
+ return page?.classList.contains('view')?page:null;
+}
 function placeModules(){
  for(const [id,target] of Object.entries(destinations)){
   const node=$(id),host=$(target);
@@ -38,8 +47,9 @@ function setCurrentPage(){
 function onNavigation(event){
  const control=event.target?.closest?.('[data-view],[data-go]');
  if(!control)return;
- const id=control.dataset.view||control.dataset.go, page=$(id);
- if(!page?.classList.contains('view'))return;
+ const requested=control.dataset.view||control.dataset.go, page=resolvePage(requested);
+ if(!page)return;
+ const id=page.id;
  if(typeof window.go==='function'){
   event.preventDefault();event.stopImmediatePropagation();
   window.go(id);
@@ -66,7 +76,7 @@ function init(){
  }
  setCurrentPage();
  document.addEventListener('click',onNavigation,true);
- window.addEventListener('hashchange',()=>{placeModules();const id=location.hash.slice(1);if($(id)?.classList.contains('view')&&typeof window.go==='function')window.go(id);setCurrentPage()});
+ window.addEventListener('hashchange',()=>{placeModules();const id=location.hash.slice(1);const page=resolvePage(id);if(page&&typeof window.go==='function')window.go(page.id);setCurrentPage()});
  const observer=new MutationObserver(()=>{placeModules();setCurrentPage()});
  observer.observe(document.querySelector('.main')||document.body,{childList:true,subtree:true});
 }
