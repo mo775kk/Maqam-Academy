@@ -27,6 +27,7 @@ const home=document.getElementById('home');
 if(home&&!home.querySelector('#maqamPlatformServices')){
  const panel=document.createElement('section');panel.id='maqamPlatformServices';panel.className='mps-home';
  panel.innerHTML='<div class="mps-home-head"><div><strong>خدماتك اليومية</strong><p>اقرأ، استمع، نظّم وردك، وتابع مواقيت الصلاة.</p></div><button type="button" class="btn light" data-go="more">كل الخدمات</button></div><div class="mps-home-grid">'+services.map(([id,icon,title,desc])=>'<button type="button" data-go="'+id+'"><span>'+icon+'</span><b>'+title+'</b><small>'+desc+'</small></button>').join('')+'</div>';
+ const dashboard=home.querySelector('#maqamDashboard');
  const resume=document.createElement('section');resume.id='mpsResumeReading';resume.className='mps-resume';
  resume.innerHTML='<div><span class="mps-resume-kicker">متابعة القراءة</span><strong id="mpsResumeTitle">ابدأ رحلتك من المصحف</strong><p id="mpsResumeDetail">احفظ موضعك من داخل المصحف وسيظهر هنا للعودة إليه بسهولة.</p></div><button type="button" class="btn gold" data-go="recitation">فتح المصحف</button>';
  if(dashboard)dashboard.after(resume,panel);else home.append(resume,panel);
