@@ -89,6 +89,7 @@ await page.locator('#more [data-go="curriculum"]').click();
 assert(await page.locator('#curriculum').isVisible(),'More tools directory must open its selected tool');
 await navigate('studycenter');
 assert(await page.locator('#maqamLearningCenter').isVisible(),'Study center must have its own page');
+console.log('STUDY CENTER DOM DEBUG', await page.locator('#maqamLearningCenter').evaluate(e=>({html:e.innerHTML.slice(0,1200),days:e.querySelectorAll('#lcWeek .lc-day').length,week:e.querySelector('#lcWeek')?.outerHTML,host:e.parentElement?.id})), 'pageErrors', errors);
 assert(await page.locator('#lcWeek .lc-day').count()===7,'Study center must show seven days in the weekly planner');
 await navigate('assessment');
 assert(await page.locator('#maqamAssessment').evaluate(e=>e.classList.contains('active')),'Assessment navigation failed');
