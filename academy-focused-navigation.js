@@ -15,9 +15,9 @@ const destinations={
  articulationLab:'tajweed',
  maqamSkillsLab:'tajweed',
  maqamInclusivePath:'curriculum',
- maqamReciterPractice:'imitate',
- maqamSegmentTrainer:'imitate',
- academyPlus:'more'
+ maqamReciterPractice:'reciters',
+ maqamSegmentTrainer:'reciters',
+ academyPlus:'tajweed'
 };
 const $=id=>document.getElementById(id);
 const aliases={assessment:'maqamAssessment',expertCouncil:'agent-team',experts:'agent-team',council:'agent-team'};
