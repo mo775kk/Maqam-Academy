@@ -105,6 +105,14 @@ host.prepend(box);
  if(pitchIndex>=0)for(const el of original.slice(pitchIndex))if(el.parentElement===box)tail.appendChild(el);
  const disclaimer=fold('تنبيهات ومعلومات المصدر','معلومات المصدر وإرشادات الاستخدام.');
  if(notice)disclaimer.appendChild(notice);
+ /* Keep only page-turn controls and the Quran text in the first viewport. */
+ const pageView=byId('mushafPageView'),pageNav=box.querySelector('.mushaf-page-nav');
+ const pageTools=fold('البحث وأدوات القراءة','ابحث داخل الآيات أو استخدم خيارات المتابعة وإخفاء النص.');
+ if(pageReader){
+  const movable=[...pageReader.children].filter(el=>el!==pageView&&el!==pageNav);
+  movable.forEach(el=>pageTools.appendChild(el));
+  if(pageNav&&pageView)pageReader.replaceChildren(pageNav,pageView,pageTools);
+ }
  box.replaceChildren(heading,pageReader,surahFold,progressFold,pageExtras,tail,disclaimer);
 })();
 const style=document.createElement('style');style.textContent=`
