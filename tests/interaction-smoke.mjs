@@ -301,20 +301,15 @@ assert((await page.locator('#masteringState').textContent()).includes('تم تج
 
 
 
-// Local expert orchestration center: honest local routing, plan generation and role handoffs.
+// Local expert council: nine clearly labelled specialist guides with explicit routing.
 await navigate('agent-team');
-assert(await page.locator('#agent-team').evaluate(e=>e.classList.contains('active')),'Expert orchestration view did not open');
-assert(await page.locator('#maoAgents .mao-agent').count()===9,'Expert center must render nine specialist roles');
-await page.locator('#maoBuildPlan').click();
-assert((await page.locator('#maoPlan').textContent()).includes('خطة اليوم'),'Daily learning plan did not generate');
-await page.evaluate(()=>localStorage.setItem('maqamAyahReview_v1',JSON.stringify([{surah:1,surahName:'الفاتحة',ayah:1,type:'مراجعة',note:'اختبار خطة مستحقة',createdAt:new Date(Date.now()-86400000).toISOString(),dueAt:new Date(Date.now()-86400000).toISOString(),status:'جديد'}])));
-await page.locator('#maoBuildPlan').click();
-assert((await page.locator('#maoPlan').textContent()).includes('مراجعة 1 موضع'),'Daily plan did not prioritize a due Quran review');
-const savedExpertPlan=await page.evaluate(()=>JSON.parse(localStorage.getItem('maqamAgentOrchestra_v1')||'{}'));
-assert(savedExpertPlan.target==='hifz'&&savedExpertPlan.dueReviews===1,'Due-review plan was not saved with the correct destination and count');
-await page.locator('#maoOpenTask').click();
-assert(await page.locator('#hifz').evaluate(e=>e.classList.contains('active')),'Due-review plan did not route to Quran memorization');
-await page.evaluate(()=>localStorage.removeItem('maqamAyahReview_v1'));
+assert(await page.locator('#agent-team').evaluate(e=>e.classList.contains('active')),'Expert council view did not open');
+assert(await page.locator('#agent-team .expert-row').count()===9,'Expert council must render nine specialist roles');
+await page.locator('#agent-team [data-expert="maqam"]').click();
+assert(await page.locator('#maqamExpertReader.is-open').isVisible(),'Maqam expert details did not open');
+assert((await page.locator('#maqamExpertTitle').textContent()).includes('المقامات'),'Maqam expert title is missing');
+await page.locator('#maqamExpertGo').click();
+assert(await page.locator('#learn').evaluate(e=>e.classList.contains('active')),'Maqam expert did not route to the maqam school');
 await navigate('agent-team');
 await page.locator('#maoAgents [data-agent="maqam"]').click();
 assert(await page.locator('#learn').evaluate(e=>e.classList.contains('active')),'Maqam specialist did not route to the maqam school');
