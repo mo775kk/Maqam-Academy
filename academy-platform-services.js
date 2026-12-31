@@ -57,7 +57,7 @@ function renderK(){
  const p=loadK(),host=$('mpsKPlan');if(!p){$('mpsKSummary').textContent='لم تُنشأ خطة بعد.';host.replaceChildren();return}
  const total=p.days,done=(p.completed||[]).length,donePages=p.schedule.filter(d=>p.completed.includes(d.day)).reduce((n,d)=>n+d.count,0),remaining=604-donePages;
  $('mpsKSummary').innerHTML='<strong>'+ar(done)+' / '+ar(total)+' يومًا مكتملًا</strong><div class="mps-progress"><i style="width:'+Math.round(done/total*100)+'%"></i></div><small>الختمة: '+p.days+' يومًا · صفحة البداية: '+p.startPage+' · أُنجز: '+ar(donePages)+' صفحة · المتبقي: '+ar(remaining)+' صفحة</small>';
- host.innerHTML=p.schedule.map(d=>'<label class="mps-k-day"><input type="checkbox" data-kday="'+d.day+'" '+(p.completed.includes(d.day)?'checked':'')+'><span><b>اليوم '+ar(d.day)+'</b><small>من صفحة '+ar(d.from)+' إلى '+ar(d.to)+' · '+ar(d.count)+' صفحة</small></span></label>').join('');
+ host.innerHTML=p.schedule.map(d=>'<label class="mps-k-day"><input type="checkbox" data-kday="'+d.day+'" '+(p.completed.includes(d.day)?'checked':'')+'><span><b>اليوم '+ar(d.day)+'</b><small>صفحات '+d.ranges.map(r=>r[0]===r[1]?ar(r[0]):ar(r[0])+'–'+ar(r[1])).join(' ثم ')+' · '+ar(d.count)+' صفحة</small></span></label>').join('');
  host.querySelectorAll('[data-kday]').forEach(box=>box.addEventListener('change',()=>{const next=loadK();const day=Number(box.dataset.kday);next.completed=next.completed.filter(x=>x!==day);if(box.checked)next.completed.push(day);saveK(next);renderK()}));
 }
 $('mpsKCreate').addEventListener('click',()=>{
