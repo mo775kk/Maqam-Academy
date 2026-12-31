@@ -65,8 +65,12 @@ function render(){
  }else{
   const ready=lessonIndex<0;
   const lesson=ready?null:current.lessons[lessonIndex];
-  $('#mcpCurrent').innerHTML='<span class="tag">'+esc(current.level)+'</span><h3>'+esc(current.title)+'</h3><p>'+esc(current.goal)+'</p><div class="mcp-current-meta">'+(ready?'اكتملت دروس المرحلة — الاختبار جاهز':'الدرس التالي: '+esc(lesson[0]))+'</div><button class="btn gold" id="mcpContinue">'+(ready?'ابدأ اختبار المرحلة':'تابع الدرس')+'</button>';
+  const today=new Date().toISOString().slice(0,10);
+  let dueReview=null;
+  stages.forEach((st,si)=>st.lessons.forEach((ls,li)=>{const dates=state.reviewDue?.[st.id+'_'+li];if(!dueReview&&Array.isArray(dates)&&dates.length&&dates[0]<=today)dueReview={stage:si,lesson:li,title:ls[0]}}));
+  $('#mcpCurrent').innerHTML='<span class="tag">'+esc(current.level)+'</span><h3>'+esc(current.title)+'</h3><p>'+esc(current.goal)+'</p><div class="mcp-current-meta">'+(ready?'اكتملت دروس المرحلة — الاختبار جاهز':'الدرس التالي: '+esc(lesson[0]))+'</div><button class="btn gold" id="mcpContinue">'+(ready?'ابدأ اختبار المرحلة':'تابع الدرس')+'</button>'+(dueReview?'<div class="mcp-due-review"><b>مراجعة مستحقة</b><span>'+esc(dueReview.title)+'</span><button class="btn light" id="mcpReviewDue">ابدأ المراجعة</button></div>':'');
   $('#mcpContinue').onclick=()=>ready?openQuiz(currentIndex):openStage(currentIndex,lessonIndex);
+  if(dueReview)$('#mcpReviewDue').onclick=()=>openStage(dueReview.stage,dueReview.lesson,true);
  }
  $('#mcpStages').innerHTML=stages.map((x,i)=>{
   const n=x.lessons.filter((_,j)=>state.completed[x.id+'_'+j]).length;
@@ -80,13 +84,13 @@ function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 function targetForStage(id){
  return ({start:'home',letters:'tajweed',vowels:'tajweed',articulation:'tajweed',tajweed:'tajweed',mushaf:'recitation',memorize:'recitation',voice:'voice',maqamat:'learn',mastery:'identify'})[id]||'tajweed';
 }
-function openStage(i,j){
+function openStage(i,j,reviewMode=false){
  if(!stageOpen(i))return;
  const stage=stages[i],index=Number.isInteger(j)?j:Math.max(0,stage.lessons.findIndex((_,k)=>!state.completed[stage.id+'_'+k]));
  if(index<0||index>=stage.lessons.length){openQuiz(i);return}
  const lesson=stage.lessons[index],key=stage.id+'_'+index,el=$('#mcpLesson');
  $('#mcpQuiz').hidden=true;el.hidden=false;
- el.innerHTML='<button class="btn light" id="mcpBack">رجوع للمسار</button><div class="mcp-lesson-progress"><span>المرحلة '+(i+1)+' · الدرس '+(index+1)+' من '+stage.lessons.length+'</span><div class="progress"><i style="width:'+((index+1)/stage.lessons.length*100)+'%"></i></div></div><h2>'+esc(lesson[0])+'</h2><h3>افهم الفكرة</h3><p class="mcp-explain">'+esc(lesson[1])+'</p><div class="mcp-practice"><b>طبّق الآن</b><p>'+esc(lesson[2])+'</p><button class="btn light" id="mcpOpenTool">افتح أداة التطبيق</button></div><label class="mcp-confirm"><input type="checkbox" id="mcpPracticeDone"> نفذت التدريب بنفسي</label><button class="btn gold" id="mcpComplete" '+(state.completed[key]?'':'disabled')+'>'+(state.completed[key]?'تم تسجيل التدريب ✓':'تأكيد إتمام التدريب')+'</button><p class="muted" id="mcpFeedback" aria-live="polite"></p>';
+ el.innerHTML='<button class="btn light" id="mcpBack">رجوع للمسار</button><div class="mcp-lesson-progress"><span>المرحلة '+(i+1)+' · الدرس '+(index+1)+' من '+stage.lessons.length+'</span><div class="progress"><i style="width:'+((index+1)/stage.lessons.length*100)+'%"></i></div></div><h2>'+esc(lesson[0])+'</h2><h3>افهم الفكرة</h3><p class="mcp-explain">'+esc(lesson[1])+'</p><div class="mcp-practice"><b>طبّق الآن</b><p>'+esc(lesson[2])+'</p><button class="btn light" id="mcpOpenTool">افتح أداة التطبيق</button></div><label class="mcp-confirm"><input type="checkbox" id="mcpPracticeDone"> نفذت التدريب بنفسي</label><button class="btn gold" id="mcpComplete" '+(state.completed[key]?'':'disabled')+'>'+(reviewMode?'سجل إتمام المراجعة':state.completed[key]?'تم تسجيل التدريب ✓':'تأكيد إتمام التدريب')+'</button><p class="muted" id="mcpFeedback" aria-live="polite"></p>';
  $('#mcpBack').onclick=()=>{el.hidden=true;render()};
  $('#mcpOpenTool').onclick=()=>{const target=targetForStage(stage.id);if(typeof window.go==='function')window.go(target)};
  const check=$('#mcpPracticeDone');
@@ -98,8 +102,10 @@ function openStage(i,j){
   state.completed[key]=true;
   state.currentStage=i;state.currentLesson=Math.min(index+1,stage.lessons.length-1);
   state.reviewDue=state.reviewDue||{};
-  if(!state.reviewDue[key])state.reviewDue[key]=[1,3,7].map(days=>{const d=new Date();d.setDate(d.getDate()+days);return d.toISOString().slice(0,10)});
+  if(reviewMode){const dates=state.reviewDue[key]||[];dates.shift();if(dates.length)state.reviewDue[key]=dates;else delete state.reviewDue[key];}
+  else if(!state.reviewDue[key])state.reviewDue[key]=[1,3,7].map(days=>{const d=new Date();d.setDate(d.getDate()+days);return d.toISOString().slice(0,10)});
   save();
+  if(reviewMode){$('#mcpLesson').hidden=true;render();return}
   const next=stage.lessons.findIndex((_,k)=>!state.completed[stage.id+'_'+k]);
   if(next>=0)openStage(i,next);else openQuiz(i);
  };
