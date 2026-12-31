@@ -112,9 +112,11 @@ host.prepend(box);
  const pageTools=fold('البحث وأدوات القراءة','ابحث داخل الآيات أو استخدم خيارات المتابعة وإخفاء النص.');
  pageTools.open=false;
  if(pageReader){
-  const movable=[...pageReader.children].filter(el=>el!==pageView&&el!==pageNav);
+  const pageHeading=[...pageReader.children].find(el=>el.classList.contains('sectionhead'));
+  const pageControls=pageReader.querySelector('#mushafPage')?.closest('.rec-grid');
+  const movable=[...pageReader.children].filter(el=>el!==pageView&&el!==pageNav&&el!==pageHeading&&el!==pageControls);
   movable.forEach(el=>pageTools.appendChild(el));
-  if(pageNav&&pageView)pageReader.replaceChildren(pageNav,pageView,pageTools);
+  if(pageNav&&pageView)pageReader.replaceChildren(...[pageHeading,pageControls,pageNav,pageView,pageTools].filter(Boolean));
  }
  box.replaceChildren(heading,surahPicker,pageReader,surahFold,progressFold,pageExtras,tail,disclaimer);
 })();
