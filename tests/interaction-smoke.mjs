@@ -366,6 +366,8 @@ await page.locator('#agsQuery').fill('مصحف');
 assert(await page.locator('#agsResults .ags-result').count()>0,'Global academy search must return matching learning sections');
 await page.locator('#agsResults .ags-result').first().click();
 assert(await page.locator('.view.active').first().getAttribute('id')==='hifz','Global search must open the relevant Quran memorization section');
+await navigate('home');
+assert(await page.locator('#academyGlobalSearch').isVisible(),'Global academy search must remain available on the home page');
 await page.locator('#agsQuery').fill('مواقيت الصلاة');
 assert(await page.locator('#agsResults .ags-result').count()>0,'Global search must discover dynamically added prayer services');
 await page.locator('#agsResults .ags-result').first().click();
