@@ -62,7 +62,11 @@ const liveAudioLab = fs.readFileSync(new URL("../academy-live-audio-lab.js", imp
 const indexHtml = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
 assert.match(indexHtml, /academy-learning-center\.js/, "Integrated learning center must be loaded by the academy");
 assert.match(sw, /\.\/academy-learning-center\.js/, "Learning center must be included in the offline PWA shell");
-assert.match(learningCenter, /const stages=\[/, "Learning center must define an ordered educational roadmap");
+assert.match(completePath, /const stages=\[/, "Complete curriculum must define the ordered educational roadmap");
+assert.match(completePath, /نفذت التدريب بنفسي/, "Each lesson must require practical completion");
+assert.match(completePath, /مراجعة مستحقة/, "The curriculum must surface spaced reviews");
+assert.doesNotMatch(learningCenter, /const stages=\[/, "Weekly planner must not duplicate the curriculum stages");
+assert.doesNotMatch(learningCenter, /const tools=\[/, "Weekly planner must not duplicate the tools directory");
 assert.match(indexHtml, /id="curriculum"/, "Complete curriculum needs its own independent view");
 assert.match(indexHtml, /id="studycenter"/, "Study center needs its own independent view");
 assert.match(indexHtml, /id="recitation"/, "Recitation studio needs its own independent view");
@@ -82,8 +86,7 @@ assert.match(maqamReferences, /querySelector\(\x27#references\x27\)/, "Maqam ref
 assert.match(studyHub, /getElementById\(\x27reviewcenter\x27\)/, "Review center must mount only in its dedicated page");
 assert.match(maqamAtlas, /getElementById\(\x27learn\x27\)/, "Maqam atlas must remain in the dedicated maqam learning page");
 assert.match(maqamAtlas, /host\.prepend\(section\)/, "Maqam atlas must not mount inside the separate audio references page");
-assert.equal((learningCenter.match(/\['(?:التهيئة|الحروف العربية|الحركات|مخارج الحروف|أحكام التجويد|المصحف والقراءة|الحفظ والمراجعة|الصوت والتنفس|المقامات والتحليل|التطبيق والتقييم)/g)||[]).length, 10, "Learning center must expose ten ordered educational stages");
-assert.match(learningCenter, /const tools=\[/, "Learning center must provide a directory of learning tools");
+assert.equal((completePath.match(/\{id:'(?:start|letters|vowels|articulation|tajweed|mushaf|memorize|voice|maqamat|mastery)'/g)||[]).length,10,"Complete curriculum must retain all ten ordered stages");
 assert.match(learningCenter, /maqamLearningCenter_v1/, "Weekly learning plan must persist locally");
 
 const cinematicCss = fs.readFileSync(new URL("../academy-cinematic-pages.css", import.meta.url), "utf8");
