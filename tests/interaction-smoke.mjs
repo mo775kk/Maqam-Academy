@@ -480,6 +480,9 @@ assert((await page.locator('#mpsResumeDetail').textContent()).includes('١٨'),'
 await page.locator('#mpsResumeReading [data-go="recitation"]').click();
 assert(await page.locator('#recitation').evaluate(e=>e.classList.contains('active')),'Resume card must open the dedicated Mushaf reader');
 await page.waitForFunction(()=>document.querySelector('#mushafPage')?.value==='293');
+assert(await page.locator('#academyPageBack').isVisible(),'Focused page mode must expose a return-to-home control');
+await page.locator('#academyPageBack').click();
+assert(await page.locator('#home').evaluate(e=>e.classList.contains('active')),'Return-to-home control must restore the academy dashboard');
 assert(errors.length===0,'Browser JavaScript errors:\n'+errors.join('\n'));
 console.log('PASS: navigation, lessons, quizzes, tajweed, study hub, assessment, articulation, skills lab, Quran loading, review actions, live audio capture, and guided practice workflow.');
 await browser.close();
