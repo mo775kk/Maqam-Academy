@@ -44,6 +44,7 @@
 /* Surah index and Madinah-style Uthmani reading page */
 #recitationStudio .mushaf-surah-picker{display:grid;grid-template-columns:1fr;gap:5px;margin:0 0 12px;padding:12px 14px;border:1px solid #d9d0b9;border-radius:13px;background:#fffdf6}
 #recitationStudio .mushaf-surah-picker label{font-weight:800;color:#174b3b;font-size:.95rem}
+#recitationStudio .mushaf-surah-picker .rec-grid{grid-template-columns:1fr}
 #recitationStudio .mushaf-surah-picker #recSurah{width:100%;min-height:48px;margin:0;font-size:1rem;font-weight:700;color:#174b3b;background:#fff;border:1px solid #d9d0b9;border-radius:10px}
 #recitationStudio .mushaf-pages{background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important}
 #recitationStudio .mushaf-page-nav{order:0;margin:0 0 10px!important}
