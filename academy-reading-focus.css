@@ -20,3 +20,19 @@
  #learn.lesson-reading>#lessonPanel h2{font-size:1.85rem}
  #learn.lesson-reading>#lessonPanel p,#learn.lesson-reading>#lessonPanel li{font-size:1.12rem;line-height:2.15}
 }
+
+/* Quran-first entry: keep the reader ahead of progress tools. */
+#recitationStudio{display:flex;flex-direction:column;gap:12px}
+#recitationStudio>#maqamDailyProgress{order:30}
+#recitationStudio>.mushaf-pages{order:3}
+#recitationStudio>.surah-index-head{order:1}
+#recitationStudio>.rec-grid:has(#recSurah){order:2}
+#recitationStudio>.surah-index-head h3{margin:0;color:#174d3d}
+#recitationStudio .surah-index-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0 16px}
+#recitationStudio .surah-index-item{display:flex;align-items:center;gap:7px;min-width:0;padding:9px 8px;border:1px solid #e5ddc9;border-radius:10px;background:#fffdf7;color:#19372f;text-align:right}
+#recitationStudio .surah-index-item.active{background:#eaf1e9;border-color:#236b54}
+#recitationStudio .surah-index-number{display:grid;place-items:center;flex:0 0 27px;height:27px;border-radius:50%;background:#edf2eb;color:#164d3e;font-size:.78rem}
+#recitationStudio .surah-index-name{flex:1;min-width:0;font-weight:700}
+#recitationStudio .surah-index-item small{color:#66766d;font-size:.68rem;white-space:nowrap}
+#recitationStudio .quran-verses{font-family:"Amiri Quran","Amiri",serif;font-size:1.65rem;line-height:2.2}
+@media(max-width:600px){#recitationStudio .surah-index-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#recitationStudio .quran-verses{font-size:1.5rem;line-height:2.15}}
