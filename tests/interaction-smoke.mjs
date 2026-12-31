@@ -18,7 +18,7 @@ const browser=await chromium.launch({headless:true,args:['--use-fake-device-for-
 const page=await browser.newPage({serviceWorkers:'block'});
 const errors=[];
 let quranApiOffline=false;
-page.on('pageerror',e=>errors.push(e.message));
+page.on('pageerror',e=>errors.push(e.stack||e.message));
 page.on('console',m=>{if(m.type()==='error'&&!/favicon|manifest/i.test(m.text()))errors.push('console: '+m.text())});
 await page.route('https://api.alquran.cloud/v1/**',async route=>{
   const u=new URL(route.request().url()),p=u.pathname;
