@@ -47,15 +47,63 @@ const stages=[
 ];
 let state={completed:{},passed:{}};try{const saved=JSON.parse(localStorage.getItem(KEY)||'{}');if(saved&&typeof saved==='object'){state.completed=saved.completed&&typeof saved.completed==='object'?saved.completed:{};state.passed=saved.passed&&typeof saved.passed==='object'?saved.passed:{}}}catch(e){}
 const host=document.createElement('section');host.id='maqamCompletePath';host.className='card';host.style.marginTop='18px';
-host.innerHTML='<div class="sectionhead"><div><span class="tag">المنهج الكامل من الصفر</span><h2>مدرسة خطوة بخطوة حتى الإتقان</h2><p class="muted">10 مراحل • 31 درسًا • تمارين عملية • اختبارات • سجل تقدم</p></div><span class="badge" id="mcpTotal">0%</span></div><div class="progress"><i id="mcpBar"></i></div><p class="muted" id="mcpSummary" aria-live="polite"></p><div class="grid" id="mcpStages"></div><div id="mcpLesson" class="card" hidden style="margin-top:14px"></div><div id="mcpQuiz" class="card" hidden style="margin-top:14px"></div><div class="notice" style="margin-top:12px">الأكاديمية تدربك وتتابع تقدمك، لكنها لا تستبدل المعلم في تصحيح المخارج والأحكام، ولا تصدر إجازة أو شهادة احتراف معتمدة من تلقاء نفسها.</div>';
+host.innerHTML='<div class="sectionhead"><div><h2>مسارك التعليمي</h2><p class="muted" id="mcpSummary">تابع من حيث توقفت</p></div><span class="badge" id="mcpTotal">0%</span></div><div class="progress"><i id="mcpBar"></i></div><section id="mcpCurrent" class="mcp-current" aria-live="polite"></section><details class="mcp-stage-picker"><summary>عرض المراحل السابقة والتالية</summary><div class="grid" id="mcpStages"></div></details><div id="mcpLesson" class="card" hidden></div><div id="mcpQuiz" class="card" hidden></div>'
 const home=document.getElementById('curriculum');if(!home)return;home.appendChild(host);
 const style=document.createElement('style');style.textContent='#maqamCompletePath .mcp-stage{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:13px}#maqamCompletePath .mcp-stage h3{margin:4px 0}#maqamCompletePath .mcp-stage p{font-size:.88rem;color:var(--muted)}#maqamCompletePath .mcp-stage button{margin:5px 4px 0 0}#maqamCompletePath .mcp-lesson{border-bottom:1px solid var(--line);padding:10px 0}#maqamCompletePath .mcp-lesson button{margin-top:7px}#maqamCompletePath .mcp-quiz-choice{display:block;width:100%;text-align:right;background:white;border:1px solid var(--line);padding:10px;border-radius:10px;margin:7px 0}#maqamCompletePath .mcp-quiz-choice:focus{outline:2px solid var(--green)}';document.head.append(style);
 function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
 function stageOpen(i){return i===0||!!state.passed[stages[i-1].id]}
 function count(){return stages.reduce((n,s)=>n+s.lessons.filter((_,j)=>state.completed[s.id+'_'+j]).length,0)}
-function render(){const total=stages.reduce((n,s)=>n+s.lessons.length,0),done=count(),pct=Math.round(done/total*100);$('#mcpTotal').textContent=pct+'%';$('#mcpBar').style.width=pct+'%';$('#mcpSummary').textContent=done+' من '+total+' درسًا مكتملًا — '+stages.filter(s=>state.passed[s.id]).length+' من '+stages.length+' اختبارات مراحل مجتازة.';$('#mcpStages').innerHTML=stages.map((s,i)=>{const n=s.lessons.filter((_,j)=>state.completed[s.id+'_'+j]).length,open=stageOpen(i),passed=!!state.passed[s.id];return '<article class="mcp-stage"><span class="tag">'+esc(s.level)+'</span><h3>'+(open?'':'🔒 ')+esc(s.title)+'</h3><p>'+esc(s.goal)+'</p><p>'+n+'/'+s.lessons.length+' دروس '+(passed?'• الاختبار مجتاز ✓':'')+'</p><button class="btn" data-stage="'+i+'" '+(!open?'disabled':'')+'>'+(open?'افتح المرحلة':'مغلقة حتى إتمام السابقة')+'</button></article>'}).join('');$$('[data-stage]').forEach(b=>b.onclick=()=>openStage(+b.dataset.stage))}
+function render(){
+ const total=stages.reduce((n,x)=>n+x.lessons.length,0),done=count(),pct=Math.round(done/total*100);
+ $('#mcpTotal').textContent=pct+'%';$('#mcpBar').style.width=pct+'%';
+ const currentIndex=stages.findIndex((x,i)=>!state.passed[x.id]);
+ const current=currentIndex<0?null:stages[currentIndex];
+ const lessonIndex=current?current.lessons.findIndex((_,j)=>!state.completed[current.id+'_'+j]):-1;
+ $('#mcpSummary').textContent=done+' من '+total+' درسًا';
+ if(!current){
+  $('#mcpCurrent').innerHTML='<h3>أكملت جميع مراحل المنهج</h3><p>يمكنك العودة إلى أي مرحلة للمراجعة، واستمر في القراءة والتطبيق مع معلّمك.</p>';
+ }else{
+  const ready=lessonIndex<0;
+  const lesson=ready?null:current.lessons[lessonIndex];
+  $('#mcpCurrent').innerHTML='<span class="tag">'+esc(current.level)+'</span><h3>'+esc(current.title)+'</h3><p>'+esc(current.goal)+'</p><div class="mcp-current-meta">'+(ready?'اكتملت دروس المرحلة — الاختبار جاهز':'الدرس التالي: '+esc(lesson[0]))+'</div><button class="btn gold" id="mcpContinue">'+(ready?'ابدأ اختبار المرحلة':'تابع الدرس')+'</button>';
+  $('#mcpContinue').onclick=()=>ready?openQuiz(currentIndex):openStage(currentIndex,lessonIndex);
+ }
+ $('#mcpStages').innerHTML=stages.map((x,i)=>{
+  const n=x.lessons.filter((_,j)=>state.completed[x.id+'_'+j]).length;
+  const passed=!!state.passed[x.id],open=stageOpen(i);
+  return '<article class="mcp-stage"><span class="tag">'+esc(x.level)+'</span><h3>'+esc(x.title)+'</h3><p>'+n+' / '+x.lessons.length+' دروس'+(passed?' · مكتملة':'')+'</p><button class="btn light" data-stage="'+i+'" '+(!open?'disabled':'')+'>'+(passed?'مراجعة المرحلة':open?'فتح المرحلة':'تُفتح بعد المرحلة السابقة')+'</button></article>';
+ }).join('');
+ $$('[data-stage]').forEach(btn=>btn.onclick=()=>openStage(+btn.dataset.stage));
+ $('#mcpLesson').hidden=true;$('#mcpQuiz').hidden=true;
+}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function openStage(i){const s=stages[i],el=$('#mcpLesson');$('#mcpQuiz').hidden=true;el.hidden=false;el.innerHTML='<h3>'+esc(s.title)+'</h3><p>'+esc(s.goal)+'</p>'+s.lessons.map((l,j)=>'<article class="mcp-lesson"><span class="tag">الدرس '+(j+1)+'</span><h4>'+esc(l[0])+'</h4><p>'+esc(l[1])+'</p><div class="notice"><b>التطبيق العملي:</b> '+esc(l[2])+'</div><button class="btn '+(state.completed[s.id+'_'+j]?'light':'')+'" data-done="'+j+'">'+(state.completed[s.id+'_'+j]?'تم إنجاز الدرس ✓':'أنهيت الدرس والتمرين')+'</button></article>').join('')+'<button class="btn gold" id="mcpStartQuiz" '+(s.lessons.some((_,j)=>!state.completed[s.id+'_'+j])?'disabled':'')+'>ابدأ اختبار المرحلة</button><p class="muted">لا يفتح الاختبار إلا بعد إنهاء الدروس والتمارين كلها.</p>';$$('[data-done]',el).forEach(b=>b.onclick=()=>{state.completed[s.id+'_'+b.dataset.done]=true;save();openStage(i)});$('#mcpStartQuiz').onclick=()=>openQuiz(i)}
+function targetForStage(id){
+ return ({start:'home',letters:'tajweed',vowels:'tajweed',articulation:'tajweed',tajweed:'tajweed',mushaf:'recitation',memorize:'recitation',voice:'voice',maqamat:'learn',mastery:'identify'})[id]||'tajweed';
+}
+function openStage(i,j){
+ if(!stageOpen(i))return;
+ const stage=stages[i],index=Number.isInteger(j)?j:Math.max(0,stage.lessons.findIndex((_,k)=>!state.completed[stage.id+'_'+k]));
+ if(index<0||index>=stage.lessons.length){openQuiz(i);return}
+ const lesson=stage.lessons[index],key=stage.id+'_'+index,el=$('#mcpLesson');
+ $('#mcpQuiz').hidden=true;el.hidden=false;
+ el.innerHTML='<button class="btn light" id="mcpBack">رجوع للمسار</button><div class="mcp-lesson-progress"><span>المرحلة '+(i+1)+' · الدرس '+(index+1)+' من '+stage.lessons.length+'</span><div class="progress"><i style="width:'+((index+1)/stage.lessons.length*100)+'%"></i></div></div><h2>'+esc(lesson[0])+'</h2><h3>افهم الفكرة</h3><p class="mcp-explain">'+esc(lesson[1])+'</p><div class="mcp-practice"><b>طبّق الآن</b><p>'+esc(lesson[2])+'</p><button class="btn light" id="mcpOpenTool">افتح أداة التطبيق</button></div><label class="mcp-confirm"><input type="checkbox" id="mcpPracticeDone"> نفذت التدريب بنفسي</label><button class="btn gold" id="mcpComplete" '+(state.completed[key]?'':'disabled')+'>'+(state.completed[key]?'تم تسجيل التدريب ✓':'تأكيد إتمام التدريب')+'</button><p class="muted" id="mcpFeedback" aria-live="polite"></p>';
+ $('#mcpBack').onclick=()=>{el.hidden=true;render()};
+ $('#mcpOpenTool').onclick=()=>{const target=targetForStage(stage.id);if(typeof window.go==='function')window.go(target)};
+ const check=$('#mcpPracticeDone');
+ check.checked=!!state.completed[key];
+ $('#mcpComplete').disabled=!check.checked&&!state.completed[key];
+ check.onchange=()=>{$('#mcpComplete').disabled=!check.checked};
+ $('#mcpComplete').onclick=()=>{
+  if(!check.checked)return;
+  state.completed[key]=true;
+  state.currentStage=i;state.currentLesson=Math.min(index+1,stage.lessons.length-1);
+  state.reviewDue=state.reviewDue||{};
+  if(!state.reviewDue[key])state.reviewDue[key]=[1,3,7].map(days=>{const d=new Date();d.setDate(d.getDate()+days);return d.toISOString().slice(0,10)});
+  save();
+  const next=stage.lessons.findIndex((_,k)=>!state.completed[stage.id+'_'+k]);
+  if(next>=0)openStage(i,next);else openQuiz(i);
+ };
+}
 const quizBank=[
 [['ما الهدف الأول من الأكاديمية؟',['جمال الصوت فقط','صحة القراءة والتدرج في التعلم','سرعة ختم القرآن'],1],['ماذا تفعل عند عدم فهم حكم؟',['تخمنه','تتركه دون سؤال','تسأل معلّمًا وتراجع مرجعًا موثوقًا'],2],['هل تحليل الصوت يثبت صحة التجويد؟',['لا','نعم دائمًا','إذا كان الصوت مرتفعًا'],0]],
 [['ما الفرق بين اسم الحرف وصوته؟',['لا فرق','اسم الحرف اسمه التعليمي وصوته يتحدد في النطق','كل حرف ينطق باسمه كاملًا'],1],['ما أهمية النقاط؟',['زينة فقط','تساعد على تمييز الحروف','لا تؤثر في القراءة'],1],['كيف تتعلم الحروف المتقاربة؟',['بالنظر فقط','بالتخمين','بالسماع والتطبيق والتصحيح'],2]],
@@ -68,6 +116,20 @@ const quizBank=[
 [['هل الطبقة وحدها تحدد المقام؟',['لا','نعم','إذا كانت عالية'],0],['ما المقامات الثمانية التي تدرسها الأكاديمية؟',['البياتي والرست والنهاوند والحجاز والعجم والصبا والسيكاه والكرد','أسماء طبقات الصوت','أحكام النون فقط'],0],['ما الأولوية في التلاوة؟',['الزخرفة','سلامة الحروف والتجويد','رفع الصوت'],1]],
 [['هل التحليل الآلي يمنح إجازة؟',['لا','نعم','إذا سجل 100%'],0],['من يراجع الأداء العملي؟',['التطبيق وحده','المتعلم فقط','معلم مؤهل يستمع مباشرة'],2],['ما أفضل خطة تحسين؟',['تحديد الأخطاء والتدرب ومراجعتها','تقليد أي صوت','زيادة الطبقة'],0]]
 ];
-function openQuiz(i){const s=stages[i],qs=quizBank[i],el=$('#mcpQuiz');el.hidden=false;el.innerHTML='<h3>اختبار '+esc(s.title)+'</h3><p>أجب عن الأسئلة الثلاثة. تحتاج إلى 80% لاجتياز الاختبار وفتح المرحلة التالية.</p>'+qs.map((q,j)=>'<div class="card" style="margin:9px 0"><b>'+(j+1)+'. '+esc(q[0])+'</b>'+q[1].map((a,k)=>'<label class="mcp-quiz-choice"><input type="radio" name="mcpq'+j+'" value="'+k+'"> '+esc(a)+'</label>').join('')+'</div>').join('')+'<button class="btn gold" id="mcpSubmit">تصحيح الإجابات</button><p id="mcpResult" aria-live="polite"></p>';$('#mcpSubmit').onclick=()=>{let score=0;for(let j=0;j<qs.length;j++){const v=$('input[name="mcpq'+j+'"]:checked',el);if(!v){$('#mcpResult').textContent='أجب عن الأسئلة كلها أولًا.';return}if(+v.value===qs[j][2])score++}const pct=Math.round(score/qs.length*100);if(pct>=80)state.passed[s.id]={score:pct,date:new Date().toISOString()};save();$('#mcpResult').textContent='نتيجتك '+pct+'% — '+(pct>=80?'اجتزت المرحلة، ويمكنك فتح المرحلة التالية.':'راجع الدروس وأعد المحاولة.');};}
+function openQuiz(i){
+ const stage=stages[i],qs=quizBank[i],el=$('#mcpQuiz');
+ if(stage.lessons.some((_,j)=>!state.completed[stage.id+'_'+j])){openStage(i);return}
+ $('#mcpLesson').hidden=true;el.hidden=false;
+ el.innerHTML='<button class="btn light" id="mcpQuizBack">رجوع للدروس</button><h2>اختبار '+esc(stage.title)+'</h2><p>أجب عن الأسئلة الثلاثة. يمكنك إعادة المحاولة دون عقوبة.</p>'+qs.map((q,j)=>'<fieldset class="mcp-question"><legend>'+(j+1)+'. '+esc(q[0])+'</legend>'+q[1].map((answer,k)=>'<label class="mcp-quiz-choice"><input type="radio" name="mcpq'+j+'" value="'+k+'"> '+esc(answer)+'</label>').join('')+'</fieldset>').join('')+'<button class="btn gold" id="mcpSubmit">تصحيح الإجابات</button><p id="mcpResult" aria-live="polite"></p>';
+ $('#mcpQuizBack').onclick=()=>openStage(i);
+ $('#mcpSubmit').onclick=()=>{
+  let score=0;
+  for(let j=0;j<qs.length;j++){const value=$('input[name="mcpq'+j+'"]:checked',el);if(!value){$('#mcpResult').textContent='أكمل الإجابات الثلاثة أولًا.';return}if(+value.value===qs[j][2])score++}
+  const pct=Math.round(score/qs.length*100);
+  if(pct>=80){state.passed[stage.id]={score:pct,date:new Date().toISOString()};save();$('#mcpResult').textContent='نتيجتك '+pct+'% — اجتزت المرحلة. أصبحت المرحلة التالية متاحة.'}
+  else{$('#mcpResult').textContent='نتيجتك '+pct+'%. راجع الدرس الذي أخطأت فيه ثم أعد الاختبار.'}
+ };
+}
+
 render();
 })();
