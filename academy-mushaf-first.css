@@ -1,5 +1,5 @@
 /* Quran-first reading room: one primary page, all secondary tools folded. */
-#recitation>.sectionhead:first-child{display:none!important}
+#recitation>.sectionhead{display:none!important}
 #recitationStudio{display:block;width:100%;max-width:100%;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
 #recitationStudio>.sectionhead:first-child{margin:0 0 12px;padding:4px 2px 10px;border:0;border-bottom:1px solid #e6e1d2;border-radius:0;background:transparent}
 #recitationStudio>.sectionhead:first-child h2{font:700 clamp(1.5rem,4vw,2rem)/1.5 "Amiri","Noto Naskh Arabic",serif;color:#174b3b}
