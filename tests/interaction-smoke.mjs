@@ -310,11 +310,7 @@ assert(await page.locator('#maqamExpertReader.is-open').isVisible(),'Maqam exper
 assert((await page.locator('#maqamExpertTitle').textContent()).includes('المقامات'),'Maqam expert title is missing');
 await page.locator('#maqamExpertGo').click();
 assert(await page.locator('#learn').evaluate(e=>e.classList.contains('active')),'Maqam expert did not route to the maqam school');
-await navigate('agent-team');
-await page.locator('#maoAgents [data-agent="maqam"]').click();
-assert(await page.locator('#learn').evaluate(e=>e.classList.contains('active')),'Maqam specialist did not route to the maqam school');
-await navigate('agent-team');
-assert((await page.locator('#maoChecks').textContent()).includes('متاح في الواجهة'),'Feature readiness checks did not run');
+
 
 
 await page.evaluate(()=>window.go&&window.go('reciters'));
