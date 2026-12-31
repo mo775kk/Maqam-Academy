@@ -52,6 +52,8 @@ await page.waitForSelector('#maqamCompletePath',{state:'attached'});
 await navigate('curriculum');
 assert(await page.locator('#curriculum').isVisible(),'Complete curriculum must have its own page');
 assert(await page.locator('#mcpStages .mcp-stage').count()===10,'Complete learning path must contain ten ordered stages');
+await page.locator('#maqamCompletePath .mcp-stage-picker > summary').click();
+assert(await page.locator('#mcpStages [data-stage="0"]').isVisible(),'Stage picker must open before selecting a stage');
 await page.locator('#mcpStages [data-stage="0"]').click();
 assert(await page.locator('#mcpLesson .mcp-lesson').count()===3,'Beginner foundation stage must show three lessons');
 for(let i=0;i<3;i++)await page.locator('#mcpLesson [data-done="'+i+'"]').click();
