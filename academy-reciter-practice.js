@@ -43,7 +43,7 @@ function renderReciterOptions(query=''){
 async function loadReciterCatalog(){
  try{
   const j=await getJson(API+'/reciters');
-  const rows=Array.isArray(j.data)?j.data:Array.isArray(j.reciters)?j.reciters:Array.isArray(j)?j:[];
+  const payload=j?.data??j?.result??j;const rows=Array.isArray(payload)?payload:Array.isArray(payload?.data)?payload.data:Array.isArray(payload?.reciters)?payload.reciters:Array.isArray(j?.reciters)?j.reciters:[];
   const normalized=rows.map(x=>{
    const code=x.slug||x.code||x.identifier||x.reciter_code||x.reciter||x.id;
    const name=x.name||x.reciter_name||x.arabic_name||x.title;
@@ -51,7 +51,6 @@ async function loadReciterCatalog(){
    return [String(code),String(name),String(x.english_name||x.name_en||name)];
   }).filter(Boolean);
   if(normalized.length){
-   const merged=new Map([...reciters,...normalized].map(r=>[r[0],r]));
    reciters=normalized.slice(0,100);
    $('mrpCatalogStatus').textContent='تم تحميل '+reciters.length+' قارئًا من فهرس MP3Quran. تظهر الأسماء المتاحة فقط، وتختلف الروايات والتسجيلات من قارئ لآخر.';
    renderReciterOptions($('mrpReciterSearch').value);
