@@ -364,7 +364,7 @@ await page.evaluate(()=>localStorage.removeItem('maqamAyahReview_v1'));
 await navigate('home');
 assert(await page.locator('#maqamDashboard').isVisible(),'Professional learning dashboard must render');
 assert(/^\d+%$/.test((await page.locator('#maProgressValue').textContent()).trim()),'Progress ring must display a valid percentage');
-await page.locator('#maqamDashboard [data-go="tajweed"]').click();
+await page.locator('#maqamDashboard [data-go="tajweed"]').first().click();
 assert(await page.locator('#tajweed').isVisible(),'Dashboard path must navigate to Tajweed');
 await navigate('home');
 assert(await page.locator('#academyGlobalSearch').isVisible(),'Global academy search must be visible');
