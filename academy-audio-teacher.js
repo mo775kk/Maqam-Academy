@@ -20,7 +20,7 @@ panel.innerHTML=`
 <div id="maqamAudioOutline" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px"></div>
 <div id="maqamAudioScript" class="notice" style="margin-top:10px">اختر موضوعًا لسماع مقدمة وتمهيد وشرح وأمثلة وأخطاء شائعة وتدريب وأسئلة وخلاصة.</div>
 <p class="muted" style="font-size:.78rem;margin:10px 0 0">الصوت الحالي يعتمد على محرك النطق المثبّت في جهازك؛ لذلك قد تختلف جودة العربية واللهجة من هاتف لآخر. لا يوجد مفتاح خدمة صوت سحابية في المشروع حاليًا، ولا ننسب هذا الصوت إلى شخص حقيقي. الشرح الصوتي لا يتلو القرآن ولا يصحح المخارج أو يمنح إجازة.</p>`;
-const main=document.querySelector('main.main')||document.querySelector('main')||document.body;main.insertBefore(panel,main.firstChild);
+const host=document.querySelector('#tajweed')||document.querySelector('#learn');if(!host)return;host.append(panel);
 const $=s=>panel.querySelector(s);let currentText='',currentTitle='',queue=[],queueIndex=0,token=0,active=false;
 const labels={previous:'ربط بالدرس السابق',goal:'هدفنا النهارده',intro:'المقدمة',context:'نفهم السياق',explain:'الشرح ببساطة',example:'مثال توضيحي',mistakes:'خلي بالك من الأخطاء دي',practice:'التطبيق العملي',quiz:'سؤال سريع',answer:'الإجابة',summary:'الخلاصة'};
 function colloquial(s){return String(s||'').replace(/ينبغي/g,'المفروض').replace(/لا تعتمد/g,'ما تعتمدش').replace(/لا تحاول/g,'ما تحاولش').replace(/لا يكفي/g,'مش كفاية').replace(/يحتاج إلى/g,'محتاج').replace(/يجب/g,'لازم').replace(/استمع/g,'اسمع').replace(/اختر/g,'اختار').replace(/لاحظ/g,'خد بالك من').replace(/ينبغي/g,'المفروض');}
