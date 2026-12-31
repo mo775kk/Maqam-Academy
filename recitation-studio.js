@@ -95,11 +95,21 @@ host.prepend(box);
  if(quranVerses)surahFold.appendChild(quranVerses);
  const surahPicker=document.createElement('div');surahPicker.className='mushaf-surah-picker';
  const pickerGrid=surahSelect;if(pickerGrid){const labels=pickerGrid.querySelectorAll('label');if(labels[0])labels[0].textContent='فهرس السور الـ١١٤';surahPicker.appendChild(pickerGrid)}
+  const surahLoadButton=byId('loadSurah');if(surahLoadButton){const loadRow=surahLoadButton.closest('.rec-actions');if(loadRow)surahPicker.appendChild(loadRow)}
  for(const id of ['hideQuranText','showQuranText','saveQuranPosition']){
   const button=byId(id);if(button){const row=button.closest('.rec-actions');if(row&&!surahFold.contains(row))surahFold.appendChild(row)}
  }
+ const reviewFold=fold('مراجعة الآيات وملاحظات المعلّم','أضف موضعًا يحتاج إلى مراجعة، وحدد نوع الملاحظة ثم اعرضها على معلمك.');
+ reviewFold.classList.add('maqam-review-fold');
+ const reviewIds=['reviewType','reviewNote','addAyahReview','showAyahReviews','ayahReviewList','reviewScheduler'];
+ const reviewNodes=original.filter(el=>el!==heading&&(
+  reviewIds.some(id=>el.id===id||el.querySelector?.('#'+id))
+  ||(el.classList.contains('sectionhead')&&el.textContent.includes('ملاحظات مراجعة الآيات'))
+  ||(el.classList.contains('notice')&&el.textContent.includes('لا نقوم بتغيير طبقة التلاوة'))
+ ));
+ reviewNodes.forEach(el=>reviewFold.appendChild(el));
  const pageExtras=fold('خيارات المصحف والتحميل','أدوات إضافية للبحث والتحميل وحفظ الموضع.');
- const excluded=new Set([heading,notice,progress,pageReader,surahSelect,quranVerses]);
+ const excluded=new Set([heading,notice,progress,pageReader,surahSelect,quranVerses,...reviewNodes]);
  if(pitchIndex>=0)for(const el of original.slice(pitchIndex))excluded.add(el);
  for(const el of original){if(!excluded.has(el)&&el.parentElement===box)pageExtras.appendChild(el)}
  const tail=fold('التسجيل ومؤشرات الصوت','أدوات الميكروفون والتسجيل والتحليل تظهر عند الطلب فقط.');
@@ -111,11 +121,13 @@ host.prepend(box);
  const pageTools=fold('البحث وأدوات القراءة','ابحث داخل الآيات أو استخدم خيارات المتابعة وإخفاء النص.');
  pageTools.open=false;
  if(pageReader){
-  const movable=[...pageReader.children].filter(el=>el!==pageView&&el!==pageNav);
+  const pageHeading=[...pageReader.children].find(el=>el.classList.contains('sectionhead'));
+  const pageControls=pageReader.querySelector('#mushafPage')?.closest('.rec-grid');
+  const movable=[...pageReader.children].filter(el=>el!==pageView&&el!==pageNav&&el!==pageHeading&&el!==pageControls);
   movable.forEach(el=>pageTools.appendChild(el));
-  if(pageNav&&pageView)pageReader.replaceChildren(pageNav,pageView,pageTools);
+  if(pageNav&&pageView)pageReader.replaceChildren(...[pageHeading,pageControls,pageNav,pageView,pageTools].filter(Boolean));
  }
- box.replaceChildren(heading,surahPicker,pageReader,surahFold,progressFold,pageExtras,tail,disclaimer);
+ box.replaceChildren(heading,surahPicker,pageReader,surahFold,reviewFold,progressFold,pageExtras,tail,disclaimer);
 })();
 const style=document.createElement('style');style.textContent=`
 #recitationStudio .rec-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}

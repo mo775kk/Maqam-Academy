@@ -397,7 +397,7 @@ function renderFrame(now){
    $('lacStability').textContent=cv<8?'مستقرة نسبيًا':cv<18?'متغيرة قليلًا':'متغيرة';
    $('lacStabilityHint').textContent='تذبذب التردد '+cv.toFixed(1)+'% — يتأثر بالحروف والتنفس';
   }
- }else if(percent<2){$('lacHz').textContent='— Hz';$('lacNote').textContent='لا توجد طبقة واضحة الآن'}
+ }else{lastPitch=0;$('lacHz').textContent='— Hz';$('lacNote').textContent=percent<2?'لا توجد طبقة واضحة الآن':'الإشارة موجودة دون تردد واضح';updateRegisterGuide(0)}
  cadence(p.rms,now);drawGraph();drawSpectrum();raf=requestAnimationFrame(renderFrame);
 }
 function stopTracks(){if(mic)mic.getTracks().forEach(t=>t.stop());mic=null}

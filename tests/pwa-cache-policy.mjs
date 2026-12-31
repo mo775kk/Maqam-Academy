@@ -59,6 +59,7 @@ assert.match(recitationStudio, /originalBlob=blob/, "Original recording must be 
 const learningCenter = fs.readFileSync(new URL("../academy-learning-center.js", import.meta.url), "utf8");
 const completePath = fs.readFileSync(new URL("../academy-complete-learning-path.js", import.meta.url), "utf8");
 const liveAudioLab = fs.readFileSync(new URL("../academy-live-audio-lab.js", import.meta.url), "utf8");
+const liveAudioTests = fs.readFileSync(new URL("../academy-live-audio-tests.js", import.meta.url), "utf8");
 const indexHtml = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
 assert.match(indexHtml, /academy-learning-center\.js/, "Integrated learning center must be loaded by the academy");
 assert.match(sw, /\.\/academy-learning-center\.js/, "Learning center must be included in the offline PWA shell");
@@ -78,6 +79,10 @@ assert.match(indexHtml, /more-tool/, "Compact tools directory must provide indep
 assert.match(completePath, /getElementById\(\x27curriculum\x27\)/, "Complete curriculum must mount only in its dedicated page");
 assert.match(learningCenter, /getElementById\(\x27studycenter\x27\)/, "Study center must mount only in its dedicated page");
 assert.match(liveAudioLab, /querySelector\(\x27#audiolab\x27\)/, "Live audio lab must mount only in its dedicated page");
+assert.match(indexHtml, /academy-live-audio-tests\.js/, "Practical live audio tests must be integrated into the academy");
+assert.match(sw, /\.\/academy-live-audio-tests\.js/, "Practical live audio tests must be cached for offline shell use");
+for (const testId of ["lacTestSteady", "lacTestGlide", "lacTestSignal"]) assert.match(liveAudioTests, new RegExp(testId), `Missing practical audio test: ${testId}`);
+assert.match(liveAudioTests, /createElement\(\x27style\x27\)/, "Practical test interface must provide its own responsive layout");
 assert.match(recitationStudio, /querySelector\(\x27#recitation\x27\)/, "Recitation studio must mount only in its dedicated page");
 const maqamReferences = fs.readFileSync(new URL("../maqam-reference-library.js", import.meta.url), "utf8");
 const studyHub = fs.readFileSync(new URL("../academy-study-hub.js", import.meta.url), "utf8");
@@ -89,13 +94,15 @@ assert.match(maqamAtlas, /host\.prepend\(section\)/, "Maqam atlas must not mount
 assert.equal((completePath.match(/\{id:'(?:start|letters|vowels|articulation|tajweed|mushaf|memorize|voice|maqamat|mastery)'/g)||[]).length,10,"Complete curriculum must retain all ten ordered stages");
 assert.match(learningCenter, /maqamLearningCenter_v1/, "Weekly learning plan must persist locally");
 
-const cinematicCss = fs.readFileSync(new URL("../academy-cinematic-pages.css", import.meta.url), "utf8");
-assert.ok(indexHtml.includes("academy-cinematic-pages.css"), "Cinematic section stylesheet must be linked");
+const cleanCss = fs.readFileSync(new URL("../academy-clean-academy.css", import.meta.url), "utf8");
+assert.ok(indexHtml.includes("academy-clean-academy.css"), "Unified academy stylesheet must be linked");
+assert.ok(!indexHtml.includes("academy-cinematic-pages.css"), "Retired cinematic theme layer must not be loaded");
+assert.ok(!indexHtml.includes("academy-premium-interface.css"), "Retired premium theme layer must not be loaded");
 assert.ok(indexHtml.includes("academy-page-mode"), "Section navigation must switch to a focused page mode");
-assert.ok(indexHtml.includes("history.pushState"), "Section navigation must support browser history");
-assert.ok(cinematicCss.includes("body.academy-page-mode .side"), "Side navigation must be hidden inside a focused section");
-assert.ok(cinematicCss.includes("#mushafPageView.quran-verses"), "Mushaf page must use a dedicated ornate reading frame");
-assert.ok(sw.includes("./academy-cinematic-pages.css"), "Cinematic page stylesheet must be cached for offline use");
+assert.ok(fs.readFileSync(new URL("../academy-focused-navigation.js", import.meta.url), "utf8").includes("history.replaceState"), "Section navigation must support browser history");
+assert.ok(cleanCss.includes("body.academy-page-mode .side"), "Side navigation must be hidden inside a focused section");
+assert.ok(cleanCss.includes("#maqamDashboard .ma-path-grid"), "Unified dashboard must style the main learning paths");
+assert.ok(sw.includes("./academy-clean-academy.css"), "Unified academy stylesheet must be cached for offline use");
 const accessibilityCss = fs.readFileSync(new URL("../academy-accessibility-mushaf.css", import.meta.url), "utf8");
 assert.ok(indexHtml.includes("academy-accessibility-mushaf.css"), "Accessible typography and Mushaf styles must be linked");
 assert.ok(sw.includes("./academy-accessibility-mushaf.css"), "Accessible typography and Mushaf styles must be cached");
@@ -106,6 +113,21 @@ assert.match(accessibilityCss, /mushaf-page-nav/, "Mushaf page number footer mus
 
 
 
+const platformServices = fs.readFileSync(new URL("../academy-platform-services.js", import.meta.url), "utf8");
+assert.ok(indexHtml.includes("academy-platform-services.js"), "Daily platform services must be integrated");
+assert.ok(indexHtml.includes("academy-platform-services.css"), "Daily platform services styles must be integrated");
+assert.ok(sw.includes("./academy-platform-services.js"), "Daily platform services must be cached offline");
+assert.ok(sw.includes("./academy-platform-services.css"), "Daily platform service styles must be cached offline");
+for (const control of ["mpsPrayerForm", "mpsPrayerTimes", "mpsKCreate", "mpsKPlan", "mpsZTap", "mpsZReset"]) {
+  assert.ok(platformServices.includes('id="' + control + '"'), "Missing daily platform service control: " + control);
+}
+assert.match(platformServices, /api\.aladhan\.com\/v1\/timingsByCity/, "Prayer times must use a live provider rather than fixed sample times");
+assert.match(platformServices, /maqamKhatmah_v1/, "Khatmah plan must persist locally");
+assert.match(platformServices, /maqamTasbih_v1/, "Tasbih count must persist locally");
+assert.match(platformServices, /misrquran\.gov\.eg/, "Radio must link to the official broadcaster rather than an unverified stream");
+assert.match(platformServices, /mpsResumeReading/, "Home must expose a resume-reading card");
+assert.match(platformServices, /maqamQuranPosition/, "Resume card must read the saved Quran position");
+assert.match(platformServices, /maqamMushafPosition/, "Resume card must read the saved Mushaf page");
 const reciterPractice = fs.readFileSync(new URL("../academy-reciter-practice.js", import.meta.url), "utf8");
 assert.ok(indexHtml.includes("academy-reciter-practice.js"), "Reciter practice studio must be integrated");
 assert.ok(sw.includes("./academy-reciter-practice.js"), "Reciter practice studio must be included in the offline shell");
@@ -154,10 +176,12 @@ assert.match(segmentTrainer, /preservesPitch/, "Segment trainer must request pit
 assert.match(segmentTrainer, /يدويًا/, "Segment boundaries must be clearly described as manual, not automatic verse alignment");
 
 
-assert.ok(indexHtml.includes("academy-premium-interface.css"), "Unified premium interface stylesheet must be integrated");
+assert.ok(indexHtml.includes("academy-clean-academy.css"), "Unified clean academy stylesheet must be integrated");
+assert.ok(indexHtml.includes("academy-agent-orchestra.js"), "Expert council must be integrated");
 assert.ok(indexHtml.includes("academy-global-search.js"), "Global academy search must be integrated");
-assert.ok(sw.includes("./academy-premium-interface.css"), "Premium interface stylesheet must be cached offline");
-assert.ok(sw.includes("./academy-global-search.js"), "Global search must be cached offline");
+assert.ok(sw.includes("./academy-clean-academy.css"), "Unified clean academy stylesheet must be cached offline");
+assert.ok(sw.includes("./academy-agent-orchestra.js"), "Expert council must be cached offline");
+assert.ok(!sw.includes("./academy-cinematic-pages.css"), "Retired theme CSS must not be precached");
 
 
 const guidedPractice = fs.readFileSync(new URL("../academy-practice-path.js", import.meta.url), "utf8");

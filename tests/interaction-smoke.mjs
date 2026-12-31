@@ -18,7 +18,7 @@ const browser=await chromium.launch({headless:true,args:['--use-fake-device-for-
 const page=await browser.newPage({serviceWorkers:'block'});
 const errors=[];
 let quranApiOffline=false;
-page.on('pageerror',e=>errors.push(e.message));
+page.on('pageerror',e=>errors.push(e.stack||e.message));
 page.on('console',m=>{if(m.type()==='error'&&!/favicon|manifest/i.test(m.text()))errors.push('console: '+m.text())});
 await page.route('https://api.alquran.cloud/v1/**',async route=>{
   const u=new URL(route.request().url()),p=u.pathname;
@@ -82,7 +82,9 @@ for(const id of ['home','learn','identify','imitate','hifz','voice','tajweed','p
   assert(await page.locator('.view.active').count()===1,'More than one section is visible after navigation: '+id);
 }
 await navigate('more');
-assert(await page.locator('#more .more-tool').count()===10,'More tools directory must contain ten independent destinations');
+const moreDestinations=await page.locator('#more .more-tool').evaluateAll(items=>[...new Set(items.map(item=>item.dataset.go).filter(Boolean))]);
+const requiredMoreDestinations=['practice','imitate','curriculum','studycenter','recitation','audiolab','references','reviewcenter','maqamAssessment','reciters','agent-team','prayer-times','khatmah','azkar','radio'];
+assert(requiredMoreDestinations.every(id=>moreDestinations.includes(id))&&moreDestinations.length===15,'More tools directory must expose fifteen unique destinations including the expert council and daily services; found: '+moreDestinations.join(', '));
 await page.locator('#more [data-go="curriculum"]').click();
 assert(await page.locator('#curriculum').isVisible(),'More tools directory must open its selected tool');
 await navigate('studycenter');
@@ -170,6 +172,7 @@ await page.locator('#loadSurah').click();
 await page.waitForFunction(()=>document.querySelector('#quranStatus')?.textContent.includes('تم عرض'));
 await page.locator('#loadMushafPage').click();
 await page.waitForFunction(()=>document.querySelector('#mushafPageStatus')?.textContent.includes('الصفحة 1'));
+await page.locator('#recitationStudio .maqam-review-fold > summary').click();
 await page.locator('#addAyahReview').click();
 assert((await page.locator('#ayahReviewList').textContent()).includes('الفاتحة'),'Ayah review add failed');
 
@@ -228,8 +231,23 @@ assert(await page.locator('#lacClearReference').isEnabled(),'Reference clear con
 await page.locator('#lacClearReference').click();
 assert((await page.locator('#lacReferenceStatus').textContent()).includes('إزالة المرجع'),'Reference removal did not complete');
 await page.locator('#liveAudioCoach [data-tone="196"]').click();
+assert(await page.locator('#lacObjectiveTests').isVisible(),'Practical live audio tests must be visible in the main lab');
+assert(await page.locator('#lacTestSteady').count()===1,'Steady-pitch test control missing');
+assert(await page.locator('#lacTestGlide').count()===1,'Register-transition test control missing');
+assert(await page.locator('#lacTestSignal').count()===1,'Signal quality test control missing');
+assert(await page.locator('.side [data-view="audiolab"]').count()===1,'Main navigation must open the actual live audio lab');
+assert(await page.locator('.bottomnav [data-view="audiolab"]').count()===1,'Mobile navigation must open the actual live audio lab');
 await page.locator('#lacStart').click();
 await page.waitForFunction(()=>document.querySelector('#lacState')?.textContent==='الميكروفون يعمل',{timeout:8000});
+await page.locator('#lacTestSteady').click();
+await page.waitForFunction(()=>document.querySelector('#lacTestResult')?.textContent.includes('العينات الصالحة'),{timeout:12000});
+assert((await page.locator('#lacTestResult').textContent()).includes('متوسط الطبقة'),'Steady-pitch test must calculate frequency measurements');
+await page.locator('#lacTestGlide').click();
+await page.waitForFunction(()=>document.querySelector('#lacTestResult')?.textContent.includes('العودة'),{timeout:14000});
+assert((await page.locator('#lacTestResult').textContent()).includes('الجواب'),'Register transition test must report all four stages');
+await page.locator('#lacTestSignal').click();
+await page.waitForFunction(()=>document.querySelector('#lacTestResult')?.textContent.includes('متوسط مستوى الإشارة'),{timeout:10000});
+assert((await page.locator('#lacTestResult').textContent()).includes('عينات الطبقة الصالحة'),'Signal test must report captured signal measurements');
 assert(await page.locator('#lacPracticalTraining').count()===1,'Practical voice training room did not render');
 assert(await page.locator('#lacDrillType option').count()===4,'Four guided practical drills are not available');
 await page.locator('#lacDrillType').selectOption('steady');
@@ -249,6 +267,7 @@ await page.locator('#lacStop').click();
 await page.waitForFunction(()=>document.querySelector('#lacDownload')?.disabled===false,{timeout:8000});
 assert(await page.locator('#lacPlayback').evaluate(e=>!e.hidden),'Processed local audio playback did not appear');
 await navigate('recitation');
+await page.locator('#recitationStudio details.maqam-reader-fold').filter({has:page.locator('#startRecitation')}).locator('summary').click();
 assert(await page.locator('#startRecitation').isVisible(),'Main recitation recorder must remain in the dedicated Mushaf workspace');
 await page.locator('#startRecitation').click();
 await page.waitForFunction(()=>document.querySelector('#micState')?.textContent.includes('معالجة خفيفة'),{timeout:8000});
@@ -282,25 +301,16 @@ assert((await page.locator('#masteringState').textContent()).includes('تم تج
 
 
 
-// Local expert orchestration center: honest local routing, plan generation and role handoffs.
+// Local expert council: nine clearly labelled specialist guides with explicit routing.
 await navigate('agent-team');
-assert(await page.locator('#agent-team').evaluate(e=>e.classList.contains('active')),'Expert orchestration view did not open');
-assert(await page.locator('#maoAgents .mao-agent').count()===9,'Expert center must render nine specialist roles');
-await page.locator('#maoBuildPlan').click();
-assert((await page.locator('#maoPlan').textContent()).includes('خطة اليوم'),'Daily learning plan did not generate');
-await page.evaluate(()=>localStorage.setItem('maqamAyahReview_v1',JSON.stringify([{surah:1,surahName:'الفاتحة',ayah:1,type:'مراجعة',note:'اختبار خطة مستحقة',createdAt:new Date(Date.now()-86400000).toISOString(),dueAt:new Date(Date.now()-86400000).toISOString(),status:'جديد'}])));
-await page.locator('#maoBuildPlan').click();
-assert((await page.locator('#maoPlan').textContent()).includes('مراجعة 1 موضع'),'Daily plan did not prioritize a due Quran review');
-const savedExpertPlan=await page.evaluate(()=>JSON.parse(localStorage.getItem('maqamAgentOrchestra_v1')||'{}'));
-assert(savedExpertPlan.target==='hifz'&&savedExpertPlan.dueReviews===1,'Due-review plan was not saved with the correct destination and count');
-await page.locator('#maoOpenTask').click();
-assert(await page.locator('#hifz').evaluate(e=>e.classList.contains('active')),'Due-review plan did not route to Quran memorization');
-await page.evaluate(()=>localStorage.removeItem('maqamAyahReview_v1'));
-await navigate('agent-team');
-await page.locator('#maoAgents [data-agent="maqam"]').click();
-assert(await page.locator('#learn').evaluate(e=>e.classList.contains('active')),'Maqam specialist did not route to the maqam school');
-await navigate('agent-team');
-assert((await page.locator('#maoChecks').textContent()).includes('متاح في الواجهة'),'Feature readiness checks did not run');
+assert(await page.locator('#agent-team').evaluate(e=>e.classList.contains('active')),'Expert council view did not open');
+assert(await page.locator('#agent-team .expert-row').count()===9,'Expert council must render nine specialist roles');
+await page.locator('#agent-team [data-expert="maqam"]').click();
+assert(await page.locator('#maqamExpertReader.is-open').isVisible(),'Maqam expert details did not open');
+assert((await page.locator('#maqamExpertTitle').textContent()).includes('المقامات'),'Maqam expert title is missing');
+await page.locator('#maqamExpertGo').click();
+assert(await page.locator('#learn').evaluate(e=>e.classList.contains('active')),'Maqam expert did not route to the maqam school');
+
 
 
 await page.evaluate(()=>window.go&&window.go('reciters'));
@@ -321,8 +331,9 @@ await page.locator('#mstSpeed').selectOption('0.85');
 await page.locator('#mstStop').click();
 assert((await page.locator('#mstStatus').textContent()).includes('إيقاف'),'Segment trainer stop action did not respond');
 
-await navigate('hifz');
-assert(await page.locator('#maqamReviewManager').count()===1,'Review management center must render in the Mushaf workspace');
+await navigate('reviewcenter');
+assert(await page.locator('#reviewcenter').evaluate(e=>e.classList.contains('active')),'Review management must open in its dedicated review center');
+assert(await page.locator('#maqamReviewManager').count()===1,'Review management center must render in its dedicated page');
 await page.evaluate(()=>localStorage.setItem('maqamAyahReview_v1',JSON.stringify([{surah:1,surahName:'الفاتحة',ayah:1,type:'مخرج حرف',note:'اختبار مراجعة',createdAt:new Date().toISOString(),dueAt:new Date().toISOString(),status:'جديد'}])));
 await page.locator('#mrmRefresh').click();
 await page.waitForFunction(()=>document.querySelector('#mrmTotal')?.textContent.includes('1 موضع'));
@@ -355,11 +366,15 @@ await page.locator('#agsQuery').fill('مصحف');
 assert(await page.locator('#agsResults .ags-result').count()>0,'Global academy search must return matching learning sections');
 await page.locator('#agsResults .ags-result').first().click();
 assert(await page.locator('.view.active').first().getAttribute('id')==='hifz','Global search must open the relevant Quran memorization section');
+await page.locator('#agsQuery').fill('مواقيت الصلاة');
+assert(await page.locator('#agsResults .ags-result').count()>0,'Global search must discover dynamically added prayer services');
+await page.locator('#agsResults .ags-result').first().click();
+assert(await page.locator('.view.active').first().getAttribute('id')==='prayer-times','Global search must open the prayer times service');
 
 await page.setViewportSize({width:390,height:844});
 await page.reload({waitUntil:'domcontentloaded'});
 await page.waitForSelector('#maqamFoundationCourse',{state:'attached'});
-for(const id of ['home','learn','identify','imitate','hifz','progress','practice']){
+for(const id of ['home','learn','identify','imitate','hifz','progress','practice','prayer-times','khatmah','azkar','radio','reciters']){
   await navigate(id);
   assert(await page.locator('.view.active').first().getAttribute('id')===id,'Mobile navigation failed: '+id);
 }
@@ -406,6 +421,41 @@ page.once('dialog',dialog=>dialog.accept());
 await page.locator('#mgpClear').click();
 assert(await page.evaluate(()=>JSON.parse(localStorage.getItem('maqamGuidedPractice_v1')||'[]').length===0),'Guided practice history clear action failed');
 
+// Reference-inspired daily services: prayer calculation, local khatma and tasbih.
+await navigate('khatmah');
+await page.locator('#mpsKDays').selectOption('30');
+await page.locator('#mpsKStart').fill('600');
+await page.locator('#mpsKCreate').click();
+const referenceKhatmahPlan=await page.evaluate(()=>JSON.parse(localStorage.getItem('maqamKhatmah_v1')||'null'));
+assert(referenceKhatmahPlan&&referenceKhatmahPlan.schedule.length===30,'Khatmah plan must create the requested number of days');
+assert(referenceKhatmahPlan.schedule.reduce((n,d)=>n+d.count,0)===604,'Khatmah plan must distribute all 604 pages');
+assert(referenceKhatmahPlan.schedule[0].ranges[0][0]===600,'Khatmah plan must respect the selected start page');
+await page.locator('#mpsKPlan [data-kday="1"]').check();
+assert((await page.locator('#mpsKSummary').textContent()).includes('١ / ٣٠'),'Khatmah completion must update immediately');
+await navigate('azkar');
+await page.locator('#mpsZTap').click();
+assert((await page.locator('#mpsZDisplay').textContent()).trim()==='١','Tasbih counter must increment');
+assert((await page.evaluate(()=>JSON.parse(localStorage.getItem('maqamTasbih_v1')||'{}').count))===1,'Tasbih count must persist locally');
+await page.route('https://api.aladhan.com/**',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({code:200,data:{timings:{Fajr:'04:30',Sunrise:'05:55',Dhuhr:'11:50',Asr:'15:10',Maghrib:'17:45',Isha:'19:00'},date:{readable:'31 Dec 2026'},meta:{timezone:'Africa/Cairo'}}})}));
+await navigate('prayer-times');
+await page.locator('#mpsPrayerForm button[type="submit"]').click();
+await page.waitForFunction(()=>document.querySelector('#mpsPrayerStatus')?.textContent.includes('تم تحديث'));
+assert((await page.locator('#mpsPrayerTimes').textContent()).includes('04:30'),'Prayer times must render the returned daily timings');
+await navigate('radio');
+assert(await page.locator('#radio a[href="https://misrquran.gov.eg/home"]').count()===1,'Radio screen must link to the official broadcaster without rehosting its stream');
+await navigate('home');
+assert(await page.locator('#maqamPlatformServices .mps-home-grid button').count()===4,'Home must expose the four daily service shortcuts');
+
+// Home resume card must recover the last saved Mushaf and ayah positions.
+await page.evaluate(()=>{localStorage.setItem('maqamQuranPosition',JSON.stringify({surah:18,ayah:1}));localStorage.setItem('maqamMushafPosition',JSON.stringify({page:293}));});
+await page.reload({waitUntil:'domcontentloaded'});
+await page.waitForSelector('#mpsResumeReading');
+assert((await page.locator('#mpsResumeTitle').textContent()).includes('استأنف'),'Home must offer to resume the last reading position');
+assert((await page.locator('#mpsResumeDetail').textContent()).includes('٢٩٣'),'Home resume card must show the saved Mushaf page');
+assert((await page.locator('#mpsResumeDetail').textContent()).includes('١٨'),'Home resume card must show the saved surah number');
+await page.locator('#mpsResumeReading [data-go="recitation"]').click();
+assert(await page.locator('#recitation').evaluate(e=>e.classList.contains('active')),'Resume card must open the dedicated Mushaf reader');
+await page.waitForFunction(()=>document.querySelector('#mushafPage')?.value==='293');
 assert(errors.length===0,'Browser JavaScript errors:\n'+errors.join('\n'));
 console.log('PASS: navigation, lessons, quizzes, tajweed, study hub, assessment, articulation, skills lab, Quran loading, review actions, live audio capture, and guided practice workflow.');
 await browser.close();
