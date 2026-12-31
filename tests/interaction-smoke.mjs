@@ -55,14 +55,18 @@ assert(await page.locator('#mcpStages .mcp-stage').count()===10,'Complete learni
 await page.locator('#maqamCompletePath .mcp-stage-picker > summary').click();
 assert(await page.locator('#mcpStages [data-stage="0"]').isVisible(),'Stage picker must open before selecting a stage');
 await page.locator('#mcpStages [data-stage="0"]').click();
-assert(await page.locator('#mcpLesson .mcp-lesson').count()===3,'Beginner foundation stage must show three lessons');
-for(let i=0;i<3;i++)await page.locator('#mcpLesson [data-done="'+i+'"]').click();
-await page.locator('#mcpStartQuiz').click();
+assert(await page.locator('#mcpLesson h2').count()===1,'Selected foundation lesson must render');
+for(let i=0;i<3;i++){
+  await page.locator('#mcpPracticeDone').check();
+  await page.locator('#mcpComplete').click();
+}
+assert(await page.locator('#mcpQuiz').isVisible(),'Completing all foundation lessons must open the stage quiz');
 await page.locator('#mcpQuiz input[name="mcpq0"][value="1"]').check();
 await page.locator('#mcpQuiz input[name="mcpq1"][value="2"]').check();
 await page.locator('#mcpQuiz input[name="mcpq2"][value="0"]').check();
 await page.locator('#mcpSubmit').click();
 assert((await page.locator('#mcpResult').textContent()).includes('اجتزت المرحلة'),'Learning path stage quiz did not unlock the next stage');
+await page.locator('#mcpResult button').click();
 assert(await page.locator('#mcpStages [data-stage="1"]').isEnabled(),'Second stage did not unlock after first stage quiz');
 
 await page.waitForSelector('#maqamFoundationCourse',{state:'attached'});
