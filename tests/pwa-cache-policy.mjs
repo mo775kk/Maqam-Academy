@@ -94,7 +94,7 @@ assert.ok(indexHtml.includes("academy-clean-academy.css"), "Unified academy styl
 assert.ok(!indexHtml.includes("academy-cinematic-pages.css"), "Retired cinematic theme layer must not be loaded");
 assert.ok(!indexHtml.includes("academy-premium-interface.css"), "Retired premium theme layer must not be loaded");
 assert.ok(indexHtml.includes("academy-page-mode"), "Section navigation must switch to a focused page mode");
-assert.ok(indexHtml.includes("history.replaceState"), "Section navigation must support browser history");
+assert.ok(fs.readFileSync(new URL("../academy-focused-navigation.js", import.meta.url), "utf8").includes("history.replaceState"), "Section navigation must support browser history");
 assert.ok(cleanCss.includes("body.academy-page-mode .side"), "Side navigation must be hidden inside a focused section");
 assert.ok(cleanCss.includes("#maqamDashboard .ma-path-grid"), "Unified dashboard must style the main learning paths");
 assert.ok(sw.includes("./academy-clean-academy.css"), "Unified academy stylesheet must be cached for offline use");
