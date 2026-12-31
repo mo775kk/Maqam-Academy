@@ -50,7 +50,7 @@ const host=document.createElement('section');host.id='maqamCompletePath';host.cl
 host.innerHTML='<div class="sectionhead"><div><h2>مسارك التعليمي</h2><p class="muted" id="mcpSummary">تابع من حيث توقفت</p></div><span class="badge" id="mcpTotal">0%</span></div><div class="progress"><i id="mcpBar"></i></div><section id="mcpCurrent" class="mcp-current" aria-live="polite"></section><details class="mcp-stage-picker"><summary>عرض المراحل السابقة والتالية</summary><div class="grid" id="mcpStages"></div></details><div id="mcpLesson" class="card" hidden></div><div id="mcpQuiz" class="card" hidden></div>'
 const home=document.getElementById('curriculum');if(!home)return;home.appendChild(host);
 const style=document.createElement('style');style.textContent='#maqamCompletePath .mcp-stage{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:13px}#maqamCompletePath .mcp-stage h3{margin:4px 0}#maqamCompletePath .mcp-stage p{font-size:.88rem;color:var(--muted)}#maqamCompletePath .mcp-stage button{margin:5px 4px 0 0}#maqamCompletePath .mcp-lesson{border-bottom:1px solid var(--line);padding:10px 0}#maqamCompletePath .mcp-lesson button{margin-top:7px}#maqamCompletePath .mcp-quiz-choice{display:block;width:100%;text-align:right;background:white;border:1px solid var(--line);padding:10px;border-radius:10px;margin:7px 0}#maqamCompletePath .mcp-quiz-choice:focus{outline:2px solid var(--green)}';document.head.append(style);
-function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(_){const note=$('#mcpSummary');if(note)note.textContent='تعذر حفظ التقدم على هذا الجهاز.'}render()}
 function stageOpen(i){return i===0||!!state.passed[stages[i-1].id]}
 function count(){return stages.reduce((n,s)=>n+s.lessons.filter((_,j)=>state.completed[s.id+'_'+j]).length,0)}
 function render(){
@@ -126,13 +126,13 @@ function openQuiz(i){
  const stage=stages[i],qs=quizBank[i],el=$('#mcpQuiz');
  if(stage.lessons.some((_,j)=>!state.completed[stage.id+'_'+j])){openStage(i);return}
  $('#mcpLesson').hidden=true;el.hidden=false;
- el.innerHTML='<button class="btn light" id="mcpQuizBack">رجوع للدروس</button><h2>اختبار '+esc(stage.title)+'</h2><p>أجب عن الأسئلة الثلاثة. يمكنك إعادة المحاولة دون عقوبة.</p>'+qs.map((q,j)=>'<fieldset class="mcp-question"><legend>'+(j+1)+'. '+esc(q[0])+'</legend>'+q[1].map((answer,k)=>'<label class="mcp-quiz-choice"><input type="radio" name="mcpq'+j+'" value="'+k+'"> '+esc(answer)+'</label>').join('')+'</fieldset>').join('')+'<button class="btn gold" id="mcpSubmit">تصحيح الإجابات</button><p id="mcpResult" aria-live="polite"></p>';
+ el.innerHTML='<button class="btn light" id="mcpQuizBack">رجوع للدروس</button><h2>اختبار '+esc(stage.title)+'</h2><p>أجب عن الأسئلة الثلاثة. تحتاج إلى إجابتين صحيحتين للانتقال، ويمكنك إعادة المحاولة دون عقوبة.</p>'+qs.map((q,j)=>'<fieldset class="mcp-question"><legend>'+(j+1)+'. '+esc(q[0])+'</legend>'+q[1].map((answer,k)=>'<label class="mcp-quiz-choice"><input type="radio" name="mcpq'+j+'" value="'+k+'"> '+esc(answer)+'</label>').join('')+'</fieldset>').join('')+'<button class="btn gold" id="mcpSubmit">تصحيح الإجابات</button><p id="mcpResult" aria-live="polite"></p>';
  $('#mcpQuizBack').onclick=()=>openStage(i);
  $('#mcpSubmit').onclick=()=>{
   let score=0;
   for(let j=0;j<qs.length;j++){const value=$('input[name="mcpq'+j+'"]:checked',el);if(!value){$('#mcpResult').textContent='أكمل الإجابات الثلاثة أولًا.';return}if(+value.value===qs[j][2])score++}
   const pct=Math.round(score/qs.length*100);
-  if(pct>=80){
+  if(score>=2){
    state.passed[stage.id]={score:pct,date:new Date().toISOString()};
    try{localStorage.setItem(KEY,JSON.stringify(state))}catch(_){}
    $('#mcpResult').textContent='نتيجتك '+pct+'% — اجتزت المرحلة.';
