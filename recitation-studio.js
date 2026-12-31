@@ -91,9 +91,11 @@ host.prepend(box);
  };
  const progressFold=fold('سجل الحفظ والإنجاز','افتحه عند تسجيل دقائق الحفظ أو مراجعة تقدمك.');
  if(progress)progressFold.appendChild(progress);
- const surahFold=fold('القراءة حسب السورة','اختر سورة لعرضها بالتشكيل أو انتقل إلى آية محددة.');
- if(surahSelect)surahFold.appendChild(surahSelect);
+ const surahFold=fold('قراءة السورة كاملة','افتح هذا القسم لعرض السورة كاملة بالتشكيل مع التنقل بين الآيات.');
  if(quranVerses)surahFold.appendChild(quranVerses);
+ const surahPicker=document.createElement('div');surahPicker.className='mushaf-surah-picker';
+ const pickerLabel=document.createElement('label');pickerLabel.htmlFor='recSurah';pickerLabel.textContent='فهرس السور الـ١١٤';
+ surahPicker.append(pickerLabel);if(surahSelect)surahPicker.appendChild(surahSelect);
  for(const id of ['hideQuranText','showQuranText','saveQuranPosition']){
   const button=byId(id);if(button){const row=button.closest('.rec-actions');if(row&&!surahFold.contains(row))surahFold.appendChild(row)}
  }
@@ -113,7 +115,7 @@ host.prepend(box);
   movable.forEach(el=>pageTools.appendChild(el));
   if(pageNav&&pageView)pageReader.replaceChildren(pageNav,pageView,pageTools);
  }
- box.replaceChildren(heading,pageReader,surahFold,progressFold,pageExtras,tail,disclaimer);
+ box.replaceChildren(heading,surahPicker,pageReader,surahFold,progressFold,pageExtras,tail,disclaimer);
 })();
 const style=document.createElement('style');style.textContent=`
 #recitationStudio .rec-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
