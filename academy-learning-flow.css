@@ -45,3 +45,13 @@
 #maqamCompletePath .mcp-due-review b{color:#164d3e}
 #maqamCompletePath .mcp-due-review span{flex:1;min-width:120px;color:#66766d}
 #maqamCompletePath .mcp-due-review button{min-height:40px}
+
+#studycenter>.sectionhead{display:none!important}
+#maqamLearningCenter{margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+#maqamLearningCenter>.sectionhead{margin:0 0 14px}
+#maqamLearningCenter .lc-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin:14px 0}
+#maqamLearningCenter .lc-day{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:62px;padding:8px 2px;border:1px solid #e5ddc9;border-radius:10px;background:#fffdf7;color:#35483e;font-size:.8rem}
+#maqamLearningCenter .lc-day input{width:21px;height:21px;margin:0;accent-color:#164d3e}
+#maqamLearningCenter .progress{height:9px;border-radius:20px;background:#e8e4d8;overflow:hidden}
+#maqamLearningCenter .progress i{display:block;height:100%;background:#236b54;transition:width .2s}
+@media(max-width:440px){#maqamLearningCenter .lc-week{gap:4px}#maqamLearningCenter .lc-day{font-size:.68rem;min-height:58px}}
