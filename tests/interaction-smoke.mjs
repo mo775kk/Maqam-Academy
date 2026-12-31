@@ -379,7 +379,7 @@ await page.locator('#agsResults .ags-result').first().click();
 assert(await page.locator('.view.active').first().getAttribute('id')==='prayer-times','Global search must open the prayer times service');
 
 await navigate('reciters');
-await page.waitForFunction(()=>document.querySelector('#mrpCatalogStatus')?.textContent.includes('100 قارئًا'));
+await page.waitForFunction(()=>document.querySelector('#mrpCatalogStatus')?.textContent.includes('100 قارئًا') && document.querySelectorAll('#mrpReciter option').length===100);
 assert(await page.locator('#mrpReciter option').count()===100,'Reciter directory must cap the visible live catalogue at 100 entries');
 await page.locator('#mrpReciterSearch').fill('قارئ تجريبي 42');
 assert(await page.locator('#mrpReciter option').count()===1,'Reciter directory search must filter the live catalogue');
