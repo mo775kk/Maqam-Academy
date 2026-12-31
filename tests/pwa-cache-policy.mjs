@@ -59,6 +59,7 @@ assert.match(recitationStudio, /originalBlob=blob/, "Original recording must be 
 const learningCenter = fs.readFileSync(new URL("../academy-learning-center.js", import.meta.url), "utf8");
 const completePath = fs.readFileSync(new URL("../academy-complete-learning-path.js", import.meta.url), "utf8");
 const liveAudioLab = fs.readFileSync(new URL("../academy-live-audio-lab.js", import.meta.url), "utf8");
+const liveAudioTests = fs.readFileSync(new URL("../academy-live-audio-tests.js", import.meta.url), "utf8");
 const indexHtml = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
 assert.match(indexHtml, /academy-learning-center\.js/, "Integrated learning center must be loaded by the academy");
 assert.match(sw, /\.\/academy-learning-center\.js/, "Learning center must be included in the offline PWA shell");
@@ -78,6 +79,10 @@ assert.match(indexHtml, /more-tool/, "Compact tools directory must provide indep
 assert.match(completePath, /getElementById\(\x27curriculum\x27\)/, "Complete curriculum must mount only in its dedicated page");
 assert.match(learningCenter, /getElementById\(\x27studycenter\x27\)/, "Study center must mount only in its dedicated page");
 assert.match(liveAudioLab, /querySelector\(\x27#audiolab\x27\)/, "Live audio lab must mount only in its dedicated page");
+assert.match(indexHtml, /academy-live-audio-tests\.js/, "Practical live audio tests must be integrated into the academy");
+assert.match(sw, /\.\/academy-live-audio-tests\.js/, "Practical live audio tests must be cached for offline shell use");
+for (const testId of ["lacTestSteady", "lacTestGlide", "lacTestSignal"]) assert.match(liveAudioTests, new RegExp(testId), `Missing practical audio test: ${testId}`);
+assert.match(liveAudioTests, /createElement\(\x27style\x27\)/, "Practical test interface must provide its own responsive layout");
 assert.match(recitationStudio, /querySelector\(\x27#recitation\x27\)/, "Recitation studio must mount only in its dedicated page");
 const maqamReferences = fs.readFileSync(new URL("../maqam-reference-library.js", import.meta.url), "utf8");
 const studyHub = fs.readFileSync(new URL("../academy-study-hub.js", import.meta.url), "utf8");
