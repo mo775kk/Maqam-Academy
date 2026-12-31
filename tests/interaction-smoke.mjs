@@ -82,7 +82,7 @@ for(const id of ['home','learn','identify','imitate','hifz','voice','tajweed','p
   assert(await page.locator('.view.active').count()===1,'More than one section is visible after navigation: '+id);
 }
 await navigate('more');
-assert(await page.locator('#more .more-tool').count()===7,'More tools directory must contain seven independent destinations');
+assert(await page.locator('#more .more-tool').count()===10,'More tools directory must contain ten independent destinations');
 await page.locator('#more [data-go="curriculum"]').click();
 assert(await page.locator('#curriculum').isVisible(),'More tools directory must open its selected tool');
 await navigate('studycenter');
