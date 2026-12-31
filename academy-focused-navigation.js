@@ -1,31 +1,60 @@
 (()=>{'use strict';
-const sectionFor={
- academyGlobalSearch:'home',maqamDashboard:'home',
- academyMaqamAtlas:'learn',maqamGuidedPractice:'learn',
- recitationStudio:'recitation',academyReviewManager:'progress',
- liveAudioCoach:'voice'
+const destinations={
+ academyGlobalSearch:'more',
+ maqamDashboard:'home',
+ academyMaqamAtlas:'learn',
+ maqamGuidedPractice:'studycenter',
+ recitationStudio:'recitation',
+ maqamReviewManager:'reviewcenter',
+ maqamStudyHub:'reviewcenter',
+ liveAudioCoach:'audiolab',
+ maqamVisualStudio:'audiolab',
+ maqamAudioTeacher:'learn',
+ maqamVoiceTutor:'studycenter',
+ maqamFoundationCourse:'tajweed',
+ articulationLab:'tajweed',
+ maqamSkillsLab:'tajweed',
+ maqamAssessment:'reviewcenter',
+ maqamInclusivePath:'curriculum',
+ maqamReciterPractice:'imitate',
+ maqamSegmentTrainer:'imitate',
+ academyPlus:'more'
 };
+const $=id=>document.getElementById(id);
 function placeModules(){
- for(const [id,viewId] of Object.entries(sectionFor)){
-  const node=document.getElementById(id),view=document.getElementById(viewId);
-  if(node&&view&&!view.contains(node))view.appendChild(node);
+ for(const [id,target] of Object.entries(destinations)){
+  const node=$(id),host=$(target);
+  if(node&&host&&!host.contains(node))host.appendChild(node);
  }
 }
-function navigateFromControl(event){
- const control=event.target&&event.target.closest?event.target.closest('[data-view],[data-go]'):null;
+function setCurrentPage(){
+ const active=document.querySelector('.main>.view.active');
+ if(!active)return;
+ document.body.classList.toggle('academy-page-mode',active.id!=='home');
+ document.querySelectorAll('.navbtn[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===active.id));
+ document.querySelectorAll('.bottomnav [data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===active.id));
+ active.setAttribute('aria-current','page');
+ document.querySelectorAll('.main>.view:not(.active)').forEach(v=>v.removeAttribute('aria-current'));
+}
+function onNavigation(event){
+ const control=event.target?.closest?.('[data-view],[data-go]');
  if(!control)return;
- const id=control.dataset.view||control.dataset.go;
- if(!id||!document.getElementById(id)?.classList.contains('view'))return;
+ const id=control.dataset.view||control.dataset.go, page=$(id);
+ if(!page?.classList.contains('view'))return;
  if(typeof window.go==='function'){
-  event.preventDefault();
-  event.stopImmediatePropagation();
+  event.preventDefault();event.stopImmediatePropagation();
   window.go(id);
+  history.replaceState(null,'','#'+id);
+  setCurrentPage();
+  window.scrollTo({top:0,behavior:'instant'});
  }
 }
-document.addEventListener('DOMContentLoaded',placeModules,{once:true});
-placeModules();
-const observer=new MutationObserver(()=>placeModules());
-observer.observe(document.body,{childList:true,subtree:true});
-document.addEventListener('click',navigateFromControl,true);
-window.addEventListener('hashchange',placeModules);
+function init(){
+ placeModules();setCurrentPage();
+ document.addEventListener('click',onNavigation,true);
+ window.addEventListener('hashchange',()=>{placeModules();const id=location.hash.slice(1);if($(id)?.classList.contains('view')&&typeof window.go==='function')window.go(id);setCurrentPage()});
+ const observer=new MutationObserver(()=>{placeModules();setCurrentPage()});
+ observer.observe(document.querySelector('.main')||document.body,{childList:true,subtree:true});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
