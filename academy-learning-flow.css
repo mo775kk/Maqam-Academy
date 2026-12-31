@@ -40,3 +40,8 @@
  #maqamCompletePath .mcp-lesson-progress .progress{width:100%}
  #maqamCompletePath .mcp-explain{font-size:1rem;line-height:2.05}
 }
+
+#maqamCompletePath .mcp-due-review{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:15px;padding-top:13px;border-top:1px solid #e5ddc9}
+#maqamCompletePath .mcp-due-review b{color:#164d3e}
+#maqamCompletePath .mcp-due-review span{flex:1;min-width:120px;color:#66766d}
+#maqamCompletePath .mcp-due-review button{min-height:40px}
