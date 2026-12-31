@@ -8,7 +8,7 @@ try{const saved=JSON.parse(localStorage.getItem(KEY)||'{}');if(saved&&typeof sav
 const el=existing||document.createElement('section');el.id='maqamLearningCenter';el.className='card';
 el.innerHTML='<div class="sectionhead"><div><h2>خطة الأسبوع</h2><p class="muted">علّم اليوم بعد إتمام جلسة تعلم فعلية.</p></div></div><label for="lcGoal">عدد أيام التعلم المستهدف</label><select id="lcGoal" class="field"><option value="3">3 أيام</option><option value="5">5 أيام</option><option value="7">7 أيام</option></select><div id="lcWeek" class="lc-week"></div><div class="progress"><i id="lcBar"></i></div><p id="lcSummary" class="muted" aria-live="polite"></p>';
 if(!existing)host.append(el);
-const $=id=>el.querySelector('#'+id);
+const $=selector=>el.querySelector(selector.startsWith('#')?selector:'#'+selector);
 const names=['الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت','الأحد'];
 function weekDates(){const now=new Date(),day=(now.getDay()+6)%7,start=new Date(now);start.setDate(now.getDate()-day);return Array.from({length:7},(_,i)=>{const d=new Date(start);d.setDate(start.getDate()+i);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(_){}render()}
