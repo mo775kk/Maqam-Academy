@@ -23,7 +23,7 @@ jobs:
           const fs = require('fs');
           const { spawnSync } = require('child_process');
           const html = fs.readFileSync('index.html', 'utf8');
-          const files = [...html.matchAll(/<script[^>]+src=["']\.\/([^"']+)["'][^>]*>/g)].map(match => match[1]);
+          const files = [...html.matchAll(/<script[^>]+src=["']\.\/([^"'?#]+)(?:[?#][^"']*)?["'][^>]*>/g)].map(match => match[1]);
           for (const file of [...new Set(files)]) {
             const result = spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' });
             if (result.status !== 0) {
@@ -49,7 +49,7 @@ jobs:
           node <<'NODE'
           const fs = require('fs');
           const html = fs.readFileSync('index.html','utf8');
-          const scripts = [...html.matchAll(/<script[^>]+src=[\"']\.\/([^\"']+)[\"']/g)].map(m => m[1]);
+          const scripts = [...html.matchAll(/<script[^>]+src=["']\.\/([^"'?#]+)(?:[?#][^"']*)?["']/g)].map(m => m[1]);
           if (!scripts.length) throw new Error('No local scripts found in index.html');
           for (const file of scripts) {
             if (!fs.existsSync(file)) throw new Error('Missing local script: ' + file);
