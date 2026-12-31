@@ -14,7 +14,6 @@ const destinations={
  maqamFoundationCourse:'tajweed',
  articulationLab:'tajweed',
  maqamSkillsLab:'tajweed',
- maqamAssessment:'reviewcenter',
  maqamInclusivePath:'curriculum',
  maqamReciterPractice:'imitate',
  maqamSegmentTrainer:'imitate',
@@ -50,7 +49,22 @@ function onNavigation(event){
  }
 }
 function init(){
- placeModules();setCurrentPage();
+ placeModules();
+ if(typeof window.go==='function'&&!window.go.__maqamFocused){
+  const originalGo=window.go;
+  const wrappedGo=function(id,opts){
+   originalGo.call(this,id,opts);
+   const target=$(id);
+   if(target?.classList.contains('view')){
+    history.replaceState(null,'','#'+id);
+    setCurrentPage();
+    window.scrollTo(0,0);
+   }
+  };
+  wrappedGo.__maqamFocused=true;
+  window.go=wrappedGo;
+ }
+ setCurrentPage();
  document.addEventListener('click',onNavigation,true);
  window.addEventListener('hashchange',()=>{placeModules();const id=location.hash.slice(1);if($(id)?.classList.contains('view')&&typeof window.go==='function')window.go(id);setCurrentPage()});
  const observer=new MutationObserver(()=>{placeModules();setCurrentPage()});
