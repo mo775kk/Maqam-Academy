@@ -82,7 +82,7 @@ function render(){
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function targetForStage(id){
- return ({start:'home',letters:'tajweed',vowels:'tajweed',articulation:'tajweed',tajweed:'tajweed',mushaf:'recitation',memorize:'recitation',voice:'voice',maqamat:'learn',mastery:'identify'})[id]||'tajweed';
+ return ({start:'tajweed',letters:'tajweed',vowels:'tajweed',articulation:'tajweed',tajweed:'tajweed',mushaf:'hifz',memorize:'hifz',voice:'voice',maqamat:'maqam',mastery:'tajweed'})[id]||'tajweed';
 }
 function openStage(i,j,reviewMode=false){
  if(!stageOpen(i))return;
@@ -92,7 +92,7 @@ function openStage(i,j,reviewMode=false){
  $('#mcpQuiz').hidden=true;el.hidden=false;
  el.innerHTML='<button class="btn light" id="mcpBack">رجوع للمسار</button><div class="mcp-lesson-progress"><span>المرحلة '+(i+1)+' · الدرس '+(index+1)+' من '+stage.lessons.length+'</span><div class="progress"><i style="width:'+((index+1)/stage.lessons.length*100)+'%"></i></div></div><h2>'+esc(lesson[0])+'</h2><h3>افهم الفكرة</h3><p class="mcp-explain">'+esc(lesson[1])+'</p><div class="mcp-practice"><b>طبّق الآن</b><p>'+esc(lesson[2])+'</p><button class="btn light" id="mcpOpenTool">افتح أداة التطبيق</button></div><label class="mcp-confirm"><input type="checkbox" id="mcpPracticeDone"> نفذت التدريب بنفسي</label><button class="btn gold" id="mcpComplete" '+(state.completed[key]?'':'disabled')+'>'+(reviewMode?'سجل إتمام المراجعة':state.completed[key]?'تم تسجيل التدريب ✓':'تأكيد إتمام التدريب')+'</button><p class="muted" id="mcpFeedback" aria-live="polite"></p>';
  $('#mcpBack').onclick=()=>{el.hidden=true;render()};
- $('#mcpOpenTool').onclick=()=>{const target=targetForStage(stage.id);if(typeof window.go==='function')window.go(target)};
+ $('#mcpOpenTool').onclick=()=>{try{localStorage.setItem('maqamGuidedPracticePreset',targetForStage(stage.id))}catch(_){}if(typeof window.go==='function')window.go('practice')};
  const check=$('#mcpPracticeDone');
  check.checked=!!state.completed[key];
  $('#mcpComplete').disabled=!check.checked&&!state.completed[key];
