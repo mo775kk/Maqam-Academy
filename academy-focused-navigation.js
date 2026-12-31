@@ -38,6 +38,8 @@ function placeModules(){
 function setCurrentPage(){
  const active=document.querySelector('.main>.view.active');
  if(!active)return;
+ const back=$('academyPageBack');
+ if(back)back.hidden=active.id==='home';
  document.body.classList.toggle('academy-page-mode',active.id!=='home');
  document.querySelectorAll('.navbtn[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===active.id));
  document.querySelectorAll('.bottomnav [data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===active.id));
@@ -58,7 +60,17 @@ function onNavigation(event){
   window.scrollTo(0,0);
  }
 }
+function ensureBackButton(){
+ const actions=document.querySelector('.top-actions');
+ if(!actions||$('academyPageBack'))return;
+ const back=document.createElement('button');
+ back.type='button';back.id='academyPageBack';back.className='iconbtn';
+ back.textContent='← الرئيسية';back.setAttribute('aria-label','العودة إلى الصفحة الرئيسية');
+ back.addEventListener('click',()=>{if(typeof window.go==='function')window.go('home')});
+ actions.prepend(back);
+}
 function init(){
+ ensureBackButton();
  placeModules();
  if(typeof window.go==='function'&&!window.go.__maqamFocused){
   const originalGo=window.go;
