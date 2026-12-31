@@ -72,6 +72,48 @@ box.innerHTML=`
 <div class="rec-grid"><select id="reviewType" class="field"><option value="مخرج حرف">مخرج حرف</option><option value="حركة أو تشكيل">حركة أو تشكيل</option><option value="مد">مد</option><option value="غنة">غنة</option><option value="وقف وابتداء">وقف وابتداء</option><option value="صفة حرف">صفة حرف</option><option value="أخرى">أخرى</option></select><input id="reviewNote" class="field" placeholder="ملاحظة اختيارية للمعلم"></div>
 <div class="rec-actions"><button class="btn" id="addAyahReview">إضافة موضع للمراجعة</button><button class="btn light" id="showAyahReviews">عرض قائمة المراجعة</button></div><div id="ayahReviewList" class="muted"></div><div class="card" id="reviewScheduler" style="margin-top:12px"><h3>جدول المراجعة المتباعدة</h3><p class="muted">بعد مراجعة الموضع، اختر حالته ليقترح النظام موعدًا لاحقًا. هذا تنظيم للمذاكرة وليس تقييمًا آليًا للتلاوة.</p><p id="reviewQueueSummary" aria-live="polite">جارٍ تجهيز قائمة المراجعة…</p><div id="reviewQueue"></div></div>\n<div class="notice" style="margin-top:10px">لا نقوم بتغيير طبقة التلاوة تلقائيًا أو تطبيق Auto-Tune؛ فهذا قد يغيّر هيئة الأداء ويخفي مواضع تحتاج إلى تصحيح حقيقي. المؤشر يساعدك على ملاحظة مدى الصوت وثباته، أما مخارج الحروف والمدود والغنة والوقف فلا بد من تقييمها بنموذج متخصص ومراجعة معلّم متقن.</div>`;
 host.prepend(box);
+/* Put the printed-page reader first; keep secondary workflows available but folded away. */
+(()=>{
+ const byId=id=>box.querySelector('#'+id);
+ const heading=box.querySelector(':scope > .sectionhead');
+ const notice=box.querySelector(':scope > .notice');
+ const progress=byId('maqamDailyProgress');
+ const pageReader=box.querySelector(':scope > .mushaf-pages');
+ if(!heading||!pageReader)return;
+ const fold=(title,description)=>{
+  const d=document.createElement('details');d.className='maqam-reader-fold';
+  const summary=document.createElement('summary');summary.textContent=title;d.appendChild(summary);
+  if(description){const p=document.createElement('p');p.className='muted';p.textContent=description;d.appendChild(p)}
+  return d;
+ };
+ const progressFold=fold('سجل الحفظ والإنجاز','افتحه عند تسجيل دقائق الحفظ أو مراجعة تقدمك.');
+ if(progress)progressFold.appendChild(progress);
+ const surahFold=fold('القراءة حسب السورة','اختر سورة لعرضها بالتشكيل أو انتقل إلى آية محددة.');
+ const firstGrid=pageReader.previousElementSibling;
+ if(firstGrid?.classList.contains('rec-grid'))surahFold.appendChild(firstGrid);
+ const pageExtras=fold('خيارات المصحف والتحميل','البحث والتنقل والحفظ دون اتصال.');
+ const afterPage=pageReader.nextElementSibling;
+ if(afterPage?.classList.contains('rec-actions'))pageExtras.appendChild(afterPage);
+ const quranProgress=pageExtras.nextElementSibling;
+ if(quranProgress?.classList.contains('rec-progress'))pageExtras.appendChild(quranProgress);
+ const quranStatus=pageExtras.nextElementSibling;
+ if(quranStatus?.id==='quranStatus')pageExtras.appendChild(quranStatus);
+ const attribution=pageExtras.nextElementSibling;
+ if(attribution?.id==='quranAttribution')pageExtras.appendChild(attribution);
+ const quranVerses=pageExtras.nextElementSibling;
+ if(quranVerses?.id==='quranVerses')surahFold.appendChild(quranVerses);
+ const surahActions=surahFold.nextElementSibling;
+ if(surahActions?.classList.contains('rec-actions'))surahFold.appendChild(surahActions);
+ const surahNote=surahFold.nextElementSibling;
+ if(surahNote?.classList.contains('rec-progress')||surahNote?.id==='quranStatus')surahFold.appendChild(surahNote);
+ const tail=fold('التسجيل ومؤشرات الصوت','أدوات الميكروفون والتسجيل والتحليل تظهر عند الطلب فقط.');
+ const children=[...box.children];
+ const pitchStart=children.findIndex(el=>el.querySelector?.('#micState')||el.querySelector?.('#pitchHz'));
+ if(pitchStart>=0)children.slice(pitchStart).forEach(el=>tail.appendChild(el));
+ const disclaimer=fold('تنبيهات ومعلومات المصدر','معلومات التحقق من النص وملاحظات الاستخدام.');
+ if(notice)disclaimer.appendChild(notice);
+ box.replaceChildren(heading,pageReader,progressFold,surahFold,pageExtras,tail,disclaimer);
+})();
 const style=document.createElement('style');style.textContent=`
 #recitationStudio .rec-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #recitationStudio .rec-reader-tools{background:#fffdf5;border:1px solid #cdb77f;border-radius:14px;padding:12px;margin:12px 0;color:#243b32}
