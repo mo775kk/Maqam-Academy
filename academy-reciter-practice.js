@@ -52,9 +52,10 @@ async function loadReciterCatalog(){
   }).filter(Boolean);
   if(normalized.length){
    const merged=new Map([...reciters,...normalized].map(r=>[r[0],r]));
-   reciters=[...merged.values()].slice(0,100);
+   reciters=normalized.slice(0,100);
    $('mrpCatalogStatus').textContent='تم تحميل '+reciters.length+' قارئًا من فهرس MP3Quran. تظهر الأسماء المتاحة فقط، وتختلف الروايات والتسجيلات من قارئ لآخر.';
    renderReciterOptions($('mrpReciterSearch').value);
+   loadStyles();
   }else{
    $('mrpCatalogStatus').textContent='لم يرجع الفهرس قائمة قابلة للعرض؛ نستخدم القائمة الأساسية مؤقتًا.';
   }
@@ -62,7 +63,7 @@ async function loadReciterCatalog(){
   $('mrpCatalogStatus').textContent='تعذر تحديث الفهرس الآن؛ يمكنك استخدام القراء الأساسيين أو إعادة المحاولة عند توفر الإنترنت.';
  }
 }
-$('mrpReciterSearch').addEventListener('input',e=>renderReciterOptions(e.target.value));
+$('mrpReciterSearch').addEventListener('input',e=>{const before=$('mrpReciter').value;renderReciterOptions(e.target.value);if($('mrpReciter').value!==before)loadStyles()});
 $('mrpReciter').innerHTML=reciters.map(r=>'<option value="'+r[0]+'">'+r[1]+'</option>').join('');
 $('mrpSurah').innerHTML=surahs.map((s,i)=>'<option value="'+(i+1)+'">'+(i+1)+' — '+s+'</option>').join('');
 let recitation=null,timings=[],verses=[],selected=0,repeatLeft=0,studentStream=null,recorder=null,chunks=[],studentUrl='',pendingSeek=null,currentAudioUrl='';
