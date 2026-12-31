@@ -1,0 +1,90 @@
+/* Maqam Academy — distinctive homepage experience */
+#maqamDashboard{direction:rtl;color:#18372c;margin:0 0 18px;font-family:inherit}
+#maqamDashboard button{font:inherit;cursor:pointer}
+#maqamDashboard .ma-hero{position:relative;isolation:isolate;min-height:370px;overflow:hidden;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:10px;padding:clamp(24px,4vw,48px);border:1px solid #d9dfd2;border-radius:24px;background:radial-gradient(ellipse at 78% 48%,#f7efd9 0%,#f3f0e5 27%,transparent 55%),linear-gradient(115deg,#fffdf7,#f1f3e9);box-shadow:0 18px 50px #18372c0c}
+#maqamDashboard .ma-hero:after{content:"";position:absolute;z-index:-1;width:380px;height:380px;left:-180px;bottom:-260px;border:1px solid #b79a5b38;border-radius:50%;box-shadow:0 0 0 28px #b79a5b0b,0 0 0 58px #b79a5b08}
+#maqamDashboard .ma-hero-copy{position:relative;z-index:2;max-width:600px}
+#maqamDashboard .ma-eyebrow,#maqamDashboard .ma-section-kicker{display:inline-flex;align-items:center;gap:8px;color:#9a783b;font-size:.78rem;font-weight:800;letter-spacing:.03em}
+#maqamDashboard .ma-eyebrow i{width:7px;height:7px;border-radius:50%;background:#b99a58;box-shadow:0 0 0 4px #b99a581c}
+#maqamDashboard .ma-hero h1{margin:17px 0 10px;color:#153d30;font-family:Georgia,serif;font-size:clamp(2rem,4.2vw,3.25rem);font-weight:800;line-height:1.42;letter-spacing:-.04em}
+#maqamDashboard .ma-hero h1 em{color:#a27d3e;font-style:normal}
+#maqamDashboard .ma-hero-copy>p{max-width:540px;margin:0;color:#65756b;font-size:1rem;line-height:2}
+#maqamDashboard .ma-hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:23px}
+#maqamDashboard .ma-primary,#maqamDashboard .ma-secondary{min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:10px 17px;border-radius:11px;font-weight:800}
+#maqamDashboard .ma-primary{border:1px solid #174c39;background:#174c39;color:#fff;box-shadow:0 8px 18px #174c3925}
+#maqamDashboard .ma-primary span{font-size:1.2rem;color:#e4cc8f}
+#maqamDashboard .ma-primary b{font-size:1.1rem}
+#maqamDashboard .ma-secondary{border:1px solid #d8dfd5;background:#fffdf8;color:#174c39}
+#maqamDashboard .ma-hero-meta{display:flex;flex-wrap:wrap;gap:15px;margin-top:24px;color:#78877c;font-size:.72rem}
+#maqamDashboard .ma-hero-art{position:relative;min-height:285px;display:grid;place-items:center}
+#maqamDashboard .ma-art-orbit{position:absolute;width:260px;height:260px;border:1px solid #bda56d45;border-radius:50%;transform:rotate(-24deg) scaleY(.55)}
+#maqamDashboard .ma-orbit-two{width:310px;height:310px;transform:rotate(38deg) scaleY(.52);border-color:#174c3920}
+#maqamDashboard .ma-book{position:relative;width:190px;height:230px;transform:rotate(-7deg);filter:drop-shadow(14px 17px 13px #263c2a30)}
+#maqamDashboard .ma-book-cover{position:absolute;inset:0 10px 10px 0;display:grid;place-items:center;border:5px double #c9ad6d;border-radius:8px 15px 15px 8px;background:linear-gradient(135deg,#174b39,#0e3027);box-shadow:inset -9px 0 0 #0c2b23,inset 2px 0 0 #d5bb7b}
+#maqamDashboard .ma-book-frame{width:78%;height:82%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border:1px solid #c9ad6d;border-radius:3px;color:#e7d39c;text-align:center}
+#maqamDashboard .ma-book-frame b{font-size:2.2rem;font-weight:400}
+#maqamDashboard .ma-book-frame strong{font-family:Georgia,serif;font-size:1.3rem}
+#maqamDashboard .ma-book-frame small{font-size:.58rem;color:#d4c69f}
+#maqamDashboard .ma-book-pages{position:absolute;right:0;bottom:5px;width:11px;height:207px;border-radius:0 5px 5px 0;background:repeating-linear-gradient(0deg,#f4edda 0 3px,#d7cba9 4px 5px);transform:skewY(-3deg)}
+#maqamDashboard .ma-art-star{position:absolute;color:#b39452;font-size:1.4rem}
+#maqamDashboard .ma-star-one{top:22px;right:18%}
+#maqamDashboard .ma-star-two{bottom:26px;left:17%;font-size:1rem}
+#maqamDashboard .ma-art-caption{position:absolute;bottom:2px;color:#9a783b;font-family:Georgia,serif;font-size:.83rem;letter-spacing:.12em}
+#maqamDashboard .ma-today{margin-top:24px}
+#maqamDashboard .ma-today-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 2px 12px}
+#maqamDashboard .ma-today-heading h2,#maqamDashboard .ma-journey h2{margin:3px 0 0;color:#173e30;font-size:1.35rem}
+#maqamDashboard .ma-today-note{color:#829087;font-size:.78rem}
+#maqamDashboard .ma-today-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#maqamDashboard .ma-today-card{position:relative;min-height:190px;display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:17px;text-align:right;border:1px solid #e0e5dc;border-radius:16px;background:#fff;transition:transform .2s,border-color .2s,box-shadow .2s}
+#maqamDashboard .ma-today-card:hover{transform:translateY(-3px);border-color:#c6b17d;box-shadow:0 12px 25px #18372c0d}
+#maqamDashboard .ma-card-no{position:absolute;top:13px;left:15px;color:#a6b0a7;font-size:.72rem;font-weight:700}
+#maqamDashboard .ma-card-symbol{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:#edf2eb;color:#1b503b;font-size:1.25rem}
+#maqamDashboard .ma-card-mushaf .ma-card-symbol{background:#f4eddb;color:#96733a}
+#maqamDashboard .ma-today-card strong{margin-top:4px;color:#1a4031;font-size:1rem}
+#maqamDashboard .ma-today-card small{color:#77857b;line-height:1.65}
+#maqamDashboard .ma-today-card>b{margin-top:auto;padding-top:8px;color:#98783f;font-size:.78rem}
+#maqamDashboard .ma-today-card>b i{font-style:normal}
+#maqamDashboard .ma-journey{display:grid;grid-template-columns:.8fr 1.2fr;align-items:center;gap:20px;margin-top:15px;padding:19px 20px;border:1px solid #e0e5dc;border-radius:16px;background:#f8f9f4}
+#maqamDashboard .ma-journey h2{font-size:1.12rem}
+#maqamDashboard .ma-journey p{margin:5px 0 0;color:#7b887e;font-size:.78rem}
+#maqamDashboard .ma-journey-steps{display:flex;align-items:center;justify-content:space-between;gap:5px}
+#maqamDashboard .ma-journey-steps button{min-width:55px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px;border:0;background:transparent;color:#1b503b}
+#maqamDashboard .ma-journey-steps button span{width:30px;height:30px;display:grid;place-items:center;border:1px solid #c8d5c8;border-radius:50%;background:#fff;font-size:.78rem}
+#maqamDashboard .ma-journey-steps button b{font-size:.78rem}
+#maqamDashboard .ma-journey-steps button small{color:#89958a;font-size:.65rem}
+#maqamDashboard .ma-journey-steps>i{color:#b79a5b;font-style:normal}
+#maqamDashboard .ma-progress-strip{display:flex;align-items:center;gap:13px;margin-top:12px;padding:14px 17px;border:1px solid #e6dfce;border-radius:14px;background:#fffdf8}
+#maqamDashboard .ma-progress-emblem{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:11px;background:#f2ead8;color:#99783e;font-size:1.2rem}
+#maqamDashboard .ma-progress-copy{min-width:130px;flex:1}
+#maqamDashboard .ma-progress-copy b,#maqamDashboard .ma-progress-copy small{display:block}
+#maqamDashboard .ma-progress-copy b{color:#234333;font-size:.82rem}
+#maqamDashboard .ma-progress-copy small{color:#829087;font-size:.7rem}
+#maqamDashboard .ma-progress-meter{width:120px}
+#maqamDashboard .ma-progress-meter strong{display:block;color:#98783f;font-size:.78rem;text-align:left}
+#maqamDashboard .ma-progress-meter>div{height:5px;overflow:hidden;border-radius:8px;background:#e9ece5}
+#maqamDashboard .ma-progress-meter>div span{display:block;width:0;height:100%;border-radius:8px;background:#b99a58;transition:width .3s}
+#maqamDashboard .ma-progress-strip>button{padding:7px 10px;border:0;border-radius:8px;background:#edf2eb;color:#174b39;font-size:.72rem;font-weight:800}
+@media(max-width:780px){
+ #maqamDashboard .ma-hero{min-height:auto;grid-template-columns:1fr;padding:23px 17px 15px;border-radius:19px}
+ #maqamDashboard .ma-hero h1{font-size:2rem;margin-top:12px}
+ #maqamDashboard .ma-hero-copy>p{font-size:.88rem}
+ #maqamDashboard .ma-hero-art{min-height:190px;margin-top:-2px}
+ #maqamDashboard .ma-book{width:132px;height:160px}
+ #maqamDashboard .ma-book-frame{gap:7px}
+ #maqamDashboard .ma-book-frame b{font-size:1.5rem}
+ #maqamDashboard .ma-book-frame strong{font-size:.95rem}
+ #maqamDashboard .ma-book-frame small{font-size:.43rem}
+ #maqamDashboard .ma-book-pages{height:143px}
+ #maqamDashboard .ma-art-orbit{width:200px;height:200px}
+ #maqamDashboard .ma-orbit-two{width:230px;height:230px}
+ #maqamDashboard .ma-art-caption{bottom:0;font-size:.68rem}
+ #maqamDashboard .ma-today-heading{align-items:flex-start;flex-direction:column;gap:2px}
+ #maqamDashboard .ma-today-grid{grid-template-columns:1fr;gap:8px}
+ #maqamDashboard .ma-today-card{min-height:130px;padding:13px}
+ #maqamDashboard .ma-journey{grid-template-columns:1fr;gap:12px;padding:15px}
+ #maqamDashboard .ma-progress-strip{flex-wrap:wrap;gap:9px}
+ #maqamDashboard .ma-progress-copy{min-width:calc(100% - 60px)}
+ #maqamDashboard .ma-progress-meter{flex:1;width:auto}
+ #maqamDashboard .ma-progress-strip>button{margin-right:auto}
+}
+@media(prefers-reduced-motion:reduce){#maqamDashboard .ma-today-card{transition:none}}
