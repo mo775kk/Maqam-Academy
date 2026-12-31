@@ -29,3 +29,9 @@
 .mps-radio{text-align:center;padding:clamp(24px,5vw,50px)}.mps-radio-mark{font-size:3rem}.mps-radio h3{font-size:1.5rem;color:var(--ma-green)}.mps-radio p{max-width:620px;margin:10px auto 20px;color:var(--ma-muted);line-height:2}.mps-radio .btn{display:inline-flex;align-items:center;justify-content:center}
 @media(max-width:760px){.mps-home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mps-prayer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.mps-form,.mps-k-plan{grid-template-columns:1fr}.mps-home{padding:12px}.mps-home-head{align-items:flex-start;flex-direction:column}.mps-prayer-grid{gap:7px}.mps-prayer-time{padding:11px}.mps-card{padding:13px}}
+
+.mps-resume{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:14px 0;padding:16px 18px;border:1px solid #d9e4d9;border-radius:15px;background:linear-gradient(120deg,#fff,#f1f5ef)}
+.mps-resume-kicker{display:block;color:var(--ma-gold);font-size:.76rem;font-weight:800}
+.mps-resume strong{display:block;color:var(--ma-green);font-size:1.1rem}
+.mps-resume p{margin:3px 0 0;color:var(--ma-muted);font-size:.86rem}
+@media(max-width:560px){.mps-resume{align-items:flex-start;flex-direction:column}.mps-resume .btn{width:100%}}
