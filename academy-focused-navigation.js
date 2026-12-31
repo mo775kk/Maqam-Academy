@@ -46,7 +46,7 @@ function onNavigation(event){
   window.go(id);
   history.replaceState(null,'','#'+id);
   setCurrentPage();
-  window.scrollTo({top:0,behavior:'instant'});
+  window.scrollTo(0,0);
  }
 }
 function init(){
