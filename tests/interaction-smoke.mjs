@@ -449,6 +449,16 @@ assert(await page.locator('#radio a[href="https://misrquran.gov.eg/home"]').coun
 await navigate('home');
 assert(await page.locator('#maqamPlatformServices .mps-home-grid button').count()===4,'Home must expose the four daily service shortcuts');
 
+// Home resume card must recover the last saved Mushaf and ayah positions.
+await page.evaluate(()=>{localStorage.setItem('maqamQuranPosition',JSON.stringify({surah:18,ayah:1}));localStorage.setItem('maqamMushafPosition',JSON.stringify({page:293}));});
+await page.reload({waitUntil:'domcontentloaded'});
+await page.waitForSelector('#mpsResumeReading');
+assert((await page.locator('#mpsResumeTitle').textContent()).includes('استأنف'),'Home must offer to resume the last reading position');
+assert((await page.locator('#mpsResumeDetail').textContent()).includes('٢٩٣'),'Home resume card must show the saved Mushaf page');
+assert((await page.locator('#mpsResumeDetail').textContent()).includes('١٨'),'Home resume card must show the saved surah number');
+await page.locator('#mpsResumeReading [data-go="recitation"]').click();
+assert(await page.locator('#recitation').evaluate(e=>e.classList.contains('active')),'Resume card must open the dedicated Mushaf reader');
+await page.waitForFunction(()=>document.querySelector('#mushafPage')?.value==='293');
 assert(errors.length===0,'Browser JavaScript errors:\n'+errors.join('\n'));
 console.log('PASS: navigation, lessons, quizzes, tajweed, study hub, assessment, articulation, skills lab, Quran loading, review actions, live audio capture, and guided practice workflow.');
 await browser.close();
