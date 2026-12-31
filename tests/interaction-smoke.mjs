@@ -83,8 +83,8 @@ for(const id of ['home','learn','identify','imitate','hifz','voice','tajweed','p
 }
 await navigate('more');
 const moreDestinations=await page.locator('#more .more-tool').evaluateAll(items=>[...new Set(items.map(item=>item.dataset.go).filter(Boolean))]);
-const requiredMoreDestinations=['practice','imitate','curriculum','studycenter','recitation','audiolab','references','reviewcenter','maqamAssessment','reciters'];
-assert(requiredMoreDestinations.every(id=>moreDestinations.includes(id))&&moreDestinations.length===10,'More tools directory must expose ten unique destinations; found: '+moreDestinations.join(', '));
+const requiredMoreDestinations=['practice','imitate','curriculum','studycenter','recitation','audiolab','references','reviewcenter','maqamAssessment','reciters','agent-team'];
+assert(requiredMoreDestinations.every(id=>moreDestinations.includes(id))&&moreDestinations.length===11,'More tools directory must expose eleven unique destinations including the expert council; found: '+moreDestinations.join(', '));
 await page.locator('#more [data-go="curriculum"]').click();
 assert(await page.locator('#curriculum').isVisible(),'More tools directory must open its selected tool');
 await navigate('studycenter');
