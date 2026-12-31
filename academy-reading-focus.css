@@ -36,14 +36,3 @@
 #recitationStudio .surah-index-item small{color:#66766d;font-size:.68rem;white-space:nowrap}
 #recitationStudio .quran-verses{font-family:"Amiri Quran","Amiri",serif;font-size:1.65rem;line-height:2.2}
 @media(max-width:600px){#recitationStudio .surah-index-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#recitationStudio .quran-verses{font-size:1.5rem;line-height:2.15}}
-
-/* Navigation clarity pass */
-.side .navbtn{min-height:49px;font-size:1rem;padding:11px 14px}
-.side .navbtn.active{background:#e8f0e9;border-inline-start:4px solid #b38a3d}
-.bottomnav{justify-content:space-around;overflow:visible}
-.bottomnav button{flex:1 1 20%;min-width:0;min-height:48px;white-space:nowrap;font-size:.78rem;padding:6px 2px}
-#recitation #recitationStudio{margin:0!important;max-width:none;width:100%}
-#recitation #recitationStudio>.sectionhead:first-child{margin-top:0}
-#recitation #recitationStudio .surah-index-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media(max-width:760px){.layout{padding-top:10px}.bottomnav button{flex:1 1 20%}}
-@media(max-width:460px){#recitation #recitationStudio .surah-index-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
