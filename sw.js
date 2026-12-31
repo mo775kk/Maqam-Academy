@@ -41,6 +41,9 @@ const CORE = [
   "./academy-maqam-atlas.css",
   "./academy-practice-path.js",
   "./academy-practice-path.css",
+  "./academy-mushaf-first.css",
+  "./academy-reading-focus.css",
+  "./academy-learning-flow.css",
   "./academy-focused-navigation.js",
   "./academy-reading-focus.css",
 ];
