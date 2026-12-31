@@ -74,11 +74,14 @@ box.innerHTML=`
 host.prepend(box);
 /* Put the printed-page reader first; keep secondary workflows available but folded away. */
 (()=>{
- const byId=id=>box.querySelector('#'+id);
- const heading=box.querySelector(':scope > .sectionhead');
- const notice=box.querySelector(':scope > .notice');
+ const original=[...box.children],byId=id=>box.querySelector('#'+id);
+ const heading=original.find(el=>el.classList.contains('sectionhead'));
+ const notice=original.find(el=>el.classList.contains('notice'));
  const progress=byId('maqamDailyProgress');
- const pageReader=box.querySelector(':scope > .mushaf-pages');
+ const pageReader=original.find(el=>el.classList.contains('mushaf-pages'));
+ const surahSelect=original.find(el=>el.querySelector?.('#recSurah'));
+ const quranVerses=byId('quranVerses');
+ const pitchIndex=original.findIndex(el=>el.querySelector?.('#micState')||el.querySelector?.('#pitchHz'));
  if(!heading||!pageReader)return;
  const fold=(title,description)=>{
   const d=document.createElement('details');d.className='maqam-reader-fold';
@@ -89,30 +92,20 @@ host.prepend(box);
  const progressFold=fold('سجل الحفظ والإنجاز','افتحه عند تسجيل دقائق الحفظ أو مراجعة تقدمك.');
  if(progress)progressFold.appendChild(progress);
  const surahFold=fold('القراءة حسب السورة','اختر سورة لعرضها بالتشكيل أو انتقل إلى آية محددة.');
- const firstGrid=pageReader.previousElementSibling;
- if(firstGrid?.classList.contains('rec-grid'))surahFold.appendChild(firstGrid);
- const pageExtras=fold('خيارات المصحف والتحميل','البحث والتنقل والحفظ دون اتصال.');
- const afterPage=pageReader.nextElementSibling;
- if(afterPage?.classList.contains('rec-actions'))pageExtras.appendChild(afterPage);
- const quranProgress=pageExtras.nextElementSibling;
- if(quranProgress?.classList.contains('rec-progress'))pageExtras.appendChild(quranProgress);
- const quranStatus=pageExtras.nextElementSibling;
- if(quranStatus?.id==='quranStatus')pageExtras.appendChild(quranStatus);
- const attribution=pageExtras.nextElementSibling;
- if(attribution?.id==='quranAttribution')pageExtras.appendChild(attribution);
- const quranVerses=pageExtras.nextElementSibling;
- if(quranVerses?.id==='quranVerses')surahFold.appendChild(quranVerses);
- const surahActions=surahFold.nextElementSibling;
- if(surahActions?.classList.contains('rec-actions'))surahFold.appendChild(surahActions);
- const surahNote=surahFold.nextElementSibling;
- if(surahNote?.classList.contains('rec-progress')||surahNote?.id==='quranStatus')surahFold.appendChild(surahNote);
+ if(surahSelect)surahFold.appendChild(surahSelect);
+ if(quranVerses)surahFold.appendChild(quranVerses);
+ for(const id of ['hideQuranText','showQuranText','saveQuranPosition']){
+  const button=byId(id);if(button){const row=button.closest('.rec-actions');if(row&&!surahFold.contains(row))surahFold.appendChild(row)}
+ }
+ const pageExtras=fold('خيارات المصحف والتحميل','أدوات إضافية للبحث والتحميل وحفظ الموضع.');
+ const excluded=new Set([heading,notice,progress,pageReader,surahSelect,quranVerses]);
+ if(pitchIndex>=0)for(const el of original.slice(pitchIndex))excluded.add(el);
+ for(const el of original){if(!excluded.has(el)&&el.parentElement===box)pageExtras.appendChild(el)}
  const tail=fold('التسجيل ومؤشرات الصوت','أدوات الميكروفون والتسجيل والتحليل تظهر عند الطلب فقط.');
- const children=[...box.children];
- const pitchStart=children.findIndex(el=>el.querySelector?.('#micState')||el.querySelector?.('#pitchHz'));
- if(pitchStart>=0)children.slice(pitchStart).forEach(el=>tail.appendChild(el));
- const disclaimer=fold('تنبيهات ومعلومات المصدر','معلومات التحقق من النص وملاحظات الاستخدام.');
+ if(pitchIndex>=0)for(const el of original.slice(pitchIndex))if(el.parentElement===box)tail.appendChild(el);
+ const disclaimer=fold('تنبيهات ومعلومات المصدر','معلومات المصدر وإرشادات الاستخدام.');
  if(notice)disclaimer.appendChild(notice);
- box.replaceChildren(heading,pageReader,progressFold,surahFold,pageExtras,tail,disclaimer);
+ box.replaceChildren(heading,pageReader,surahFold,progressFold,pageExtras,tail,disclaimer);
 })();
 const style=document.createElement('style');style.textContent=`
 #recitationStudio .rec-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
