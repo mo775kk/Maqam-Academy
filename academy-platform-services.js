@@ -55,15 +55,15 @@ function loadK(){try{return JSON.parse(localStorage.getItem(KKEY)||'null')}catch
 function saveK(v){try{localStorage.setItem(KKEY,JSON.stringify(v))}catch(_){}}
 function renderK(){
  const p=loadK(),host=$('mpsKPlan');if(!p){$('mpsKSummary').textContent='لم تُنشأ خطة بعد.';host.replaceChildren();return}
- const total=p.days,done=(p.completed||[]).length,remaining=604;
- $('mpsKSummary').innerHTML='<strong>'+ar(done)+' / '+ar(total)+' يومًا مكتملًا</strong><div class="mps-progress"><i style="width:'+Math.round(done/total*100)+'%"></i></div><small>الختمة: '+p.days+' يومًا · صفحة البداية: '+p.startPage+' · المتبقي: '+ar(remaining)+' صفحة في الدورة</small>';
+ const total=p.days,done=(p.completed||[]).length,donePages=p.schedule.filter(d=>p.completed.includes(d.day)).reduce((n,d)=>n+d.count,0),remaining=604-donePages;
+ $('mpsKSummary').innerHTML='<strong>'+ar(done)+' / '+ar(total)+' يومًا مكتملًا</strong><div class="mps-progress"><i style="width:'+Math.round(done/total*100)+'%"></i></div><small>الختمة: '+p.days+' يومًا · صفحة البداية: '+p.startPage+' · أُنجز: '+ar(donePages)+' صفحة · المتبقي: '+ar(remaining)+' صفحة</small>';
  host.innerHTML=p.schedule.map(d=>'<label class="mps-k-day"><input type="checkbox" data-kday="'+d.day+'" '+(p.completed.includes(d.day)?'checked':'')+'><span><b>اليوم '+ar(d.day)+'</b><small>من صفحة '+ar(d.from)+' إلى '+ar(d.to)+' · '+ar(d.count)+' صفحة</small></span></label>').join('');
  host.querySelectorAll('[data-kday]').forEach(box=>box.addEventListener('change',()=>{const next=loadK();const day=Number(box.dataset.kday);next.completed=next.completed.filter(x=>x!==day);if(box.checked)next.completed.push(day);saveK(next);renderK()}));
 }
 $('mpsKCreate').addEventListener('click',()=>{
  const days=Math.max(1,Math.min(365,Number($('mpsKDays').value)||30)),start=Math.max(1,Math.min(604,Number($('mpsKStart').value)||1));
  const order=Array.from({length:604},(_,i)=>((start-1+i)%604)+1),base=Math.floor(604/days),extra=604%days;let cursor=0;
- const schedule=Array.from({length:days},(_,i)=>{const count=base+(i<extra?1:0),pages=order.slice(cursor,cursor+count);cursor+=count;return{day:i+1,from:pages[0],to:pages[pages.length-1],count}});
+ const schedule=Array.from({length:days},(_,i)=>{const count=base+(i<extra?1:0),pages=order.slice(cursor,cursor+count);cursor+=count;const ranges=[];pages.forEach(page=>{const last=ranges[ranges.length-1];if(last&&page===last[1]+1)last[1]=page;else ranges.push([page,page])});return{day:i+1,ranges,count}});
  saveK({days,startPage:start,schedule,completed:[],createdAt:new Date().toISOString()});renderK();
 });
 $('mpsKReset').addEventListener('click',()=>{if(confirm('هل تريد مسح خطة الختمة الحالية؟')){localStorage.removeItem(KKEY);renderK()}});
@@ -72,6 +72,7 @@ renderK();
 const ZKEY='maqamTasbih_v1';let z={phrase:'سبحان الله',goal:33,count:0};
 try{z={...z,...JSON.parse(localStorage.getItem(ZKEY)||'{}')}}catch(_){}
 function renderZ(){
+ try{localStorage.setItem(ZKEY,JSON.stringify(z))}catch(_){}
  $('mpsZText').value=z.phrase;$('mpsZGoal').value=z.goal;$('mpsZCount').value=z.count;$('mpsZDisplay').textContent=ar(z.count);$('mpsZPhrase').textContent=z.phrase;
  $('mpsZProgress').style.width=Math.min(100,z.count/Math.max(1,z.goal)*100)+'%';
  $('mpsZStatus').textContent=z.count>=z.goal?'اكتمل هدفك الشخصي. يمكنك الاستمرار أو إعادة العداد.':'باقي '+ar(Math.max(0,z.goal-z.count))+' للوصول إلى هدفك الشخصي.';
