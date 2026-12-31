@@ -123,3 +123,6 @@ body.academy-page-mode .main>.view.active>.sectionhead:first-child{margin:0 0 13
 body.academy-page-mode .main>.view.active>.sectionhead:first-child h1,body.academy-page-mode .main>.view.active>.sectionhead:first-child h2{color:var(--ma-green)}
 body.academy-page-mode .main>.view.active .card{box-shadow:none!important}
 @media(max-width:780px){body.academy-page-mode .top{height:44px;min-height:44px;padding:3px 9px}body.academy-page-mode .layout{min-height:calc(100svh - 44px);padding:9px 9px 20px!important}body.academy-page-mode .main>.view.active{min-height:calc(100svh - 64px)}body.academy-page-mode .main>.view.active>.sectionhead:first-child{padding:13px;margin-bottom:10px}}
+
+/* The interactive maqam atlas is the sole learner-facing catalogue. */
+#learn #maqamList,#learn #lessonPanel{display:none!important}
