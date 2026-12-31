@@ -83,8 +83,8 @@ for(const id of ['home','learn','identify','imitate','hifz','voice','tajweed','p
 }
 await navigate('more');
 const moreDestinations=await page.locator('#more .more-tool').evaluateAll(items=>[...new Set(items.map(item=>item.dataset.go).filter(Boolean))]);
-const requiredMoreDestinations=['practice','imitate','curriculum','studycenter','recitation','audiolab','references','reviewcenter','maqamAssessment','reciters','agent-team'];
-assert(requiredMoreDestinations.every(id=>moreDestinations.includes(id))&&moreDestinations.length===11,'More tools directory must expose eleven unique destinations including the expert council; found: '+moreDestinations.join(', '));
+const requiredMoreDestinations=['practice','imitate','curriculum','studycenter','recitation','audiolab','references','reviewcenter','maqamAssessment','reciters','agent-team','prayer-times','khatmah','azkar','radio'];
+assert(requiredMoreDestinations.every(id=>moreDestinations.includes(id))&&moreDestinations.length===15,'More tools directory must expose fifteen unique destinations including the expert council and daily services; found: '+moreDestinations.join(', '));
 await page.locator('#more [data-go="curriculum"]').click();
 assert(await page.locator('#curriculum').isVisible(),'More tools directory must open its selected tool');
 await navigate('studycenter');
@@ -369,6 +369,10 @@ await page.locator('#agsQuery').fill('مصحف');
 assert(await page.locator('#agsResults .ags-result').count()>0,'Global academy search must return matching learning sections');
 await page.locator('#agsResults .ags-result').first().click();
 assert(await page.locator('.view.active').first().getAttribute('id')==='hifz','Global search must open the relevant Quran memorization section');
+await page.locator('#agsQuery').fill('مواقيت الصلاة');
+assert(await page.locator('#agsResults .ags-result').count()>0,'Global search must discover dynamically added prayer services');
+await page.locator('#agsResults .ags-result').first().click();
+assert(await page.locator('.view.active').first().getAttribute('id')==='prayer-times','Global search must open the prayer times service');
 
 await page.setViewportSize({width:390,height:844});
 await page.reload({waitUntil:'domcontentloaded'});
