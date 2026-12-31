@@ -464,6 +464,8 @@ await navigate('adhan');
 assert(await page.locator('#adhan').evaluate(e=>e.classList.contains('active')),'Adhan and Qibla must open as a dedicated section');
 assert(await page.locator('#maqamAdhanCenter #adLessons .ad-lesson').count()===7,'Adhan lessons must render all seven learning steps');
 assert(await page.locator('#maqamAdhanCenter #adMaqams .ad-lesson').count()===6,'Adhan maqam practice must render six guided maqam notes');
+await page.locator('#maqamAdhanCenter #adRefresh').click();
+await page.waitForFunction(()=>document.querySelector('#maqamAdhanCenter #adTimes')?.textContent.includes('04:30'));
 assert((await page.locator('#maqamAdhanCenter #adTimes').textContent()).includes('04:30'),'Adhan center must render fetched prayer times');
 assert((await page.locator('#maqamAdhanCenter #adBearing').textContent()).includes('اتجاه القبلة'),'Qibla direction must be calculated and displayed');
 assert(await page.locator('#maqamAdhanCenter #adRecord').isVisible(),'Local self-recording control must be available');
