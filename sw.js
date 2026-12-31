@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE = "maqam-academy-v126";
+const CACHE = "maqam-academy-v127";
 const CORE = [
   "./",
   "./index.html",
@@ -105,12 +105,27 @@ self.addEventListener("fetch", event => {
     return;
   }
 
-  // Cache-first for same-origin assets. A new cache version refreshes the shell on release.
+  // Network-first for app code and styles so published fixes are not hidden by an old PWA cache.
+  // Keep the last successful copy as an offline fallback.
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
+    const isAppAsset = /\\.(?:js|css|html)(?:$|\\?)/i.test(url.pathname + url.search);
+    if (isAppAsset) {
+      try {
+        const response = await fetch(request, { cache: "no-store" });
+        if (response && response.ok && response.type !== "opaque") {
+          await cache.put(request, response.clone());
+        }
+        return response;
+      } catch (error) {
+        const cached = await cache.match(request);
+        if (cached) return cached;
+        throw error;
+      }
+    }
+
     const cached = await cache.match(request);
     if (cached) return cached;
-
     const response = await fetch(request);
     if (response && response.ok && response.type !== "opaque") {
       await cache.put(request, response.clone());
