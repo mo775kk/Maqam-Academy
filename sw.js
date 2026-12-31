@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE = "maqam-academy-v107";
+const CACHE = "maqam-academy-v108";
 const CORE = [
   "./",
   "./index.html",
