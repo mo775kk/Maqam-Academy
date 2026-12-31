@@ -420,6 +420,31 @@ page.once('dialog',dialog=>dialog.accept());
 await page.locator('#mgpClear').click();
 assert(await page.evaluate(()=>JSON.parse(localStorage.getItem('maqamGuidedPractice_v1')||'[]').length===0),'Guided practice history clear action failed');
 
+// Reference-inspired daily services: prayer calculation, local khatma and tasbih.
+await navigate('khatmah');
+await page.locator('#mpsKDays').selectOption('30');
+await page.locator('#mpsKStart').fill('600');
+await page.locator('#mpsKCreate').click();
+const khatmaPlan=await page.evaluate(()=>JSON.parse(localStorage.getItem('maqamKhatmah_v1')||'null'));
+assert(khatmaPlan&&khatmaPlan.schedule.length===30,'Khatmah plan must create the requested number of days');
+assert(khatmaPlan.schedule.reduce((n,d)=>n+d.count,0)===604,'Khatmah plan must distribute all 604 pages');
+assert(khatmaPlan.schedule[0].ranges[0][0]===600,'Khatmah plan must respect the selected start page');
+await page.locator('#mpsKPlan [data-kday="1"]').check();
+assert((await page.locator('#mpsKSummary').textContent()).includes('١ / ٣٠'),'Khatmah completion must update immediately');
+await navigate('azkar');
+await page.locator('#mpsZTap').click();
+assert((await page.locator('#mpsZDisplay').textContent()).trim()==='١','Tasbih counter must increment');
+assert((await page.evaluate(()=>JSON.parse(localStorage.getItem('maqamTasbih_v1')||'{}').count))===1,'Tasbih count must persist locally');
+await page.route('https://api.aladhan.com/**',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({code:200,data:{timings:{Fajr:'04:30',Sunrise:'05:55',Dhuhr:'11:50',Asr:'15:10',Maghrib:'17:45',Isha:'19:00'},date:{readable:'31 Dec 2026'},meta:{timezone:'Africa/Cairo'}}})}));
+await navigate('prayer-times');
+await page.locator('#mpsPrayerForm button[type="submit"]').click();
+await page.waitForFunction(()=>document.querySelector('#mpsPrayerStatus')?.textContent.includes('تم تحديث'));
+assert((await page.locator('#mpsPrayerTimes').textContent()).includes('04:30'),'Prayer times must render the returned daily timings');
+await navigate('radio');
+assert(await page.locator('#radio a[href="https://misrquran.gov.eg/home"]').count()===1,'Radio screen must link to the official broadcaster without rehosting its stream');
+await navigate('home');
+assert(await page.locator('#maqamPlatformServices .mps-home-grid button').count()===4,'Home must expose the four daily service shortcuts');
+
 assert(errors.length===0,'Browser JavaScript errors:\n'+errors.join('\n'));
 console.log('PASS: navigation, lessons, quizzes, tajweed, study hub, assessment, articulation, skills lab, Quran loading, review actions, live audio capture, and guided practice workflow.');
 await browser.close();
