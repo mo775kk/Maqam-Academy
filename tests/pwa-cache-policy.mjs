@@ -101,7 +101,7 @@ assert.ok(!indexHtml.includes("academy-premium-interface.css"), "Retired premium
 assert.ok(indexHtml.includes("academy-page-mode"), "Section navigation must switch to a focused page mode");
 assert.ok(fs.readFileSync(new URL("../academy-focused-navigation.js", import.meta.url), "utf8").includes("history.replaceState"), "Section navigation must support browser history");
 assert.ok(cleanCss.includes("body.academy-page-mode .side"), "Side navigation must be hidden inside a focused section");
-assert.ok(cleanCss.includes("#maqamDashboard .ma-path-grid"), "Unified dashboard must style the main learning paths");
+assert.ok(cleanCss.includes("#maqamDashboard .ma-tool-grid"), "Unified dashboard must style the main learning paths");
 assert.ok(sw.includes("./academy-clean-academy.css"), "Unified academy stylesheet must be cached for offline use");
 const accessibilityCss = fs.readFileSync(new URL("../academy-accessibility-mushaf.css", import.meta.url), "utf8");
 assert.ok(indexHtml.includes("academy-accessibility-mushaf.css"), "Accessible typography and Mushaf styles must be linked");
