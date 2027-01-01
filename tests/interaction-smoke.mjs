@@ -32,7 +32,7 @@ await page.route('https://api.alquran.cloud/v1/**',async route=>{
   else data={};
   await route.fulfill({status:200,headers:{'access-control-allow-origin':'*'},contentType:'application/json',body:JSON.stringify({code:200,data})});
 });
-await page.route('https://api.alquran.cloud/v1/ayah/**',async route=>{const u=new URL(route.request().url());const part=u.pathname.split('/').pop();if(part==='ar.muyassar')return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({code:200,data:{text:'اختبار التفسير الميسر للآية'}})});if(part==='ar.alafasy'||part==='ar.husary'||part==='ar.minshawi')return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({code:200,data:{audio:'https://audio.test/ayah.wav'}})});if(part==='quran-uthmani'){const n=Number(u.pathname.split('/')[4]);return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({code:200,data:{number:n,numberInSurah:((n-1)%7)+1,text:'آية اليوم التجريبية',surah:{number:1,name:'الفاتحة'},page:1,juz:1}})})}return route.continue()});
+await page.route('https://api.alquran.cloud/v1/ayah/**',async route=>{const u=new URL(route.request().url());const part=u.pathname.split('/').pop();if(part==='ar.muyassar')return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({code:200,data:{text:'اختبار التفسير الميسر للآية'}})});if(part==='ar.alafasy'||part==='ar.husary'||part==='ar.minshawi')return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({code:200,data:{audio:'https://audio.test/ayah.wav'}})});if(part==='quran-uthmani'){const n=Number(u.pathname.split('/')[3]);return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({code:200,data:{number:n,numberInSurah:((n-1)%7)+1,text:'آية اليوم التجريبية',surah:{number:1,name:'الفاتحة'},page:1,juz:1}})})}return route.continue()});
 await page.route('https://cdn.jsdelivr.net/**/tafsir/**',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({text:'نص تفسير تجريبي موثق لاختبار العرض.'})}));
 
 await page.route('https://api.mp3quran.net/v4/**',async route=>{
@@ -52,7 +52,7 @@ await page.addInitScript(()=>{try{if(sessionStorage.getItem('maqamKeepResumeTest
 await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
 await page.waitForSelector('#maqamGlobalReciterAudio',{state:'attached'});
 await page.waitForFunction(()=>document.querySelectorAll('#mgraReciter option').length>0,{timeout:10000});
-assert(typeof window.MaqamReciterAudio?.playAyah==='function','Shared Sheikh reference player must expose timed ayah playback');
+assert(await page.evaluate(()=>typeof window.MaqamReciterAudio?.playAyah==='function'),'Shared Sheikh reference player must expose timed ayah playback');
 const assert=(condition,message)=>{if(!condition)throw new Error(message)};
 const navigate=async id=>{if(id==='assessment'){await page.evaluate(()=>window.go&&window.go('home'));await page.locator('.side [data-view="assessment"]').click();return;}await page.evaluate(id=>window.go&&window.go(id),id)};
 
