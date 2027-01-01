@@ -35,6 +35,7 @@ await page.route('https://api.alquran.cloud/v1/**',async route=>{
 await page.route('https://api.alquran.cloud/v1/ayah/**',async route=>{const u=new URL(route.request().url());const part=u.pathname.split('/').pop();if(part==='ar.muyassar')return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({code:200,data:{text:'اختبار التفسير الميسر للآية'}})});if(part==='ar.alafasy'||part==='ar.husary'||part==='ar.minshawi')return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({code:200,data:{audio:'https://audio.test/ayah.wav'}})});if(part==='quran-uthmani'){const n=Number(u.pathname.split('/')[3]);return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({code:200,data:{number:n,numberInSurah:((n-1)%7)+1,text:'آية اليوم التجريبية',surah:{number:1,name:'الفاتحة'},page:1,juz:1}})})}return route.continue()});
 await page.route('**/tafsir/**',route=>route.fulfill({status:200,headers:{'access-control-allow-origin':'*'},contentType:'application/json',body:JSON.stringify({text:'نص تفسير تجريبي موثق لاختبار العرض.'})}));
 await page.route('https://www.youtube-nocookie.com/**',route=>route.fulfill({status:200,contentType:'text/html',body:'<!doctype html><title>Embedded lesson test</title>'}));
+await page.route('https://api.aladhan.com/**',route=>route.fulfill({status:200,headers:{'access-control-allow-origin':'*'},contentType:'application/json',body:JSON.stringify({code:200,data:{timings:{Fajr:'04:30',Sunrise:'05:55',Dhuhr:'11:50',Asr:'15:10',Maghrib:'17:45',Isha:'19:00'},date:{readable:'1 Jan 2027',hijri:{weekday:{ar:'الجمعة'},day:'٢٢',month:{ar:'رجب'},year:'١٤٤٨'}},meta:{timezone:'Africa/Cairo'}}})}));
 
 await page.route('https://api.mp3quran.net/v4/**',async route=>{
   const u=new URL(route.request().url()),p=u.pathname;
@@ -59,6 +60,12 @@ const navigate=async id=>{if(id==='assessment'){await page.evaluate(()=>window.g
 
 await page.waitForSelector('#maqamCompletePath',{state:'attached'});
 await page.waitForSelector('#maqamDailyAyah',{state:'attached'});
+await page.waitForFunction(()=>document.querySelectorAll('#mwcPrayerGrid .mwc-prayer-tile').length===6,{timeout:12000});
+assert((await page.locator('#mwcNextName').textContent()).trim().length>0,'Prayer dashboard must show the upcoming prayer');
+assert(/^\\d{2}:\\d{2}:\\d{2}$/.test((await page.locator('#mwcCountdown').textContent()).trim()),'Prayer dashboard must show a live countdown');
+assert((await page.locator('#mwcHijri').textContent()).includes('رجب'),'Prayer dashboard must show returned Hijri date');
+assert(await page.locator('#mwcActions').count()===0 || await page.locator('#mwcPrayerGrid .mwc-prayer-tile').count()===6,'Prayer dashboard failed to render prayer times');
+
 const homeOrder=await page.locator('#home').evaluate(el=>['maqamDashboard','mpsResumeReading','maqamPlatformServices','academyGlobalSearch'].map(id=>[id,[...el.children].findIndex(node=>node.id===id)]));
 assert(homeOrder.every((item,index)=>item[1]>=0&&(index===0||item[1]>homeOrder[index-1][1])),'Home must show the learning dashboard, reading resume, daily services, then search in a clear order');
 assert(await page.locator('#maqamDashboard .ma-today-card').first().getAttribute('data-go')==='recitation','The Mushaf must be the first primary learning path');
@@ -101,8 +108,25 @@ for(const id of ['home','learn','identify','imitate','hifz','voice','tajweed','p
 }
 await navigate('more');
 const moreDestinations=await page.locator('#more .more-tool').evaluateAll(items=>[...new Set(items.map(item=>item.dataset.go).filter(Boolean))]);
-const requiredMoreDestinations=['practice','imitate','curriculum','studycenter','recitation','audiolab','references','reviewcenter','maqamAssessment','reciters','agent-team','prayer-times','khatmah','azkar','radio'];
-assert(requiredMoreDestinations.every(id=>moreDestinations.includes(id))&&moreDestinations.length===15,'More tools directory must expose fifteen unique destinations including the expert council and daily services; found: '+moreDestinations.join(', '));
+const requiredMoreDestinations=['practice','imitate','curriculum','studycenter','recitation','audiolab','references','reviewcenter','maqamAssessment','reciters','agent-team','prayer-times','khatmah','azkar','radio','worship-tracker','islamic-cards'];
+assert(requiredMoreDestinations.every(id=>moreDestinations.includes(id))&&moreDestinations.length===17,'More tools directory must expose seventeen unique destinations including daily worship tracking and Islamic cards; found: '+moreDestinations.join(', '));
+
+await navigate('worship-tracker');
+assert(await page.locator('#worship-tracker').isVisible(),'Daily worship tracker must have a dedicated page');
+await page.locator('#mwtPrayerList input[data-prayer-check="Fajr"]').check();
+assert((await page.locator('#mwtPercent').textContent()).includes('٢٠'),'Prayer tracker must update the daily completion percentage');
+assert(JSON.parse(await page.evaluate(()=>localStorage.getItem('maqamWorshipTracker_v1')))[new Date().getFullYear()+'-'+String(new Date().getMonth()+1).padStart(2,'0')+'-'+String(new Date().getDate()).padStart(2,'0')].prayers.Fajr,'Prayer tracker must persist the checked prayer locally');
+await navigate('azkar');
+await page.waitForSelector('#maqamVerifiedAdhkar');
+assert((await page.locator('#maqamVerifiedAdhkar').textContent()).includes('صحيح مسلم'),'Adhkar library must show source attributions');
+const beforeDhikr=(await page.locator('#mwaCount').textContent()).trim();
+await page.locator('#mwaTap').click();
+assert((await page.locator('#mwaCount').textContent()).trim()!==beforeDhikr,'Guided post-prayer dhikr counter must advance');
+await navigate('islamic-cards');
+await page.locator('#mwaArtText').fill('جمعة مباركة لكم');
+assert((await page.locator('#mwaArtPreviewText').textContent()).includes('جمعة مباركة لكم'),'Islamic card preview must reflect custom text');
+await page.locator('#islamic-cards [data-theme="night"]').click();
+assert(await page.locator('#mwaArtPreview').evaluate(e=>e.classList.contains('theme-night')),'Islamic card theme switch failed');
 await page.locator('#more [data-go="curriculum"]').click();
 assert(await page.locator('#curriculum').isVisible(),'More tools directory must open its selected tool');
 await navigate('studycenter');
