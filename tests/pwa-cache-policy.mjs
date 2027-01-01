@@ -4,6 +4,10 @@ import assert from "node:assert/strict";
 const sw = fs.readFileSync(new URL("../sw.js", import.meta.url), "utf8");
 const manifest = JSON.parse(fs.readFileSync(new URL("../manifest.webmanifest", import.meta.url), "utf8"));
 const androidManifest = fs.readFileSync(new URL("../app/src/main/AndroidManifest.xml", import.meta.url), "utf8");
+const androidIcon = fs.readFileSync(new URL("../app/src/main/res/drawable/ic_launcher.xml", import.meta.url), "utf8");
+const androidSplash = fs.readFileSync(new URL("../app/src/main/res/drawable/launch_background.xml", import.meta.url), "utf8");
+const androidStyles = fs.readFileSync(new URL("../app/src/main/res/values/styles.xml", import.meta.url), "utf8");
+const androidActivity = fs.readFileSync(new URL("../app/src/main/java/com/maqam/academy/MainActivity.java", import.meta.url), "utf8");
 
 const coreMatch = sw.match(/const CORE = \[([\s\S]*?)\];/);
 assert(coreMatch, "Service worker CORE list is missing");
@@ -25,7 +29,16 @@ assert.match(sw, /key\.startsWith\("maqam-academy-"\)/, "Only academy-owned old 
 
 assert.equal(manifest.display, "standalone", "PWA must remain installable as a standalone app");
 assert.ok(manifest.start_url, "PWA start_url is required");
+assert.match(manifest.theme_color, /^#0c1714$/i, "Installed PWA must use the new emerald identity color");
+assert.match(manifest.icons?.[0]?.src||"", /icon\.svg\?v=20270101-4/, "PWA launcher must use the redesigned academy logo");
 assert.match(androidManifest, /android:allowBackup="false"/, "Android backup must stay disabled for local learner data");
+assert.match(androidManifest, /android:icon="@drawable\/ic_launcher"/, "Android launcher must use the redesigned icon");
+assert.match(androidManifest, /android:roundIcon="@drawable\/ic_launcher"/, "Android round launcher must use the redesigned icon");
+assert.match(androidIcon, /#0C1714/, "Android app icon must use the new emerald background");
+assert.match(androidIcon, /#D5B66A/, "Android app icon must use the muted gold accent");
+assert.match(androidSplash, /@drawable\/ic_launcher/, "Android opening screen must display the new launcher logo");
+assert.match(androidStyles, /@drawable\/launch_background/, "Android theme must use the branded opening screen");
+assert.match(androidActivity, /Color\.rgb\(12, 23, 20\)/, "Android WebView shell and system bars must use the unified background color");
 
 
 const androidActivity = fs.readFileSync(new URL("../app/src/main/java/com/maqam/academy/MainActivity.java", import.meta.url), "utf8");
