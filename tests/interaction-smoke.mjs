@@ -127,6 +127,7 @@ await page.locator('#mwaArtText').fill('جمعة مباركة لكم');
 assert((await page.locator('#mwaArtPreviewText').textContent()).includes('جمعة مباركة لكم'),'Islamic card preview must reflect custom text');
 await page.locator('#islamic-cards [data-theme="night"]').click();
 assert(await page.locator('#mwaArtPreview').evaluate(e=>e.classList.contains('theme-night')),'Islamic card theme switch failed');
+await navigate('more');
 await page.locator('#more [data-go="curriculum"]').click();
 assert(await page.locator('#curriculum').isVisible(),'More tools directory must open its selected tool');
 await navigate('studycenter');
