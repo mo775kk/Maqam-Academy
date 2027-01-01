@@ -590,7 +590,13 @@ await page.waitForFunction(()=>document.querySelector('#mushafPage')?.value==='2
 assert(await page.locator('#academyPageBack').isVisible(),'Focused page mode must expose an X return control');
 assert((await page.locator('#academyPageBack').textContent()).trim()==='×','Return control must use the requested X symbol');
 await page.locator('#academyPageBack').click();
-assert(await page.locator('#home').evaluate(e=>e.classList.contains('active')),'Return-to-home control must restore the academy dashboard');
+assert(await page.locator('#home').evaluate(e=>e.classList.contains('active')),'Return control must restore the academy dashboard');
+await navigate('tajweed');
+await navigate('learn');
+await page.locator('#academyPageBack').click();
+assert(await page.locator('#tajweed').evaluate(e=>e.classList.contains('active')),'X control must return to the previous section, not always force the home page');
+await page.locator('#academyPageBack').click();
+assert(await page.locator('#home').evaluate(e=>e.classList.contains('active')),'X navigation history must return to home when the previous section is exhausted');
 assert(errors.length===0,'Browser JavaScript errors:\n'+errors.join('\n'));
 console.log('PASS: navigation, lessons, quizzes, tajweed, study hub, assessment, articulation, skills lab, Quran loading, review actions, live audio capture, and guided practice workflow.');
 await browser.close();
