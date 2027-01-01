@@ -76,7 +76,7 @@ list.addEventListener('click',e=>{const explain=e.target.closest('[data-tafsir-i
  $('#maqamTafsirPlay',panel).addEventListener('click',()=>playVerse(current<0?0:current));
  $('#maqamTafsirPrev',panel).addEventListener('click',()=>{if(current>0)playVerse(current-1)});
  $('#maqamTafsirNext',panel).addEventListener('click',()=>{if(current<items.length-1)playVerse(current+1)});
- if(window.MaqamReciterAudio)window.MaqamReciterAudio.onAyahEnd=()=>{if($('#maqamTafsirAuto',panel).checked&&current<items.length-1)playVerse(current+1)};
+ window.addEventListener('maqam:ayahend',()=>{if($('#maqamTafsirAuto',panel).checked&&current<items.length-1)playVerse(current+1)});
  
  const observer=new MutationObserver(drawList);observer.observe(verses,{childList:true,subtree:true,characterData:true});drawList();
  studio.addEventListener('click',e=>{const ayah=e.target.closest('.ayah');if(!ayah||!studio.contains(ayah))return;const s=Number(ayah.dataset.surah||$('#recSurah',studio)?.value||1),a=Number(ayah.dataset.ayah),i=items.findIndex(v=>v.surah===s&&v.ayah===a);if(i>=0){current=i;markCurrent();$('#maqamTafsirLocation',panel).textContent='تم تحديد الآية '+a.toLocaleString('ar-EG')+' — اضغط شرح الآية لقراءة التفسير.';$('#maqamTafsirVerse',panel).textContent=items[i].text}},true);
