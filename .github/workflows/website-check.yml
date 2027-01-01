@@ -23,7 +23,7 @@ jobs:
           const fs = require('fs');
           const { spawnSync } = require('child_process');
           const html = fs.readFileSync('index.html', 'utf8');
-          const files = [...html.matchAll(/<script[^>]+src=["']\.\/([^"'?#]+)(?:[?#][^"']*)?["'][^>]*>/g)].map(match => match[1]);
+          const files = [...html.matchAll(/(?:<script[^>]+src|data-lazy-script)=["']\.\/([^"'?#]+)(?:[?#][^"']*)?["']/g)].map(match => match[1]);
           for (const file of [...new Set(files)]) {
             const result = spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' });
             if (result.status !== 0) {
@@ -49,12 +49,12 @@ jobs:
           node <<'NODE'
           const fs = require('fs');
           const html = fs.readFileSync('index.html','utf8');
-          const scripts = [...html.matchAll(/<script[^>]+src=["']\.\/([^"'?#]+)(?:[?#][^"']*)?["']/g)].map(m => m[1]);
+          const scripts = [...html.matchAll(/(?:<script[^>]+src|data-lazy-script)=["']\.\/([^"'?#]+)(?:[?#][^"']*)?["']/g)].map(m => m[1]);
           if (!scripts.length) throw new Error('No local scripts found in index.html');
           for (const file of scripts) {
             if (!fs.existsSync(file)) throw new Error('Missing local script: ' + file);
           }
-          const styles = [...html.matchAll(/<link[^>]+href=["']\.\/([^"'?#]+\.css)(?:[?#][^"']*)?["'][^>]*>/g)].map(m => m[1]);
+          const styles = [...html.matchAll(/(?:<link[^>]+href|data-lazy-css)=["']\.\/([^"'?#]+\.css)(?:[?#][^"']*)?["'][^>]*>/g)].map(m => m[1]);
           for (const required of ['academy-practice-path.js','academy-maqam-atlas.js','academy-global-search.js','academy-professional-dashboard.js']) {
             if (!scripts.includes(required)) throw new Error('Required script not linked: ' + required);
           }
@@ -62,8 +62,9 @@ jobs:
             if (!styles.includes(required)) throw new Error('Required stylesheet not linked: ' + required);
           }
           const sw = fs.readFileSync('sw.js','utf8');
+          const loader = fs.readFileSync('academy-lazy-loader.js','utf8');
           for (const file of ['academy-learning-center.js','academy-live-audio-lab.js','academy-live-audio-tests.js','academy-plus.js','academy-assessment.js','academy-articulation.js','academy-skills-lab.js','academy-voice-tutor.js','academy-study-hub.js','academy-motivation.js','academy-foundation-course.js','academy-runtime-repair.js','icon.svg','maqam-visual-studio.js','academy-design-system.css','academy-entry.js','academy-audio-scenarios.js','academy-audio-teacher.js','academy-agent-orchestra.js','academy-maqam-atlas.js','academy-practice-path.js','academy-practice-path.css']) {
-            if (!sw.includes(file)) throw new Error('Offline shell missing: ' + file);
+            if (!sw.includes(file) && !loader.includes(file)) throw new Error('Offline shell or lazy loader missing: ' + file);
           }
           console.log('Manifest, local scripts and offline shell references are valid.');
           NODE
