@@ -47,7 +47,7 @@
 #maqamDashboard .ma-quiet-copy strong{color:#f1e8d7;font-size:.9rem}
 #maqamDashboard .ma-quiet-copy small{margin-top:2px;color:#b4b8a6;font-size:.7rem;line-height:1.55}
 #maqamDashboard .ma-quiet-strip>button{flex:0 0 auto;min-height:37px;padding:7px 13px;border:0;border-radius:999px;background:#c9a447;color:#1e1a10;font-size:.75rem;font-weight:900}
-#maqamDashboard .ma-learning-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#maqamDashboard .ma-learning-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 #maqamDashboard .ma-learning-links button{display:flex;min-width:0;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid #2c2c2c;border-radius:11px;background:#1c1c1c;color:#e5d4a2;text-align:right}
 #maqamDashboard .ma-learning-links button span{font-size:.83rem;font-weight:800}
 #maqamDashboard .ma-learning-links button small{color:#a9a298;font-size:.66rem}
@@ -91,6 +91,6 @@
  #maqamDashboard .ma-resume-mark{display:none}
  #maqamDashboard .ma-prayer-card{flex-direction:column}
  #maqamDashboard .ma-prayer-card>button{max-width:none;align-self:flex-start}
- #maqamDashboard .ma-learning-links{grid-template-columns:1fr}
+ #maqamDashboard .ma-learning-links{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(prefers-reduced-motion:reduce){#maqamDashboard .ma-tool-card{transition:none}}
