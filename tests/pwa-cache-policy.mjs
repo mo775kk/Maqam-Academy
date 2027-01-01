@@ -186,6 +186,12 @@ assert.ok(indexHtml.includes("academy-agent-orchestra.js"), "Expert council must
 assert.ok(indexHtml.includes("academy-global-search.js"), "Global academy search must be integrated");
 assert.ok(sw.includes("./academy-clean-academy.css"), "Unified clean academy stylesheet must be cached offline");
 assert.ok(sw.includes("./academy-agent-orchestra.js"), "Expert council must be cached offline");
+assert.ok(indexHtml.includes("academy-azkar-data.js"), "Morning and evening adhkar text must be integrated");
+assert.ok(indexHtml.includes("academy-azkar.js"), "Interactive adhkar counters and session controls must be integrated");
+assert.ok(indexHtml.includes("academy-azkar.css"), "Adhkar reading interface stylesheet must be integrated");
+assert.ok(sw.includes("./academy-azkar-data.js"), "Adhkar text data must be cached offline");
+assert.ok(sw.includes("./academy-azkar.js"), "Adhkar reader must be cached offline");
+assert.ok(sw.includes("./academy-azkar.css"), "Adhkar styles must be cached offline");
 assert.ok(!sw.includes("./academy-cinematic-pages.css"), "Retired theme CSS must not be precached");
 
 
