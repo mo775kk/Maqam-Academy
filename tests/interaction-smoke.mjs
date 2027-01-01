@@ -54,6 +54,11 @@ await page.route('https://audio.test/**',route=>route.fulfill({status:200,conten
 await page.addInitScript(()=>{try{if(sessionStorage.getItem('maqamKeepResumeTest')==='1')sessionStorage.removeItem('maqamKeepResumeTest');else localStorage.clear()}catch{}});
 await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
 const assert=(condition,message)=>{if(!condition)throw new Error(message)};
+await page.waitForSelector('#maqamEntry');
+assert(await page.locator('#maqamEntry .ma-entry-logo').getAttribute('src')==='index.html' ? false : true,'Welcome screen must display the new academy logo');
+assert(await page.locator('#maEntryEnter').isVisible(),'First-open welcome screen must provide a clear enter action');
+await page.locator('#maEntryEnter').click();
+await page.waitForSelector('#maqamEntry',{state:'detached'});
 await page.waitForSelector('#maqamGlobalReciterAudio',{state:'attached'});
 await page.waitForFunction(()=>document.querySelectorAll('#mgraReciter option').length>0,{timeout:10000});
 assert(await page.evaluate(()=>typeof window.MaqamReciterAudio?.playAyah==='function'),'Shared Sheikh reference player must expose timed ayah playback');
@@ -319,7 +324,9 @@ assert(await page.locator('#lacTestSteady').count()===1,'Steady-pitch test contr
 assert(await page.locator('#lacTestGlide').count()===1,'Register-transition test control missing');
 assert(await page.locator('#lacTestSignal').count()===1,'Signal quality test control missing');
 assert(await page.locator('.side [data-view="audiolab"]').count()===1,'Main navigation must open the actual live audio lab');
-assert(await page.locator('.bottomnav [data-view="audiolab"]').count()===1,'Mobile navigation must open the actual live audio lab');
+assert(await page.locator('.bottomnav [data-view]').count()===5,'Mobile bottom navigation must contain exactly five balanced destinations');
+assert(await page.locator('.bottomnav [data-view="audiolab"]').count()===0,'Secondary audio tools must not crowd the mobile bottom bar');
+assert(await page.locator('#more [data-go="audiolab"]').count()===1,'The live audio lab must remain accessible in the More directory');
 await page.locator('#lacStart').click();
 await page.waitForFunction(()=>document.querySelector('#lacState')?.textContent==='الميكروفون يعمل',{timeout:8000});
 await page.locator('#lacTestSteady').click();
@@ -580,7 +587,8 @@ assert((await page.locator('#maResumeMeta').textContent()).includes('١٨'),'Hom
 await page.locator('#maResumeButton').click();
 assert(await page.locator('#recitation').evaluate(e=>e.classList.contains('active')),'Resume card must open the dedicated Mushaf reader');
 await page.waitForFunction(()=>document.querySelector('#mushafPage')?.value==='293');
-assert(await page.locator('#academyPageBack').isVisible(),'Focused page mode must expose a return-to-home control');
+assert(await page.locator('#academyPageBack').isVisible(),'Focused page mode must expose an X return control');
+assert((await page.locator('#academyPageBack').textContent()).trim()==='×','Return control must use the requested X symbol');
 await page.locator('#academyPageBack').click();
 assert(await page.locator('#home').evaluate(e=>e.classList.contains('active')),'Return-to-home control must restore the academy dashboard');
 assert(errors.length===0,'Browser JavaScript errors:\n'+errors.join('\n'));
