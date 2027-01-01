@@ -42,5 +42,5 @@ function addStyle(src){if(styles.has(src))return styles.get(src);const p=new Pro
 async function load(view){if(tasks.has(view))return tasks.get(view);const p=(async()=>{await Promise.all((C[view]||[]).map(addStyle));for(const src of S[view]||[]){try{await addScript(src)}catch(e){console.error('[Maqam module]',e)}}})();tasks.set(view,p);return p}
 window.MaqamLazy={load};
 const first=(location.hash||'#home').slice(1);if(first==='home'){Promise.all((C.home||[]).map(addStyle)).catch(e=>console.error('[Maqam home styles]',e))}else load(first);
-document.addEventListener('click',e=>{if(e.target.closest('#maEntryEnter,#maEntryClose')){load('home');return}const b=e.target.closest('[data-view],[data-go]');if(b){const id=b.dataset.view||b.dataset.go;if(id)load(id)}},{passive:true});
+document.addEventListener('click',e=>{if(e.target.closest('#maEntryEnter,#maEntryClose')){setTimeout(()=>load('home'),400);return}const b=e.target.closest('[data-view],[data-go]');if(b){const id=b.dataset.view||b.dataset.go;if(id)load(id)}},{passive:true});
 })();
