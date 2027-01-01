@@ -18,7 +18,7 @@ dash.innerHTML=[
 ' <button type="button" class="ma-tool-card" data-action="page"><span class="ma-tool-icon">▤</span><strong>انتقل إلى صفحة</strong><small>اختر صفحة من صفحات المصحف الـ604</small><b>اذهب إلى الصفحة ←</b></button>',
 '</div></section>',
 '<section class="ma-quiet-strip"><div class="ma-quiet-icon" aria-hidden="true">✧</div><div class="ma-quiet-copy"><strong>قراءة هادئة بلا تشتيت</strong><small id="maDailyProgress">اجعل لك وردًا يوميًا يسيرًا، واحتفظ بتقدمك على جهازك.</small></div><button type="button" data-go="progress">متابعة تقدمي</button></section>',
-'<section class="ma-learning-links"><button type="button" data-go="tajweed"><span>التجويد</span><small>تعلم الأحكام والمخارج</small></button><button type="button" data-go="learn"><span>المقامات</span><small>تدريب سمعي متدرج</small></button><button type="button" data-go="recitation" data-focus="tafsir"><span>شرح الآيات</span><small>تفسير آية بآية مع التلاوة</small></button></section>'
+'<section class="ma-learning-links"><button type="button" data-go="tajweed"><span>التجويد</span><small>تعلم الأحكام والمخارج</small></button><button type="button" data-go="learn"><span>المقامات</span><small>تدريب سمعي متدرج</small></button><button type="button" data-go="practice"><span>التدريب الموجّه</span><small>جلسة عملية منظمة حسب هدفك</small></button><button type="button" data-go="recitation" data-focus="tafsir"><span>شرح الآيات</span><small>تفسير آية بآية مع التلاوة</small></button></section>'
 ].join('');
 const search=document.getElementById('academyGlobalSearch');
 if(search)search.insertAdjacentElement('beforebegin',dash);else home.appendChild(dash);
@@ -33,8 +33,9 @@ const resumeTitle=document.getElementById('maResumeTitle');
 const resumeMeta=document.getElementById('maResumeMeta');
 const resumeButton=document.getElementById('maResumeButton');
 if(hasPosition){
- resumeTitle.textContent=mushafPosition.surahName|| (surah?'موضع محفوظ من السورة رقم '+surah:'آخر صفحة محفوظة');
+ resumeTitle.textContent='استأنف: '+(mushafPosition.surahName|| (surah?'السورة رقم '+surah.toLocaleString('ar-EG'):'آخر صفحة محفوظة'));
  const parts=[];
+ if(surah)parts.push('السورة رقم '+surah.toLocaleString('ar-EG'));
  if(ayah)parts.push('الآية '+ayah.toLocaleString('ar-EG'));
  if(page)parts.push('الصفحة '+page.toLocaleString('ar-EG')+' من 604');
  resumeMeta.textContent=parts.join(' • ')||'آخر موضع محفوظ على هذا الجهاز.';
