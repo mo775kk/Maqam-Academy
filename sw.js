@@ -57,7 +57,11 @@ const CORE = [
   "./academy-understanding-guide.css",
   "./academy-understanding-guide.js",
   "./academy-structured-lessons.css",
-  "./academy-structured-lessons.js",\n  "./academy-audio-lesson-library.js",\n  "./academy-audio-lesson-library.css",
+  "./academy-structured-lessons.js",
+  "./academy-audio-lesson-library.js",
+  "./academy-audio-lesson-library.css",
+  "./academy-worship-companion.js",
+  "./academy-worship-companion.css",
 ];
 
 self.addEventListener("install", event => {
