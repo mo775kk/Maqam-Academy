@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const S={
-home:['./academy-runtime-repair.js','./academy-focused-navigation.js','./academy-global-search.js','./academy-professional-dashboard.js?v=20270101-8','./academy-daily-ayah.js','./academy-motivation.js','./academy-entry.js?v=20270101-3'],
+home:['./academy-runtime-repair.js','./academy-focused-navigation.js','./academy-global-search.js','./academy-professional-dashboard.js?v=20270101-8','./academy-complete-learning-path.js','./academy-global-reciter-audio.js?v=20270101-4','./academy-platform-services.js','./academy-worship-companion.js?v=20270101-3','./academy-daily-ayah.js','./academy-motivation.js','./academy-entry.js?v=20270101-3'],
 learn:['./academy-maqam-atlas.js','./maqam-reference-library.js','./academy-audio-lesson-library.js?v=20270101-1','./academy-structured-lessons.js?v=20270101-2','./academy-understanding-guide.js?v=20270101-1','./curriculum.js','./academy-complete-learning-path.js'],
 tajweed:['./academy-articulation.js','./academy-skills-lab.js','./academy-foundation-course.js','./academy-structured-lessons.js?v=20270101-2'],
 voice:['./academy-voice-tutor.js'],
@@ -22,7 +22,7 @@ maqamAssessment:['./academy-assessment.js'],
 reciters:['./academy-reciter-practice.js','./academy-global-reciter-audio.js?v=20270101-4','./academy-audio-teacher.js']
 };
 const C={
-home:['./academy-home-redesign.css?v=20270101-9','./academy-daily-ayah.css'],
+home:['./academy-home-redesign.css?v=20270101-9','./academy-daily-ayah.css','./academy-platform-services.css?v=5','./academy-worship-companion.css?v=20270101-3'],
 learn:['./academy-maqam-atlas.css','./academy-structured-lessons.css?v=20270101-3','./academy-understanding-guide.css?v=20270101-2','./academy-audio-lesson-library.css?v=20270101-2'],
 tajweed:['./academy-accessibility-mushaf.css','./academy-structured-lessons.css?v=20270101-3'],
 voice:['./academy-accessibility-mushaf.css'],
