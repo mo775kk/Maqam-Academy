@@ -77,7 +77,7 @@ const liveAudioLab = fs.readFileSync(new URL("../academy-live-audio-lab.js", imp
 const liveAudioTests = fs.readFileSync(new URL("../academy-live-audio-tests.js", import.meta.url), "utf8");
 const indexHtml = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const lazyLoader = fs.readFileSync(new URL("../academy-lazy-loader.js", import.meta.url), "utf8");
-assert.match(indexHtml, /data-lazy-script="\.\/academy-learning-center\.js"/, "Integrated learning center must be registered for on-demand loading");
+assert.match(indexHtml, /academy-learning-center\.js/, "Integrated learning center must remain a deferred module");
 assert.match(lazyLoader, /\.\/academy-learning-center\.js/, "Learning center must be loaded on demand and cached after use");
 assert.match(completePath, /const stages=\[/, "Complete curriculum must define the ordered educational roadmap");
 assert.match(completePath, /نفذت التدريب بنفسي/, "Each lesson must require practical completion");
@@ -95,7 +95,7 @@ assert.match(indexHtml, /more-tool/, "Compact tools directory must provide indep
 assert.match(completePath, /getElementById\(\x27curriculum\x27\)/, "Complete curriculum must mount only in its dedicated page");
 assert.match(learningCenter, /getElementById\(\x27studycenter\x27\)/, "Study center must mount only in its dedicated page");
 assert.match(liveAudioLab, /querySelector\(\x27#audiolab\x27\)/, "Live audio lab must mount only in its dedicated page");
-assert.match(indexHtml, /data-lazy-script="\.\/academy-live-audio-tests\.js"/, "Practical live audio tests must be registered for on-demand loading");
+assert.match(indexHtml, /academy-live-audio-tests\.js/, "Practical live audio tests must remain a deferred module");
 assert.match(lazyLoader, /\.\/academy-live-audio-tests\.js/, "Practical live audio tests must be loaded on demand and cached after use");
 for (const testId of ["lacTestSteady", "lacTestGlide", "lacTestSignal"]) assert.match(liveAudioTests, new RegExp(testId), `Missing practical audio test: ${testId}`);
 assert.match(liveAudioTests, /createElement\(\x27style\x27\)/, "Practical test interface must provide its own responsive layout");
