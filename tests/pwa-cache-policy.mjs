@@ -127,9 +127,12 @@ assert.match(platformServices, /api\.aladhan\.com\/v1\/timingsByCity/, "Prayer t
 assert.match(platformServices, /maqamKhatmah_v1/, "Khatmah plan must persist locally");
 assert.match(platformServices, /maqamTasbih_v1/, "Tasbih count must persist locally");
 assert.match(platformServices, /misrquran\.gov\.eg/, "Radio must link to the official broadcaster rather than an unverified stream");
-assert.match(platformServices, /mpsResumeReading/, "Home must expose a resume-reading card");
-assert.match(platformServices, /maqamQuranPosition/, "Resume card must read the saved Quran position");
-assert.match(platformServices, /maqamMushafPosition/, "Resume card must read the saved Mushaf page");
+const homeDashboard = fs.readFileSync(new URL("../academy-professional-dashboard.js", import.meta.url), "utf8");
+assert.match(homeDashboard, /maResumeButton/, "The gold home card must expose a working resume-reading action");
+assert.match(homeDashboard, /maqamQuranPosition/, "Home resume card must read the saved Quran position");
+assert.match(homeDashboard, /maqamMushafPosition/, "Home resume card must read the saved Mushaf page");
+assert.match(homeDashboard, /استأنف/, "Home must explain when the student has a saved reading position");
+assert.doesNotMatch(platformServices, /mpsResumeReading/, "Daily services must not add a duplicate legacy resume card");
 const reciterPractice = fs.readFileSync(new URL("../academy-reciter-practice.js", import.meta.url), "utf8");
 assert.ok(indexHtml.includes("academy-reciter-practice.js"), "Reciter practice studio must be integrated");
 assert.ok(sw.includes("./academy-reciter-practice.js"), "Reciter practice studio must be included in the offline shell");
