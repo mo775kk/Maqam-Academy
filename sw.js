@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE = "maqam-academy-v129";
+const CACHE = "maqam-academy-v130";
 const CORE = [
   "./",
   "./index.html",
@@ -113,7 +113,7 @@ self.addEventListener("fetch", event => {
   // Keep the last successful copy as an offline fallback.
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    const isAppAsset = /\\.(?:js|css|html)(?:$|\\?)/i.test(url.pathname + url.search);
+    const isAppAsset = /\.(?:js|css|html)(?:$|\?)/i.test(url.pathname + url.search);
     if (isAppAsset) {
       try {
         const response = await fetch(request, { cache: "no-store" });
