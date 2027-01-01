@@ -55,7 +55,7 @@ await page.addInitScript(()=>{try{if(sessionStorage.getItem('maqamKeepResumeTest
 await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
 const assert=(condition,message)=>{if(!condition)throw new Error(message)};
 await page.waitForSelector('#maqamEntry');
-assert(await page.locator('#maqamEntry .ma-entry-logo').getAttribute('src')==='index.html' ? false : true,'Welcome screen must display the new academy logo');
+assert(await page.locator('#maqamEntry .ma-entry-logo').getAttribute('src')==='./icon.svg?v=20270101-4','Welcome screen must display the redesigned academy logo');
 assert(await page.locator('#maEntryEnter').isVisible(),'First-open welcome screen must provide a clear enter action');
 await page.locator('#maEntryEnter').click();
 await page.waitForSelector('#maqamEntry',{state:'detached'});
