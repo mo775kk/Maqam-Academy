@@ -98,3 +98,9 @@
  .mza-count-button{flex-direction:column;gap:1px}
  .mza-tasbih-controls{grid-template-columns:1fr 100px}
 }
+.mza-font-tools{display:flex;align-items:center;justify-content:flex-start;gap:7px;margin:8px 0 12px;color:#bdb39d;font-size:.72rem}
+.mza-font-tools button{min-width:38px;min-height:34px;padding:4px 9px;border:1px solid #514733;border-radius:9px;background:#25231e;color:#e9d18a;font:inherit;font-weight:800}
+.mza-font-tools button:active{background:#40351f}
+#mzaFontValue{min-width:40px;color:#d9c17c;font-variant-numeric:tabular-nums}
+.mza-session-actions #mzaNextPending{border-color:#76623a;color:#e7d39a}
+@media(max-width:420px){.mza-font-tools{gap:5px}.mza-font-tools button{min-width:34px}}
