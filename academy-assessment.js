@@ -42,10 +42,10 @@ const host=document.createElement('section');host.id='maqamAssessment';host.clas
 <button class="btn gold" id="savePractical">حفظ نتيجة التقييم العملي</button><p id="practicalStatus" class="muted" aria-live="polite"></p></div>
 <div class="card" style="margin-top:12px"><h3>سجل الإتقان وشروط الانتقال</h3><div id="masteryStatus"></div><p class="notice">النجاح النظري وحده لا يفتح وصف «متقن». لا يُعتمد المستوى إلا بعد اجتياز الاختبار النظري بنسبة 80% على الأقل، والحصول على 3 من 4 على الأقل في كل بند عملي، وتأكيد المعلّم.</p></div>`;
 const main=document.querySelector('.main');if(!main)return;main.appendChild(host);
-const side=document.querySelector('.side'),bottom=document.querySelector('.bottomnav');
+const side=document.querySelector('.side');
 function nav(container,cls){if(!container)return;const b=document.createElement('button');b.className=cls;b.dataset.view='assessment';b.textContent=cls==='navbtn'?'✓ التقييم':'✓ التقييم';container.appendChild(b);b.addEventListener('click',()=>go())}
 function go(){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='maqamAssessment'));document.querySelectorAll('[data-view]').forEach(v=>v.classList.toggle('active',v.dataset.view==='assessment'));window.scrollTo({top:0,behavior:'smooth'});}
-nav(side,'navbtn');nav(bottom,'');
+nav(side,'navbtn');
 const $=s=>host.querySelector(s);
 function save(){localStorage.setItem(KEY,JSON.stringify(state));renderStages();renderMastery()}
 function renderStages(){$('#assessmentStages').innerHTML=stages.map(s=>{const p=state.passed[s.id];return '<article class="card"><span class="tag">'+(p?'اجتاز النظري ✓':'اختبار مطلوب')+'</span><h3>'+esc(s.title)+'</h3><p>'+esc(s.desc)+'</p><p class="muted">'+s.questions.length+' أسئلة • النجاح 80%</p><button class="btn" data-exam="'+s.id+'">'+(p?'إعادة الاختبار':'ابدأ الاختبار')+'</button></article>'}).join('');host.querySelectorAll('[data-exam]').forEach(b=>b.onclick=()=>startExam(b.dataset.exam))}
