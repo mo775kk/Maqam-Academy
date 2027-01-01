@@ -46,8 +46,6 @@ section.innerHTML=`
 main.append(section);
 const side=document.querySelector('.side');
 if(side&&!side.querySelector('[data-view="agent-team"]')){const b=document.createElement('button');b.className='navbtn';b.dataset.view='agent-team';b.innerHTML='<span>✦</span>مجلس الخبراء';side.append(b)}
-const bottom=document.querySelector('.bottomnav');
-if(bottom&&!bottom.querySelector('[data-view="agent-team"]')){const b=document.createElement('button');b.dataset.view='agent-team';b.innerHTML='✦<br>الخبراء';bottom.append(b)}
 const more=document.getElementById('more');
 if(more&&!more.querySelector('[data-go="agent-team"]')){const b=document.createElement('button');b.className='card more-tool';b.type='button';b.dataset.go='agent-team';b.innerHTML='<h3>مجلس الخبراء</h3><p>افتح دليل الخبراء واختر المهمة التي تحتاجها.</p>';more.querySelector('.grid')?.append(b)}
 const list=section.querySelector('#maqamExpertList');
