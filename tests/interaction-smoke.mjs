@@ -452,6 +452,13 @@ assert(await page.locator('[data-id="kalimat-evening"]').count()===1,'Evening-on
 assert((await page.locator('[data-id="asbahna-mulk"] .mza-text').textContent()).includes('أَمْسَيْنَا'),'Evening wording must switch from morning to evening');
 await page.locator('#mzaTasbihCount').click();
 assert((await page.locator('#mzaTasbihValue').textContent()).includes('١'),'Independent electronic tasbih must increment');
+await page.locator('#mzaFontUp').click();
+assert(Number(await page.evaluate(()=>localStorage.getItem('maqamAzkarFontScale_v1')))>1,'Adhkar font size preference must persist');
+await page.locator('#mzaFontReset').click();
+assert(Number(await page.evaluate(()=>localStorage.getItem('maqamAzkarFontScale_v1')))===1,'Adhkar font size must reset to default');
+await page.locator('#mzaNextPending').click();
+assert(await page.locator('#mzaList .mza-card.is-current').count()===1,'Next uncompleted adhkar action must focus one pending item');
+assert(await page.locator('#mzaFocusToggle').getAttribute('aria-pressed')==='true','Next uncompleted adhkar action must enable focus mode');
 await navigate('home');
 assert(await page.locator('#maqamDashboard').isVisible(),'Professional learning dashboard must render');
 assert(await page.locator('#maResumeButton').isVisible(),'The single Quran resume card must provide a visible reading action');
