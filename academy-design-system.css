@@ -148,6 +148,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 #maqamEntry p{max-width:390px;margin:0 auto;color:#d0d9ca;font-size:.9rem;line-height:2}
 #maqamEntry .ma-entry-cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:22px;border:1px solid #f0d58e;border-radius:14px;background:linear-gradient(120deg,#c19e50,#e4cd87);color:#1a2c20;font-weight:900;font-size:1rem}
 #maqamEntry .ma-entry-sub{display:block;margin-top:14px;color:#a9b9aa;font-size:.72rem}
+body.academy-page-mode .side,body.academy-page-mode .bottomnav{display:none!important}
+body.academy-page-mode .layout{display:block!important;width:100%;max-width:1320px;min-height:calc(100svh - 58px);padding:14px 18px 30px!important}
+body.academy-page-mode .main{display:block;width:100%;max-width:none}
+body.academy-page-mode .main>.view{display:none!important}
+body.academy-page-mode .main>.view.active{display:block!important;min-height:calc(100svh - 92px);width:100%;padding:0;margin:0}
+body.academy-page-mode .main>:not(.view){display:none!important}
 @media(min-width:781px){
  body.academy-page-mode .top{min-height:58px}
  body.academy-page-mode .top .brand{display:none!important}
