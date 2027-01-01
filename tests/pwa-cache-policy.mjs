@@ -12,7 +12,8 @@ const androidActivity = fs.readFileSync(new URL("../app/src/main/java/com/maqam/
 const coreMatch = sw.match(/const CORE = \[([\s\S]*?)\];/);
 assert(coreMatch, "Service worker CORE list is missing");
 const corePaths = [...coreMatch[1].matchAll(/"([^"]+)"/g)].map(match => match[1]);
-assert(corePaths.length >= 10, "Offline shell unexpectedly has too few resources");
+assert(corePaths.length >= 7, "Offline shell must contain the minimum lightweight app resources");
+assert(corePaths.includes("./academy-lazy-loader.js"), "Section loader must be available offline");
 for (const path of corePaths) {
   assert(!/^https?:\/\//i.test(path), `Third-party URL must not be precached: ${path}`);
   const localPath = path === "./" ? "index.html" : path.replace(/^\.\//, "");
