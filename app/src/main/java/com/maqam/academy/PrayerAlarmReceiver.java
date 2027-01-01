@@ -11,7 +11,6 @@ import android.media.AudioAttributes;
 import android.media.RingtoneManager;
 import android.net.Uri;
 import android.os.Build;
-import androidx.core.app.NotificationCompat;
 
 public class PrayerAlarmReceiver extends BroadcastReceiver {
     private static final String CHANNEL_ID = "maqam_prayer_alerts_v1";
@@ -38,15 +37,15 @@ public class PrayerAlarmReceiver extends BroadcastReceiver {
         open.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
         PendingIntent tap = PendingIntent.getActivity(context, 8101, open,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-        Notification notification = new NotificationCompat.Builder(context, CHANNEL_ID)
+        Notification notification = new Notification.Builder(context, CHANNEL_ID)
                 .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
                 .setContentTitle("حان وقت صلاة " + name)
                 .setContentText("حيّ على الصلاة — أكاديمية مقام")
-                .setCategory(NotificationCompat.CATEGORY_ALARM)
-                .setPriority(NotificationCompat.PRIORITY_MAX)
+                .setCategory(Notification.CATEGORY_ALARM)
+                .setPriority(Notification.PRIORITY_MAX)
                 .setAutoCancel(true)
                 .setContentIntent(tap)
-                .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+                .setVisibility(Notification.VISIBILITY_PUBLIC)
                 .build();
         manager.notify((intent.getStringExtra("prayer_key") == null ? name : intent.getStringExtra("prayer_key")).hashCode(), notification);
     }
