@@ -114,6 +114,15 @@ await navigate('references');
 assert(await page.locator('#maqamReferenceLibrary').count()===1,'Maqam reference library did not render');
 assert(await page.locator('#mrlGrid .mrl-card').count()===8,'Reference library must show eight maqamat');
 assert(await page.locator('#mrlGrid a[href]').count()===2,'Only the two documented external lessons should be linked');
+await page.waitForSelector('#maqamAudioLessonLibrary');
+assert(await page.locator('#malList .mal-card').count()===15,'Curated audio library must expose the researched maqamat, tajweed and tafsir sources');
+await page.locator('#maqamAudioLessonLibrary [data-filter="tajweed"]').click();
+assert(await page.locator('#malList .mal-card').count()===3,'Audio library topic filter must isolate tajweed lessons');
+await page.locator('#maqamAudioLessonLibrary [data-filter="all"]').click();
+await page.locator('#malList [data-play="maqamat-ahmed"]').click();
+assert(await page.locator('#malPlayer iframe').getAttribute('src').then(src=>src.includes('youtube-nocookie.com/embed/videoseries')),'Maqamat lesson must load a visible original YouTube player on demand');
+await page.locator('#malClose').click();
+
 await page.locator('#mrlSearch').fill('الحجاز');
 assert(await page.locator('#mrlGrid .mrl-card').count()===1,'Maqam library search failed');
 await page.locator('#mrlSearch').fill('');
