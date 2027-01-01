@@ -1,20 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
-<title id="title">شعار أكاديمية مقام</title>
-<desc id="desc">محراب أخضر يحتضن مصحفًا مفتوحًا وتحيط به خطوط ترمز إلى حسن التلاوة</desc>
+<title id="title">شعار أكاديمية مقام — هلال رمضان والمصحف الشريف</title>
+<desc id="desc">هلال ذهبي يحتضن مصحفًا مفتوحًا بالرسم العثماني داخل إطار إسلامي هندسي</desc>
 <defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1a4935"/><stop offset="1" stop-color="#0b211a"/></linearGradient>
- <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3dfa4"/><stop offset=".55" stop-color="#d1ad5f"/><stop offset="1" stop-color="#8c6b36"/></linearGradient>
- <linearGradient id="page" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff9e8"/><stop offset="1" stop-color="#e2d2a9"/></linearGradient>
+ <radialGradient id="night"><stop stop-color="#244936"/><stop offset="1" stop-color="#071810"/></radialGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b7"/><stop offset=".48" stop-color="#d7b45f"/><stop offset="1" stop-color="#927039"/></linearGradient>
+ <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffdf2"/><stop offset="1" stop-color="#d9c89f"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
-<rect x="16" y="16" width="480" height="480" rx="138" fill="url(#bg)" stroke="url(#gold)" stroke-width="8"/>
-<rect x="33" y="33" width="446" height="446" rx="122" fill="none" stroke="#d8b96d" stroke-opacity=".25" stroke-width="2"/>
-<path d="M256 73c-105 0-190 85-190 190v146h380V263c0-105-85-190-190-190Z" fill="none" stroke="url(#gold)" stroke-width="10" stroke-linecap="round"/>
-<path d="M256 116c-81 0-147 66-147 147v110h294V263c0-81-66-147-147-147Z" fill="#123a2a" stroke="#d6b86f" stroke-opacity=".46" stroke-width="3"/>
-<path d="M256 177c-17-23-39-35-68-35-24 0-45 7-64 21v142c40-20 83-15 132 22 49-37 92-42 132-22V163c-19-14-40-21-64-21-29 0-51 12-68 35Z" fill="url(#page)" stroke="url(#gold)" stroke-width="8" stroke-linejoin="round"/>
-<path d="M256 177v150" stroke="#9e7d42" stroke-width="6" stroke-linecap="round"/>
-<path d="M145 188c24-11 48-12 75-3m-75 28c24-11 48-12 75-3m172-22c-24-11-48-12-75-3m75 28c-24-11-48-12-75-3" fill="none" stroke="#a38a55" stroke-opacity=".78" stroke-width="5" stroke-linecap="round"/>
-<path d="M87 268c-13 21-19 43-19 68m357-68c13 21 19 43 19 68" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round" opacity=".75"/>
-<path d="M256 366v40m-19-20h38" stroke="url(#gold)" stroke-width="7" stroke-linecap="round"/>
-<circle cx="256" cy="91" r="8" fill="#f4e2aa"/>
-<path d="m256 48 9 18-9 18-9-18Z" fill="url(#gold)"/>
+<rect x="14" y="14" width="484" height="484" rx="142" fill="url(#night)" stroke="url(#gold)" stroke-width="9"/>
+<rect x="31" y="31" width="450" height="450" rx="127" fill="none" stroke="#d8b96d" stroke-opacity=".34" stroke-width="2"/>
+<path d="M256 54c-104 0-188 84-188 188 0 92 66 169 153 185-59-33-99-96-99-168 0-106 86-192 192-192 22 0 43 4 63 11C345 63 302 54 256 54Z" fill="url(#gold)" filter="url(#glow)"/>
+<path d="M256 54c-104 0-188 84-188 188 0 92 66 169 153 185-59-33-99-96-99-168 0-106 86-192 192-192 22 0 43 4 63 11C345 63 302 54 256 54Z" fill="none" stroke="#f9e8b1" stroke-width="3"/>
+<path d="m365 86 7 16 17 2-13 11 4 17-15-9-15 9 4-17-13-11 17-2Z" fill="url(#gold)"/>
+<path d="M256 205c-24-28-52-41-83-41-26 0-48 8-68 23v148c48-21 98-11 151 31 53-42 103-52 151-31V187c-20-15-42-23-68-23-31 0-59 13-83 41Z" fill="url(#paper)" stroke="url(#gold)" stroke-width="9" stroke-linejoin="round"/>
+<path d="M256 205v161" stroke="#987640" stroke-width="7" stroke-linecap="round"/>
+<path d="M126 216c26-12 52-14 80-5m-80 30c26-12 52-14 80-5m-80 30c26-12 52-14 80-5m180-45c-26-12-52-14-80-5m80 30c-26-12-52-14-80-5m80 30c-26-12-52-14-80-5" fill="none" stroke="#a58b57" stroke-width="5" stroke-linecap="round" opacity=".82"/>
+<text x="191" y="315" text-anchor="middle" fill="#6e5630" font-family="Amiri,serif" font-size="25">بِسْمِ اللّٰهِ</text>
+<text x="321" y="315" text-anchor="middle" fill="#6e5630" font-family="Amiri,serif" font-size="25">الرَّحْمٰنِ</text>
+<path d="M256 390v38m-20-19h40" stroke="url(#gold)" stroke-width="7" stroke-linecap="round"/>
+<path d="M103 407h306" stroke="#d8b96d" stroke-opacity=".45" stroke-width="2"/>
+<text x="256" y="458" text-anchor="middle" fill="#e9d18d" font-family="Amiri,serif" font-size="24">مَقَام</text>
 </svg>
