@@ -1,0 +1,10 @@
+.maqam-tafsir-panel{margin:14px 0;padding:clamp(12px,2.5vw,20px);border:1px solid rgba(185,150,72,.35);background:var(--card-bg,rgba(255,255,255,.96))}
+.maqam-tafsir-player,.maqam-tafsir-explanation{padding:14px;margin:12px 0;border:1px solid var(--line,rgba(0,0,0,.1));border-radius:14px;background:rgba(185,150,72,.055)}
+.maqam-tafsir-current{padding:12px 0}.maqam-tafsir-verse{font-family:'Amiri Quran',serif;font-size:1.45rem;line-height:2.1;text-align:center}
+.maqam-tafsir-check{display:flex;gap:8px;align-items:center;min-height:44px}
+.maqam-tafsir-explanation h4{margin:0 0 10px}.maqam-tafsir-explanation p{line-height:2;font-size:1.05rem;white-space:normal}
+.maqam-tafsir-explanation small,.maqam-tafsir-foot{display:block;color:var(--muted,#777);line-height:1.8;margin-top:10px}
+.maqam-tafsir-list{display:grid;gap:9px;margin-top:10px}.maqam-tafsir-row{padding:12px;border:1px solid var(--line,rgba(0,0,0,.1));border-radius:12px;background:var(--surface,rgba(255,255,255,.55))}
+.maqam-tafsir-row.is-current{border-color:#b99648;box-shadow:inset 3px 0 #b99648}.maqam-tafsir-row-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.maqam-tafsir-row-verse{font-family:'Amiri Quran',serif;font-size:1.2rem;line-height:2;margin:8px 0 0}.maqam-tafsir-row .rec-actions{gap:6px}.maqam-tafsir-row .btn{min-height:38px}
+@media(max-width:560px){.maqam-tafsir-row-head{align-items:flex-start;flex-direction:column}.maqam-tafsir-row .rec-actions{width:100%}.maqam-tafsir-row .btn{flex:1}.maqam-tafsir-verse{font-size:1.25rem}}
