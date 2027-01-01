@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE = "maqam-academy-v138";
+const CACHE = "maqam-academy-v139";
 const CORE = [
   "./",
   "./index.html",
@@ -104,7 +104,7 @@ self.addEventListener("fetch", event => {
         }
         return response;
       } catch (error) {
-        return (await cache.match(request)) ||
+        return (await cache.match(request, { ignoreSearch: true })) ||
           (await cache.match("./index.html")) ||
           new Response("الأكاديمية غير متاحة دون اتصال بعد. افتحها مرة أثناء الاتصال بالإنترنت.", {
             status: 503,
@@ -129,7 +129,7 @@ self.addEventListener("fetch", event => {
         }
         return response;
       } catch (error) {
-        const cached = await cache.match(request);
+        const cached = await cache.match(request, { ignoreSearch: true });
         if (cached) return cached;
         throw error;
       }
