@@ -12,6 +12,6 @@
   "theme_color": "#0c1714",
   "categories": ["education", "books"],
   "icons": [
-    {"src": "./icon.svg?v=20270101-4", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+    {"src": "./icon.svg?v=20270101-5", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
   ]
 }
