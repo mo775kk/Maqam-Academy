@@ -32,6 +32,9 @@ await page.route('https://api.alquran.cloud/v1/**',async route=>{
   else data={};
   await route.fulfill({status:200,headers:{'access-control-allow-origin':'*'},contentType:'application/json',body:JSON.stringify({code:200,data})});
 });
+await page.route('https://api.alquran.cloud/v1/ayah/**',async route=>{const u=new URL(route.request().url());const part=u.pathname.split('/').pop();if(part==='ar.muyassar')return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({code:200,data:{text:'اختبار التفسير الميسر للآية'}})});if(part==='ar.alafasy'||part==='ar.husary'||part==='ar.minshawi')return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({code:200,data:{audio:'https://audio.test/ayah.wav'}})});return route.continue()});
+await page.route('https://cdn.jsdelivr.net/**/tafsir/**',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({text:'نص تفسير تجريبي موثق لاختبار العرض.'})}));
+
 await page.route('https://api.mp3quran.net/v4/**',async route=>{
   const u=new URL(route.request().url()),p=u.pathname;
   let data={};
@@ -181,6 +184,18 @@ await navigate('recitation');
 assert(await page.locator('#recitationStudio').isVisible(),'Recitation studio must have its own page');
 await page.locator('#loadSurah').click();
 await page.waitForFunction(()=>document.querySelector('#quranStatus')?.textContent.includes('تم عرض'));
+await page.waitForSelector('#maqamAyahTafsir');
+assert(await page.locator('#maqamTafsirList .maqam-tafsir-row').count()===7,'Ayah tafsir list must follow the loaded surah verses');
+await page.locator('#maqamTafsirList [data-tafsir-index="0"]').click();
+await page.waitForFunction(()=>document.querySelector('#maqamTafsirText')?.textContent.includes('اختبار التفسير الميسر'));
+assert((await page.locator('#maqamTafsirAttribution').textContent()).includes('التفسير الميسر'),'Ayah tafsir must attribute the selected source');
+await page.locator('#maqamTafsirNext').click();
+assert((await page.locator('#maqamTafsirLocation').textContent()).includes('الآية ٢'),'Next-ayah control must update the selected verse');
+await page.locator('#maqamTafsirSource').selectOption('ar-tafsir-as-saadi');
+await page.locator('#maqamTafsirList [data-tafsir-index="1"]').click();
+await page.waitForFunction(()=>document.querySelector('#maqamTafsirText')?.textContent.includes('نص تفسير تجريبي'));
+await page.locator('#maqamTafsirPlay').click();
+await page.waitForFunction(()=>document.querySelector('#maqamTafsirAudio')?.getAttribute('src')?.includes('ayah.wav'));
 await page.locator('#loadMushafPage').click();
 await page.waitForFunction(()=>document.querySelector('#mushafPageStatus')?.textContent.includes('الصفحة 1'));
 await page.locator('#recitationStudio .maqam-review-fold > summary').click();
