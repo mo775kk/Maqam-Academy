@@ -3,7 +3,7 @@ const API='https://api.alquran.cloud/v1';
 const RECITERS=[{id:'ar.alafasy',name:'مشاري العفاسي'},{id:'ar.husary',name:'محمود خليل الحصري'},{id:'ar.minshawi',name:'محمد صديق المنشاوي'}];
 const TAFSIR_SOURCES=[{id:'ar.muyassar',name:'التفسير الميسر — مجمع الملك فهد',provider:'alquran'},{id:'ar-tafsir-al-mukhtasar',name:'المختصر في التفسير',provider:'cdn'},{id:'ar-tafsir-as-saadi',name:'تفسير السعدي',provider:'cdn'},{id:'ar-tafsir-ibn-kathir',name:'تفسير ابن كثير',provider:'cdn'},{id:'ar-tafsir-al-jalalayn',name:'تفسير الجلالين',provider:'cdn'},{id:'ar-tafsir-al-wasit',name:'التفسير الوسيط',provider:'cdn'},{id:'ar-tafseer-al-qurtubi',name:'تفسير القرطبي',provider:'cdn'}];
 const TAFSIR_CDN='https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.4.1/tafsir';
-const $=(root,s)=>root.querySelector(s);
+const $=(selector,root=document)=>root.querySelector(selector);
 const cleanHTML=html=>{const doc=new DOMParser().parseFromString(String(html||''),'text/html');doc.querySelectorAll('script,style,iframe,object,form').forEach(n=>n.remove());return(doc.body.textContent||'').replace(/\s+/g,' ').trim()};
 function init(){
  const studio=document.getElementById('recitationStudio');if(!studio||studio.dataset.ayahTafsirReady)return false;
