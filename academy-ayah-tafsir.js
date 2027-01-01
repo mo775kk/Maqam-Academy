@@ -67,19 +67,17 @@ function init(){
  }
  async function playVerse(index){
   const v=items[index];if(!v)return;current=index;markCurrent();showTafsir(index);$('#maqamTafsirLocation',panel).textContent='السورة '+v.surah+' · الآية '+v.ayah.toLocaleString('ar-EG');$('#maqamTafsirVerse',panel).textContent=v.text;
-  const button=$('#maqamTafsirPlay',panel);button.disabled=true;button.textContent='جارٍ تجهيز التلاوة…';
-  try{const reciter=$('#maqamTafsirReciter',panel).value,key=v.surah+':'+v.ayah+':'+reciter;let url=audioCache.get(key);
-   if(!url){const res=await fetch(API+'/ayah/'+v.surah+':'+v.ayah+'/'+reciter,{headers:{Accept:'application/json'}});if(!res.ok)throw new Error('تعذر تحميل صوت القارئ.');const json=await res.json();url=json?.data?.audio;if(json.code!==200||!url)throw new Error('لم يتوفر تسجيل لهذه الآية بهذا القارئ.');audioCache.set(key,url)}
-   audio.src=url;audio.load();await audio.play();
-  }catch(error){tafsirText.textContent='تعذر تشغيل التلاوة: '+error.message}
+  const button=$('#maqamTafsirPlay',panel);button.disabled=true;button.textContent='جارٍ تجهيز تلاوة الشيخ…';
+  try{const engine=window.MaqamReciterAudio;if(!engine?.playAyah)throw new Error('مشغل مرجع الشيخ غير جاهز. حدّث الصفحة وانتظر تحميل فهرس القراء.');await engine.playAyah(v.surah,v.ayah);$('#maqamTafsirLocation',panel).textContent='الشيخ المرجعي · '+engine.getSelection().reciter+' — السورة '+v.surah+' — الآية '+v.ayah;}
+  catch(error){tafsirText.textContent='تعذر تشغيل الآية من التسجيل المرجعي: '+(error.message||'تحقق من اختيار الشيخ والرواية وتوفر توقيت الآية.')}
   finally{button.disabled=false;button.textContent='استمع للآية'}
- }
- list.addEventListener('click',e=>{const explain=e.target.closest('[data-tafsir-index]'),play=e.target.closest('[data-play-index]');if(explain)showTafsir(Number(explain.dataset.tafsirIndex));if(play)playVerse(Number(play.dataset.playIndex))});
+}
+list.addEventListener('click',e=>{const explain=e.target.closest('[data-tafsir-index]'),play=e.target.closest('[data-play-index]');if(explain)showTafsir(Number(explain.dataset.tafsirIndex));if(play)playVerse(Number(play.dataset.playIndex))});
  $('#maqamTafsirPlay',panel).addEventListener('click',()=>playVerse(current<0?0:current));
  $('#maqamTafsirPrev',panel).addEventListener('click',()=>{if(current>0)playVerse(current-1)});
  $('#maqamTafsirNext',panel).addEventListener('click',()=>{if(current<items.length-1)playVerse(current+1)});
- audio.addEventListener('ended',()=>{if($('#maqamTafsirAuto',panel).checked&&current<items.length-1)playVerse(current+1)});
- $('#maqamTafsirReciter',panel).addEventListener('change',()=>{audio.pause();audio.removeAttribute('src');audio.load()});
+ if(window.MaqamReciterAudio)window.MaqamReciterAudio.onAyahEnd=()=>{if($('#maqamTafsirAuto',panel).checked&&current<items.length-1)playVerse(current+1)};
+ 
  const observer=new MutationObserver(drawList);observer.observe(verses,{childList:true,subtree:true,characterData:true});drawList();
  studio.addEventListener('click',e=>{const ayah=e.target.closest('.ayah');if(!ayah||!studio.contains(ayah))return;const s=Number(ayah.dataset.surah||$('#recSurah',studio)?.value||1),a=Number(ayah.dataset.ayah),i=items.findIndex(v=>v.surah===s&&v.ayah===a);if(i>=0){current=i;markCurrent();$('#maqamTafsirLocation',panel).textContent='تم تحديد الآية '+a.toLocaleString('ar-EG')+' — اضغط شرح الآية لقراءة التفسير.';$('#maqamTafsirVerse',panel).textContent=items[i].text}},true);
  return true;
