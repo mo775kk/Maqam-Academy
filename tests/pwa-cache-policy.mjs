@@ -133,7 +133,7 @@ assert.ok(homeCss.includes("#maqamDashboard .ma-tool-grid"), "Unified Quran dash
 assert.ok(sw.includes("./academy-design-system.css"), "Unified academy stylesheet must be cached for offline use");
 const accessibilityCss = fs.readFileSync(new URL("../academy-accessibility-mushaf.css", import.meta.url), "utf8");
 assert.ok(indexHtml.includes("academy-accessibility-mushaf.css"), "Accessible typography and Mushaf styles must be linked");
-assert.ok(sw.includes("./academy-accessibility-mushaf.css"), "Accessible typography and Mushaf styles must be cached");
+assert.ok(lazyLoader.includes("./academy-accessibility-mushaf.css"), "Accessible typography and Mushaf styles must be cached");
 for (const control of ["fontDown", "fontUp", "fontReset"]) assert.ok(indexHtml.includes('id="' + control + '"'), "Missing accessible font-size control: " + control);
 assert.match(indexHtml, /maqam_accessible_font_scale_v1/, "Accessible font size must persist locally");
 assert.match(accessibilityCss, /--maqam-font-scale/, "Accessible typography must use a shared scale");
@@ -144,8 +144,8 @@ assert.match(accessibilityCss, /mushaf-page-nav/, "Mushaf page number footer mus
 const platformServices = fs.readFileSync(new URL("../academy-platform-services.js", import.meta.url), "utf8");
 assert.ok(indexHtml.includes("academy-platform-services.js"), "Daily platform services must be integrated");
 assert.ok(indexHtml.includes("academy-platform-services.css"), "Daily platform services styles must be integrated");
-assert.ok(sw.includes("./academy-platform-services.js"), "Daily platform services must be cached offline");
-assert.ok(sw.includes("./academy-platform-services.css"), "Daily platform service styles must be cached offline");
+assert.ok(lazyLoader.includes("./academy-platform-services.js"), "Daily platform services must be cached offline");
+assert.ok(lazyLoader.includes("./academy-platform-services.css"), "Daily platform service styles must be cached offline");
 for (const control of ["mpsPrayerForm", "mpsPrayerTimes", "mpsKCreate", "mpsKPlan", "mpsZTap", "mpsZReset"]) {
   assert.ok(platformServices.includes('id="' + control + '"'), "Missing daily platform service control: " + control);
 }
@@ -161,7 +161,7 @@ assert.match(homeDashboard, /استأنف/, "Home must explain when the student 
 assert.doesNotMatch(platformServices, /mpsResumeReading/, "Daily services must not add a duplicate legacy resume card");
 const reciterPractice = fs.readFileSync(new URL("../academy-reciter-practice.js", import.meta.url), "utf8");
 assert.ok(indexHtml.includes("academy-reciter-practice.js"), "Reciter practice studio must be integrated");
-assert.ok(sw.includes("./academy-reciter-practice.js"), "Reciter practice studio must be included in the offline shell");
+assert.ok(lazyLoader.includes("./academy-reciter-practice.js"), "Reciter practice studio must be included in the offline shell");
 for (const control of ["mrpReciter", "mrpStyle", "mrpSurah", "mrpLoad", "mrpReference", "mrpPrev", "mrpNext", "mrpVerses", "mrpRepeatStart", "mrpRepeatStop", "mrpRecord", "mrpStopRecord", "mrpStudent"]) {
   assert.match(reciterPractice, new RegExp('id="' + control + '"'), `Missing reciter practice control: ${control}`);
 }
@@ -179,7 +179,7 @@ assert.match(recitationStudio, /touchend/, "Mushaf must support touch swipe page
 
 const inclusiveLearning = fs.readFileSync(new URL("../academy-inclusive-learning.js", import.meta.url), "utf8");
 assert.ok(indexHtml.includes("academy-inclusive-learning.js"), "Inclusive learner paths and live reciter catalogue must be integrated");
-assert.ok(sw.includes("./academy-inclusive-learning.js"), "Inclusive learner paths and live reciter catalogue must be cached offline");
+assert.ok(lazyLoader.includes("./academy-inclusive-learning.js"), "Inclusive learner paths and live reciter catalogue must be cached offline");
 assert.match(inclusiveLearning, /reciters\?all=true&limit=200/, "Reciter directory must request the full paginated catalogue");
 assert.match(inclusiveLearning, /mrpReciterSearch/, "Reciter directory must provide accessible search");
 assert.match(inclusiveLearning, /عرض '\+filtered\.length\+' من '\+catalogue\.length/, "Reciter directory must show filtered and total counts");
@@ -189,7 +189,7 @@ assert.match(inclusiveLearning, /maqam_audience_mode_v1/, "Learner display prefe
 
 const phraseContourCoach = fs.readFileSync(new URL("../academy-phrase-contour-coach.js", import.meta.url), "utf8");
 assert.ok(indexHtml.includes("academy-phrase-contour-coach.js"), "Guided phrase contour coach must be integrated");
-assert.ok(sw.includes("./academy-phrase-contour-coach.js"), "Guided phrase contour coach must be cached offline");
+assert.ok(lazyLoader.includes("./academy-phrase-contour-coach.js"), "Guided phrase contour coach must be cached offline");
 for (const control of ["mpcAnalyzeRef", "mpcAnalyzeStudent", "mpcCompare", "mpcChart", "mpcGuide"]) {
   assert.ok(phraseContourCoach.includes('id="' + control + '"'), "Missing guided contour control: " + control);
 }
@@ -200,7 +200,7 @@ assert.match(phraseContourCoach, /CORS/, "Phrase coach must explain cross-origin
 
 const segmentTrainer = fs.readFileSync(new URL("../academy-segment-practice.js", import.meta.url), "utf8");
 assert.ok(indexHtml.includes("academy-segment-practice.js"), "Manual segment practice must be integrated");
-assert.ok(sw.includes("./academy-segment-practice.js"), "Manual segment practice must be available offline");
+assert.ok(lazyLoader.includes("./academy-segment-practice.js"), "Manual segment practice must be available offline");
 for (const control of ["mstStart", "mstEnd", "mstMarkStart", "mstMarkEnd", "mstCount", "mstSpeed", "mstPlay", "mstStop"]) assert.ok(segmentTrainer.includes(control), "Missing segment practice control: " + control);
 assert.match(segmentTrainer, /timeupdate/, "Segment trainer must monitor playback boundaries");
 assert.match(segmentTrainer, /preservesPitch/, "Segment trainer must request pitch preservation when supported");
@@ -211,13 +211,13 @@ assert.ok(indexHtml.includes("academy-design-system.css"), "Unified clean academ
 assert.ok(indexHtml.includes("academy-agent-orchestra.js"), "Expert council must be integrated");
 assert.ok(indexHtml.includes("academy-global-search.js"), "Global academy search must be integrated");
 assert.ok(sw.includes("./academy-design-system.css"), "Unified clean academy stylesheet must be cached offline");
-assert.ok(sw.includes("./academy-agent-orchestra.js"), "Expert council must be cached offline");
+assert.ok(lazyLoader.includes("./academy-agent-orchestra.js"), "Expert council must be cached offline");
 assert.ok(indexHtml.includes("academy-azkar-data.js"), "Morning and evening adhkar text must be integrated");
 assert.ok(indexHtml.includes("academy-azkar.js"), "Interactive adhkar counters and session controls must be integrated");
 assert.ok(indexHtml.includes("academy-azkar.css"), "Adhkar reading interface stylesheet must be integrated");
-assert.ok(sw.includes("./academy-azkar-data.js"), "Adhkar text data must be cached offline");
-assert.ok(sw.includes("./academy-azkar.js"), "Adhkar reader must be cached offline");
-assert.ok(sw.includes("./academy-azkar.css"), "Adhkar styles must be cached offline");
+assert.ok(lazyLoader.includes("./academy-azkar-data.js"), "Adhkar text data must be cached offline");
+assert.ok(lazyLoader.includes("./academy-azkar.js"), "Adhkar reader must be cached offline");
+assert.ok(lazyLoader.includes("./academy-azkar.css"), "Adhkar styles must be cached offline");
 assert.ok(!sw.includes("./academy-cinematic-pages.css"), "Retired theme CSS must not be precached");
 
 
@@ -225,8 +225,8 @@ const guidedPractice = fs.readFileSync(new URL("../academy-practice-path.js", im
 const guidedPracticeCss = fs.readFileSync(new URL("../academy-practice-path.css", import.meta.url), "utf8");
 assert.ok(indexHtml.includes("academy-practice-path.js"), "Guided practice module must be linked");
 assert.ok(indexHtml.includes("academy-practice-path.css"), "Guided practice stylesheet must be linked");
-assert.ok(sw.includes("./academy-practice-path.js"), "Guided practice module must be cached offline");
-assert.ok(sw.includes("./academy-practice-path.css"), "Guided practice stylesheet must be cached offline");
+assert.ok(lazyLoader.includes("./academy-practice-path.js"), "Guided practice module must be cached offline");
+assert.ok(lazyLoader.includes("./academy-practice-path.css"), "Guided practice stylesheet must be cached offline");
 for (const control of ["mgpTrack","mgpDuration","mgpGoal","mgpStart","mgpPause","mgpResetTimer","mgpOpenTool","mgpNext","mgpReflection","mgpSave","mgpClear","mgpHistory"]) {
   assert.ok(guidedPractice.includes('id="' + control + '"'), "Missing guided practice control: " + control);
 }
