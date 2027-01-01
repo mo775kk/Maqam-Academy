@@ -41,6 +41,6 @@ function addScript(src){if(scripts.has(src))return scripts.get(src);const p=new 
 function addStyle(src){if(styles.has(src))return styles.get(src);const p=new Promise((ok,no)=>{const e=document.createElement('link');e.rel='stylesheet';e.href=src;e.onload=ok;e.onerror=()=>no(Error('css '+src));document.head.append(e)});styles.set(src,p);return p}
 async function load(view){if(tasks.has(view))return tasks.get(view);const p=(async()=>{await Promise.all((C[view]||[]).map(addStyle));for(const src of S[view]||[]){try{await addScript(src)}catch(e){console.error('[Maqam module]',e)}}})();tasks.set(view,p);return p}
 window.MaqamLazy={load};
-const first=(location.hash||'#home').slice(1);load(first);
-document.addEventListener('click',e=>{const b=e.target.closest('[data-view],[data-go]');if(b){const id=b.dataset.view||b.dataset.go;if(id)load(id)}},{passive:true});
+const first=(location.hash||'#home').slice(1);if(first==='home'){Promise.all((C.home||[]).map(addStyle)).catch(e=>console.error('[Maqam home styles]',e))}else load(first);
+document.addEventListener('click',e=>{if(e.target.closest('#maEntryEnter,#maEntryClose')){load('home');return}const b=e.target.closest('[data-view],[data-go]');if(b){const id=b.dataset.view||b.dataset.go;if(id)load(id)}},{passive:true});
 })();
