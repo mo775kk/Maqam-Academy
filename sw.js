@@ -7,6 +7,7 @@ const CORE = [
   "./academy-design-system.css",
   "./academy-ramadan-polish.css",
   "./academy-lazy-loader.js",
+  "./academy-entry.js",
   "./manifest.webmanifest",
   "./icon.svg"
 ];
