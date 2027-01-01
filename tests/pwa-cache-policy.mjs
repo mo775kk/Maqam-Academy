@@ -30,7 +30,7 @@ assert.match(sw, /key\.startsWith\("maqam-academy-"\)/, "Only academy-owned old 
 assert.equal(manifest.display, "standalone", "PWA must remain installable as a standalone app");
 assert.ok(manifest.start_url, "PWA start_url is required");
 assert.match(manifest.theme_color, /^#0c1714$/i, "Installed PWA must use the new emerald identity color");
-assert.match(manifest.icons?.[0]?.src||"", /icon\.svg\?v=20270101-4/, "PWA launcher must use the redesigned academy logo");
+assert.match(manifest.icons?.[0]?.src||"", /icon\.svg\?v=20270101-5/, "PWA launcher must use the redesigned academy logo");
 assert.match(androidManifest, /android:allowBackup="false"/, "Android backup must stay disabled for local learner data");
 assert.match(androidManifest, /android:icon="@drawable\/ic_launcher"/, "Android launcher must use the redesigned icon");
 assert.match(androidManifest, /android:roundIcon="@drawable\/ic_launcher"/, "Android round launcher must use the redesigned icon");
