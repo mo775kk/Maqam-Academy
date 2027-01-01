@@ -440,7 +440,9 @@ await page.evaluate(()=>localStorage.removeItem('maqamAyahReview_v1'));
 
 await navigate('home');
 assert(await page.locator('#maqamDashboard').isVisible(),'Professional learning dashboard must render');
-assert(/^\d+%$/.test((await page.locator('#maProgressValue').textContent()).trim()),'Progress ring must display a valid percentage');
+assert(await page.locator('#maResumeButton').isVisible(),'The single Quran resume card must provide a visible reading action');
+assert(await page.locator('#maDailyProgress').isVisible(),'The Quran home must show the daily reading progress guidance');
+assert(await page.locator('#maqamDashboard .ma-tool-card').count()===4,'The Quran home must show exactly four focused Mushaf navigation tools');
 await page.locator('#maqamDashboard [data-go="tajweed"]').first().click();
 assert(await page.locator('#tajweed').isVisible(),'Dashboard path must navigate to Tajweed');
 await navigate('home');
