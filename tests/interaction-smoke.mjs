@@ -27,7 +27,7 @@ await page.route('https://api.alquran.cloud/v1/**',async route=>{
   if(p==='/v1/surah')data=Array.from({length:114},(_,i)=>({number:i+1,name:i===0?'الفاتحة':'سورة '+(i+1),numberOfAyahs:i===0?7:5}));
   else if(p==='/v1/surah/1/quran-uthmani')data={number:1,name:'الفاتحة',ayahs:Array.from({length:7},(_,i)=>({numberInSurah:i+1,text:'آية تجريبية '+(i+1)}))};
   else if(p.startsWith('/v1/page/') && p.endsWith('/quran-uthmani')){const pageNo=Number(p.split('/')[3]);data={number:pageNo,ayahs:[{numberInSurah:1,text:'آية تجريبية للصفحة '+pageNo,page:pageNo,juz:pageNo===1?1:2,surah:{number:1,name:'الفاتحة'}}]};}
-  else if(/^\/v1\/juz\/\d+\/quran-uthmani$/.test(p)){const juz=Number(p.split('/')[3]);data={number:juz,ayahs:[{numberInSurah:1,text:'بداية الجزء '+juz,page:juz===1?1:(juz===2?22:((juz-1)*20+1)),juz,surah:{number:1,name:'الفاتحة'}}]};}
+  else if(/^\/v1\/juz\/\d+\/quran-uthmani$/.test(p)){const juz=Number(p.split('/')[3]);data={number:juz,ayahs:[{numberInSurah:1,text:'بداية الجزء '+juz,page:juz===1?1:(juz===2?22:((juz-1)*20+1)),juz,surah:{number:1,name:'الفاتحة'}}]};console.log('[mock Quran Juz API]',p,JSON.stringify(data));}
   else if(/^\/v1\/ayah\/\d+\/quran-uthmani$/.test(p)){const n=Number(p.split('/')[3]);data={number:n,numberInSurah:((n-1)%7)+1,text:'آية اليوم التجريبية',surah:{number:1,name:'الفاتحة'},page:1,juz:1};}
   else if(p.includes('/search/'))data={matches:[{numberInSurah:1,text:'الحمد لله رب العالمين',surah:{number:1,name:'الفاتحة'}}]};
   else data={};
@@ -239,8 +239,10 @@ await page.locator('#loadMushafPage').click();
 await page.waitForFunction(()=>document.querySelector('#mushafPageStatus')?.textContent.includes('الصفحة 1'));
 await page.locator('#mushafJuz').selectOption('2');
 await page.locator('#goMushafJuz').click();
-await page.waitForFunction(()=>document.querySelector('#mushafPage')?.value==='22');
-assert((await page.locator('#mushafPageStatus').textContent()).includes('بداية الجزء 2'),'Juz navigation must open the first verse and page of the selected Juz');
+await page.waitForFunction(()=>{const button=document.querySelector('#goMushafJuz'),status=document.querySelector('#mushafPageStatus')?.textContent||'';return button&&!button.disabled&&!status.includes('جارٍ تحديد')});
+const juzState=await page.evaluate(()=>({page:document.querySelector('#mushafPage')?.value,status:document.querySelector('#mushafPageStatus')?.textContent,juz:document.querySelector('#mushafJuz')?.value}));
+console.log('[Mushaf Juz navigation result]',JSON.stringify(juzState));
+assert(juzState.page==='22'&&juzState.status.includes('بداية الجزء 2'),'Juz navigation must open the first verse and page of the selected Juz. Current state: '+JSON.stringify(juzState));
 assert(await page.locator('#mushafJuz').inputValue()==='2','Juz picker must retain the selected Juz');
 await page.locator('#maqamMushafBookmarks').locator('summary').click();
 await page.locator('#maqamSaveBookmark').click();
