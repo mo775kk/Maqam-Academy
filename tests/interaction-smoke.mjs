@@ -16,6 +16,7 @@ const server=http.createServer((req,res)=>{
 await new Promise(resolve=>server.listen(4173,'127.0.0.1',resolve));
 const browser=await chromium.launch({headless:true,args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']});
 const page=await browser.newPage({serviceWorkers:'block'});
+await page.emulateMedia({reducedMotion:'reduce'});
 const errors=[];
 let quranApiOffline=false;
 page.on('pageerror',e=>errors.push(e.stack||e.message));
