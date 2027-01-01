@@ -3,6 +3,9 @@ package com.maqam.academy;
 import android.Manifest;
 import android.app.Activity;
 import android.content.Intent;
+import android.provider.Settings;
+import android.os.PowerManager;
+import android.webkit.JavascriptInterface;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
@@ -51,6 +54,7 @@ public class MainActivity extends Activity {
         root = new FrameLayout(this);
         root.setBackgroundColor(Color.rgb(248, 247, 241));
         webView = new WebView(this);
+        webView.addJavascriptInterface(new AcademyNativeBridge(), "MaqamNative");
         webView.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
@@ -114,6 +118,68 @@ public class MainActivity extends Activity {
         root.addView(webView, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         setContentView(root);
+    }
+
+
+    private boolean isTrustedAcademyPage() {
+        if (webView == null || webView.getUrl() == null) return false;
+        try {
+            Uri current = Uri.parse(webView.getUrl());
+            String path = current.getPath() == null ? "" : current.getPath();
+            return "https".equalsIgnoreCase(current.getScheme())
+                    && "mo775kk.github.io".equalsIgnoreCase(current.getHost())
+                    && path.startsWith("/Maqam-Academy/");
+        } catch (Exception ignored) {
+            return false;
+        }
+    }
+
+    private final class AcademyNativeBridge {
+        @JavascriptInterface
+        public boolean isBatteryOptimizationIgnored() {
+            if (!isTrustedAcademyPage()) return false;
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return true;
+            try {
+                PowerManager power = (PowerManager) getSystemService(POWER_SERVICE);
+                return power != null && power.isIgnoringBatteryOptimizations(getPackageName());
+            } catch (Exception ignored) {
+                return false;
+            }
+        }
+
+        @JavascriptInterface
+        public void openBatterySettings() {
+            if (!isTrustedAcademyPage()) return;
+            runOnUiThread(() -> {
+                try {
+                    Intent intent = new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS);
+                    startActivity(intent);
+                } catch (Exception firstError) {
+                    try {
+                        Intent fallback = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                Uri.parse("package:" + getPackageName()));
+                        startActivity(fallback);
+                    } catch (Exception ignored) { }
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void openNotificationSettings() {
+            if (!isTrustedAcademyPage()) return;
+            runOnUiThread(() -> {
+                try {
+                    Intent intent = new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS);
+                    intent.putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName());
+                    startActivity(intent);
+                } catch (Exception ignored) { }
+            });
+        }
+
+        @JavascriptInterface
+        public boolean isNativeApp() {
+            return isTrustedAcademyPage();
+        }
     }
 
     private void handleWebPermission(PermissionRequest request) {
