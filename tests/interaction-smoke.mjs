@@ -34,6 +34,7 @@ await page.route('https://api.alquran.cloud/v1/**',async route=>{
 });
 await page.route('https://api.alquran.cloud/v1/ayah/**',async route=>{const u=new URL(route.request().url());const part=u.pathname.split('/').pop();if(part==='ar.muyassar')return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({code:200,data:{text:'اختبار التفسير الميسر للآية'}})});if(part==='ar.alafasy'||part==='ar.husary'||part==='ar.minshawi')return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({code:200,data:{audio:'https://audio.test/ayah.wav'}})});if(part==='quran-uthmani'){const n=Number(u.pathname.split('/')[3]);return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({code:200,data:{number:n,numberInSurah:((n-1)%7)+1,text:'آية اليوم التجريبية',surah:{number:1,name:'الفاتحة'},page:1,juz:1}})})}return route.continue()});
 await page.route('https://cdn.jsdelivr.net/**/tafsir/**',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({text:'نص تفسير تجريبي موثق لاختبار العرض.'})}));
+await page.route('https://www.youtube-nocookie.com/**',route=>route.fulfill({status:200,contentType:'text/html',body:'<!doctype html><title>Embedded lesson test</title>'}));
 
 await page.route('https://api.mp3quran.net/v4/**',async route=>{
   const u=new URL(route.request().url()),p=u.pathname;
@@ -117,7 +118,7 @@ assert(await page.locator('#mrlGrid a[href]').count()===2,'Only the two document
 await page.waitForSelector('#maqamAudioLessonLibrary');
 assert(await page.locator('#malList .mal-card').count()===15,'Curated audio library must expose the researched maqamat, tajweed and tafsir sources');
 await page.locator('#maqamAudioLessonLibrary [data-filter="tajweed"]').click();
-assert(await page.locator('#malList .mal-card').count()===3,'Audio library topic filter must isolate tajweed lessons');
+assert(await page.locator('#malList .mal-card').count()===4,'Audio library topic filter must isolate tajweed lessons');
 await page.locator('#maqamAudioLessonLibrary [data-filter="all"]').click();
 await page.locator('#malList [data-play="maqamat-ahmed"]').click();
 assert(await page.locator('#malPlayer iframe').getAttribute('src').then(src=>src.includes('youtube-nocookie.com/embed/videoseries')),'Maqamat lesson must load a visible original YouTube player on demand');
