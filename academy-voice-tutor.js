@@ -10,7 +10,7 @@ const fab=document.createElement('button');fab.id='maqamTutorFab';fab.type='butt
 const panel=document.createElement('aside');panel.id='maqamTutorPanel';panel.setAttribute('aria-label','المرشد الصوتي');panel.innerHTML=`
 <div class="mt-head"><h3>🎙 معلّم الأكاديمية</h3><button id="mtClose" type="button">إغلاق</button></div>
 <div class="mt-lead"><b id="mtTitle">أنا معك خطوة بخطوة</b><div id="mtExplain">سأشرح لك ببساطة، وأنطق الإرشادات، وأكررها وقتما تحتاج. اختر «اشرح الصفحة» لنبدأ.</div></div>
-<div class="mt-actions"><button id="mtExplainBtn">اشرح الصفحة</button><button id="mtSpeakBtn" class="alt">🔊 اسمع الشرح</button><button id="mtRepeatBtn" class="alt">↻ كرر ببطء</button><button id="mtStopBtn" class="alt">إيقاف الصوت</button></div>
+<div class="mt-actions"><button id="mtExplainBtn">اشرح الصفحة</button><button id="mtSpeakBtn" class="alt">🔊 اسمع الشرح</button><button id="mtListenSheikh" class="alt" type="button">🎧 استمع للشيخ المرجعي</button><button id="mtRepeatBtn" class="alt">↻ كرر ببطء</button><button id="mtStopBtn" class="alt">إيقاف الصوت</button></div>
 <div class="mt-actions" style="margin-top:8px"><button id="mtNextBtn">الخطوة التالية</button><button id="mtHelpBtn" class="alt">لم أفهم، بسّطها</button><button id="mtAskBtn" class="alt">🎤 اسأل المدرس</button><button id="mtRecordBtn" class="alt">🎧 سجّل تدريبك</button></div>
 <div id="mtSteps"></div><div class="mt-record"><button id="mtPlayRecord" disabled>استمع لتسجيلك</button><button id="mtDeleteRecord" disabled>حذف التسجيل</button></div>
 <div class="mt-status" id="mtStatus" aria-live="polite">الصوت يعمل حسب الأصوات العربية المتاحة في جهازك.</div>
@@ -38,6 +38,7 @@ fab.onclick=()=>{panel.classList.toggle('open');if(panel.classList.contains('ope
 $('#mtClose').onclick=()=>panel.classList.remove('open');
 $('#mtExplainBtn').onclick=()=>{render();speak(lastText)};
 $('#mtSpeakBtn').onclick=()=>speak(lastText);
+$('#mtListenSheikh').onclick=async()=>{const engine=window.MaqamReciterAudio;if(!engine?.playCurrentSurah){$('#mtStatus').textContent='مشغل مرجع الشيخ غير جاهز. انتظر تحميل فهرس القراء أعلى الصفحة.';return}try{await engine.playCurrentSurah();$('#mtStatus').textContent='تستمع الآن إلى الشيخ المرجعي المختار. واصل قراءة الشرح والتطبيق.'}catch(e){$('#mtStatus').textContent=e.message||'تعذر تشغيل مرجع الشيخ.'}};
 $('#mtRepeatBtn').onclick=()=>speak(lastText,0.68);
 $('#mtStopBtn').onclick=()=>{if('speechSynthesis'in window)speechSynthesis.cancel();$('#mtStatus').textContent='تم إيقاف الصوت.'};
 $('#mtNextBtn').onclick=()=>{step=(step+1)%steps.length;showStep();speak(lastText)};
