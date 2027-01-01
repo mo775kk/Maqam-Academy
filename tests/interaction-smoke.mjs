@@ -58,7 +58,7 @@ await page.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});
 await page.waitForSelector('#maqamEntry',{state:'visible',timeout:15000});
 const assert=(condition,message)=>{if(!condition)throw new Error(message)};
 await page.waitForSelector('#maqamEntry');
-assert(await page.locator('#maqamEntry .ma-entry-logo').getAttribute('src')==='./icon.svg?v=20270101-4','Welcome screen must display the redesigned academy logo');
+assert(await page.locator('#maqamEntry .ma-entry-logo').getAttribute('src')==='./icon.svg?v=20270101-5','Welcome screen must display the redesigned academy logo');
 assert(await page.locator('#maEntryEnter').isVisible(),'First-open welcome screen must provide a clear enter action');
 await page.locator('#maEntryEnter').click();
 await page.waitForSelector('#maqamEntry',{state:'detached'});
@@ -328,6 +328,7 @@ assert(await page.locator('#lacTestGlide').count()===1,'Register-transition test
 assert(await page.locator('#lacTestSignal').count()===1,'Signal quality test control missing');
 assert(await page.locator('.side [data-view="audiolab"]').count()===1,'Main navigation must open the actual live audio lab');
 assert(await page.locator('.bottomnav [data-view]').count()===5,'Mobile bottom navigation must contain exactly five balanced destinations');
+assert(await page.locator('.bottomnav [data-view="adhan"]').count()===1,'Prayer and Qibla must remain reachable from the mobile bottom navigation');
 assert(await page.locator('.bottomnav [data-view="audiolab"]').count()===0,'Secondary audio tools must not crowd the mobile bottom bar');
 assert(await page.locator('#more [data-go="audiolab"]').count()===1,'The live audio lab must remain accessible in the More directory');
 await page.locator('#lacStart').click();
