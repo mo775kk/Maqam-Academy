@@ -21,7 +21,33 @@ const destinations={
 };
 const $=id=>document.getElementById(id);
 const aliases={assessment:'maqamAssessment',expertCouncil:'agent-team',experts:'agent-team',council:'agent-team'};
+const mobileDestinations=[
+ ['home','⌂','الرئيسية'],
+ ['recitation','۞','المصحف'],
+ ['learn','✦','التعلّم'],
+ ['azkar','◉','الأذكار'],
+ ['more','☰','المزيد']
+];
 let previousViews=[],suppressHistory=false;
+function pruneBottomNavigation(){
+ const bottom=document.querySelector('.bottomnav');if(!bottom)return;
+ const allowed=new Set(mobileDestinations.map(item=>item[0]));
+ bottom.querySelectorAll('button[data-view]').forEach(button=>{if(!allowed.has(button.dataset.view))button.remove()});
+ const ordered=[];
+ mobileDestinations.forEach(([id,icon,label])=>{
+  let button=[...bottom.querySelectorAll('button[data-view]')].find(item=>item.dataset.view===id);
+  if(!button){
+   button=document.createElement('button');button.type='button';button.dataset.view=id;
+   button.innerHTML='<span aria-hidden="true"></span><small></small>';bottom.appendChild(button);
+  }
+  const iconNode=button.querySelector('span'),labelNode=button.querySelector('small');
+  if(iconNode)iconNode.textContent=icon;else button.textContent=icon+' '+label;
+  if(labelNode)labelNode.textContent=label;
+  button.type='button';ordered.push(button);
+ });
+ const current=[...bottom.children];
+ if(current.length!==ordered.length||ordered.some((button,index)=>current[index]!==button))bottom.append(...ordered);
+}
 function resolvePage(id){
  const wanted=aliases[id]||id;
  const direct=$(wanted);
@@ -38,6 +64,7 @@ function placeModules(){
 }
 function activePage(){return document.querySelector('.main>.view.active')?.id||'home'}
 function setCurrentPage(){
+ pruneBottomNavigation();
  const active=document.querySelector('.main>.view.active');
  if(!active)return;
  const back=$('academyPageBack');
@@ -93,6 +120,7 @@ function ensureBackButton(){
 }
 function init(){
  ensureBackButton();
+ pruneBottomNavigation();
  placeModules();
  if(typeof window.go==='function'&&!window.go.__maqamFocused){
   const originalGo=window.go;
@@ -132,6 +160,8 @@ function init(){
  });
  const observer=new MutationObserver(()=>{placeModules();setCurrentPage()});
  observer.observe(document.querySelector('.main')||document.body,{childList:true,subtree:true});
+ const bottom=document.querySelector('.bottomnav');
+ if(bottom){const navObserver=new MutationObserver(pruneBottomNavigation);navObserver.observe(bottom,{childList:true,subtree:true})}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
