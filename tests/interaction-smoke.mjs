@@ -33,7 +33,7 @@ await page.route('https://api.alquran.cloud/v1/**',async route=>{
   await route.fulfill({status:200,headers:{'access-control-allow-origin':'*'},contentType:'application/json',body:JSON.stringify({code:200,data})});
 });
 await page.route('https://api.alquran.cloud/v1/ayah/**',async route=>{const u=new URL(route.request().url());const part=u.pathname.split('/').pop();if(part==='ar.muyassar')return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({code:200,data:{text:'اختبار التفسير الميسر للآية'}})});if(part==='ar.alafasy'||part==='ar.husary'||part==='ar.minshawi')return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({code:200,data:{audio:'https://audio.test/ayah.wav'}})});if(part==='quran-uthmani'){const n=Number(u.pathname.split('/')[3]);return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({code:200,data:{number:n,numberInSurah:((n-1)%7)+1,text:'آية اليوم التجريبية',surah:{number:1,name:'الفاتحة'},page:1,juz:1}})})}return route.continue()});
-await page.route('**/tafsir/**',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({text:'نص تفسير تجريبي موثق لاختبار العرض.'})}));
+await page.route('**/tafsir/**',route=>route.fulfill({status:200,headers:{'access-control-allow-origin':'*'},contentType:'application/json',body:JSON.stringify({text:'نص تفسير تجريبي موثق لاختبار العرض.'})}));
 await page.route('https://www.youtube-nocookie.com/**',route=>route.fulfill({status:200,contentType:'text/html',body:'<!doctype html><title>Embedded lesson test</title>'}));
 
 await page.route('https://api.mp3quran.net/v4/**',async route=>{
