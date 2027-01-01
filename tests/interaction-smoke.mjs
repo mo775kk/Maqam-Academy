@@ -50,10 +50,10 @@ const reciterSampleRate=8000,reciterSampleFrames=800,reciterSampleAudio=Buffer.a
 await page.route('https://audio.test/**',route=>route.fulfill({status:200,contentType:'audio/wav',body:reciterSampleAudio}));
 await page.addInitScript(()=>{try{if(sessionStorage.getItem('maqamKeepResumeTest')==='1')sessionStorage.removeItem('maqamKeepResumeTest');else localStorage.clear()}catch{}});
 await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
+const assert=(condition,message)=>{if(!condition)throw new Error(message)};
 await page.waitForSelector('#maqamGlobalReciterAudio',{state:'attached'});
 await page.waitForFunction(()=>document.querySelectorAll('#mgraReciter option').length>0,{timeout:10000});
 assert(await page.evaluate(()=>typeof window.MaqamReciterAudio?.playAyah==='function'),'Shared Sheikh reference player must expose timed ayah playback');
-const assert=(condition,message)=>{if(!condition)throw new Error(message)};
 const navigate=async id=>{if(id==='assessment'){await page.evaluate(()=>window.go&&window.go('home'));await page.locator('.side [data-view="assessment"]').click();return;}await page.evaluate(id=>window.go&&window.go(id),id)};
 
 await page.waitForSelector('#maqamCompletePath',{state:'attached'});
