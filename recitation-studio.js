@@ -21,10 +21,10 @@ box.innerHTML=`
 <div id="dailyProgressHistory" class="muted"></div>
 </div>
 <div class="surah-index-head"><h3>فهرس السور الـ114</h3><span class="muted">اختر اسم السورة للقراءة</span></div><div class="rec-grid"><div><label for="recSurah">اسم السورة</label><select id="recSurah" class="field"><option>جارٍ تحميل فهرس السور…</option></select></div><div><label for="recAyah">رقم الآية</label><input id="recAyah" class="field" type="number" min="1" value="1"></div></div><label for="surahIndexSearch">ابحث عن سورة</label><input id="surahIndexSearch" class="field" type="search" placeholder="اكتب اسم السورة أو رقمها"><div id="surahIndexGrid" class="surah-index-grid" aria-label="فهرس السور"></div>
-<div class="mushaf-pages"><div class="sectionhead"><div><h3>عرض المصحف حسب صفحات المصحف الشريف</h3><div class="muted">تنقّل بين صفحات المصحف الـ604 واحفظ الصفحات التي تحتاجها على جهازك.</div></div><span class="badge">604 صفحة</span></div><div class="rec-grid"><div><label for="mushafSearchInput">ابحث في آيات القرآن</label><input id="mushafSearchInput" class="field" type="search" placeholder="اكتب كلمة من الآية"></div><div class="rec-actions"><button class="btn" id="mushafSearchBtn">بحث في المصحف</button></div></div><div id="mushafSearchResults" class="muted" aria-live="polite"></div><div class="rec-grid"><div><label for="mushafPage">رقم الصفحة</label><select id="mushafPage" class="field">${Array.from({length:604},(_,i)=>'<option value="'+(i+1)+'">الصفحة '+(i+1)+'</option>').join('')}</select></div><div class="rec-actions"><button class="btn" id="loadMushafPage">عرض الصفحة</button><button class="btn light" id="prevMushafPage">السابق</button><button class="btn light" id="nextMushafPage">التالي</button><button class="btn light" id="hideMushafText">إخفاء النص للتسميع</button><button class="btn light" id="showMushafText">إظهار النص</button><button class="btn gold" id="saveMushafPosition">حفظ موضع الصفحة</button><button class="btn gold" id="downloadMushafPages">حفظ صفحات المصحف 604 دون إنترنت</button></div></div><p id="mushafPageStatus" class="muted" aria-live="polite">اختر صفحة لعرض آياتها بالتشكيل.</p>
+<div class="mushaf-pages"><div class="sectionhead"><div><h3>عرض المصحف حسب صفحات المصحف الشريف</h3><div class="muted">تنقّل بين صفحات المصحف الـ604 واحفظ الصفحات التي تحتاجها على جهازك.</div></div><span class="badge">604 صفحة</span></div><div class="rec-grid"><div><label for="mushafSearchInput">ابحث في آيات القرآن</label><input id="mushafSearchInput" class="field" type="search" placeholder="اكتب كلمة من الآية"></div><div class="rec-actions"><button class="btn" id="mushafSearchBtn">بحث في المصحف</button></div></div><div id="mushafSearchResults" class="muted" aria-live="polite"></div><div class="rec-grid"><div><label for="mushafPage">رقم الصفحة</label><select id="mushafPage" class="field">${Array.from({length:604},(_,i)=>'<option value="'+(i+1)+'">الصفحة '+(i+1)+'</option>').join('')}</select><label for="mushafJuz">الجزء (1–30)</label><select id="mushafJuz" class="field"><option value="">اختر الجزء</option>${Array.from({length:30},(_,i)=>'<option value="'+(i+1)+'">الجزء '+(i+1)+'</option>').join('')}</select><button class="btn gold" id="goMushafJuz" type="button">انتقال إلى الجزء</button></div><div class="rec-actions"><button class="btn" id="loadMushafPage">عرض الصفحة</button><button class="btn light" id="prevMushafPage">السابق</button><button class="btn light" id="nextMushafPage">التالي</button><button class="btn light" id="hideMushafText">إخفاء النص للتسميع</button><button class="btn light" id="showMushafText">إظهار النص</button><button class="btn gold" id="saveMushafPosition">حفظ موضع الصفحة</button><button class="btn gold" id="downloadMushafPages">حفظ صفحات المصحف 604 دون إنترنت</button></div></div><p id="mushafPageStatus" class="muted" aria-live="polite">اختر صفحة لعرض آياتها بالتشكيل.</p>
 <div class="rec-reader-tools" aria-label="أدوات متابعة القراءة">
 <div class="reader-toolbar"><strong>📖 وضع القراءة والتسجيل</strong><span id="readerCursorStatus" aria-live="polite">المؤشر عند بداية القراءة</span></div>
-<div class="rec-actions"><button class="btn light" id="readerPrevAyah" type="button">السابق ←</button><button class="btn gold" id="readerNextAyah" type="button">التالي →</button><button class="btn light" id="readerFollowToggle" type="button" aria-pressed="true">متابعة المؤشر: مفعّلة</button><button class="btn light" id="readerFocusMode" type="button" aria-pressed="false">وضع المصحف الكبير</button></div>
+<div class="rec-actions"><button class="btn light" id="readerPrevAyah" type="button">السابق ←</button><button class="btn gold" id="readerNextAyah" type="button">التالي →</button><button class="btn light" id="readerFollowToggle" type="button" aria-pressed="true">متابعة المؤشر: مفعّلة</button><button class="btn light" id="readerFocusMode" type="button" aria-pressed="false">وضع المصحف الكبير</button><button class="btn light" id="readerBookmarkAdd" type="button">حفظ علامة مرجعية</button><button class="btn light" id="readerBookmarkOpen" type="button">علاماتي</button></div>
 <p class="muted">حرّك المؤشر مع القراءة بزر «التالي» أو بالنقر على الآية. ينتقل التحديد تلقائيًا إلى موضع الآية في الصفحة المعروضة؛ لا يعتمد على تخمين آلي لكلمات التلاوة.</p>
 </div><div id="mushafPageView" class="quran-verses" aria-live="polite"><p class="muted">لم يتم اختيار صفحة بعد.</p></div><div class="mushaf-page-nav" role="group" aria-label="تقليب صفحات المصحف"><button id="mushafFlipPrev" type="button" aria-label="الصفحة السابقة">❯ السابقة</button><label for="mushafPageNumber">رقم الصفحة</label><input id="mushafPageNumber" type="number" min="1" max="604" value="1" inputmode="numeric"><button id="mushafPageGo" type="button">اذهب</button><button id="mushafFlipNext" type="button" aria-label="الصفحة التالية">التالية ❮</button><span class="page-number-label" id="mushafPageLabel" aria-live="polite">صفحة ١ من ٦٠٤</span></div></div>
 <div class="rec-actions"><button class="btn" id="loadSurah">عرض السورة</button><button class="btn light" id="downloadQuran">تحميل المصحف كاملًا للاستخدام دون إنترنت</button></div>
@@ -127,7 +127,8 @@ host.prepend(box);
   movable.forEach(el=>pageTools.appendChild(el));
   if(pageNav&&pageView)pageReader.replaceChildren(...[pageHeading,pageControls,pageNav,pageView,pageTools].filter(Boolean));
  }
- box.replaceChildren(heading,surahPicker,pageReader,surahFold,reviewFold,progressFold,pageExtras,tail,disclaimer);
+ const bookmarkFold=fold("علاماتي المرجعية","مواضع تحفظها يدويًا على هذا الجهاز لتعود إليها بسهولة.");bookmarkFold.id="maqamMushafBookmarks";const bookmarkList=document.createElement("div");bookmarkList.id="maqamMushafBookmarksList";bookmarkFold.appendChild(bookmarkList);
+ box.replaceChildren(heading,surahPicker,pageReader,bookmarkFold,surahFold,reviewFold,progressFold,pageExtras,tail,disclaimer);
 })();
 const style=document.createElement('style');style.textContent=`
 #recitationStudio .rec-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -228,8 +229,8 @@ let pageCurrentAyahs=[];async function loadMushafPage(){
    const line=document.createElement('span');line.className='ayah';line.dataset.ayah=String(a.numberInSurah);line.dataset.surah=String(surahNo);line.dataset.globalAyah=String(a.number||'');line.tabIndex=0;line.setAttribute('role','button');line.setAttribute('aria-label','سورة '+surahName(a)+'، الآية '+a.numberInSurah);line.textContent=a.text;line.title='اضغط لتحديد موضع الحفظ والمراجعة';
    const mark=document.createElement('span');mark.className='mushaf-ayah-marker';mark.setAttribute('aria-hidden','true');mark.textContent=' ۞'+toArabicDigits(Number(a.numberInSurah)||0)+' ';
    const selectAyah=()=>{
-    const pos={page:n,surah:surahNo,ayah:Number(a.numberInSurah)||1,surahName:surahName(a)};
-    selectedReviewSurahName=pos.surahName;selectedAyah=pos.ayah;readerPosition={page:n,surah:surahNo,ayah:pos.ayah};
+    const pos={page:n,surah:surahNo,ayah:Number(a.numberInSurah)||1,surahName:surahName(a),juz:Number(a.juz)||null};
+    selectedReviewSurahName=pos.surahName;selectedAyah=pos.ayah;readerPosition={page:n,surah:surahNo,ayah:pos.ayah,juz:pos.juz};
     $('#recSurah').value=String(surahNo);$('#recAyah').value=String(pos.ayah);
     localStorage.setItem('maqamMushafPosition',JSON.stringify(pos));
     view.querySelectorAll('.ayah.selected').forEach(el=>el.classList.remove('selected'));line.classList.add('selected');
@@ -248,7 +249,8 @@ let pageCurrentAyahs=[];async function loadMushafPage(){
   $('#mushafPageStatus').textContent='الصفحة '+toArabicDigits(n)+' — '+ayahs.length+' آية — '+[...new Set(ayahs.map(a=>surahName(a)))].join('، ');
   view.classList.remove('page-turn-next');void view.offsetWidth;view.classList.add('page-turn-next');
   const saved=JSON.parse(localStorage.getItem('maqamMushafPosition')||'{}');
-  readerPosition={page:n,surah:Number(saved.surah)||Number(ayahs[0]?.surah?.number)||1,ayah:Number(saved.ayah)||Number(ayahs[0]?.numberInSurah)||1};
+  readerPosition={page:n,surah:Number(saved.surah)||Number(ayahs[0]?.surah?.number)||1,ayah:Number(saved.ayah)||Number(ayahs[0]?.numberInSurah)||1,juz:Number(saved.juz)||Number(ayahs[0]?.juz)||null};
+  $("#mushafJuz").value=String(readerPosition.juz||"");
   const current=view.querySelector('.ayah[data-surah="'+readerPosition.surah+'"][data-ayah="'+readerPosition.ayah+'"]');if(current)current.classList.add('selected');
   updateReaderCursor();
  }catch(e){$('#mushafPageStatus').textContent='تعذر تحميل الصفحة: '+e.message}
@@ -283,13 +285,55 @@ function moveReader(delta){
  if(!source.length){$('#readerCursorStatus').textContent='حمّل صفحة المصحف أولًا.';return}
  let idx=source.findIndex(a=>Number(a.numberInSurah)===readerPosition.ayah&&Number(a.surah?.number||readerPosition.surah)===readerPosition.surah);
  if(idx<0)idx=0;idx=Math.max(0,Math.min(source.length-1,idx+delta));
- const a=source[idx];readerPosition={page:Number($('#mushafPage').value)||1,surah:Number(a.surah?.number)||readerPosition.surah,ayah:Number(a.numberInSurah)||1};
+ const a=source[idx];readerPosition={page:Number($('#mushafPage').value)||1,surah:Number(a.surah?.number)||readerPosition.surah,ayah:Number(a.numberInSurah)||1,juz:Number(a.juz)||null};
  selectedReviewSurahName=a.surah?.name||selectedReviewSurahName;selectedAyah=readerPosition.ayah;
  $('#recAyah').value=selectedAyah; if(a.surah?.number)$('#recSurah').value=a.surah.number;
  updateReaderCursor();
 }
 $('#readerPrevAyah').addEventListener('click',()=>moveReader(-1));
 $('#readerNextAyah').addEventListener('click',()=>moveReader(1));
+function readMushafBookmarks(){try{const value=JSON.parse(localStorage.getItem('maqamMushafBookmarks_v1')||'[]');return Array.isArray(value)?value.filter(x=>x&&typeof x==='object'):[]}catch(_){return []}}
+function renderMushafBookmarks(){
+ const list=$('#maqamMushafBookmarksList');if(!list)return;
+ const items=readMushafBookmarks();list.replaceChildren();
+ if(!items.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='لم تحفظ علامات بعد. حدّد آية من الصفحة ثم اضغط «حفظ علامة مرجعية».';list.appendChild(empty);return}
+ items.forEach((item,index)=>{
+  const row=document.createElement('article');row.className='lessonrow maqam-bookmark-row';
+  const copy=document.createElement('div');copy.className='maqam-bookmark-copy';
+  const title=document.createElement('strong');title.textContent=(item.surahName||('السورة '+(item.surah||'')))+' — الآية '+(Number(item.ayah)||'—');
+  const meta=document.createElement('small');meta.textContent='الصفحة '+(Number(item.page)||'—')+' • الجزء '+(Number(item.juz)||'غير محدد');
+  copy.append(title,meta);
+  const actions=document.createElement('div');actions.className='rec-actions';
+  const open=document.createElement('button');open.type='button';open.className='btn gold';open.textContent='فتح الموضع';open.dataset.bookmarkOpen=String(index);
+  const remove=document.createElement('button');remove.type='button';remove.className='btn light';remove.textContent='حذف';remove.dataset.bookmarkRemove=String(index);
+  actions.append(open,remove);row.append(copy,actions);list.appendChild(row);
+ });
+}
+function addMushafBookmark(){
+ const visible=$('#mushafPageView').querySelector('.ayah.selected')||$('#mushafPageView').querySelector('.ayah.reader-current');
+ const previous=(()=>{try{return JSON.parse(localStorage.getItem('maqamMushafPosition')||'{}')}catch(_){return {}}})();
+ const surahNo=Number(visible?.dataset.surah)||Number(readerPosition.surah)||Number(previous.surah)||1;
+ const ayahNo=Number(visible?.dataset.ayah)||Number(readerPosition.ayah)||Number(previous.ayah)||1;
+ const pageNo=Number($('#mushafPage').value)||Number(readerPosition.page)||Number(previous.page)||1;
+ const surahLabel=previous.surahName||FALLBACK_SURAH_NAMES[surahNo-1]||('السورة '+surahNo);
+ const juzNo=Number(readerPosition.juz)||Number(previous.juz)||null;
+ const items=readMushafBookmarks();
+ const duplicate=items.findIndex(x=>Number(x.surah)===surahNo&&Number(x.ayah)===ayahNo);
+ const record={page:pageNo,surah:surahNo,ayah:ayahNo,surahName:surahLabel,juz:juzNo,createdAt:new Date().toISOString()};
+ if(duplicate>=0)items[duplicate]=record;else items.unshift(record);
+ try{localStorage.setItem('maqamMushafBookmarks_v1',JSON.stringify(items));renderMushafBookmarks();$('#readerCursorStatus').textContent='تم حفظ علامة سورة '+surahLabel+'، الآية '+ayahNo+'.';$('#maqamMushafBookmarks').open=true}
+ catch(error){$('#readerCursorStatus').textContent='تعذر حفظ العلامة. قد تكون مساحة التخزين ممتلئة.'}
+}
+$('#readerBookmarkAdd').addEventListener('click',addMushafBookmark);
+$('#readerBookmarkOpen').addEventListener('click',()=>{const panel=$('#maqamMushafBookmarks');panel.open=!panel.open;if(panel.open){renderMushafBookmarks();panel.scrollIntoView({behavior:'smooth',block:'start'})}});
+$('#maqamMushafBookmarksList').addEventListener('click',async event=>{
+ const open=event.target.closest('[data-bookmark-open]');
+ const remove=event.target.closest('[data-bookmark-remove]');
+ const items=readMushafBookmarks();
+ if(remove){const index=Number(remove.dataset.bookmarkRemove);if(!Number.isInteger(index)||index<0||index>=items.length)return;items.splice(index,1);localStorage.setItem('maqamMushafBookmarks_v1',JSON.stringify(items));renderMushafBookmarks();return}
+ if(open){const index=Number(open.dataset.bookmarkOpen),item=items[index];if(!item)return;const pageNo=Math.max(1,Math.min(604,Number(item.page)||1));localStorage.setItem('maqamMushafPosition',JSON.stringify(item));$('#mushafPage').value=String(pageNo);$('#recSurah').value=String(Number(item.surah)||1);$('#recAyah').value=String(Number(item.ayah)||1);await loadMushafPage();const target=$('#mushafPageView').querySelector('.ayah[data-surah="'+Number(item.surah)+'"][data-ayah="'+Number(item.ayah)+'"]');if(target)target.click();$('#mushafPageView').scrollIntoView({behavior:'smooth',block:'start'})}
+});
+renderMushafBookmarks();
 $('#readerFollowToggle').addEventListener('click',()=>{readerFollow=!readerFollow;$('#readerFollowToggle').textContent='متابعة المؤشر: '+(readerFollow?'مفعّلة':'متوقفة');$('#readerFollowToggle').setAttribute('aria-pressed',String(readerFollow));updateReaderCursor()});
 $('#readerFocusMode').addEventListener('click',()=>{readerFocus=!readerFocus;$('#mushafPageView').classList.toggle('reader-focus',readerFocus);$('#quranVerses').classList.toggle('reader-focus',readerFocus);$('#readerFocusMode').textContent=readerFocus?'إنهاء وضع المصحف الكبير':'وضع المصحف الكبير';$('#readerFocusMode').setAttribute('aria-pressed',String(readerFocus))});
 function applyMushafVisibility(){$('#mushafPageView').style.filter=hideMushafText?'blur(8px)':'none';$('#mushafPageView').style.userSelect=hideMushafText?'none':'auto'}
@@ -297,7 +341,25 @@ $('#loadSurah').addEventListener('click',loadSurah);$('#loadMushafPage').addEven
 function flipMushafPage(delta){const el=$('#mushafPage');const next=Math.max(1,Math.min(604,(Number(el.value)||1)+delta));if(next===Number(el.value))return;el.value=String(next);const shell=$('#mushafPageView').closest('.mushaf-pages');shell?.classList.toggle('page-turn-prev',delta<0);loadMushafPage().finally(()=>setTimeout(()=>shell?.classList.remove('page-turn-prev'),380))}
 $('#mushafFlipPrev').addEventListener('click',()=>flipMushafPage(-1));$('#mushafFlipNext').addEventListener('click',()=>flipMushafPage(1));$('#mushafPageGo').addEventListener('click',()=>{const n=Math.max(1,Math.min(604,Number($('#mushafPageNumber').value)||1));$('#mushafPage').value=String(n);loadMushafPage()});$('#mushafPageNumber').addEventListener('keydown',e=>{if(e.key==='Enter')$('#mushafPageGo').click()});
 let touchStartX=0,touchStartY=0;$('#mushafPageView').addEventListener('touchstart',e=>{const p=e.changedTouches?.[0];if(p){touchStartX=p.clientX;touchStartY=p.clientY}},{passive:true});$('#mushafPageView').addEventListener('touchend',e=>{const p=e.changedTouches?.[0];if(!p)return;const dx=p.clientX-touchStartX,dy=p.clientY-touchStartY;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.25)flipMushafPage(dx<0?1:-1)},{passive:true});
-$('#mushafPage').addEventListener('change',loadMushafPage);$('#prevMushafPage').addEventListener('click',()=>{const el=$('#mushafPage');el.value=Math.max(1,Number(el.value)-1);loadMushafPage()});$('#nextMushafPage').addEventListener('click',()=>{const el=$('#mushafPage');el.value=Math.min(604,Number(el.value)+1);loadMushafPage()});$('#recSurah').addEventListener('change',()=>{$('#recAyah').value=1;loadSurah()});$('#recAyah').addEventListener('change',()=>goAyah(Number($('#recAyah').value)||1));
+$('#mushafPage').addEventListener('change',loadMushafPage);
+async function goToMushafJuz(){
+ const juz=Math.max(1,Math.min(30,Number($('#mushafJuz').value)||1)),button=$('#goMushafJuz');
+ button.disabled=true;$('#mushafPageStatus').textContent='جارٍ تحديد بداية الجزء '+juz+'…';
+ try{
+  const data=await getJson(API+'/juz/'+juz+'/quran-uthmani?limit=1');
+  const first=data?.ayahs?.[0],pageNo=Number(first?.page),surahNo=Number(first?.surah?.number),ayahNo=Number(first?.numberInSurah);
+  if(!pageNo||!surahNo||!ayahNo)throw new Error('لم يرجع مصدر المصحف موضع بداية الجزء.');
+  const position={page:pageNo,surah:surahNo,ayah:ayahNo,surahName:first.surah?.name||FALLBACK_SURAH_NAMES[surahNo-1],juz};
+  localStorage.setItem('maqamMushafPosition',JSON.stringify(position));
+  $('#mushafPage').value=String(pageNo);$('#recSurah').value=String(surahNo);$('#recAyah').value=String(ayahNo);
+  await loadMushafPage();
+  $('#mushafPageStatus').textContent='بداية الجزء '+juz+' — صفحة '+pageNo+' — '+position.surahName+'، الآية '+ayahNo+'.';
+  const target=$('#mushafPageView').querySelector('.ayah[data-surah="'+surahNo+'"][data-ayah="'+ayahNo+'"]');
+  if(target){target.click();target.scrollIntoView({behavior:'smooth',block:'center'})}
+ }catch(error){$('#mushafPageStatus').textContent='تعذر الانتقال إلى الجزء: '+(error.message||'تحقق من اتصال الإنترنت ثم أعد المحاولة.')}
+ finally{button.disabled=false}
+}
+$('#goMushafJuz').addEventListener('click',goToMushafJuz);$('#prevMushafPage').addEventListener('click',()=>{const el=$('#mushafPage');el.value=Math.max(1,Number(el.value)-1);loadMushafPage()});$('#nextMushafPage').addEventListener('click',()=>{const el=$('#mushafPage');el.value=Math.min(604,Number(el.value)+1);loadMushafPage()});$('#recSurah').addEventListener('change',()=>{$('#recAyah').value=1;loadSurah()});$('#recAyah').addEventListener('change',()=>goAyah(Number($('#recAyah').value)||1));
 $('#hideQuranText').onclick=()=>{hideText=true;applyVisibility()};$('#showQuranText').onclick=()=>{hideText=false;applyVisibility()};
 $('#hideMushafText').onclick=()=>{hideMushafText=true;applyMushafVisibility();$('#mushafPageStatus').textContent='تم إخفاء نص الصفحة للتسميع.'};$('#showMushafText').onclick=()=>{hideMushafText=false;applyMushafVisibility();$('#mushafPageStatus').textContent='تم إظهار نص الصفحة.'};
 $('#saveMushafPosition').onclick=()=>{const page=Number($('#mushafPage').value)||1,previous=JSON.parse(localStorage.getItem('maqamMushafPosition')||'{}');localStorage.setItem('maqamMushafPosition',JSON.stringify({...previous,page}));$('#mushafPageStatus').textContent='تم حفظ الصفحة '+page+' للعودة إليها لاحقًا على هذا الجهاز.'};
