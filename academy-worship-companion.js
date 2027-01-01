@@ -80,8 +80,8 @@ $('mwcSettingsForm').addEventListener('submit',e=>{
  loadTimes();
 });
 $('mwcMosque').addEventListener('click',()=>{
- const open=position=>{const q=position?'mosques near '+position.coords.latitude+','+position.coords.longitude:'mosques near '+(prefs.city||'me');location.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)};
- if(coords)open({coords});else if(navigator.geolocation)navigator.geolocation.getCurrentPosition(open,()=>open(null),{enableHighAccuracy:true,timeout:10000});else open(null);
+ const open=position=>{const lat=position?.coords?.latitude??position?.lat,lon=position?.coords?.longitude??position?.lon;const q=Number.isFinite(lat)&&Number.isFinite(lon)?'mosques near '+lat+','+lon:'mosques near '+(prefs.city||'me');location.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)};
+ if(coords)open(coords);else if(navigator.geolocation)navigator.geolocation.getCurrentPosition(open,()=>open(null),{enableHighAccuracy:true,timeout:10000});else open(null);
 });
 $('mwcBatteryAction').addEventListener('click',()=>{
  if(window.MaqamNative&&typeof window.MaqamNative.openBatterySettings==='function'){window.MaqamNative.openBatterySettings();return}
