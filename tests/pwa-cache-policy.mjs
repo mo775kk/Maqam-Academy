@@ -18,6 +18,7 @@ for (const path of corePaths) {
 assert.match(sw, /const CACHE = "maqam-academy-v\d+"/, "Cache must use a versioned namespace");
 assert.match(sw, /url\.origin !== self\.location\.origin/, "Third-party requests must bypass the service worker");
 assert.match(sw, /request\.mode === "navigate"/, "Navigation must have an offline fallback");
+assert.match(sw, /cache\.match\(request,\s*\{\s*ignoreSearch:\s*true\s*\}\)/, "Offline fallback must serve the precached copy of cache-busted local assets");
 assert.match(sw, /await fetch\(request\)/, "Navigation should prefer the network while online");
 assert.match(sw, /await cache\.addAll\(CORE\)/, "Core shell installation must be atomic");
 assert.match(sw, /key\.startsWith\("maqam-academy-"\)/, "Only academy-owned old caches should be cleaned up");
@@ -95,13 +96,14 @@ assert.equal((completePath.match(/\{id:'(?:start|letters|vowels|articulation|taj
 assert.match(learningCenter, /maqamLearningCenter_v1/, "Weekly learning plan must persist locally");
 
 const cleanCss = fs.readFileSync(new URL("../academy-clean-academy.css", import.meta.url), "utf8");
+const homeCss = fs.readFileSync(new URL("../academy-home-redesign.css", import.meta.url), "utf8");
 assert.ok(indexHtml.includes("academy-clean-academy.css"), "Unified academy stylesheet must be linked");
 assert.ok(!indexHtml.includes("academy-cinematic-pages.css"), "Retired cinematic theme layer must not be loaded");
 assert.ok(!indexHtml.includes("academy-premium-interface.css"), "Retired premium theme layer must not be loaded");
 assert.ok(indexHtml.includes("academy-page-mode"), "Section navigation must switch to a focused page mode");
 assert.ok(fs.readFileSync(new URL("../academy-focused-navigation.js", import.meta.url), "utf8").includes("history.replaceState"), "Section navigation must support browser history");
 assert.ok(cleanCss.includes("body.academy-page-mode .side"), "Side navigation must be hidden inside a focused section");
-assert.ok(cleanCss.includes("#maqamDashboard .ma-tool-grid"), "Unified dashboard must style the main learning paths");
+assert.ok(homeCss.includes("#maqamDashboard .ma-tool-grid"), "Unified Quran dashboard must style the Mushaf navigation cards");
 assert.ok(sw.includes("./academy-clean-academy.css"), "Unified academy stylesheet must be cached for offline use");
 const accessibilityCss = fs.readFileSync(new URL("../academy-accessibility-mushaf.css", import.meta.url), "utf8");
 assert.ok(indexHtml.includes("academy-accessibility-mushaf.css"), "Accessible typography and Mushaf styles must be linked");
