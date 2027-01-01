@@ -122,6 +122,7 @@ img,svg,video{max-width:100%}
 .choice.selected{border-color:var(--ma-gold)!important;background:#30442d!important}
 .bottomnav{display:none}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--ma-focus)!important;outline-offset:3px!important}
+#learn #maqamList,#learn #lessonPanel{display:none!important}
 #maqamDashboard .ma-head h1{color:#f7e7bb!important}
 #maqamDashboard .ma-resume-card{border-color:#9a8652!important;background:linear-gradient(110deg,#c6a75d,#e1c77c)!important}
 #maqamDashboard .ma-tool-card,#maqamDashboard .ma-learning-links button{background:linear-gradient(145deg,#1a3026,#15261f)!important;border-color:#354e3e!important;color:#eee7d5!important}
