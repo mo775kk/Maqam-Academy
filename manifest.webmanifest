@@ -8,10 +8,10 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#f4f1e8",
-  "theme_color": "#103d32",
+  "background_color": "#0c1714",
+  "theme_color": "#0c1714",
   "categories": ["education", "books"],
   "icons": [
-    {"src": "./icon.svg?v=20270101-3", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+    {"src": "./icon.svg?v=20270101-4", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
   ]
 }
