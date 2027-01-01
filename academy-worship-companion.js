@@ -49,13 +49,13 @@ function renderTimes(data){
  const hijri=data.date?.hijri,weekday=hijri?.weekday?.ar||'',month=hijri?.month?.ar||'',day=hijri?.day||'',year=hijri?.year||'';
  $('mwcHijri').textContent=hijri&&day&&month&&year?weekday+' · '+day+' '+month+' '+year+' هـ':'تعذر جلب التاريخ الهجري من المصدر';
  $('mwcLocation').textContent=coords?'موقعك الحالي · '+(data.meta?.timezone||''):labelLocation();
- localStorage.setItem('maqamWorshipTimesCache_v1',JSON.stringify({day:localDay(),timings:t,hijri:hijri||null,location:$('mwcLocation').textContent}));
+ try{localStorage.setItem('maqamWorshipTimesCache_v1',JSON.stringify({day:localDay(),timings:t,hijri:hijri||null,location:$('mwcLocation').textContent}))}catch(_){}
  renderClock();
 }
 async function loadTimes(){
  $('mwcRefresh').disabled=true;$('mwcRefresh').textContent='جارٍ التحديث…';
  try{
-  const base='https://api.aladhan.com/v1/timings/'+datePath();
+  const base='https://api.aladhan.com/v1/'+(coords?'timings/':'timingsByCity/')+datePath();
   const query=coords?'?latitude='+encodeURIComponent(coords.lat)+'&longitude='+encodeURIComponent(coords.lon):'?city='+encodeURIComponent(prefs.city)+'&country='+encodeURIComponent(prefs.country);
   const url=base+query+'&method='+encodeURIComponent(prefs.method||'5')+'&school='+encodeURIComponent(prefs.school||'0');
   const response=await fetch(url,{headers:{Accept:'application/json'}});
@@ -121,7 +121,7 @@ function renderTracker(){
  $('mwtPrayerList').innerHTML=fard.map(([k,n])=>'<label class="mwt-prayer"><input type="checkbox" data-prayer-check="'+k+'" '+(day.prayers?.[k]?'checked':'')+'><span>'+n+'</span><small>'+(day.prayers?.[k]?'تم التسجيل':'لم تسجل بعد')+'</small></label>').join('');
  $('mwtPrayerList').querySelectorAll('[data-prayer-check]').forEach(box=>box.addEventListener('change',()=>{const d=getDay();d.prayers=d.prayers||{};d.prayers[box.dataset.prayerCheck]=box.checked;saveDay(d);renderTracker()}));
  $('mwtFasted').checked=!!day.fasted;$('mwtFastType').value=day.fastType||'تطوع';
- $('mwtStatus').textContent='سجلت '+ar(done)+' من ٥ صلوات اليوم'+(day.fasted?'، وسجلت الصيام ('+day.fastType+').':'.replace('):',').'):'')+'.';
+ $('mwtStatus').textContent='سجلت '+ar(done)+' من ٥ صلوات اليوم'+(day.fasted?'، وسجلت الصيام ('+day.fastType+')':'')+'.';
  $('mwtHistory').innerHTML=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-(6-i));const key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),record=readTracker()[key]||{prayers:{}};const count=fard.filter(([k])=>record.prayers?.[k]).length;return '<div class="mwt-history-day"><b>'+new Intl.DateTimeFormat('ar-EG',{weekday:'short'}).format(d)+'</b><strong>'+ar(count)+'/٥</strong><small>'+(record.fasted?'صيام ✓':'—')+'</small></div>'}).join('');
 }
 $('mwtFasted').addEventListener('change',()=>{const d=getDay();d.fasted=$('mwtFasted').checked;d.fastType=$('mwtFastType').value;saveDay(d);renderTracker()});
