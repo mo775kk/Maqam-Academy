@@ -127,7 +127,7 @@ host.prepend(box);
   movable.forEach(el=>pageTools.appendChild(el));
   if(pageNav&&pageView)pageReader.replaceChildren(...[pageHeading,pageControls,pageNav,pageView,pageTools].filter(Boolean));
  }
- const bookmarkFold=fold("علاماتي المرجعية","مواضع تحفظها يدويًا على هذا الجهاز لتعود إليها بسهولة.");bookmarkFold.id="maqamMushafBookmarks";const bookmarkList=document.createElement("div");bookmarkList.id="maqamMushafBookmarksList";bookmarkFold.appendChild(bookmarkList);
+ const bookmarkFold=fold("علاماتي المرجعية","مواضع تحفظها يدويًا على هذا الجهاز لتعود إليها بسهولة.");bookmarkFold.id="maqamMushafBookmarks";const bookmarkSave=document.createElement("button");bookmarkSave.id="maqamSaveBookmark";bookmarkSave.type="button";bookmarkSave.className="btn gold";bookmarkSave.textContent="حفظ الموضع الحالي كعلامة";const bookmarkList=document.createElement("div");bookmarkList.id="maqamMushafBookmarksList";bookmarkFold.append(bookmarkSave,bookmarkList);
  box.replaceChildren(heading,surahPicker,pageReader,bookmarkFold,surahFold,reviewFold,progressFold,pageExtras,tail,disclaimer);
 })();
 const style=document.createElement('style');style.textContent=`
@@ -152,6 +152,13 @@ const style=document.createElement('style');style.textContent=`
 #recitationStudio #dailyProgressHistory small{display:block}
 
 #recitationStudio .rec-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+#recitationStudio #maqamSaveBookmark{margin:10px 0}
+#recitationStudio .maqam-bookmark-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border-bottom:1px solid #d5c394}
+#recitationStudio .maqam-bookmark-copy{display:flex;min-width:0;flex-direction:column;gap:3px}
+#recitationStudio .maqam-bookmark-copy strong{color:#5c4720}
+#recitationStudio .maqam-bookmark-copy small{color:#776b54}
+#recitationStudio .maqam-bookmark-row .rec-actions{margin:0}
+@media(max-width:520px){#recitationStudio .maqam-bookmark-row{align-items:flex-start;flex-direction:column}#recitationStudio .maqam-bookmark-row .rec-actions{width:100%}#recitationStudio .maqam-bookmark-row .btn{flex:1}}
 #recitationStudio .rec-progress{height:9px;background:#e8e4d8;border-radius:20px;overflow:hidden}
 #recitationStudio .rec-progress div{height:100%;width:0;background:#236b54;transition:width .2s}
 #recitationStudio .mushaf-pages{background:linear-gradient(145deg,#fffdf5,#f3ead4);border:1px solid #d7c49a;border-radius:18px;padding:14px;box-shadow:inset 0 0 0 4px #fff9e8,inset 0 0 0 5px #d9c89f}
@@ -325,6 +332,7 @@ function addMushafBookmark(){
  catch(error){$('#readerCursorStatus').textContent='تعذر حفظ العلامة. قد تكون مساحة التخزين ممتلئة.'}
 }
 $('#readerBookmarkAdd').addEventListener('click',addMushafBookmark);
+$('#maqamSaveBookmark').addEventListener('click',addMushafBookmark);
 $('#readerBookmarkOpen').addEventListener('click',()=>{const panel=$('#maqamMushafBookmarks');panel.open=!panel.open;if(panel.open){renderMushafBookmarks();panel.scrollIntoView({behavior:'smooth',block:'start'})}});
 $('#maqamMushafBookmarksList').addEventListener('click',async event=>{
  const open=event.target.closest('[data-bookmark-open]');
