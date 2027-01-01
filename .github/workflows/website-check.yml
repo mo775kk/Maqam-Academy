@@ -54,7 +54,7 @@ jobs:
           for (const file of scripts) {
             if (!fs.existsSync(file)) throw new Error('Missing local script: ' + file);
           }
-          const styles = [...html.matchAll(/<link[^>]+href=["']\.\/([^"']+\.css)["'][^>]*>/g)].map(m => m[1]);
+          const styles = [...html.matchAll(/<link[^>]+href=["']\.\/([^"'?#]+\.css)(?:[?#][^"']*)?["'][^>]*>/g)].map(m => m[1]);
           for (const required of ['academy-practice-path.js','academy-maqam-atlas.js','academy-global-search.js','academy-professional-dashboard.js']) {
             if (!scripts.includes(required)) throw new Error('Required script not linked: ' + required);
           }
