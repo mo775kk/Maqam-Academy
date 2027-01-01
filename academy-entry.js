@@ -17,6 +17,14 @@ const close=()=>{
 };
 overlay.querySelector('#maEntryEnter').addEventListener('click',close);
 overlay.querySelector('#maEntryClose').addEventListener('click',close);
-overlay.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();close()}});
+overlay.addEventListener('keydown',event=>{
+ if(event.key==='Escape'){event.preventDefault();close();return}
+ if(event.key!=='Tab')return;
+ const controls=[...overlay.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(el=>!el.disabled&&el.offsetParent!==null);
+ if(!controls.length)return;
+ const first=controls[0],last=controls[controls.length-1];
+ if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}
+ else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
+});
 requestAnimationFrame(()=>overlay.querySelector('#maEntryEnter')?.focus({preventScroll:true}));
 })();
