@@ -180,6 +180,50 @@ public class MainActivity extends Activity {
         public boolean isNativeApp() {
             return isTrustedAcademyPage();
         }
+
+        @JavascriptInterface
+        public boolean hasNotificationPermission() {
+            if (!isTrustedAcademyPage()) return false;
+            return Build.VERSION.SDK_INT < 33
+                    || checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED;
+        }
+
+        @JavascriptInterface
+        public void requestNotificationPermission() {
+            if (!isTrustedAcademyPage() || Build.VERSION.SDK_INT < 33) return;
+            runOnUiThread(() -> {
+                if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                    requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 703);
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public boolean hasExactAlarmPermission() {
+            if (!isTrustedAcademyPage()) return false;
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return true;
+            android.app.AlarmManager alarm = (android.app.AlarmManager) getSystemService(ALARM_SERVICE);
+            return alarm != null && alarm.canScheduleExactAlarms();
+        }
+
+        @JavascriptInterface
+        public void openExactAlarmSettings() {
+            if (!isTrustedAcademyPage()) return;
+            runOnUiThread(() -> {
+                try {
+                    Intent intent = new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,
+                            Uri.parse("package:" + getPackageName()));
+                    startActivity(intent);
+                } catch (Exception ignored) { }
+            });
+        }
+
+        @JavascriptInterface
+        public boolean schedulePrayerAlarms(String scheduleJson) {
+            if (!isTrustedAcademyPage() || scheduleJson == null || scheduleJson.length() > 20000) return false;
+            PrayerAlarmScheduler.schedule(MainActivity.this, scheduleJson);
+            return true;
+        }
     }
 
     private void handleWebPermission(PermissionRequest request) {
