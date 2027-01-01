@@ -236,7 +236,7 @@ assert(await page.locator('#maqamTafsirSource').inputValue()==='ar-tafsir-as-saa
 await page.locator('#maqamTafsirPlay').click();
 await page.waitForFunction(()=>document.querySelector('#mgraPlayer')?.getAttribute('src')?.includes('husary-001.mp3'));
 await page.locator('#loadMushafPage').click();
-await page.waitForFunction(()=>document.querySelector('#mushafPageStatus')?.textContent.includes('الصفحة 1'));
+await page.waitForFunction(()=>{const status=document.querySelector('#mushafPageStatus')?.textContent||'';return status.includes('آية')&&status.includes('١')&&!status.includes('جارٍ تحميل')});
 await page.locator('#mushafJuz').selectOption('2');
 await page.locator('#goMushafJuz').click();
 await page.waitForFunction(()=>{const button=document.querySelector('#goMushafJuz'),status=document.querySelector('#mushafPageStatus')?.textContent||'';return button&&!button.disabled&&!status.includes('جارٍ تحديد')});
@@ -254,7 +254,7 @@ await page.locator('#maqamMushafBookmarksList [data-bookmark-remove]').click();
 assert(await page.evaluate(()=>JSON.parse(localStorage.getItem('maqamMushafBookmarks_v1')||'[]').length===0),'Bookmark delete action must remove the saved position');
 await page.locator('#mushafPage').selectOption('1');
 await page.locator('#loadMushafPage').click();
-await page.waitForFunction(()=>document.querySelector('#mushafPageStatus')?.textContent.includes('الصفحة 1'));
+await page.waitForFunction(()=>{const status=document.querySelector('#mushafPageStatus')?.textContent||'';return status.includes('آية')&&status.includes('١')&&!status.includes('جارٍ تحميل')});
 await page.locator('#recitationStudio .maqam-review-fold > summary').click();
 await page.locator('#addAyahReview').click();
 assert((await page.locator('#ayahReviewList').textContent()).includes('الفاتحة'),'Ayah review add failed');
