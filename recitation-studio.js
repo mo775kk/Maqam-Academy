@@ -364,6 +364,7 @@ async function goToMushafJuz(){
   $('#mushafPageStatus').textContent='بداية الجزء '+juz+' — صفحة '+pageNo+' — '+position.surahName+'، الآية '+ayahNo+'.';
   const target=$('#mushafPageView').querySelector('.ayah[data-surah="'+surahNo+'"][data-ayah="'+ayahNo+'"]');
   if(target){target.click();target.scrollIntoView({behavior:'smooth',block:'center'})}
+  $('#mushafPageStatus').textContent='بداية الجزء '+juz+' — صفحة '+toArabicDigits(pageNo)+' — '+position.surahName+'، الآية '+toArabicDigits(ayahNo)+'.';
  }catch(error){$('#mushafPageStatus').textContent='تعذر الانتقال إلى الجزء: '+(error.message||'تحقق من اتصال الإنترنت ثم أعد المحاولة.')}
  finally{button.disabled=false}
 }
