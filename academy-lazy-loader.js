@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const S={
-home:[],
+home:['./academy-runtime-repair.js','./academy-focused-navigation.js','./academy-global-search.js','./academy-professional-dashboard.js?v=20270101-8','./academy-complete-learning-path.js','./academy-daily-ayah.js','./academy-motivation.js','./academy-global-reciter-audio.js?v=20270101-4','./academy-worship-companion.js?v=20270101-3'],
 learn:['./academy-maqam-atlas.js','./maqam-reference-library.js','./academy-audio-lesson-library.js?v=20270101-1','./academy-structured-lessons.js?v=20270101-2','./academy-understanding-guide.js?v=20270101-1','./curriculum.js'],
 tajweed:['./academy-articulation.js','./academy-skills-lab.js','./academy-foundation-course.js','./academy-structured-lessons.js?v=20270101-2'],
 voice:['./academy-voice-tutor.js'],
