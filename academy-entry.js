@@ -1,0 +1,22 @@
+(()=>{'use strict';
+const KEY='maqamEntrySeen_v1';
+try{if(sessionStorage.getItem(KEY)==='1')return}catch(_){}
+if(document.getElementById('maqamEntry'))return;
+const overlay=document.createElement('section');
+overlay.id='maqamEntry';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-labelledby','maEntryTitle');
+overlay.innerHTML='<div class="ma-entry-panel"><button type="button" class="ma-entry-close" id="maEntryClose" aria-label="إغلاق شاشة الترحيب" title="إغلاق">×</button><img class="ma-entry-logo" src="./icon.svg?v=20270101-4" alt="شعار أكاديمية مقام"><span class="ma-entry-kicker">رحلة علمٍ وتلاوةٍ وتدبّر</span><h1 id="maEntryTitle">أكاديمية مقام</h1><p>مساحة متكاملة لتعلّم القرآن الكريم، وإتقان التلاوة والتجويد، وفهم المقامات، والحفظ والذكر.</p><button type="button" class="ma-entry-cta" id="maEntryEnter">دخول الأكاديمية</button><small class="ma-entry-sub">العلم بالتدرّج • التلاوة بالتلقّي • التعلّم بالممارسة</small></div>';
+document.body.appendChild(overlay);
+let closed=false;
+const close=()=>{
+ if(closed)return;closed=true;
+ try{sessionStorage.setItem(KEY,'1')}catch(_){}
+ overlay.classList.add('is-leaving');
+ const target=document.querySelector('.main>.view.active')||document.querySelector('.main');
+ const focusable=target?.querySelector('button,a,input,select,textarea,[tabindex]:not([tabindex="-1"])');
+ setTimeout(()=>{overlay.remove();(focusable||document.querySelector('.brand'))?.focus?.({preventScroll:true})},250);
+};
+overlay.querySelector('#maEntryEnter').addEventListener('click',close);
+overlay.querySelector('#maEntryClose').addEventListener('click',close);
+overlay.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();close()}});
+requestAnimationFrame(()=>overlay.querySelector('#maEntryEnter')?.focus({preventScroll:true}));
+})();
