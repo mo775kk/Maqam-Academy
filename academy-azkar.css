@@ -1,0 +1,100 @@
+/* Maqam Academy — morning/evening adhkar: dark, calm, readable, mobile-first. */
+.mza-view{direction:rtl;color:var(--ma-ink);min-width:0}
+.mza-hero{display:grid;grid-template-columns:66px minmax(0,1fr) minmax(150px,210px);align-items:center;gap:14px;margin:12px 0;padding:18px;border:1px solid #715b31;border-radius:17px;background:linear-gradient(115deg,#211d14,#302819 58%,#191a17);color:#f5eedf}
+.mza-hero-mark{display:grid;place-items:center;width:58px;height:58px;border:1px solid #d3b45d80;border-radius:50%;background:#3a301d;color:#e6c76b;font-size:2rem}
+.mza-kicker{display:block;margin-bottom:2px;color:#d7b75b;font-size:.74rem;font-weight:800}
+.mza-hero h2{margin:0;color:#fff5dc;font:700 clamp(1.25rem,3vw,1.7rem)/1.45 "Amiri","Noto Naskh Arabic",serif}
+.mza-hero p{margin:4px 0 0;color:#c4b99f;font-size:.79rem;line-height:1.7}
+.mza-overview{padding:10px 12px;border:1px solid #8b713d70;border-radius:12px;background:#ffffff08}
+.mza-overview b,.mza-overview small{display:block}
+.mza-overview b{color:#f0d27b;font-size:1.25rem;font-variant-numeric:tabular-nums}
+.mza-overview small{color:#c9bea5;font-size:.7rem}
+.mza-progress{height:7px;margin-top:8px;border-radius:30px;background:#ffffff20;overflow:hidden}
+.mza-progress i{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#d4af4a,#f0d77e);transition:width .2s}
+.mza-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.mza-tabs button{min-height:49px;border:1px solid #3c382e;border-radius:12px;background:#202020;color:#eee5cf;font:inherit;font-weight:800}
+.mza-tabs button.active{border-color:#bd9945;background:#3a301d;color:#f4d779;box-shadow:inset 0 0 0 1px #bd994540}
+.mza-time-note{margin:8px 0;padding:10px 12px;border:1px solid #4b422d;border-right:3px solid #c5a04c;border-radius:9px;background:#272316;color:#cfc3a5;font-size:.76rem;line-height:1.7}
+.mza-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;margin:12px 0 9px;align-items:center}
+.mza-search{display:flex;align-items:center;gap:8px;min-width:0;min-height:42px;padding:0 11px;border:1px solid #38352e;border-radius:10px;background:#171717;color:#d8c27f}
+.mza-search span{font-size:1.5rem;line-height:1}
+.mza-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#f5efe2;font:inherit;font-size:.79rem}
+.mza-toolbar .btn{min-height:40px;padding:7px 11px;font-size:.72rem}
+.mza-toolbar .btn.active{border-color:#b99a54;background:#3a301d;color:#f0d27b}
+.mza-filters{display:flex;gap:7px;overflow-x:auto;padding:2px 0 9px}
+.mza-filters button{flex:0 0 auto;min-height:33px;padding:5px 11px;border:1px solid #39352c;border-radius:99px;background:#1c1c1c;color:#b9b1a1;font:inherit;font-size:.7rem}
+.mza-filters button.active{border-color:#9b8043;background:#302819;color:#e9ca70}
+.mza-session-line{display:flex;justify-content:space-between;gap:8px;margin:3px 2px 9px;color:#a9a295;font-size:.7rem}
+.mza-list{display:grid;grid-template-columns:1fr;gap:10px}
+.mza-card{min-width:0;padding:15px;border:1px solid #36332d;border-radius:14px;background:linear-gradient(145deg,#22221f,#1c1c1b);box-shadow:0 5px 16px #0002;transition:border-color .16s,background .16s}
+.mza-card.is-current{border-color:#a78a46;box-shadow:0 0 0 1px #a78a4640,0 8px 18px #0002}
+.mza-card.is-complete{border-color:#496447}
+.mza-card[hidden]{display:none!important}
+.mza-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.mza-number{display:inline-block;margin-bottom:3px;color:#b8a36d;font-size:.67rem;font-weight:800}
+.mza-card h3{margin:0;color:#f3e8cb;font:700 1.04rem/1.55 "Amiri","Noto Naskh Arabic",serif}
+.mza-type{display:inline-block;margin-top:4px;color:#a69b85;font-size:.66rem}
+.mza-fav{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border:1px solid #4a4436;border-radius:10px;background:#28251e;color:#c6b17d;font-size:1.15rem}
+.mza-fav.is-favorite{border-color:#987c40;background:#3b2d20;color:#f1c96c}
+.mza-text{margin:13px 0;padding:14px 12px;border:1px solid #39362e;border-radius:11px;background:#151514;color:#f5eedf;font-family:"Amiri Quran","Amiri","Noto Naskh Arabic",serif;font-size:calc(1.33rem * var(--mza-font,1));line-height:2.15;text-align:justify;text-align-last:right;white-space:normal;overflow-wrap:anywhere}
+.mza-meta{display:flex;justify-content:space-between;gap:9px;margin:5px 2px 8px;color:#b3aa97;font-size:.7rem}
+.mza-meta b{color:#e4c46d}
+.mza-count-row{display:flex;align-items:stretch;gap:9px}
+.mza-count-button{display:flex;flex:1;min-width:0;min-height:54px;align-items:center;justify-content:center;gap:8px;padding:8px 12px;border:1px solid #8c713d;border-radius:11px;background:linear-gradient(100deg,#c49c42,#e0bf5b);color:#241d10;font:inherit}
+.mza-count-button strong{font-size:1.03rem;font-variant-numeric:tabular-nums}
+.mza-count-button small{font-size:.69rem;font-weight:800}
+.mza-count-button:disabled{border-color:#506b4b;background:#253425;color:#cbdcbd;cursor:default}
+.mza-card-actions{display:flex;flex-direction:column;gap:6px}
+.mza-card-actions .btn{min-height:24px;padding:5px 11px;font-size:.68rem}
+.mza-reference{margin-top:10px;border-top:1px solid #37342d;color:#b9b1a0}
+.mza-reference summary{padding:9px 1px 0;cursor:pointer;color:#cfb66e;font-size:.74rem;font-weight:800}
+.mza-reference p{margin:7px 0 0;color:#bdb5a6;font-size:.72rem;line-height:1.75}
+.mza-empty{padding:20px;border:1px dashed #59503d;border-radius:12px;color:#b9b1a0;text-align:center}
+.mza-session-actions{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:14px 0 20px}
+.mza-session-actions .btn{flex:1;min-width:105px}
+.mza-session-actions .btn:disabled{opacity:.35}
+.mza-tasbih{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,.8fr);gap:14px;align-items:center;margin:18px 0;padding:16px;border:1px solid #39352d;border-radius:15px;background:#1f211c}
+.mza-tasbih h3{margin:0;color:#f0e4c8;font-size:1.04rem}
+.mza-tasbih p{margin:5px 0 0;color:#aaa492;font-size:.73rem;line-height:1.7}
+.mza-tasbih-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}
+.mza-tasbih-controls select{min-height:38px;padding:5px 9px;border:1px solid #4a4332;border-radius:9px;background:#171716;color:#e8dfc9;font:inherit;font-size:.74rem}
+#mzaTasbihCount{grid-row:span 2;display:flex;min-height:88px;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px solid #967a3e;border-radius:50%;background:#382e1d;color:#f0d176;aspect-ratio:1}
+#mzaTasbihCount strong{font-size:1.55rem;font-variant-numeric:tabular-nums}
+#mzaTasbihCount small{font-size:.67rem}
+#mzaTasbihCount.is-goal{border-color:#54714b;background:#23321f;color:#d4e7c7}
+.mza-tasbih-controls .btn{grid-column:2;min-height:34px;padding:5px 9px;font-size:.7rem}
+.mza-guide,.mza-sources{margin:16px 0;padding:15px;border:1px solid #36332d;border-radius:14px;background:#1d1d1b}
+.mza-guide h3,.mza-sources h3{margin:0 0 10px;color:#e7ce85;font-size:.98rem}
+.mza-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mza-guide-grid p{margin:0;padding:10px;border:1px solid #34322c;border-radius:9px;background:#24231f}
+.mza-guide-grid b,.mza-guide-grid span{display:block}
+.mza-guide-grid b{color:#e4d6b6;font-size:.76rem}
+.mza-guide-grid span{margin-top:3px;color:#aaa393;font-size:.68rem;line-height:1.7}
+.mza-note,.mza-sources>p{margin:12px 0 0;color:#aaa393;font-size:.73rem;line-height:1.85}
+.mza-source-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}
+.mza-source-links a{display:block;padding:9px 10px;border:1px solid #39352d;border-radius:9px;background:#25241f;color:#d9c17c;font-size:.71rem;line-height:1.6;text-decoration:none}
+.mza-source-links a:hover{border-color:#a68b4d;background:#302a1d}
+.mza-view button:focus-visible,.mza-view input:focus-visible,.mza-view select:focus-visible,.mza-view a:focus-visible{outline:3px solid #d8b85e;outline-offset:3px}
+@media(max-width:760px){
+ .mza-hero{grid-template-columns:46px minmax(0,1fr);gap:10px;padding:13px}
+ .mza-hero-mark{width:42px;height:42px;font-size:1.55rem}
+ .mza-hero h2{font-size:1.18rem}.mza-hero p{font-size:.69rem}
+ .mza-overview{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 10px;padding:8px 10px}
+ .mza-overview b{grid-row:span 2;font-size:1.05rem}.mza-overview small{font-size:.65rem}.mza-progress{margin:0}
+ .mza-tabs button{min-height:44px;font-size:.8rem}
+ .mza-toolbar{grid-template-columns:minmax(0,1fr) auto;gap:7px}
+ .mza-search{grid-column:1/-1}
+ .mza-toolbar .btn{padding:7px 9px}
+ .mza-card{padding:12px}.mza-text{font-size:calc(1.22rem * var(--mza-font,1));line-height:2.1;padding:12px 10px}
+ .mza-count-row{flex-direction:column}.mza-card-actions{flex-direction:row}.mza-card-actions .btn{flex:1}
+ .mza-tasbih{grid-template-columns:1fr;padding:13px}
+ .mza-tasbih-controls{grid-template-columns:minmax(0,1fr) minmax(100px,.8fr)}
+ .mza-guide-grid,.mza-source-links{grid-template-columns:1fr}
+ .mza-session-actions{display:grid;grid-template-columns:1fr 1fr}
+ .mza-session-actions #mzaReset{grid-column:1/-1}
+}
+@media(max-width:370px){
+ .mza-session-line{font-size:.64rem}
+ .mza-count-button{flex-direction:column;gap:1px}
+ .mza-tasbih-controls{grid-template-columns:1fr 100px}
+}
