@@ -118,7 +118,7 @@ assert.ok(!indexHtml.includes("academy-premium-interface.css"), "Retired premium
 assert.ok(!indexHtml.includes("academy-clean-academy.css"), "Retired global shell stylesheet must not be loaded");
 assert.ok(indexHtml.includes("academy-entry.js"), "New academy entry screen must be integrated");
 assert.ok(indexHtml.includes("academy-design-system.css"), "Unified design system must be integrated");
-assert.ok(lazyLoader.includes("./academy-entry.js"), "Entry screen must be loaded on demand and cached after use");
+assert.ok(sw.includes("./academy-entry.js"), "Entry screen must be cached for offline launch");
 assert.ok(sw.includes("./academy-design-system.css"), "Design system must be cached for offline use");
 assert.match(designCss, /grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/, "Mobile bottom navigation must use five balanced destinations");
 assert.match(designCss, /#academyPageBack/, "Focused screens must have a visible close/back control");
