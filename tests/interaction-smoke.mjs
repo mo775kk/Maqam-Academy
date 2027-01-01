@@ -51,6 +51,8 @@ await page.route('https://api.mp3quran.net/v4/**',async route=>{
 
 const reciterSampleRate=8000,reciterSampleFrames=800,reciterSampleAudio=Buffer.alloc(44+reciterSampleFrames*2);reciterSampleAudio.write('RIFF',0);reciterSampleAudio.writeUInt32LE(36+reciterSampleFrames*2,4);reciterSampleAudio.write('WAVE',8);reciterSampleAudio.write('fmt ',12);reciterSampleAudio.writeUInt32LE(16,16);reciterSampleAudio.writeUInt16LE(1,20);reciterSampleAudio.writeUInt16LE(1,22);reciterSampleAudio.writeUInt32LE(reciterSampleRate,24);reciterSampleAudio.writeUInt32LE(reciterSampleRate*2,28);reciterSampleAudio.writeUInt16LE(2,32);reciterSampleAudio.writeUInt16LE(16,34);reciterSampleAudio.write('data',36);reciterSampleAudio.writeUInt32LE(reciterSampleFrames*2,40);for(let n=0;n<reciterSampleFrames;n++)reciterSampleAudio.writeInt16LE(Math.round(Math.sin(2*Math.PI*220*n/reciterSampleRate)*2500),44+n*2);
 await page.route('https://audio.test/**',route=>route.fulfill({status:200,contentType:'audio/wav',body:reciterSampleAudio}));
+await page.route('https://fonts.googleapis.com/**',route=>route.fulfill({status:200,contentType:'text/css; charset=utf-8',body:''}));
+await page.route('https://fonts.gstatic.com/**',route=>route.fulfill({status:200,contentType:'font/woff2',body:Buffer.alloc(0)}));
 await page.addInitScript(()=>{try{if(sessionStorage.getItem('maqamKeepResumeTest')==='1')sessionStorage.removeItem('maqamKeepResumeTest');else localStorage.clear()}catch{}});
 await page.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});
 await page.waitForSelector('#maqamEntry',{state:'visible',timeout:15000});
