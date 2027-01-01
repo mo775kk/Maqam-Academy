@@ -61,8 +61,8 @@ const navigate=async id=>{if(id==='assessment'){await page.evaluate(()=>window.g
 await page.waitForSelector('#maqamCompletePath',{state:'attached'});
 await page.waitForSelector('#maqamDailyAyah',{state:'attached'});
 await page.waitForFunction(()=>document.querySelectorAll('#mwcPrayerGrid .mwc-prayer-tile').length===6,{timeout:12000});
-assert((await page.locator('#mwcNextName').textContent()).trim().length>0,'Prayer dashboard must show the upcoming prayer');
-assert(/^\\d{2}:\\d{2}:\\d{2}$/.test((await page.locator('#mwcCountdown').textContent()).trim()),'Prayer dashboard must show a live countdown');
+assert((await page.locator('#mwcNextName').textContent()).trim()!=='—','Prayer dashboard must show the upcoming prayer');
+assert(/^\d{2}:\d{2}:\d{2}$/.test((await page.locator('#mwcCountdown').textContent()).trim()),'Prayer dashboard must show a live countdown');
 assert((await page.locator('#mwcHijri').textContent()).includes('رجب'),'Prayer dashboard must show returned Hijri date');
 assert(await page.locator('#mwcActions').count()===0 || await page.locator('#mwcPrayerGrid .mwc-prayer-tile').count()===6,'Prayer dashboard failed to render prayer times');
 
