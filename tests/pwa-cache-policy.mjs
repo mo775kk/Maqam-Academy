@@ -41,7 +41,7 @@ assert.match(androidStyles, /@drawable\/launch_background/, "Android theme must 
 assert.match(androidActivity, /Color\.rgb\(12, 23, 20\)/, "Android WebView shell and system bars must use the unified background color");
 
 
-const androidActivity = fs.readFileSync(new URL("../app/src/main/java/com/maqam/academy/MainActivity.java", import.meta.url), "utf8");
+
 assert.match(androidActivity, /"https"\.equalsIgnoreCase\(origin\.getScheme\(\)\)/, "Android microphone permission must require HTTPS");
 assert.match(androidActivity, /"mo775kk\.github\.io"\.equalsIgnoreCase\(origin\.getHost\(\)\)/, "Android microphone permission must be restricted to the academy origin");
 assert.match(androidActivity, /request\.getResources\(\)\.length != 1/, "Android microphone permission must reject unexpected permission bundles");
