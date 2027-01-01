@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const S={
-home:['./academy-entry.js?v=20270101-3','./academy-runtime-repair.js','./academy-focused-navigation.js','./academy-global-search.js','./academy-professional-dashboard.js?v=20270101-8','./academy-complete-learning-path.js','./academy-daily-ayah.js','./academy-motivation.js','./academy-global-reciter-audio.js?v=20270101-4','./academy-platform-services.js','./academy-worship-companion.js?v=20270101-3'],
+home:['./academy-runtime-repair.js','./academy-focused-navigation.js','./academy-global-search.js','./academy-professional-dashboard.js?v=20270101-8','./academy-complete-learning-path.js','./academy-daily-ayah.js','./academy-motivation.js','./academy-global-reciter-audio.js?v=20270101-4','./academy-platform-services.js','./academy-worship-companion.js?v=20270101-3'],
 learn:['./academy-maqam-atlas.js','./maqam-reference-library.js','./academy-audio-lesson-library.js?v=20270101-1','./academy-structured-lessons.js?v=20270101-2','./academy-understanding-guide.js?v=20270101-1','./curriculum.js','./academy-complete-learning-path.js'],
 tajweed:['./academy-articulation.js','./academy-skills-lab.js','./academy-foundation-course.js','./academy-structured-lessons.js?v=20270101-2'],
 voice:['./academy-voice-tutor.js'],
@@ -39,7 +39,7 @@ progress:['./academy-learning-flow.css']
 const scripts=new Map(),styles=new Map(),tasks=new Map();
 function addScript(src){if(scripts.has(src))return scripts.get(src);const p=new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.async=false;e.onload=ok;e.onerror=()=>no(Error('script '+src));document.body.append(e)});scripts.set(src,p);return p}
 function addStyle(src){if(styles.has(src))return styles.get(src);const p=new Promise((ok,no)=>{const e=document.createElement('link');e.rel='stylesheet';e.href=src;e.onload=ok;e.onerror=()=>no(Error('css '+src));document.head.append(e)});styles.set(src,p);return p}
-async function load(view){if(tasks.has(view))return tasks.get(view);const p=(async()=>{const entry=view==='home'?'./academy-entry.js?v=20270101-3':null;if(entry){try{await addScript(entry)}catch(e){console.error('[Maqam entry]',e)}}await Promise.all((C[view]||[]).map(addStyle));for(const src of S[view]||[]){if(src===entry)continue;try{await addScript(src)}catch(e){console.error('[Maqam]',e)}}})();tasks.set(view,p);return p}
+async function load(view){if(tasks.has(view))return tasks.get(view);const p=(async()=>{const entry=null;await Promise.all((C[view]||[]).map(addStyle));for(const src of S[view]||[]){if(src===entry)continue;try{await addScript(src)}catch(e){console.error('[Maqam]',e)}}})();tasks.set(view,p);return p}
 window.MaqamLazy={load};
 const first=(location.hash||'#home').slice(1);load(S[first]?first:'home');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-view],[data-go]');if(b){const id=b.dataset.view||b.dataset.go;if(id)load(id)}},{passive:true});
