@@ -6,7 +6,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ar=n=>Number(n||0).toLocaleString('ar-EG');
 const localDay=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const datePath=()=>{const d=new Date();return [String(d.getDate()).padStart(2,'0'),String(d.getMonth()+1).padStart(2,'0'),d.getFullYear()].join('-')};
+const datePath=(d=new Date())=>[String(d.getDate()).padStart(2,'0'),String(d.getMonth()+1).padStart(2,'0'),d.getFullYear()].join('-');
 const prayerKeys=[['Fajr','الفجر'],['Sunrise','الشروق'],['Dhuhr','الظهر'],['Asr','العصر'],['Maghrib','المغرب'],['Isha','العشاء']];
 const fard=[['Fajr','الفجر'],['Dhuhr','الظهر'],['Asr','العصر'],['Maghrib','المغرب'],['Isha','العشاء']];
 const methods=[['5','الهيئة المصرية العامة للمساحة'],['3','رابطة العالم الإسلامي'],['4','أم القرى'],['2','الجمعية الإسلامية لأمريكا الشمالية'],['1','جامعة العلوم الإسلامية بكراتشي']];
@@ -15,7 +15,7 @@ try{prefs={...prefs,...JSON.parse(localStorage.getItem('maqamPrayerPrefs_v1')||'
 let coords=null,timingData=null,lastDay=localDay(),clockTimer=null;
 const dashboard=document.createElement('section');
 dashboard.id='maqamWorshipCompanion';dashboard.className='mwc-dashboard';
-dashboard.innerHTML='<header class="mwc-sky"><div class="mwc-sky-top"><span>رفيق يومك في مقام</span><span id="mwcHijri">جارٍ تحميل التاريخ الهجري…</span></div><div class="mwc-sky-main"><div><small>الصلاة القادمة</small><h2 id="mwcNextName">—</h2><strong id="mwcNextTime">--:--</strong><p id="mwcNextHint">حدّث المواقيت لمعرفة الصلاة التالية.</p></div><div class="mwc-countdown"><small>متبقي على الأذان</small><b id="mwcCountdown">--:--:--</b></div></div><div class="mwc-location"><span id="mwcLocation">الإسكندرية · مصر</span><button id="mwcLocate" type="button">تحديد موقعي</button><button id="mwcRefresh" type="button">تحديث</button></div></header><div class="mwc-prayers" id="mwcPrayerGrid"><p>جارٍ تحميل مواقيت اليوم…</p></div><div class="mwc-actions"><button type="button" data-go="adhan"><span>🧭</span><b>القبلة</b></button><button type="button" data-go="worship-tracker"><span>✅</span><b>متابعة الصلاة</b></button><button type="button" data-go="azkar"><span>📿</span><b>الأذكار والسبحة</b></button><button type="button" data-go="khatmah"><span>📖</span><b>الختمة</b></button><button type="button" id="mwcMosque"><span>🕌</span><b>مسجد قريب</b></button></div><details class="mwc-settings"><summary>إعدادات المدينة والحساب والتنبيهات</summary><form id="mwcSettingsForm"><div class="mwc-settings-grid"><label>المدينة<input id="mwcCity" maxlength="80" required></label><label>الدولة<input id="mwcCountry" maxlength="80" required></label><label>طريقة الحساب<select id="mwcMethod">'+methods.map(x=>'<option value="'+x[0]+'">'+x[1]+'</option>').join('')+'</select></label><label>حساب العصر<select id="mwcSchool"><option value="0">العصر: الجمهور</option><option value="1">العصر: الحنفي</option></select></label></div><button class="btn gold" type="submit">حفظ الإعدادات وتحديث المواقيت</button></form></details><section class="mwc-system-note" id="mwcSystemNote"><div><b id="mwcSystemTitle">تنبيهات الأذان والبطارية</b><p id="mwcSystemText">تختلف موثوقية التنبيهات حسب المتصفح وإعدادات الهاتف.</p></div><button type="button" id="mwcBatteryAction">إعدادات البطارية</button></section><p class="mwc-foot">المواقيت تقديرية بحسب المدينة وطريقة الحساب، وقد تختلف دقائق عن توقيت المسجد المحلي. اضبطها مع الجهة الرسمية في منطقتك.</p>';
+dashboard.innerHTML='<header class="mwc-sky"><div class="mwc-sky-top"><span>رفيق يومك في مقام</span><span id="mwcHijri">جارٍ تحميل التاريخ الهجري…</span></div><div class="mwc-sky-main"><div><small>الصلاة القادمة</small><h2 id="mwcNextName">—</h2><strong id="mwcNextTime">--:--</strong><p id="mwcNextHint">حدّث المواقيت لمعرفة الصلاة التالية.</p></div><div class="mwc-countdown"><small>متبقي على الأذان</small><b id="mwcCountdown">--:--:--</b></div></div><div class="mwc-location"><span id="mwcLocation">الإسكندرية · مصر</span><button id="mwcLocate" type="button">تحديد موقعي</button><button id="mwcRefresh" type="button">تحديث</button></div></header><div class="mwc-prayers" id="mwcPrayerGrid"><p>جارٍ تحميل مواقيت اليوم…</p></div><div class="mwc-actions"><button type="button" data-go="adhan"><span>🧭</span><b>القبلة</b></button><button type="button" data-go="worship-tracker"><span>✅</span><b>متابعة الصلاة</b></button><button type="button" data-go="azkar"><span>📿</span><b>الأذكار والسبحة</b></button><button type="button" data-go="khatmah"><span>📖</span><b>الختمة</b></button><button type="button" id="mwcMosque"><span>🕌</span><b>مسجد قريب</b></button></div><details class="mwc-settings"><summary>إعدادات المدينة والحساب والتنبيهات</summary><form id="mwcSettingsForm"><div class="mwc-settings-grid"><label>المدينة<input id="mwcCity" maxlength="80" required></label><label>الدولة<input id="mwcCountry" maxlength="80" required></label><label>طريقة الحساب<select id="mwcMethod">'+methods.map(x=>'<option value="'+x[0]+'">'+x[1]+'</option>').join('')+'</select></label><label>حساب العصر<select id="mwcSchool"><option value="0">العصر: الجمهور</option><option value="1">العصر: الحنفي</option></select></label></div><button class="btn gold" type="submit">حفظ الإعدادات وتحديث المواقيت</button></form></details><section class="mwc-system-note" id="mwcSystemNote"><div><b id="mwcSystemTitle">تنبيهات الأذان والبطارية</b><p id="mwcSystemText">تختلف موثوقية التنبيهات حسب المتصفح وإعدادات الهاتف.</p></div><div class="mwc-system-actions"><button type="button" id="mwcEnableAlerts">تفعيل تنبيهات الصلاة</button><button type="button" id="mwcExactAction" hidden>السماح بالتنبيه الدقيق</button><button type="button" id="mwcBatteryAction">إعدادات البطارية</button></div></section><p class="mwc-foot">المواقيت تقديرية بحسب المدينة وطريقة الحساب، وقد تختلف دقائق عن توقيت المسجد المحلي. اضبطها مع الجهة الرسمية في منطقتك.</p>';
 const dashAnchor=$('mpsResumeReading')||$('maqamDailyAyah')||$('maqamDashboard');
 if(dashAnchor)dashAnchor.insertAdjacentElement('beforebegin',dashboard);else home.prepend(dashboard);
 $('mwcCity').value=prefs.city||'الإسكندرية';$('mwcCountry').value=prefs.country||'Egypt';$('mwcMethod').value=String(prefs.method||'5');$('mwcSchool').value=String(prefs.school||'0');
@@ -42,6 +42,25 @@ function renderClock(){
  const current=fard.filter(x=>parseClock(timingData.timings[x[0]])!==null&&parseClock(timingData.timings[x[0]])<=n.minutes).slice(-1)[0]?.[0];
  document.querySelectorAll('#mwcPrayerGrid [data-prayer]').forEach(el=>el.classList.toggle('is-current',el.dataset.prayer===current));
 }
+async function scheduleNativePrayerAlerts(todayData){
+ if(!window.MaqamNative||typeof window.MaqamNative.schedulePrayerAlarms!=='function')return;
+ try{
+  const entries=[],now=Date.now();
+  const addDay=(data,date)=>{for(const [key,name] of fard){const raw=String(data?.timings?.[key]||'').match(/(\\d{1,2}):(\\d{2})/);if(!raw)continue;const at=new Date(date.getFullYear(),date.getMonth(),date.getDate(),Number(raw[1]),Number(raw[2]),0,0).getTime();if(at>now+15000)entries.push({key:datePath(date)+'-'+key,name,time:at})}};
+  const today=new Date();addDay(todayData,today);
+  const tomorrow=new Date(today.getFullYear(),today.getMonth(),today.getDate()+1);
+  const base='https://api.aladhan.com/v1/'+(coords?'timings/':'timingsByCity/')+datePath(tomorrow);
+  const query=coords?'?latitude='+encodeURIComponent(coords.lat)+'&longitude='+encodeURIComponent(coords.lon):'?city='+encodeURIComponent(prefs.city)+'&country='+encodeURIComponent(prefs.country);
+  try{const response=await fetch(base+query+'&method='+encodeURIComponent(prefs.method||'5')+'&school='+encodeURIComponent(prefs.school||'0'),{headers:{Accept:'application/json'}});if(response.ok){const json=await response.json();if(json.code===200&&json.data?.timings)addDay(json.data,tomorrow)}}catch(_){}
+  const ok=window.MaqamNative.schedulePrayerAlarms(JSON.stringify(entries));
+  const allowed=typeof window.MaqamNative.hasNotificationPermission==='function'&&window.MaqamNative.hasNotificationPermission();
+  const exact=typeof window.MaqamNative.hasExactAlarmPermission==='function'&&window.MaqamNative.hasExactAlarmPermission();
+  $('mwcSystemTitle').textContent='تنبيهات الصلاة في تطبيق Android';
+  $('mwcSystemText').textContent=!allowed?'تم تجهيز المواعيد، لكن يلزم السماح بإشعارات التطبيق لتظهر التنبيهات.':!exact?'التنبيهات مفعلة بتوقيت قد يتأخر قليلًا؛ اسمح بالتنبيهات الدقيقة من إعدادات Android لتحسين الالتزام بالموعد.':ok?'تمت جدولة '+ar(entries.length)+' تنبيهًا للصلاة لليوم والغد.':'تعذرت جدولة التنبيهات على هذا الجهاز.';
+  $('mwcEnableAlerts').textContent=allowed?'تحديث مواعيد التنبيهات':'السماح بالإشعارات';
+  $('mwcExactAction').hidden=exact;
+ }catch(error){$('mwcSystemText').textContent='تعذر إعداد تنبيهات الصلاة: '+String(error?.message||error)}
+}
 function renderTimes(data){
  timingData=data;
  const t=data.timings||{};
@@ -51,6 +70,7 @@ function renderTimes(data){
  $('mwcLocation').textContent=coords?'موقعك الحالي · '+(data.meta?.timezone||''):labelLocation();
  try{localStorage.setItem('maqamWorshipTimesCache_v1',JSON.stringify({day:localDay(),timings:t,hijri:hijri||null,location:$('mwcLocation').textContent}))}catch(_){}
  renderClock();
+ scheduleNativePrayerAlerts(data);
 }
 async function loadTimes(){
  $('mwcRefresh').disabled=true;$('mwcRefresh').textContent='جارٍ التحديث…';
@@ -83,6 +103,16 @@ $('mwcMosque').addEventListener('click',()=>{
  const open=position=>{const lat=position?.coords?.latitude??position?.lat,lon=position?.coords?.longitude??position?.lon;const q=Number.isFinite(lat)&&Number.isFinite(lon)?'mosques near '+lat+','+lon:'mosques near '+(prefs.city||'me');location.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)};
  if(coords)open(coords);else if(navigator.geolocation)navigator.geolocation.getCurrentPosition(open,()=>open(null),{enableHighAccuracy:true,timeout:10000});else open(null);
 });
+$('mwcEnableAlerts').addEventListener('click',()=>{
+ if(window.MaqamNative&&typeof window.MaqamNative.requestNotificationPermission==='function'){
+  window.MaqamNative.requestNotificationPermission();
+  $('mwcSystemText').textContent='إذا ظهر طلب إذن الإشعارات فاختر السماح، ثم اضغط تحديث لمواعيد التنبيهات.';
+  setTimeout(()=>{if(timingData)scheduleNativePrayerAlerts(timingData)},1200);
+ }else $('mwcSystemText').textContent='تنبيهات وقت الصلاة أثناء إغلاق الموقع تتطلب تثبيت نسخة Android من أكاديمية مقام. نسخة الويب لا تستطيع ضمان التنبيه في الخلفية.';
+});
+$('mwcExactAction').addEventListener('click',()=>{
+ if(window.MaqamNative&&typeof window.MaqamNative.openExactAlarmSettings==='function')window.MaqamNative.openExactAlarmSettings();
+});
 $('mwcBatteryAction').addEventListener('click',()=>{
  if(window.MaqamNative&&typeof window.MaqamNative.openBatterySettings==='function'){window.MaqamNative.openBatterySettings();return}
  $('mwcSystemText').textContent='هذه نسخة ويب: افتح إعدادات الهاتف > التطبيقات > المتصفح الذي تثبّت منه مقام > البطارية، ثم راجع السماح بالنشاط في الخلفية. لا تستطيع صفحة الويب تغيير هذا الخيار نيابةً عنك.';
@@ -94,10 +124,14 @@ function refreshSystemNote(){
   $('mwcSystemTitle').textContent=allowed?'إعداد البطارية مناسب':'راجع إعداد تحسين البطارية';
   $('mwcSystemText').textContent=allowed?'النظام لا يضع التطبيق حاليًا ضمن التطبيقات المقيّدة بتحسين البطارية.':'قد يقيّد Android عمل بعض التنبيهات في الخلفية. افتح إعدادات التحسين واختر السماح بما يناسبك.';
   $('mwcBatteryAction').hidden=allowed;
+  $('mwcEnableAlerts').hidden=false;
+  $('mwcEnableAlerts').textContent=window.MaqamNative.hasNotificationPermission?.()?'تحديث مواعيد التنبيهات':'السماح بالإشعارات';
+  $('mwcExactAction').hidden=window.MaqamNative.hasExactAlarmPermission?.()??true;
  }else{
   $('mwcSystemTitle').textContent='تنبيهات نسخة الويب';
   $('mwcSystemText').textContent='لا تستطيع نسخة المتصفح تغيير إعدادات البطارية، كما أن التنبيه أثناء إغلاق التطبيق يحتاج خدمة إشعارات خلفية أو نسخة Android.';
   $('mwcBatteryAction').textContent='طريقة ضبط البطارية';
+  $('mwcEnableAlerts').textContent='تنبيهات التطبيق';$('mwcExactAction').hidden=true;
  }
 }
 loadTimes();refreshSystemNote();clockTimer=setInterval(()=>{if(localDay()!==lastDay){lastDay=localDay();loadTimes()}else renderClock()},1000);
