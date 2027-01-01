@@ -37,7 +37,21 @@ references:['./academy-audio-lesson-library.css?v=20270101-2'],
 progress:['./academy-learning-flow.css']
 };
 const scripts=new Map(),styles=new Map(),tasks=new Map();
-function addScript(src){if(scripts.has(src))return scripts.get(src);const p=new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.async=false;e.onload=ok;e.onerror=()=>no(Error('script '+src));document.body.append(e)});scripts.set(src,p);return p}
+function addScript(src){
+ const key=new URL(src,document.baseURI).pathname;
+ if(scripts.has(key))return scripts.get(key);
+ // The initial shell already loads its core modules with defer. Reuse them
+ // instead of fetching and executing a second copy when a section is opened.
+ const existing=[...document.scripts].find(node=>{
+  try{return new URL(node.src,document.baseURI).pathname===key}catch(_){return false}
+ });
+ if(existing){const p=Promise.resolve();scripts.set(key,p);return p}
+ const p=new Promise((ok,no)=>{
+  const e=document.createElement('script');e.src=src;e.async=false;
+  e.onload=ok;e.onerror=()=>no(Error('script '+src));document.body.append(e)
+ });
+ scripts.set(key,p);return p
+}
 function addStyle(src){if(styles.has(src))return styles.get(src);const p=new Promise((ok,no)=>{const e=document.createElement('link');e.rel='stylesheet';e.href=src;e.onload=ok;e.onerror=()=>no(Error('css '+src));document.head.append(e)});styles.set(src,p);return p}
 async function load(view){if(tasks.has(view))return tasks.get(view);const p=(async()=>{await Promise.all((C[view]||[]).map(addStyle));for(const src of S[view]||[]){try{await addScript(src)}catch(e){console.error('[Maqam module]',e)}}})();tasks.set(view,p);return p}
 window.MaqamLazy={load};
