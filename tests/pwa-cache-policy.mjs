@@ -95,16 +95,23 @@ assert.match(maqamAtlas, /host\.prepend\(section\)/, "Maqam atlas must not mount
 assert.equal((completePath.match(/\{id:'(?:start|letters|vowels|articulation|tajweed|mushaf|memorize|voice|maqamat|mastery)'/g)||[]).length,10,"Complete curriculum must retain all ten ordered stages");
 assert.match(learningCenter, /maqamLearningCenter_v1/, "Weekly learning plan must persist locally");
 
-const cleanCss = fs.readFileSync(new URL("../academy-clean-academy.css", import.meta.url), "utf8");
+const designCss = fs.readFileSync(new URL("../academy-design-system.css", import.meta.url), "utf8");
 const homeCss = fs.readFileSync(new URL("../academy-home-redesign.css", import.meta.url), "utf8");
-assert.ok(indexHtml.includes("academy-clean-academy.css"), "Unified academy stylesheet must be linked");
+assert.ok(indexHtml.includes("academy-design-system.css"), "Unified academy stylesheet must be linked");
 assert.ok(!indexHtml.includes("academy-cinematic-pages.css"), "Retired cinematic theme layer must not be loaded");
 assert.ok(!indexHtml.includes("academy-premium-interface.css"), "Retired premium theme layer must not be loaded");
+assert.ok(!indexHtml.includes("academy-clean-academy.css"), "Retired global shell stylesheet must not be loaded");
+assert.ok(indexHtml.includes("academy-entry.js"), "New academy entry screen must be integrated");
+assert.ok(indexHtml.includes("academy-design-system.css"), "Unified design system must be integrated");
+assert.ok(sw.includes("./academy-entry.js"), "Entry screen must be cached for offline launch");
+assert.ok(sw.includes("./academy-design-system.css"), "Design system must be cached for offline use");
+assert.match(designCss, /grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/, "Mobile bottom navigation must use five balanced destinations");
+assert.match(designCss, /#academyPageBack/, "Focused screens must have a visible close/back control");
 assert.ok(indexHtml.includes("academy-page-mode"), "Section navigation must switch to a focused page mode");
 assert.ok(fs.readFileSync(new URL("../academy-focused-navigation.js", import.meta.url), "utf8").includes("history.replaceState"), "Section navigation must support browser history");
-assert.ok(cleanCss.includes("body.academy-page-mode .side"), "Side navigation must be hidden inside a focused section");
+assert.ok(designCss.includes("body.academy-page-mode .side"), "Side navigation must be hidden inside a focused section");
 assert.ok(homeCss.includes("#maqamDashboard .ma-tool-grid"), "Unified Quran dashboard must style the Mushaf navigation cards");
-assert.ok(sw.includes("./academy-clean-academy.css"), "Unified academy stylesheet must be cached for offline use");
+assert.ok(sw.includes("./academy-design-system.css"), "Unified academy stylesheet must be cached for offline use");
 const accessibilityCss = fs.readFileSync(new URL("../academy-accessibility-mushaf.css", import.meta.url), "utf8");
 assert.ok(indexHtml.includes("academy-accessibility-mushaf.css"), "Accessible typography and Mushaf styles must be linked");
 assert.ok(sw.includes("./academy-accessibility-mushaf.css"), "Accessible typography and Mushaf styles must be cached");
@@ -181,10 +188,10 @@ assert.match(segmentTrainer, /preservesPitch/, "Segment trainer must request pit
 assert.match(segmentTrainer, /يدويًا/, "Segment boundaries must be clearly described as manual, not automatic verse alignment");
 
 
-assert.ok(indexHtml.includes("academy-clean-academy.css"), "Unified clean academy stylesheet must be integrated");
+assert.ok(indexHtml.includes("academy-design-system.css"), "Unified clean academy stylesheet must be integrated");
 assert.ok(indexHtml.includes("academy-agent-orchestra.js"), "Expert council must be integrated");
 assert.ok(indexHtml.includes("academy-global-search.js"), "Global academy search must be integrated");
-assert.ok(sw.includes("./academy-clean-academy.css"), "Unified clean academy stylesheet must be cached offline");
+assert.ok(sw.includes("./academy-design-system.css"), "Unified clean academy stylesheet must be cached offline");
 assert.ok(sw.includes("./academy-agent-orchestra.js"), "Expert council must be cached offline");
 assert.ok(indexHtml.includes("academy-azkar-data.js"), "Morning and evening adhkar text must be integrated");
 assert.ok(indexHtml.includes("academy-azkar.js"), "Interactive adhkar counters and session controls must be integrated");
