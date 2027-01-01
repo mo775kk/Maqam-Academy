@@ -134,7 +134,7 @@ const FONT_KEY='maqam_accessible_font_scale_v1';let fontScale=1;try{fontScale=Ma
 let deferredPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('#installBtn').hidden=false});$('#installBtn').onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$('#installBtn').hidden=true}};
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script><script src="./curriculum.js" defer></script>
-<meta data-lazy-script="./academy-complete-learning-path.js">
+<script src="./academy-complete-learning-path.js" defer></script>
 <script src="./academy-learning-center.js" defer></script>
 <script src="./recitation-studio.js?v=20270101-9" defer></script>
 <script src="./academy-ayah-tafsir.js?v=20270101-4" defer></script>
@@ -153,20 +153,20 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addE
 <script src="./academy-audio-scenarios.js" defer></script>
 <script src="./academy-audio-teacher.js" defer></script>
 <script src="./academy-reciter-practice.js" defer></script>
-<meta data-lazy-script="./academy-global-reciter-audio.js?v=20270101-3">
+<script src="./academy-global-reciter-audio.js?v=20270101-3" defer></script>
 <script src="./academy-inclusive-learning.js" defer></script>
 <script src="./academy-phrase-contour-coach.js" defer></script>
 <script src="./academy-segment-practice.js" defer></script>
 <meta data-lazy-script="./academy-global-search.js">
 <script src="./academy-review-management.js" defer></script>
-<meta data-lazy-script="./academy-professional-dashboard.js?v=20270101-8">
+<script src="./academy-professional-dashboard.js?v=20270101-8" defer></script>
 <script src="./academy-agent-orchestra.js" defer></script>
 
 <script src="./academy-practice-path.js" defer></script>
 <script src="./academy-maqam-atlas.js" defer></script>
 <meta data-lazy-script="./academy-focused-navigation.js">
 <script src="./academy-platform-services.js" defer></script>
-<meta data-lazy-script="./academy-daily-ayah.js">
+<script src="./academy-daily-ayah.js" defer></script>
 <script src="./academy-adhan-qibla.js" defer></script><script src="./academy-understanding-guide.js?v=20270101-1" defer></script>
-<script src="./academy-structured-lessons.js?v=20270101-2" defer></script><script src="./academy-audio-lesson-library.js?v=20270101-1" defer></script><meta data-lazy-script="./academy-worship-companion.js?v=20270101-2">
+<script src="./academy-structured-lessons.js?v=20270101-2" defer></script><script src="./academy-audio-lesson-library.js?v=20270101-1" defer></script><script src="./academy-worship-companion.js?v=20270101-2" defer></script>
 <script src="./academy-azkar-data.js?v=20270101-1" defer></script><script src="./academy-azkar.js?v=20270101-2" defer></script><script src="./academy-entry.js?v=20270101-2" defer></script><script src="./academy-lazy-loader.js?v=20270101-1" defer></script></body></html>
