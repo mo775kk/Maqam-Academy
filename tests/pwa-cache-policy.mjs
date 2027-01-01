@@ -120,6 +120,10 @@ assert.ok(sw.includes("./academy-entry.js"), "Entry screen must be cached for of
 assert.ok(sw.includes("./academy-design-system.css"), "Design system must be cached for offline use");
 assert.match(designCss, /grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/, "Mobile bottom navigation must use five balanced destinations");
 assert.match(designCss, /#academyPageBack/, "Focused screens must have a visible close/back control");
+const focusedNavigation = fs.readFileSync(new URL("../academy-focused-navigation.js", import.meta.url), "utf8");
+assert.match(focusedNavigation, /function pruneBottomNavigation/, "Dynamic tools must not expand the canonical mobile navigation");
+assert.match(focusedNavigation, /mobileDestinations=\[/, "Mobile navigation must have one canonical five-destination list");
+assert.match(focusedNavigation, /new MutationObserver\(pruneBottomNavigation\)/, "Dynamic modules must be prevented from reintroducing extra bottom-bar buttons");
 assert.ok(indexHtml.includes("academy-page-mode"), "Section navigation must switch to a focused page mode");
 assert.ok(fs.readFileSync(new URL("../academy-focused-navigation.js", import.meta.url), "utf8").includes("history.replaceState"), "Section navigation must support browser history");
 assert.ok(designCss.includes("body.academy-page-mode .side"), "Side navigation must be hidden inside a focused section");
