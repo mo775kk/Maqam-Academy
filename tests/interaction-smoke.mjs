@@ -26,7 +26,8 @@ await page.route('https://api.alquran.cloud/v1/**',async route=>{
   let data={};
   if(p==='/v1/surah')data=Array.from({length:114},(_,i)=>({number:i+1,name:i===0?'الفاتحة':'سورة '+(i+1),numberOfAyahs:i===0?7:5}));
   else if(p==='/v1/surah/1/quran-uthmani')data={number:1,name:'الفاتحة',ayahs:Array.from({length:7},(_,i)=>({numberInSurah:i+1,text:'آية تجريبية '+(i+1)}))};
-  else if(p.startsWith('/v1/page/') && p.endsWith('/quran-uthmani')){const pageNo=Number(p.split('/')[3]);data={number:pageNo,ayahs:[{numberInSurah:1,text:'آية تجريبية للصفحة '+pageNo,surah:{number:1,name:'الفاتحة'}}]};}
+  else if(p.startsWith('/v1/page/') && p.endsWith('/quran-uthmani')){const pageNo=Number(p.split('/')[3]);data={number:pageNo,ayahs:[{numberInSurah:1,text:'آية تجريبية للصفحة '+pageNo,page:pageNo,juz:pageNo===1?1:2,surah:{number:1,name:'الفاتحة'}}]};}
+  else if(/^\/v1\/juz\/\d+\/quran-uthmani$/.test(p)){const juz=Number(p.split('/')[3]);data={number:juz,ayahs:[{numberInSurah:1,text:'بداية الجزء '+juz,page:juz===1?1:(juz*20+1),juz,surah:{number:1,name:'الفاتحة'}}]};}
   else if(/^\/v1\/ayah\/\d+\/quran-uthmani$/.test(p)){const n=Number(p.split('/')[3]);data={number:n,numberInSurah:((n-1)%7)+1,text:'آية اليوم التجريبية',surah:{number:1,name:'الفاتحة'},page:1,juz:1};}
   else if(p.includes('/search/'))data={matches:[{numberInSurah:1,text:'الحمد لله رب العالمين',surah:{number:1,name:'الفاتحة'}}]};
   else data={};
@@ -66,11 +67,11 @@ assert(/^\d{2}:\d{2}:\d{2}$/.test((await page.locator('#mwcCountdown').textConte
 assert((await page.locator('#mwcHijri').textContent()).includes('رجب'),'Prayer dashboard must show returned Hijri date');
 assert(await page.locator('#mwcActions').count()===0 || await page.locator('#mwcPrayerGrid .mwc-prayer-tile').count()===6,'Prayer dashboard failed to render prayer times');
 
-const homeOrder=await page.locator('#home').evaluate(el=>['maqamDashboard','mpsResumeReading','maqamPlatformServices','academyGlobalSearch'].map(id=>[id,[...el.children].findIndex(node=>node.id===id)]));
-assert(homeOrder.every((item,index)=>item[1]>=0&&(index===0||item[1]>homeOrder[index-1][1])),'Home must show the learning dashboard, reading resume, daily services, then search in a clear order');
-assert(await page.locator('#maqamDashboard .ma-today-card').first().getAttribute('data-go')==='recitation','The Mushaf must be the first primary learning path');
-assert((await page.locator('#maqamDashboard #maWelcomeTitle').textContent()).includes('قَرِّب قلبك من القرآن'),'The current redesigned home hero must be rendered, not an older cached dashboard');
-assert(await page.locator('#maqamDashboard .ma-today-card').count()===3,'The current dashboard must render exactly three focused learning cards');
+const homeOrder=await page.locator('#home').evaluate(el=>['maqamDashboard','maqamDailyAyah','maqamPlatformServices','academyGlobalSearch'].map(id=>[id,[...el.children].findIndex(node=>node.id===id)]));
+assert(homeOrder.every((item,index)=>item[1]>=0&&(index===0||item[1]>homeOrder[index-1][1])),'Home must show one Quran-first dashboard, the daily ayah, daily services, then global search');
+assert(await page.locator('#maqamDashboard .ma-tool-card').count()===4,'The Quran dashboard must show exactly four primary Mushaf navigation cards');
+assert((await page.locator('#maqamDashboard .ma-head h1').textContent()).includes('القرآن الكريم'),'The Quran-first home heading must be visible');
+assert(await page.locator('#maqamDashboard .ma-learning-links [data-go="practice"]').count()===1,'Guided practice must be reachable from the home learning shortcuts');
 await page.waitForFunction(()=>document.querySelector('#maqamDailyAyah [data-ayah-text]')?.textContent==='آية اليوم التجريبية');
 assert((await page.locator('#maqamDailyAyah [data-ayah-meta]').textContent()).includes('الفاتحة'),'Daily ayah must show its surah attribution');
 assert(await page.locator('#maqamDailyAyah a[href*="alquran.cloud"]').count()===1,'Daily ayah must attribute the Quran text API source');
@@ -234,6 +235,22 @@ await page.locator('#maqamTafsirList [data-tafsir-index="1"]').click();
 assert(await page.locator('#maqamTafsirSource').inputValue()==='ar-tafsir-as-saadi','Ayah tafsir source selector must switch to the selected book');
 await page.locator('#maqamTafsirPlay').click();
 await page.waitForFunction(()=>document.querySelector('#mgraPlayer')?.getAttribute('src')?.includes('husary-001.mp3'));
+await page.locator('#loadMushafPage').click();
+await page.waitForFunction(()=>document.querySelector('#mushafPageStatus')?.textContent.includes('الصفحة 1'));
+await page.locator('#mushafJuz').selectOption('2');
+await page.locator('#goMushafJuz').click();
+await page.waitForFunction(()=>document.querySelector('#mushafPage')?.value==='41');
+assert((await page.locator('#mushafPageStatus').textContent()).includes('بداية الجزء 2'),'Juz navigation must open the first verse and page of the selected Juz');
+assert(await page.locator('#mushafJuz').inputValue()==='2','Juz picker must retain the selected Juz');
+await page.locator('#maqamMushafBookmarks').locator('summary').click();
+await page.locator('#maqamSaveBookmark').click();
+const savedBookmark=await page.evaluate(()=>JSON.parse(localStorage.getItem('maqamMushafBookmarks_v1')||'[]')[0]);
+assert(savedBookmark&&savedBookmark.juz===2&&savedBookmark.page===41,'Bookmark must preserve the exact page, surah, ayah and Juz');
+assert(await page.locator('#maqamMushafBookmarksList [data-bookmark-open]').count()===1,'New bookmark must appear in the saved bookmarks list');
+await page.locator('#maqamMushafBookmarksList [data-bookmark-open]').click();
+await page.locator('#maqamMushafBookmarksList [data-bookmark-remove]').click();
+assert(await page.evaluate(()=>JSON.parse(localStorage.getItem('maqamMushafBookmarks_v1')||'[]').length===0),'Bookmark delete action must remove the saved position');
+await page.locator('#mushafPage').selectOption('1');
 await page.locator('#loadMushafPage').click();
 await page.waitForFunction(()=>document.querySelector('#mushafPageStatus')?.textContent.includes('الصفحة 1'));
 await page.locator('#recitationStudio .maqam-review-fold > summary').click();
@@ -528,15 +545,14 @@ assert((await page.locator('#maqamAdhanCenter #adTimes').textContent()).includes
 assert((await page.locator('#maqamAdhanCenter #adBearing').textContent()).includes('اتجاه القبلة'),'Qibla direction must be calculated and displayed');
 assert(await page.locator('#maqamAdhanCenter #adRecord').isVisible(),'Local self-recording control must be available');
 
-// Home resume card must recover the last saved Mushaf and ayah positions.
-await page.evaluate(()=>{localStorage.setItem('maqamQuranPosition',JSON.stringify({surah:18,ayah:1}));localStorage.setItem('maqamMushafPosition',JSON.stringify({page:293}));sessionStorage.setItem('maqamKeepResumeTest','1')});
+// The single gold Mushaf resume card must recover the last saved page and ayah.
+await page.evaluate(()=>{localStorage.setItem('maqamQuranPosition',JSON.stringify({surah:18,ayah:1}));localStorage.setItem('maqamMushafPosition',JSON.stringify({page:293,surah:18,ayah:1,surahName:'الكهف',juz:15}));sessionStorage.setItem('maqamKeepResumeTest','1')});
 await page.reload({waitUntil:'domcontentloaded'});
 await navigate('home');
-await page.waitForSelector('#mpsResumeReading');
-assert((await page.locator('#mpsResumeTitle').textContent()).includes('استأنف'),'Home must offer to resume the last reading position');
-assert((await page.locator('#mpsResumeDetail').textContent()).includes('٢٩٣'),'Home resume card must show the saved Mushaf page');
-assert((await page.locator('#mpsResumeDetail').textContent()).includes('١٨'),'Home resume card must show the saved surah number');
-await page.locator('#mpsResumeReading [data-go="recitation"]').click();
+assert((await page.locator('#maResumeTitle').textContent()).includes('استأنف'),'Home must offer to resume the last reading position');
+assert((await page.locator('#maResumeMeta').textContent()).includes('٢٩٣'),'Home resume card must show the saved Mushaf page');
+assert((await page.locator('#maResumeMeta').textContent()).includes('١٨'),'Home resume card must show the saved surah number');
+await page.locator('#maResumeButton').click();
 assert(await page.locator('#recitation').evaluate(e=>e.classList.contains('active')),'Resume card must open the dedicated Mushaf reader');
 await page.waitForFunction(()=>document.querySelector('#mushafPage')?.value==='293');
 assert(await page.locator('#academyPageBack').isVisible(),'Focused page mode must expose a return-to-home control');
