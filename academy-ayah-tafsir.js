@@ -19,7 +19,7 @@ function init(){
  '<div class="sectionhead"><div><h3>قائمة آيات السورة وشرحها</h3><p class="muted">لكل آية شرح مستقل؛ افتح الشرح عند الحاجة.</p></div><span class="badge" id="maqamTafsirCount">بانتظار السورة</span></div><div id="maqamTafsirList" class="maqam-tafsir-list"><p class="muted">حمّل سورة من فهرس المصحف لتظهر الآيات هنا.</p></div>',
  '<p class="muted maqam-tafsir-foot">التزامن هنا آيةً آيةً باستخدام تسجيلات مجزأة من القارئ المختار، وليس تعرّفًا آليًا على موضع الشيخ في بث خارجي أو ملف صوتي عشوائي.</p>'
  ].join('');
- verses.insertAdjacentElement('afterend',panel);
+ const readerFold=verses.closest('.maqam-reader-fold');(readerFold||verses).insertAdjacentElement('afterend',panel);
  const list=$('#maqamTafsirList',panel),audio=$('#maqamTafsirAudio',panel),tafsirText=$('#maqamTafsirText',panel);
  let items=[],current=-1,requestToken=0;const tafsirCache=new Map(),audioCache=new Map();
  const cacheKey=(s,a)=>'maqamTafsirMuyassar:'+s+':'+a;
