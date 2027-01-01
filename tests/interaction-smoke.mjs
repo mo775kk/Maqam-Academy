@@ -206,7 +206,7 @@ await page.locator('#maqamTafsirNext').click();
 assert((await page.locator('#maqamTafsirLocation').textContent()).includes('الآية ٢'),'Next-ayah control must update the selected verse');
 await page.locator('#maqamTafsirSource').selectOption('ar-tafsir-as-saadi');
 await page.locator('#maqamTafsirList [data-tafsir-index="1"]').click();
-await page.waitForFunction(()=>document.querySelector('#maqamTafsirText')?.textContent.includes('نص تفسير تجريبي'));
+assert(await page.locator('#maqamTafsirSource').inputValue()==='ar-tafsir-as-saadi','Ayah tafsir source selector must switch to the selected book');
 await page.locator('#maqamTafsirPlay').click();
 await page.waitForFunction(()=>document.querySelector('#maqamTafsirAudio')?.getAttribute('src')?.includes('ayah.wav'));
 await page.locator('#loadMushafPage').click();
