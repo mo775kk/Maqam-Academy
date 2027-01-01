@@ -40,8 +40,8 @@ public class MainActivity extends Activity {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
-        getWindow().setStatusBarColor(Color.rgb(7, 59, 50));
-        getWindow().setNavigationBarColor(Color.rgb(7, 59, 50));
+        getWindow().setStatusBarColor(Color.rgb(12, 23, 20));
+        getWindow().setNavigationBarColor(Color.rgb(12, 23, 20));
         buildWebApp();
         if (state != null) {
             webView.restoreState(state);
@@ -52,7 +52,7 @@ public class MainActivity extends Activity {
 
     private void buildWebApp() {
         root = new FrameLayout(this);
-        root.setBackgroundColor(Color.rgb(248, 247, 241));
+        root.setBackgroundColor(Color.rgb(12, 23, 20));
         webView = new WebView(this);
         webView.addJavascriptInterface(new AcademyNativeBridge(), "MaqamNative");
         webView.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
