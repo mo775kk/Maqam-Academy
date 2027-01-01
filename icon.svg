@@ -1,21 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
-<title id="title">شعار أكاديمية مقام القرآنية</title>
-<desc id="desc">محراب إسلامي أخضر وذهبي يحتضن مصحفًا مفتوحًا ورمز المقام</desc>
+<title id="title">شعار أكاديمية مقام</title>
+<desc id="desc">محراب أخضر يحتضن مصحفًا مفتوحًا وتحيط به خطوط ترمز إلى حسن التلاوة</desc>
 <defs>
- <linearGradient id="emerald" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b4938"/><stop offset="1" stop-color="#092b24"/></linearGradient>
- <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0bd"/><stop offset=".48" stop-color="#d9b45f"/><stop offset="1" stop-color="#98702e"/></linearGradient>
- <radialGradient id="glow"><stop stop-color="#1b7051"/><stop offset="1" stop-color="#0b3429"/></radialGradient>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1a4935"/><stop offset="1" stop-color="#0b211a"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3dfa4"/><stop offset=".55" stop-color="#d1ad5f"/><stop offset="1" stop-color="#8c6b36"/></linearGradient>
+ <linearGradient id="page" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff9e8"/><stop offset="1" stop-color="#e2d2a9"/></linearGradient>
 </defs>
-<rect x="18" y="18" width="476" height="476" rx="142" fill="url(#emerald)" stroke="url(#gold)" stroke-width="8"/>
-<rect x="34" y="34" width="444" height="444" rx="128" fill="none" stroke="#d9b45f" stroke-opacity=".38" stroke-width="2"/>
-<path d="M256 68 276 94 307 82 311 116 345 125 328 155 350 181 319 195 319 229 287 220 256 244 225 220 193 229 193 195 162 181 184 155 167 125 201 116 205 82 236 94Z" fill="none" stroke="url(#gold)" stroke-width="4" opacity=".8"/>
-<path d="M256 111c-81 0-147 66-147 147v145h294V258c0-81-66-147-147-147Z" fill="url(#glow)" stroke="url(#gold)" stroke-width="9"/>
-<path d="M256 151c-59 0-107 48-107 107v102h214V258c0-59-48-107-107-107Z" fill="none" stroke="#d9b45f" stroke-opacity=".38" stroke-width="2"/>
-<path d="M256 188c-24 0-43 19-43 43v38h86v-38c0-24-19-43-43-43Z" fill="none" stroke="url(#gold)" stroke-width="5"/>
-<path d="M256 199v57" stroke="url(#gold)" stroke-width="7" stroke-linecap="round"/>
-<path d="M256 274c-41-29-83-33-122-13v105c42-18 82-13 122 17 40-30 80-35 122-17V261c-39-20-81-16-122 13Z" fill="#fff8e8" stroke="url(#gold)" stroke-width="8" stroke-linejoin="round"/>
-<path d="M256 274v109M151 291c27-8 54-3 80 12m-80 14c27-8 54-3 80 12m130-38c-27-8-54-3-80 12m80 14c-27-8-54-3-80 12" fill="none" stroke="#39735a" stroke-width="6" stroke-linecap="round"/>
-<path d="M115 405h282" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/>
-<path d="m256 394 13 13-13 13-13-13Z" fill="url(#gold)"/>
-<circle cx="256" cy="64" r="7" fill="#fff0bd"/>
+<rect x="16" y="16" width="480" height="480" rx="138" fill="url(#bg)" stroke="url(#gold)" stroke-width="8"/>
+<rect x="33" y="33" width="446" height="446" rx="122" fill="none" stroke="#d8b96d" stroke-opacity=".25" stroke-width="2"/>
+<path d="M256 73c-105 0-190 85-190 190v146h380V263c0-105-85-190-190-190Z" fill="none" stroke="url(#gold)" stroke-width="10" stroke-linecap="round"/>
+<path d="M256 116c-81 0-147 66-147 147v110h294V263c0-81-66-147-147-147Z" fill="#123a2a" stroke="#d6b86f" stroke-opacity=".46" stroke-width="3"/>
+<path d="M256 177c-17-23-39-35-68-35-24 0-45 7-64 21v142c40-20 83-15 132 22 49-37 92-42 132-22V163c-19-14-40-21-64-21-29 0-51 12-68 35Z" fill="url(#page)" stroke="url(#gold)" stroke-width="8" stroke-linejoin="round"/>
+<path d="M256 177v150" stroke="#9e7d42" stroke-width="6" stroke-linecap="round"/>
+<path d="M145 188c24-11 48-12 75-3m-75 28c24-11 48-12 75-3m172-22c-24-11-48-12-75-3m75 28c-24-11-48-12-75-3" fill="none" stroke="#a38a55" stroke-opacity=".78" stroke-width="5" stroke-linecap="round"/>
+<path d="M87 268c-13 21-19 43-19 68m357-68c13 21 19 43 19 68" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round" opacity=".75"/>
+<path d="M256 366v40m-19-20h38" stroke="url(#gold)" stroke-width="7" stroke-linecap="round"/>
+<circle cx="256" cy="91" r="8" fill="#f4e2aa"/>
+<path d="m256 48 9 18-9 18-9-18Z" fill="url(#gold)"/>
 </svg>
