@@ -438,6 +438,20 @@ const resetReview=await page.evaluate(()=>JSON.parse(localStorage.getItem('maqam
 assert(resetReview.intervalDays===1&&resetReview.repetitions===0,'Difficult recall must reset the interval safely');
 await page.evaluate(()=>localStorage.removeItem('maqamAyahReview_v1'));
 
+await navigate('azkar');
+assert(await page.locator('#azkar').isVisible(),'Morning and evening adhkar must open as a dedicated academy section');
+assert(await page.evaluate(()=>window.MaqamAzkarData?.length===24),'The curated adhkar data set must contain the complete 24-item reference list');
+assert(await page.locator('#mzaList .mza-card').count()===23,'Morning session must show shared and morning-only adhkar');
+await page.locator('[data-count="ayat-kursi"]').click();
+assert((await page.locator('[data-id="ayat-kursi"] .mza-count-button strong').textContent()).includes('١ / ١'),'Dhikr counter must count a completed repetition');
+await page.locator('[data-favorite="ayat-kursi"]').click();
+assert(await page.evaluate(()=>JSON.parse(localStorage.getItem('maqamAzkarFavorites_v1')||'[]').includes('ayat-kursi')),'Adhkar favorite must persist locally');
+await page.locator('[data-mode="evening"]').click();
+assert(await page.locator('#mzaList .mza-card').count()===21,'Evening session must show shared and evening-only adhkar');
+assert(await page.locator('[data-id="kalimat-evening"]').count()===1,'Evening-only adhkar must appear in the evening session');
+assert((await page.locator('[data-id="asbahna-mulk"] .mza-text').textContent()).includes('أَمْسَيْنَا'),'Evening wording must switch from morning to evening');
+await page.locator('#mzaTasbihCount').click();
+assert((await page.locator('#mzaTasbihValue').textContent()).includes('١'),'Independent electronic tasbih must increment');
 await navigate('home');
 assert(await page.locator('#maqamDashboard').isVisible(),'Professional learning dashboard must render');
 assert(await page.locator('#maResumeButton').isVisible(),'The single Quran resume card must provide a visible reading action');
