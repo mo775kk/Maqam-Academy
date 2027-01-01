@@ -1,4 +1,4 @@
-.mda-card{margin:14px 0;padding:18px;border:1px solid var(--ma-line);border-radius:16px;background:#fff;box-shadow:var(--ma-shadow)}
+.mda-card{margin:14px 0;padding:18px;border:1px solid var(--ma-line);border-radius:16px;background:#202020;box-shadow:none}
 .mda-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--ma-line)}
 .mda-kicker{color:var(--ma-gold);font-size:.76rem;font-weight:800}.mda-head h2{margin:2px 0;color:var(--ma-green);font-size:1.25rem}.mda-head p{margin:0;color:var(--ma-muted);font-size:.85rem}
 .mda-mark{display:grid;place-items:center;width:46px;height:46px;flex:0 0 46px;border:1px solid #d7c28f;border-radius:50%;color:var(--ma-gold);font-size:1.8rem}
