@@ -208,7 +208,7 @@ await page.locator('#maqamTafsirSource').selectOption('ar-tafsir-as-saadi');
 await page.locator('#maqamTafsirList [data-tafsir-index="1"]').click();
 assert(await page.locator('#maqamTafsirSource').inputValue()==='ar-tafsir-as-saadi','Ayah tafsir source selector must switch to the selected book');
 await page.locator('#maqamTafsirPlay').click();
-await page.waitForFunction(()=>document.querySelector('#maqamTafsirAudio')?.getAttribute('src')?.includes('ayah.wav'));
+await page.waitForFunction(()=>document.querySelector('#mgraPlayer')?.getAttribute('src')?.includes('husary-001.mp3'));
 await page.locator('#loadMushafPage').click();
 await page.waitForFunction(()=>document.querySelector('#mushafPageStatus')?.textContent.includes('الصفحة 1'));
 await page.locator('#recitationStudio .maqam-review-fold > summary').click();
