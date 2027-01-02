@@ -58,12 +58,12 @@ jobs:
           for (const required of ['academy-practice-path.js','academy-maqam-atlas.js','academy-global-search.js','academy-professional-dashboard.js']) {
             if (!scripts.includes(required)) throw new Error('Required script not linked: ' + required);
           }
-          for (const required of ['academy-practice-path.css','academy-maqam-atlas.css','academy-design-system.css']) {
+          for (const required of ['academy-practice-path.css','academy-maqam-atlas.css','academy-design-system.css','academy-practical-maqam-drills.css']) {
             if (!styles.includes(required)) throw new Error('Required stylesheet not linked: ' + required);
           }
           const sw = fs.readFileSync('sw.js','utf8');
           const loader = fs.readFileSync('academy-lazy-loader.js','utf8');
-          for (const file of ['academy-learning-center.js','academy-live-audio-lab.js','academy-live-audio-tests.js','academy-plus.js','academy-assessment.js','academy-articulation.js','academy-skills-lab.js','academy-voice-tutor.js','academy-study-hub.js','academy-motivation.js','academy-foundation-course.js','academy-runtime-repair.js','icon.svg','maqam-visual-studio.js','academy-design-system.css','academy-entry.js','academy-audio-scenarios.js','academy-audio-teacher.js','academy-agent-orchestra.js','academy-maqam-atlas.js','academy-practice-path.js','academy-practice-path.css']) {
+          for (const file of ['academy-practical-maqam-drills.js','academy-practical-maqam-drills.css','academy-learning-center.js','academy-live-audio-lab.js','academy-live-audio-tests.js','academy-plus.js','academy-assessment.js','academy-articulation.js','academy-skills-lab.js','academy-voice-tutor.js','academy-study-hub.js','academy-motivation.js','academy-foundation-course.js','academy-runtime-repair.js','icon.svg','maqam-visual-studio.js','academy-design-system.css','academy-entry.js','academy-audio-scenarios.js','academy-audio-teacher.js','academy-agent-orchestra.js','academy-maqam-atlas.js','academy-practice-path.js','academy-practice-path.css']) {
             if (!sw.includes(file) && !loader.includes(file)) throw new Error('Offline shell or lazy loader missing: ' + file);
           }
           console.log('Manifest, local scripts and offline shell references are valid.');
