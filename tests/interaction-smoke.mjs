@@ -56,7 +56,9 @@ await page.route('https://fonts.googleapis.com/**',route=>route.fulfill({status:
 await page.route('https://fonts.gstatic.com/**',route=>route.fulfill({status:200,contentType:'font/woff2',body:Buffer.alloc(0)}));
 await page.addInitScript(()=>{try{if(sessionStorage.getItem('maqamKeepResumeTest')==='1')sessionStorage.removeItem('maqamKeepResumeTest');else localStorage.clear()}catch{}});
 await page.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});
-await page.waitForSelector('#maqamEntry',{state:'visible',timeout:15000});
+const entryDiagnostics=await page.evaluate(()=>{const node=document.getElementById('maqamEntry');return{url:location.href,hasEntry:!!node,entryDisplay:node?getComputedStyle(node).display:null,entryVisibility:node?getComputedStyle(node).visibility:null,entryOpacity:node?getComputedStyle(node).opacity:null,sessionEntry:sessionStorage.getItem('maqamEntrySeen_v1'),scripts:[...document.scripts].map(s=>s.src).filter(Boolean)}});
+console.log('[entry diagnostics]',JSON.stringify({entryDiagnostics,errors}));
+await page.waitForSelector('#maqamEntry',{state:'visible',timeout:10000});
 const assert=(condition,message)=>{if(!condition)throw new Error(message)};
 await page.waitForSelector('#maqamEntry');
 assert(await page.locator('#maqamEntry .ma-entry-logo').getAttribute('src')==='./icon.svg?v=20270101-5','Welcome screen must display the redesigned academy logo');
