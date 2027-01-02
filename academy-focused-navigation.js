@@ -97,8 +97,20 @@ function goBack(){
 function onNavigation(event){
  const control=event.target?.closest?.('[data-view],[data-go]');
  if(!control)return;
- const requested=control.dataset.view||control.dataset.go,page=resolvePage(requested);
- if(!page)return;
+ const requested=control.dataset.view||control.dataset.go;
+ let page=resolvePage(requested);
+ if(!page){
+  const lazyRoute=aliases[requested]||requested;
+  if(!window.MaqamLazy?.has?.(lazyRoute))return;
+  event.preventDefault();event.stopImmediatePropagation();
+  window.MaqamLazy.load(lazyRoute).then(()=>{
+   placeModules();page=resolvePage(requested)||$(aliases[requested]||requested);
+   if(!page?.classList.contains('view')||typeof window.go!=='function')return;
+   window.go(page.id);history.replaceState(null,'','#'+page.id);setCurrentPage();
+   window.scrollTo({top:0,behavior:'smooth'});
+  }).catch(error=>console.error('[Maqam route loading]',error));
+  return;
+ }
  if(typeof window.go==='function'){
   event.preventDefault();event.stopImmediatePropagation();
   window.go(page.id);
