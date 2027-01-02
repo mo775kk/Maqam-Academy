@@ -5,6 +5,7 @@ home:[
 './academy-global-search.js',
 './academy-runtime-repair.js',
 './academy-focused-navigation.js',
+'./academy-touch-navigation.js',
 './academy-platform-services.js',
 './academy-daily-ayah.js',
 './academy-worship-companion.js?v=20270101-2',
