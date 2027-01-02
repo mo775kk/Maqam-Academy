@@ -6,7 +6,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ar=n=>Number(n||0).toLocaleString('ar-EG');
 const localDay=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const datePath=(d=new Date())=>[String(d.getDate()).padStart(2,'0'),String(d.getMonth()+1).padStart(2,'0'),d.getFullYear()].join('-');
+const datePath=(d=new Date())=>{const p=partsInZone(d,activeZone());return [String(p.day).padStart(2,'0'),String(p.month).padStart(2,'0'),p.year].join('-')};
 const prayerKeys=[['Fajr','الفجر'],['Sunrise','الشروق'],['Dhuhr','الظهر'],['Asr','العصر'],['Maghrib','المغرب'],['Isha','العشاء']];
 const fard=[['Fajr','الفجر'],['Dhuhr','الظهر'],['Asr','العصر'],['Maghrib','المغرب'],['Isha','العشاء']];
 const methods=[['5','الهيئة المصرية العامة للمساحة'],['3','رابطة العالم الإسلامي'],['4','أم القرى'],['2','الجمعية الإسلامية لأمريكا الشمالية'],['1','جامعة العلوم الإسلامية بكراتشي']];
@@ -75,7 +75,7 @@ function renderTimes(data){
  const hijri=data.date?.hijri,weekday=hijri?.weekday?.ar||'',month=hijri?.month?.ar||'',day=hijri?.day||'',year=hijri?.year||'';
  $('mwcHijri').textContent=hijri&&day&&month&&year?weekday+' · '+day+' '+month+' '+year+' هـ':'تعذر جلب التاريخ الهجري من المصدر';
  $('mwcLocation').textContent=coords?'موقع GPS · دقة ±'+(locationAccuracy===null?'غير معروفة':Math.round(locationAccuracy)+' متر')+' · '+(data.meta?.timezone||''):labelLocation();
- try{localStorage.setItem('maqamWorshipTimesCache_v1',JSON.stringify({day:localDay(),timings:t,hijri:hijri||null,location:$('mwcLocation').textContent}))}catch(_){}
+ try{localStorage.setItem('maqamWorshipTimesCache_v1',JSON.stringify({day:zoneDay(),timings:t,hijri:hijri||null,location:$('mwcLocation').textContent,timezone:activeZone()}))}catch(_){}
  renderClock();
  scheduleNativePrayerAlerts(data);
 }
@@ -92,7 +92,7 @@ async function loadTimes(){
   renderTimes(json.data);
   $('mwcNextHint').textContent='طريقة الحساب: '+(methods.find(x=>x[0]===String(prefs.method))?.[1]||'مخصصة')+'.';
  }catch(error){
-  try{const cached=JSON.parse(localStorage.getItem('maqamWorshipTimesCache_v1')||'null');if(cached?.day===localDay()&&cached.timings){renderTimes({timings:cached.timings,date:{hijri:cached.hijri},meta:{}});$('mwcNextHint').textContent='تعذر الاتصال؛ نعرض آخر مواقيت محفوظة لليوم نفسه.'}else throw error}catch(_){$('mwcPrayerGrid').innerHTML='<p class="mwc-error">تعذر تحميل مواقيت اليوم. تحقق من المدينة أو الاتصال ثم اضغط تحديث.</p>';$('mwcHijri').textContent='التاريخ الهجري غير متاح الآن.'}
+  try{const cached=JSON.parse(localStorage.getItem('maqamWorshipTimesCache_v1')||'null');if(cached?.day===zoneDay()&&cached.timings){renderTimes({timings:cached.timings,date:{hijri:cached.hijri},meta:{}});$('mwcNextHint').textContent='تعذر الاتصال؛ نعرض آخر مواقيت محفوظة لليوم نفسه.'}else throw error}catch(_){$('mwcPrayerGrid').innerHTML='<p class="mwc-error">تعذر تحميل مواقيت اليوم. تحقق من المدينة أو الاتصال ثم اضغط تحديث.</p>';$('mwcHijri').textContent='التاريخ الهجري غير متاح الآن.'}
  }finally{$('mwcRefresh').disabled=false;$('mwcRefresh').textContent='تحديث'}
 }
 $('mwcRefresh').addEventListener('click',loadTimes);
