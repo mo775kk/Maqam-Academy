@@ -62,7 +62,7 @@ const assert=(condition,message)=>{if(!condition)throw new Error(message)};
 assert(await page.locator('#maqamEntry').isVisible(),'Welcome screen must be visible on first open');
 assert(await page.locator('#maqamEntry .ma-entry-logo').getAttribute('src')==='./icon.svg?v=20270101-5','Welcome screen must display the redesigned academy logo');
 assert(await page.locator('#maEntryEnter').isVisible(),'First-open welcome screen must provide a clear enter action');
-await page.locator('#maEntryEnter').click({force:true});
+await page.locator('#maEntryEnter').evaluate(button=>button.click());
 await page.waitForSelector('#maqamEntry',{state:'detached'});
 await page.waitForSelector('#maqamEntry',{state:'detached'});
 assert(await page.locator('#maqamGlobalReciterAudio').count()===0,'Shared reciter audio must remain unloaded until the reciter section is opened');
@@ -615,6 +615,11 @@ await page.waitForFunction(()=>document.querySelector('#maqamAdhanCenter #adTime
 assert((await page.locator('#maqamAdhanCenter #adTimes').textContent()).includes('04:30'),'Adhan center must render fetched prayer times');
 assert((await page.locator('#maqamAdhanCenter #adBearing').textContent()).includes('اتجاه القبلة'),'Qibla direction must be calculated and displayed');
 assert(await page.locator('#maqamAdhanCenter #adRecord').isVisible(),'Local self-recording control must be available');
+assert(await page.locator('#maqamAdhanCenter #adAutoEnable').isVisible(),'Automatic spoken adhan control must be available');
+assert(await page.locator('#maqamAdhanCenter #adRepeat').isVisible(),'Optional full-adhan repeat control must be available');
+assert(await page.locator('#maqamAdhanCenter #adTest').isVisible(),'Spoken adhan test control must be available');
+await page.locator('#maqamAdhanCenter #adRepeat').check();
+assert(await page.evaluate(()=>localStorage.getItem('maqamAdhanRepeat_v1'))==='1','Adhan repeat preference must persist locally');
 
 // The single gold Mushaf resume card must recover the last saved page and ayah.
 await page.evaluate(()=>{localStorage.setItem('maqamQuranPosition',JSON.stringify({surah:18,ayah:1}));localStorage.setItem('maqamMushafPosition',JSON.stringify({page:293,surah:18,ayah:1,surahName:'الكهف',juz:15}));sessionStorage.setItem('maqamKeepResumeTest','1')});
