@@ -1,11 +1,11 @@
 (()=>{'use strict';
 const S={
 home:[
+'./academy-professional-dashboard.js?v=20270102-1',
+'./academy-global-search.js',
 './academy-runtime-repair.js',
 './academy-focused-navigation.js',
 './academy-global-reciter-audio.js?v=20270101-4',
-'./academy-global-search.js',
-'./academy-professional-dashboard.js?v=20270101-8',
 './academy-platform-services.js',
 './academy-daily-ayah.js',
 './academy-worship-companion.js?v=20270101-2',
@@ -55,6 +55,8 @@ progress:['./academy-learning-flow.css'],
 curriculum:['./academy-learning-flow.css','./academy-structured-lessons.css?v=20270101-3']
 };
 const scripts=new Map(),styles=new Map(),tasks=new Map();
+const LOAD_TIMEOUT=10000;
+function bounded(promise,label){return new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('timeout '+label)),LOAD_TIMEOUT);promise.then(value=>{clearTimeout(timer);resolve(value)},error=>{clearTimeout(timer);reject(error)})})}
 function addScript(src){
  const key=new URL(src,document.baseURI).pathname;
  if(scripts.has(key))return scripts.get(key);
@@ -64,14 +66,14 @@ function addScript(src){
   try{return new URL(node.src,document.baseURI).pathname===key}catch(_){return false}
  });
  if(existing){const p=Promise.resolve();scripts.set(key,p);return p}
- const p=new Promise((ok,no)=>{
+ const p=bounded(new Promise((ok,no)=>{
   const e=document.createElement('script');e.src=src;e.async=false;
   e.onload=ok;e.onerror=()=>no(Error('script '+src));document.body.append(e)
- });
+ }),src);
  scripts.set(key,p);return p
 }
-function addStyle(src){if(styles.has(src))return styles.get(src);const p=new Promise((ok,no)=>{const e=document.createElement('link');e.rel='stylesheet';e.href=src;e.onload=ok;e.onerror=()=>no(Error('css '+src));document.head.append(e)});styles.set(src,p);return p}
-async function load(view){if(tasks.has(view))return tasks.get(view);const p=(async()=>{await Promise.all((C[view]||[]).map(addStyle));for(const src of S[view]||[]){try{await addScript(src)}catch(e){console.error('[Maqam module]',e)}}})();tasks.set(view,p);return p}
+function addStyle(src){if(styles.has(src))return styles.get(src);const p=bounded(new Promise((ok,no)=>{const e=document.createElement('link');e.rel='stylesheet';e.href=src;e.onload=ok;e.onerror=()=>no(Error('css '+src));document.head.append(e)}),src).catch(error=>{console.warn('[Maqam optional style]',error);return null});styles.set(src,p);return p}
+async function load(view){if(tasks.has(view))return tasks.get(view);const p=(async()=>{await Promise.allSettled((C[view]||[]).map(addStyle));for(const src of S[view]||[]){try{await addScript(src)}catch(e){console.error('[Maqam optional module]',e)}}})();tasks.set(view,p);return p}
 window.MaqamLazy={load,has:view=>Object.prototype.hasOwnProperty.call(S,view)};
 const initialAliases={assessment:'maqamAssessment',expertCouncil:'agent-team',experts:'agent-team',council:'agent-team'};
 const first=(location.hash||'#home').slice(1),routeKey=initialAliases[first]||first,initialView=routeKey;load(S[routeKey]?routeKey:'home').then(()=>{const target=document.getElementById(initialView);if(target?.classList.contains('view')&&typeof window.go==='function'){window.go(initialView,{fromHash:true});history.replaceState(null,'','#'+initialView)}}).catch(error=>console.error('[Maqam initial route]',error));
