@@ -107,6 +107,14 @@ assert(await page.locator('#mcpStages [data-stage="1"]').isEnabled(),'Second sta
 
 await navigate('voice');
 await page.waitForSelector('#maqamTutorFab',{state:'visible'});
+await page.waitForSelector('#maqamVocalWarmup',{state:'attached'});
+assert(await page.locator('#mvwSpeak').isVisible(),'Synthetic Arabic voice guidance button must be visible in the vocal coach');
+assert(await page.locator('#mvwStopSpeak').isVisible(),'Synthetic voice stop control must be visible');
+assert(await page.locator('#mvwName').textContent().then(x=>x.includes('تهيئة الجسم والفك')),'Vocal coach must open on the first guided warmup step');
+await page.locator('#mvwNext').click();
+assert((await page.locator('#mvwName').textContent()).includes('همهمة هادئة'),'Vocal coach next-step control must advance the lesson');
+await page.locator('#mvwReset').click();
+assert((await page.locator('#mvwStep').textContent()).includes('١ من ٥'),'Vocal coach reset must return to the first step');
 await page.locator('#maqamTutorFab').click();
 await page.locator('#mtExplainBtn').click();
 assert((await page.locator('#mtExplain').textContent()).trim().length>0,'Voice tutor explanation did not render');
