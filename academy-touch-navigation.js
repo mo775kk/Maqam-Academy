@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const INTERACTIVE='button,a,input,select,textarea,summary,audio,video,[contenteditable="true"],[role="slider"],[data-no-swipe]';
-const CARD_SELECTORS='.ma-tool-card,.more-tool,.mcp-stage,.mvs-route-node,.ma-learning-card,.academy-card';
+const CARD_SELECTORS='.ma-tool-card,.more-tool,.mcp-stage,.mvs-route-node,.ma-learning-card,.academy-card,.card,.tool-card,.feature-card,.dashboard-card,.home-card,.action-card';
 let start=null;
 const isEditable=node=>!!node?.closest?.(INTERACTIVE);
 function routeControl(card){
@@ -10,7 +10,7 @@ function routeControl(card){
 }
 document.addEventListener('click',event=>{
  const target=event.target?.closest?.('*');
- if(!target||isEditable(target)||target.closest('[data-no-card-open]'))return;
+ if(!target||isEditable(target)||target.closest('[data-no-card-open],[data-no-swipe]'))return;
  if(target.closest('[data-view],[data-go]'))return;
  const control=routeControl(target.closest(CARD_SELECTORS));
  if(control){event.preventDefault();control.click()}
