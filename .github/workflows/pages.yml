@@ -2,11 +2,6 @@ name: Deploy Maqam Academy website
 on:
   push:
     branches: [main]
-    paths:
-      - 'index.html'
-      - 'manifest.webmanifest'
-      - 'sw.js'
-      - '.github/workflows/pages.yml'
   workflow_dispatch:
 permissions:
   contents: read
