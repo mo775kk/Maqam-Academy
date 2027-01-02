@@ -54,7 +54,7 @@ function speakAdhan(prayer='Dhuhr',test=false){
 function scheduleNativePrayerAlerts(timings){
  adhanTimings=timings||adhanTimings;if(!adhanTimings||!enabledBox.checked)return;
  const now=new Date(),items=[];
- for(const [key,name] of adhanNames){const raw=String(adhanTimings[key]||'').slice(0,5),match=raw.match(/^(\d{1,2}):(\d{2})$/);if(!match)continue;const when=new Date(now.getFullYear(),now.getMonth(),now.getDate(),Number(match[1]),Number(match[2]),0,0);if(when.getTime()>Date.now())items.push({key,name,time:when.getTime()})}
+ for(const [key,name] of adhanNames){const raw=String(adhanTimings[key]||'').slice(0,5),match=raw.match(/^(\d{1,2}):(\d{2})$/);if(!match)continue;const when=new Date(now.getFullYear(),now.getMonth(),now.getDate(),Number(match[1]),Number(match[2]),0,0);if(when.getTime()>Date.now())items.push({key,name,time:when.getTime(),repeat:repeatBox.checked})}
  try{if(window.MaqamNative&&window.MaqamNative.isNativeApp?.()){const ok=window.MaqamNative.schedulePrayerAlarms(JSON.stringify(items));autoStatus.textContent=ok?'تمت جدولة تنبيهات الصلاة على أندرويد؛ الأذان الصوتي الكامل يعمل أثناء فتح الأكاديمية.':'تعذر جدولة تنبيهات أندرويد.'}}catch(error){autoStatus.textContent='تعذر الاتصال بخدمة تنبيهات أندرويد.'}
 }
 function checkPrayerClock(){
