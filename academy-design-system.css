@@ -218,3 +218,6 @@ body.academy-page-mode .main>:not(.view){display:none!important}
 .mvw-voice-controls button{min-height:42px;padding:9px 13px;border:1px solid #53684e;border-radius:11px;background:#1c3428;color:#f0e6c8;font:inherit;font-weight:800;cursor:pointer}
 .mvw-voice-controls .mvw-primary{background:linear-gradient(120deg,#c5a45b,#e1c77f);color:#17271e;border-color:#d8ba71}
 .mvw-voice-controls small{flex-basis:100%;color:var(--ma-muted,#b4c0b7);font-size:.78rem;line-height:1.7}
+
+/* Keep the welcome action geometrically stable while fonts and logo finish loading. */
+#maqamEntry .ma-entry-cta{animation:none!important;transition:none!important;transform:none!important;will-change:auto!important;}
