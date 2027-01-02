@@ -22,3 +22,13 @@
 #maqamAdhanCenter .ad-alert-settings label{display:flex;align-items:center;gap:9px;color:var(--ma-ink);font-weight:700;line-height:1.7}
 #maqamAdhanCenter .ad-alert-settings input[type=checkbox]{width:20px;height:20px;accent-color:#c5a45b;flex:0 0 auto}
 #maqamAdhanCenter #adAutoStatus{margin:0}
+
+/* Kaaba visual target remains fixed at the top; the needle rotates relative to device heading. */
+#maqamAdhanCenter .ad-compass{overflow:hidden}
+#maqamAdhanCenter .ad-kaaba-marker{position:absolute;top:7px;left:50%;transform:translateX(-50%);z-index:2;display:grid;justify-items:center;gap:1px;width:58px;color:#73551e;font-size:.58rem;font-weight:800;line-height:1.15;text-align:center;pointer-events:none}
+#maqamAdhanCenter .ad-kaaba-marker img{display:block;width:42px;height:31px;object-fit:cover;object-position:center;border:2px solid #c6a75b;border-radius:7px;box-shadow:0 2px 7px #0003;background:#111}
+#maqamAdhanCenter .ad-kaaba-marker span{padding:1px 4px;border-radius:5px;background:#fffdf0eF}
+#maqamAdhanCenter .ad-needle{position:relative;z-index:3;font-size:2.35rem;text-shadow:0 1px 2px #fff;will-change:transform}
+#maqamAdhanCenter .ad-compass-center{position:absolute;z-index:4;width:9px;height:9px;border-radius:50%;background:#164d3e;border:2px solid #fff;box-shadow:0 1px 4px #0005}
+#maqamAdhanCenter .ad-kaaba-hint{margin:5px 0;text-align:center}
+#maqamAdhanCenter .ad-kaaba-credit{margin:3px 0;text-align:center;color:var(--ma-muted);font-size:.68rem}
