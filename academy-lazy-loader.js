@@ -8,7 +8,7 @@ home:[
 './academy-touch-navigation.js',
 './academy-platform-services.js',
 './academy-daily-ayah.js',
-'./academy-worship-companion.js?v=20270101-2',
+'./academy-worship-companion.js?v=20270102-accuracy1',
 './academy-motivation.js',
 ],
 learn:['./academy-maqam-atlas.js','./maqam-reference-library.js','./academy-audio-lesson-library.js?v=20270101-1','./academy-structured-lessons.js?v=20270101-2','./academy-understanding-guide.js?v=20270101-1','./curriculum.js','./academy-audio-teacher.js'],
@@ -22,8 +22,8 @@ studycenter:['./academy-learning-center.js','./academy-study-hub.js'],
 references:['./maqam-reference-library.js','./academy-audio-lesson-library.js?v=20270101-1'],
 reviewcenter:['./academy-review-management.js','./academy-study-hub.js'],
 adhan:['./academy-adhan-qibla.js'],
-azkar:['./academy-azkar-data.js?v=20270101-1','./academy-azkar.js?v=20270101-2','./academy-worship-companion.js?v=20270101-2'],
-more:['./academy-global-search.js','./academy-platform-services.js','./academy-plus.js','./academy-assessment.js','./academy-agent-orchestra.js','./academy-worship-companion.js?v=20270101-2','./academy-motivation.js','./academy-daily-ayah.js'],
+azkar:['./academy-azkar-data.js?v=20270101-1','./academy-azkar.js?v=20270101-2','./academy-worship-companion.js?v=20270102-accuracy1'],
+more:['./academy-global-search.js','./academy-platform-services.js','./academy-plus.js','./academy-assessment.js','./academy-agent-orchestra.js','./academy-worship-companion.js?v=20270102-accuracy1','./academy-motivation.js','./academy-daily-ayah.js'],
 practice:['./academy-practice-path.js','./academy-practical-maqam-drills.js?v=20270102-1'],
 identify:['./academy-live-audio-lab.js','./academy-live-audio-tests.js'],
 imitate:['./academy-global-reciter-audio.js?v=20270101-4'],
@@ -35,8 +35,8 @@ reciters:['./academy-reciter-practice.js','./academy-global-reciter-audio.js?v=2
 'prayer-times':['./academy-platform-services.js'],
 khatmah:['./academy-platform-services.js'],
 radio:['./academy-platform-services.js'],
-'worship-tracker':['./academy-worship-companion.js?v=20270101-2'],
-'islamic-cards':['./academy-worship-companion.js?v=20270101-2']
+'worship-tracker':['./academy-worship-companion.js?v=20270102-accuracy1'],
+'islamic-cards':['./academy-worship-companion.js?v=20270102-accuracy1']
 };
 const C={
 home:['./academy-home-redesign.css?v=20270101-9','./academy-daily-ayah.css','./academy-platform-services.css?v=5','./academy-worship-companion.css?v=20270102-accuracy1'],
