@@ -16,13 +16,9 @@ let closed=false;
 const close=()=>{
  if(closed)return;closed=true;
  try{sessionStorage.setItem(KEY,'1')}catch(_){}
- overlay.classList.add('is-leaving');
- const target=document.querySelector('.main>.view.active')||document.querySelector('.main');
- const focusable=target?.querySelector('button,a,input,select,textarea,[tabindex]:not([tabindex="-1"])');
- // Remove the blocking layer synchronously: automated browsers and low-end phones
- // must never remain trapped behind a visually hidden welcome overlay.
+ // Remove the blocking layer immediately. Do not transfer focus into the page here:
+ // on some mobile Chromium builds that focus can trigger a costly layout/scroll pass.
  overlay.remove();
- (focusable||document.querySelector('.brand'))?.focus?.({preventScroll:true});
 };
 overlay.querySelector('#maEntryEnter').addEventListener('click',close);
 overlay.querySelector('#maEntryClose').addEventListener('click',close);
