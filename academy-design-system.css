@@ -210,3 +210,11 @@ body.academy-page-mode .main>:not(.view){display:none!important}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
+/* Reliable touch target for the welcome action on mobile and automated browsers. */
+#maqamEntry{pointer-events:auto;isolation:isolate}
+#maqamEntry .ma-entry-panel{position:relative;z-index:1;pointer-events:auto}
+#maqamEntry .ma-entry-cta{position:relative;z-index:2;pointer-events:auto;touch-action:manipulation}
+.mvw-voice-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+.mvw-voice-controls button{min-height:42px;padding:9px 13px;border:1px solid #53684e;border-radius:11px;background:#1c3428;color:#f0e6c8;font:inherit;font-weight:800;cursor:pointer}
+.mvw-voice-controls .mvw-primary{background:linear-gradient(120deg,#c5a45b,#e1c77f);color:#17271e;border-color:#d8ba71}
+.mvw-voice-controls small{flex-basis:100%;color:var(--ma-muted,#b4c0b7);font-size:.78rem;line-height:1.7}
