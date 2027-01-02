@@ -37,6 +37,7 @@ public final class PrayerAlarmScheduler {
                 intent.putExtra("prayer_name", name);
                 intent.putExtra("prayer_key", key);
                 intent.putExtra("scheduled_at", when);
+                intent.putExtra("repeat_adhan", item.optBoolean("repeat", false));
                 PendingIntent pending = PendingIntent.getBroadcast(context, requestCode, intent,
                         PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !manager.canScheduleExactAlarms()) {
