@@ -6,6 +6,12 @@ const overlay=document.createElement('section');
 overlay.id='maqamEntry';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-labelledby','maEntryTitle');
 overlay.innerHTML='<div class="ma-entry-panel"><button type="button" class="ma-entry-close" id="maEntryClose" aria-label="إغلاق شاشة الترحيب" title="إغلاق">×</button><img class="ma-entry-logo" src="./icon.svg?v=20270101-5" alt="شعار أكاديمية مقام"><span class="ma-entry-kicker">نفحات رمضان • علمٌ وتلاوةٌ وتدبّر</span><h1 id="maEntryTitle">أكاديمية مقام</h1><p>مساحة متكاملة لتعلّم القرآن الكريم، وإتقان التلاوة والتجويد، وفهم المقامات، والحفظ والذكر.</p><button type="button" class="ma-entry-cta" id="maEntryEnter">دخول الأكاديمية</button><small class="ma-entry-sub">رمضان مبارك • صحبة القرآن نورٌ وهداية</small></div>';
 document.body.appendChild(overlay);
+// Respect reduced-motion environments and keep the first interaction stable on low-end phones.
+if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){
+ const motionGuard=document.createElement('style');
+ motionGuard.textContent='#maqamEntry,#maqamEntry *{animation:none!important;transition:none!important;scroll-behavior:auto!important}';
+ document.head.appendChild(motionGuard);
+}
 let closed=false;
 const close=()=>{
  if(closed)return;closed=true;
