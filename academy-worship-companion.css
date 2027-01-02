@@ -17,3 +17,5 @@
 @media(max-width:380px){.mwc-sky-main{align-items:flex-start;flex-direction:column}.mwc-countdown{width:100%;display:flex;align-items:center;justify-content:space-between}.mwc-actions button b{font-size:.57rem}.mwt-history-day b{font-size:.6rem}}
 
 .mwc-system-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.mwc-system-actions button{border:1px solid var(--mwc-line,#cdbb8a);border-radius:12px;padding:9px 12px;background:var(--mwc-accent,#0b5b4d);color:#fff;font:inherit;cursor:pointer}.mwc-system-actions button[hidden]{display:none!important}.mwc-system-actions #mwcExactAction{background:#8a6424}.mwc-system-actions #mwcBatteryAction{background:transparent;color:inherit}
+
+.mwc-live-clock{display:inline-flex;align-items:center;gap:5px;direction:ltr;font-variant-numeric:tabular-nums;font-weight:800;color:var(--mwc-gold,#e3c77e);white-space:nowrap}.mwc-sky-top{flex-wrap:wrap}.mwc-live-clock{margin-inline-start:auto}@media(max-width:420px){.mwc-live-clock{font-size:.82rem;margin-inline-start:0}}
