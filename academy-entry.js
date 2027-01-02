@@ -11,7 +11,6 @@ const close=()=>{
  if(closed)return;closed=true;
  try{sessionStorage.setItem(KEY,'1')}catch(_){}
  overlay.classList.add('is-leaving');
- clearTimeout(entryWatchdog);
  const target=document.querySelector('.main>.view.active')||document.querySelector('.main');
  const focusable=target?.querySelector('button,a,input,select,textarea,[tabindex]:not([tabindex="-1"])');
  // Remove the blocking layer synchronously: automated browsers and low-end phones
@@ -31,7 +30,5 @@ overlay.addEventListener('keydown',event=>{
  else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
 });
 requestAnimationFrame(()=>overlay.querySelector('#maEntryEnter')?.focus({preventScroll:true}));
-// Fail-safe: never leave the welcome layer blocking the academy indefinitely.
-const entryWatchdog=setTimeout(close,6500);
 overlay.addEventListener('click',event=>{if(event.target===overlay)close()});
 })();
