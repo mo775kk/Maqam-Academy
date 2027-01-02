@@ -73,7 +73,25 @@ function addScript(src){
  scripts.set(key,p);return p
 }
 function addStyle(src){if(styles.has(src))return styles.get(src);const p=bounded(new Promise((ok,no)=>{const e=document.createElement('link');e.rel='stylesheet';e.href=src;e.onload=ok;e.onerror=()=>no(Error('css '+src));document.head.append(e)}),src).catch(error=>{console.warn('[Maqam optional style]',error);return null});styles.set(src,p);return p}
-async function load(view){if(tasks.has(view))return tasks.get(view);const p=(async()=>{await Promise.allSettled((C[view]||[]).map(addStyle));for(const src of S[view]||[]){try{await addScript(src)}catch(e){console.error('[Maqam optional module]',e)}}})();tasks.set(view,p);return p}
+async function load(view){
+ if(tasks.has(view))return tasks.get(view);
+ const p=(async()=>{
+  await Promise.allSettled((C[view]||[]).map(addStyle));
+  // Queue scripts together. Dynamic scripts with async=false retain insertion order,
+  // while their downloads can overlap instead of serially blocking the first screen.
+  const results=await Promise.allSettled((S[view]||[]).map(addScript));
+  let failed=false;
+  results.forEach((result,index)=>{
+   if(result.status==='rejected'){
+    failed=true;
+    console.error('[Maqam optional module]',S[view][index],result.reason);
+   }
+  });
+  if(failed)tasks.delete(view);
+ })();
+ tasks.set(view,p);
+ return p;
+}
 window.MaqamLazy={load,has:view=>Object.prototype.hasOwnProperty.call(S,view)};
 const initialAliases={assessment:'maqamAssessment',expertCouncil:'agent-team',experts:'agent-team',council:'agent-team'};
 const first=(location.hash||'#home').slice(1),routeKey=initialAliases[first]||first,initialView=routeKey;load(S[routeKey]?routeKey:'home').then(()=>{const target=document.getElementById(initialView);if(target?.classList.contains('view')&&typeof window.go==='function'){window.go(initialView,{fromHash:true});history.replaceState(null,'','#'+initialView)}}).catch(error=>console.error('[Maqam initial route]',error));
