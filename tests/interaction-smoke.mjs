@@ -553,6 +553,23 @@ assert((await page.locator('#mgpHistory').textContent()).includes('اختبار 
 page.once('dialog',dialog=>dialog.accept());
 await page.locator('#mgpClear').click();
 assert(await page.evaluate(()=>JSON.parse(localStorage.getItem('maqamGuidedPractice_v1')||'[]').length===0),'Guided practice history clear action failed');
+assert(await page.locator('#maqamPracticalDrills').count()===1,'Practical maqam drill module did not render');
+await page.locator('#mpdMaqam').selectOption('hijaz');
+assert((await page.locator('#mpdLevel').textContent()).includes('متوسط'),'Maqam level did not update');
+await page.locator('#mpdNext').click();
+assert((await page.locator('#mpdStepCount').textContent()).includes('٢'),'Practical lesson step did not advance');
+await page.locator('#mpdPrev').click();
+await page.locator('#mpdAnswers input[value="1"]').check();
+await page.locator('#mpdCheckAnswer').click();
+assert((await page.locator('#mpdQuizFeedback').textContent()).includes('إجابة صحيحة'),'Practical lesson quiz did not validate the correct answer');
+await page.locator('[data-check="heard"]').check();
+await page.locator('#mpdReflection').fill('أراجع اتجاه الجملة مع المعلّم.');
+await page.locator('#mpdSaveSession').click();
+const drillRecord=await page.evaluate(()=>JSON.parse(localStorage.getItem('maqamPracticalDrills_v1')||'[]')[0]);
+assert(drillRecord&&drillRecord.maqam==='الحجاز'&&drillRecord.checks===1,'Practical maqam drill did not save its local review record');
+await page.locator('#maqamPracticalDrills [data-open-reciters]').click();
+await page.waitForFunction(()=>document.querySelector('#reciters')?.classList.contains('active'),{timeout:15000});
+
 
 // Reference-inspired daily services: prayer calculation, local khatma and tasbih.
 await navigate('khatmah');
