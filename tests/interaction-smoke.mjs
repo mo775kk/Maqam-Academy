@@ -68,7 +68,6 @@ await page.waitForFunction(()=>document.querySelectorAll('#mgraReciter option').
 assert(await page.evaluate(()=>typeof window.MaqamReciterAudio?.playAyah==='function'),'Shared Sheikh reference player must expose timed ayah playback');
 const navigate=async id=>{if(id==='assessment'){await page.evaluate(async()=>{await window.MaqamLazy?.load('home');await window.MaqamLazy?.load('assessment');window.go&&window.go('home')});await page.locator('.side [data-view="assessment"]').click();return;}await page.evaluate(async id=>{await window.MaqamLazy?.load(id);window.go&&window.go(id)},id)};
 
-await page.waitForSelector('#maqamCompletePath',{state:'attached'});
 await page.waitForSelector('#maqamDailyAyah',{state:'attached'});
 await page.waitForFunction(()=>document.querySelectorAll('#mwcPrayerGrid .mwc-prayer-tile').length===6,{timeout:12000});
 assert((await page.locator('#mwcNextName').textContent()).trim()!=='—','Prayer dashboard must show the upcoming prayer');
@@ -77,6 +76,8 @@ assert((await page.locator('#mwcHijri').textContent()).includes('رجب'),'Praye
 assert(await page.locator('#mwcActions').count()===0 || await page.locator('#mwcPrayerGrid .mwc-prayer-tile').count()===6,'Prayer dashboard failed to render prayer times');
 
 const homeOrder=await page.locator('#home').evaluate(el=>['maqamDashboard','maqamDailyAyah','maqamPlatformServices','academyGlobalSearch'].map(id=>[id,[...el.children].findIndex(node=>node.id===id)]));
+const initialHeavyScripts=await page.evaluate(()=>[...document.scripts].map(script=>script.src).filter(src=>/recitation-studio|live-audio-lab|reciter-practice/.test(src)));
+assert(initialHeavyScripts.length===0,'Heavy recitation and audio-analysis modules must stay unloaded on the home screen: '+initialHeavyScripts.join(', '));
 assert(homeOrder.every((item,index)=>item[1]>=0&&(index===0||item[1]>homeOrder[index-1][1])),'Home must show one Quran-first dashboard, the daily ayah, daily services, then global search');
 assert(await page.locator('#maqamDashboard .ma-tool-card').count()===4,'The Quran dashboard must show exactly four primary Mushaf navigation cards');
 assert((await page.locator('#maqamDashboard .ma-head h1').textContent()).includes('القرآن الكريم'),'The Quran-first home heading must be visible');
@@ -85,6 +86,7 @@ await page.waitForFunction(()=>document.querySelector('#maqamDailyAyah [data-aya
 assert((await page.locator('#maqamDailyAyah [data-ayah-meta]').textContent()).includes('الفاتحة'),'Daily ayah must show its surah attribution');
 assert(await page.locator('#maqamDailyAyah a[href*="alquran.cloud"]').count()===1,'Daily ayah must attribute the Quran text API source');
 await navigate('curriculum');
+await page.waitForSelector('#maqamCompletePath',{state:'attached'});
 assert(await page.locator('#curriculum').isVisible(),'Complete curriculum must have its own page');
 assert(await page.locator('#mcpStages .mcp-stage').count()===10,'Complete learning path must contain ten ordered stages');
 await page.locator('#maqamCompletePath .mcp-stage-picker > summary').click();
@@ -104,13 +106,17 @@ assert((await page.locator('#mcpResult').textContent()).includes('اجتزت ا�
 await page.locator('#mcpResult button').click();
 assert(await page.locator('#mcpStages [data-stage="1"]').isEnabled(),'Second stage did not unlock after first stage quiz');
 
-await page.waitForSelector('#maqamFoundationCourse',{state:'attached'});
-await page.waitForSelector('#maqamAssessment',{state:'attached'});
+await navigate('voice');
+await page.waitForSelector('#maqamTutorFab',{state:'visible'});
 await page.locator('#maqamTutorFab').click();
 await page.locator('#mtExplainBtn').click();
 assert((await page.locator('#mtExplain').textContent()).trim().length>0,'Voice tutor explanation did not render');
 await page.locator('#mtNextBtn').click();
 await page.locator('#mtClose').click();
+await navigate('tajweed');
+await page.waitForSelector('#maqamFoundationCourse',{state:'attached'});
+await navigate('assessment');
+await page.waitForSelector('#maqamAssessment',{state:'attached'});
 for(const id of ['home','learn','identify','imitate','hifz','voice','tajweed','progress','curriculum','studycenter','recitation','audiolab','references','reviewcenter','more']){
   await navigate(id);
   assert(await page.locator('.view.active').first().getAttribute('id')===id,'Navigation failed: '+id);
@@ -524,7 +530,7 @@ assert(await page.locator('#amaCards .ama-card').count()===1,'Maqam atlas level 
 await navigate('home');
 await page.locator('#maqamDashboard [data-go="practice"]').click();
 assert(await page.locator('#practice').evaluate(e=>e.classList.contains('active')),'Guided practice route must open from the dashboard');
-assert(await page.locator('#maqamGuidedPractice').isVisible(),'Guided practice studio must render');
+await page.waitForSelector('#maqamGuidedPractice',{state:'visible',timeout:15000});
 await page.locator('#mgpTrack').selectOption('maqam');
 await page.locator('#mgpDuration').selectOption('10');
 await page.locator('#mgpGoal').fill('اختبار جلسة المقامات');
