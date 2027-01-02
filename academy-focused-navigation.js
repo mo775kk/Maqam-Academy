@@ -170,8 +170,18 @@ function init(){
   if(document.querySelector('[role="dialog"]:not(#maqamEntry),.modal.open,.drawer.open'))return;
   event.preventDefault();goBack();
  });
- const observer=new MutationObserver(()=>{placeModules();setCurrentPage()});
- observer.observe(document.querySelector('.main')||document.body,{childList:true,subtree:true});
+ // Observe only direct page additions. Watching every nested lesson/timer/audio update
+ // caused repeated full navigation scans and avoidable work on mobile devices.
+ let navigationFrame=0;
+ const observer=new MutationObserver(()=>{
+  if(navigationFrame)return;
+  navigationFrame=requestAnimationFrame(()=>{
+   navigationFrame=0;
+   placeModules();
+   setCurrentPage();
+  });
+ });
+ observer.observe(document.querySelector('.main')||document.body,{childList:true,subtree:false});
  const bottom=document.querySelector('.bottomnav');
  if(bottom){const navObserver=new MutationObserver(pruneBottomNavigation);navObserver.observe(bottom,{childList:true,subtree:true})}
 }
