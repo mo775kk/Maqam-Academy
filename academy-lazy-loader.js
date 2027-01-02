@@ -2,6 +2,7 @@
 const S={
 home:[
 './academy-runtime-repair.js',
+'./academy-focused-navigation.js',
 './academy-global-reciter-audio.js?v=20270101-4',
 './academy-global-search.js',
 './academy-professional-dashboard.js?v=20270101-8',
@@ -9,7 +10,6 @@ home:[
 './academy-daily-ayah.js',
 './academy-worship-companion.js?v=20270101-2',
 './academy-motivation.js',
-'./academy-focused-navigation.js'
 ],
 learn:['./academy-maqam-atlas.js','./maqam-reference-library.js','./academy-audio-lesson-library.js?v=20270101-1','./academy-structured-lessons.js?v=20270101-2','./academy-understanding-guide.js?v=20270101-1','./curriculum.js','./academy-audio-teacher.js'],
 tajweed:['./academy-articulation.js','./academy-skills-lab.js','./academy-foundation-course.js','./academy-structured-lessons.js?v=20270101-2','./academy-understanding-guide.js?v=20270101-1','./academy-assessment.js','./academy-plus.js'],
@@ -72,7 +72,7 @@ function addScript(src){
 }
 function addStyle(src){if(styles.has(src))return styles.get(src);const p=new Promise((ok,no)=>{const e=document.createElement('link');e.rel='stylesheet';e.href=src;e.onload=ok;e.onerror=()=>no(Error('css '+src));document.head.append(e)});styles.set(src,p);return p}
 async function load(view){if(tasks.has(view))return tasks.get(view);const p=(async()=>{await Promise.all((C[view]||[]).map(addStyle));for(const src of S[view]||[]){try{await addScript(src)}catch(e){console.error('[Maqam module]',e)}}})();tasks.set(view,p);return p}
-window.MaqamLazy={load};
-const first=(location.hash||'#home').slice(1);load(S[first]?first:'home');
+window.MaqamLazy={load,has:view=>Object.prototype.hasOwnProperty.call(S,view)};
+const first=(location.hash||'#home').slice(1),initialView=aliases[first]||first;load(S[first]?first:'home').then(()=>{const target=document.getElementById(initialView);if(target?.classList.contains('view')&&typeof window.go==='function'){window.go(initialView,{fromHash:true});history.replaceState(null,'','#'+initialView)}}).catch(error=>console.error('[Maqam initial route]',error));
 document.addEventListener('click',e=>{if(e.target.closest('#maEntryEnter,#maEntryClose')){setTimeout(()=>load('home'),400);return}const b=e.target.closest('[data-view],[data-go]');if(b){const id=b.dataset.view||b.dataset.go;if(id)load(id)}},{passive:true});
 })();
