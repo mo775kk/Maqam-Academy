@@ -2,10 +2,6 @@
 const S={
 home:[
 './academy-runtime-repair.js',
-'./academy-complete-learning-path.js',
-'./academy-foundation-course.js',
-'./academy-voice-tutor.js',
-'./academy-assessment.js',
 './academy-global-reciter-audio.js?v=20270101-4',
 './academy-global-search.js',
 './academy-professional-dashboard.js?v=20270101-8',
