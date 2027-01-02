@@ -27,4 +27,7 @@ overlay.addEventListener('keydown',event=>{
  else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
 });
 requestAnimationFrame(()=>overlay.querySelector('#maEntryEnter')?.focus({preventScroll:true}));
+// Fail-safe: never leave the welcome layer blocking the academy indefinitely.
+const entryWatchdog=setTimeout(close,6500);
+overlay.addEventListener('click',event=>{if(event.target===overlay)close()});
 })();
