@@ -17,7 +17,7 @@ panel.innerHTML='<header class="mvw-hero"><div><span class="mvw-kicker">تدري
 '<div class="mvw-note mvw-source"><b>كيف تستفيد من الفيديو المرسل؟</b><p>الفيديو يقدّم تمرينًا لفتح الصوت ويسأل عن السلم المقامي، لكن لا يمكن إثبات اسم المقام من الكتابة الظاهرة وحدها. استخدم المختبر لتحليل طبقة الصوت ومسارها، ثم اعرض التسجيل على معلّم مقامات لتحديد المقام بالسماع والسياق.</p></div>';
 route.append(panel);
 const $=id=>panel.querySelector('#'+id);
-let index=0,remaining=drills[0].time,interval=null,running=false,completed=false;
+let index=0,remaining=drills[0].time,interval=null,running=false,completed=false,elapsed=0;
 let stats={sessions:0,seconds:0};
 try{const saved=JSON.parse(localStorage.getItem('maqamVocalWarmup_v1')||'{}');if(saved&&typeof saved==='object'){stats.sessions=Number.isFinite(saved.sessions)?Math.max(0,saved.sessions):0;stats.seconds=Number.isFinite(saved.seconds)?Math.max(0,saved.seconds):0}}catch(_){}
 const fmt=n=>'00:'+String(Math.max(0,n)).padStart(2,'0');
@@ -30,12 +30,15 @@ function render(){
  $('mvwStart').disabled=running||remaining===0;$('mvwPause').disabled=!running;
 }
 function stop(){if(interval!==null)clearInterval(interval);interval=null;running=false;render()}
-function finish(){stop();remaining=0;render();if(!completed){completed=true;stats.sessions++;stats.seconds+=drills.reduce((n,d)=>n+d.time,0);try{localStorage.setItem('maqamVocalWarmup_v1',JSON.stringify(stats))}catch(_){}$('mvwStatus').textContent='أحسنت. اكتملت الجلسة. استرح قليلًا قبل الانتقال إلى تدريب المقامات.';window.dispatchEvent(new CustomEvent('maqam:vocal-warmup-completed',{detail:{seconds:drills.reduce((n,d)=>n+d.time,0)}}))}}
-function tick(){if(remaining>0){remaining--;render()}if(remaining<=0){stop();if(index<drills.length-1){$('mvwStatus').textContent='انتهى هذا الجزء. خذ نفسًا طبيعيًا ثم انتقل للخطوة التالية.'}else finish()}}
+function finish(){stop();remaining=0;render();if(!completed){completed=true;stats.sessions++;stats.seconds+=elapsed;try{localStorage.setItem('maqamVocalWarmup_v1',JSON.stringify(stats))}catch(_){}$('mvwStatus').textContent='أحسنت. اكتملت الجلسة. استرح قليلًا قبل الانتقال إلى تدريب المقامات.';window.dispatchEvent(new CustomEvent('maqam:vocal-warmup-completed',{detail:{seconds:drills.reduce((n,d)=>n+d.time,0)}}))}}
+function tick(){if(remaining>0){remaining--;elapsed++;render()}if(remaining<=0){stop();if(index<drills.length-1){$('mvwStatus').textContent='انتهى هذا الجزء. خذ نفسًا طبيعيًا ثم انتقل للخطوة التالية.'}else finish()}}
 $('mvwStart').addEventListener('click',()=>{if(running||remaining<=0)return;running=true;$('mvwStatus').textContent='التمرين جارٍ. حافظ على الراحة ولا ترفع الصوت بالقوة.';render();interval=setInterval(tick,1000)});
 $('mvwPause').addEventListener('click',()=>{stop();$('mvwStatus').textContent='توقف مؤقتًا. يمكنك استكمال الوقت المتبقي.'});
 $('mvwNext').addEventListener('click',()=>{stop();if(index<drills.length-1){index++;remaining=drills[index].time;$('mvwStatus').textContent='انتقلت إلى الخطوة التالية.'}else{$('mvwStatus').textContent='وصلت إلى نهاية الروتين. اضغط إعادة لبدء جلسة جديدة.'}completed=false;render()});
-$('mvwReset').addEventListener('click',()=>{stop();index=0;remaining=drills[0].time;completed=false;$('mvwStatus').textContent='أُعيد الروتين إلى البداية.';render()});
+$('mvwReset').addEventListener('click',()=>{stop();index=0;remaining=drills[0].time;completed=false;elapsed=0;$('mvwStatus').textContent='أُعيد الروتين إلى البداية.';render()});
 $('mvwOpenLab').addEventListener('click',async()=>{try{await window.MaqamLazy?.load('audiolab');if(typeof window.go==='function')window.go('audiolab')}catch(_){$('mvwStatus').textContent='تعذر فتح المختبر. استخدم قائمة الأكاديمية.'}});
+const routeObserver=new MutationObserver(()=>{if(!route.classList.contains('active')&&running){stop();$('mvwStatus').textContent='أوقفنا المؤقت عند مغادرة قسم الصوت. يمكنك الاستكمال عند العودة.'}});
+routeObserver.observe(route,{attributes:true,attributeFilter:['class']});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running){stop();$('mvwStatus').textContent='أوقفنا المؤقت عند إخفاء الصفحة. يمكنك الاستكمال عند العودة.'}});
 render();
 })();
