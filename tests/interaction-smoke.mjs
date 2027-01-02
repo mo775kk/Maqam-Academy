@@ -63,7 +63,10 @@ assert(await page.locator('#maqamEntry').isVisible(),'Welcome screen must be vis
 assert(await page.locator('#maqamEntry .ma-entry-logo').getAttribute('src')==='./icon.svg?v=20270101-5','Welcome screen must display the redesigned academy logo');
 assert(await page.locator('#maEntryEnter').isVisible(),'First-open welcome screen must provide a clear enter action');
 await page.evaluate(()=>{document.documentElement.style.scrollBehavior='auto';document.body.style.scrollBehavior='auto'});
-await page.locator('#maEntryEnter').click({force:true,timeout:7000});
+const entryButtonBox=await page.locator('#maEntryEnter').boundingBox();
+assert(!!entryButtonBox,'Welcome enter button must have a clickable screen position');
+// Use real browser pointer input without waiting on a locator that the click handler intentionally removes.
+await page.mouse.click(entryButtonBox.x+entryButtonBox.width/2,entryButtonBox.y+entryButtonBox.height/2);
 await page.waitForFunction(()=>!document.querySelector('#maqamEntry'),{timeout:3000});
 assert(await page.locator('#maqamGlobalReciterAudio').count()===0,'Shared reciter audio must remain unloaded until the reciter section is opened');
 const navigate=async id=>{if(id==='assessment'){await page.evaluate(async()=>{await window.MaqamLazy?.load('home');await window.MaqamLazy?.load('assessment');window.go&&window.go('home')});await page.locator('.side [data-view="assessment"]').click();return;}await page.evaluate(async id=>{await window.MaqamLazy?.load(id);window.go&&window.go(id)},id)};
@@ -84,7 +87,22 @@ await page.evaluate(()=>{
  document.dispatchEvent(down);document.dispatchEvent(up);
 });
 await page.waitForFunction(()=>document.querySelector('.main>.view.active')?.id==='home',{timeout:4000});
-await page.evaluate(()=>document.getElementById('touchTapFixture')?.remove());
+await page.evaluate(()=>{
+ const down=new PointerEvent('pointerdown',{bubbles:true,pointerType:'touch',pointerId:72,clientX:30,clientY:120});
+ const up=new PointerEvent('pointerup',{bubbles:true,pointerType:'touch',pointerId:72,clientX:34,clientY:260});
+ document.dispatchEvent(down);document.dispatchEvent(up);
+});
+await page.waitForTimeout(80);
+assert(await page.locator('.main>.view.active').first().getAttribute('id')==='home','Vertical touch movement must not trigger back navigation');
+await page.evaluate(()=>{
+ const card=document.createElement('div');card.id='touchEditableFixture';card.className='card';
+ const field=document.createElement('input');field.id='touchEditableField';field.type='text';field.setAttribute('aria-label','حقل اختبار');
+ const route=document.createElement('button');route.type='button';route.dataset.view='learn';route.textContent='وجهة اختبار';
+ card.append(field,route);document.querySelector('#home')?.append(card);
+});
+await page.locator('#touchEditableField').click();
+assert(await page.locator('.main>.view.active').first().getAttribute('id')==='home','Tapping an editable field must not activate its surrounding card route');
+await page.evaluate(()=>{document.getElementById('touchTapFixture')?.remove();document.getElementById('touchEditableFixture')?.remove()});
 
 await page.waitForSelector('#maqamDailyAyah',{state:'attached'});
 await page.waitForFunction(()=>document.querySelectorAll('#mwcPrayerGrid .mwc-prayer-tile').length===6,{timeout:12000});
