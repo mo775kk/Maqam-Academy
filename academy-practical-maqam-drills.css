@@ -1,0 +1,56 @@
+#maqamPracticalDrills{margin:20px 0;color:#19372f}
+#maqamPracticalDrills .mpd-hero{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:clamp(20px,4vw,34px);border:1px solid #b9995d;border-radius:22px;background:radial-gradient(circle at 12% 18%,#d5b66b22,transparent 35%),linear-gradient(120deg,#10372c,#1b5945 68%,#285e47);color:#fff8e8;box-shadow:0 16px 38px #102f2420}
+#maqamPracticalDrills .mpd-kicker{display:block;color:#b18b47;font-size:.76rem;font-weight:900;letter-spacing:.03em}
+#maqamPracticalDrills .mpd-hero .mpd-kicker{color:#e2ca91}
+#maqamPracticalDrills h2,#maqamPracticalDrills h3{margin:5px 0;color:#174b39}
+#maqamPracticalDrills .mpd-hero h2{color:#fff2d2;font:700 clamp(1.55rem,4vw,2.35rem)/1.4 "Amiri","Noto Naskh Arabic",serif}
+#maqamPracticalDrills .mpd-hero p{max-width:720px;color:#e1e9df;margin:7px 0 12px}
+#maqamPracticalDrills .mpd-seal{display:grid;place-items:center;width:92px;height:92px;flex:0 0 92px;border:1px solid #e4d0a355;border-radius:50%;color:#e2c889;font:64px/1 Georgia,serif;background:#ffffff0c}
+#maqamPracticalDrills .mpd-hero-actions,#maqamPracticalDrills .mpd-controls,#maqamPracticalDrills .mpd-step-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+#maqamPracticalDrills .mpd-card{margin:14px 0;padding:clamp(15px,2.5vw,22px);border:1px solid #dfe5da;border-radius:18px;background:#fffefa;color:#19372f;box-shadow:0 8px 25px #18392a0a}
+#maqamPracticalDrills .mpd-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+#maqamPracticalDrills .mpd-card-head h3{font:700 1.28rem/1.5 "Amiri","Noto Naskh Arabic",serif}
+#maqamPracticalDrills .mpd-level,#maqamPracticalDrills .mpd-local-badge,#maqamPracticalDrills .mpd-time{display:inline-flex;align-items:center;padding:6px 10px;border:1px solid #e1d4b6;border-radius:99px;background:#f7f1e3;color:#725b2e;font-size:.75rem;font-weight:800;white-space:nowrap}
+#maqamPracticalDrills label{display:block;margin:9px 0 5px;color:#455e4d;font-size:.86rem;font-weight:800}
+#maqamPracticalDrills input:not([type=radio]):not([type=checkbox]),#maqamPracticalDrills select,#maqamPracticalDrills textarea{display:block;width:100%;min-height:44px;margin-top:5px;padding:10px 12px;border:1px solid #d8e1d6;border-radius:11px;background:#fff;color:#19372f;font:inherit}
+#maqamPracticalDrills textarea{min-height:76px;resize:vertical}
+#maqamPracticalDrills .mpd-focus,#maqamPracticalDrills .mpd-task{margin:12px 0;padding:13px 15px;border:1px solid #e5dcc6;border-right:4px solid #b18b47;border-radius:12px;background:#faf7ed}
+#maqamPracticalDrills .mpd-focus b,#maqamPracticalDrills .mpd-task b{color:#795e2e}
+#maqamPracticalDrills .mpd-focus p,#maqamPracticalDrills .mpd-task p{margin:4px 0 0;color:#455e4d;line-height:1.9}
+#maqamPracticalDrills .mpd-profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+#maqamPracticalDrills .mpd-profile-grid article{padding:12px;border:1px solid #e7e9e1;border-radius:12px;background:#fff}
+#maqamPracticalDrills .mpd-profile-grid b{color:#174b39}
+#maqamPracticalDrills .mpd-profile-grid p,#maqamPracticalDrills .mpd-muted{margin:4px 0 0;color:#65756b;font-size:.86rem;line-height:1.85}
+#maqamPracticalDrills .mpd-progress{height:9px;margin:12px 0;border-radius:99px;background:#e8ede6;overflow:hidden}
+#maqamPracticalDrills .mpd-progress i{display:block;width:20%;height:100%;border-radius:99px;background:linear-gradient(90deg,#b89452,#dec47f);transition:width .2s}
+#maqamPracticalDrills .mpd-step-count{color:#94743e;font-size:.8rem;font-weight:800}
+#maqamPracticalDrills .mpd-step-text{font-size:1rem;line-height:2;color:#354d40}
+#maqamPracticalDrills button{font:inherit;cursor:pointer}
+#maqamPracticalDrills .mpd-primary,#maqamPracticalDrills .mpd-secondary{min-height:42px;padding:9px 14px;border-radius:11px;font-weight:800}
+#maqamPracticalDrills .mpd-primary{border:1px solid #1a503b;background:linear-gradient(130deg,#174b39,#23664d);color:#fff}
+#maqamPracticalDrills .mpd-secondary{border:1px solid #d7dfd4;background:#f4f6ef;color:#28523f}
+#maqamPracticalDrills button:disabled{opacity:.42;cursor:not-allowed}
+#maqamPracticalDrills .mpd-upload{display:block;max-width:100%;padding:12px;border:1px dashed #b9a477;border-radius:12px;background:#faf7ed;color:#6a5429}
+#maqamPracticalDrills .mpd-upload input{margin-top:7px}
+#maqamPracticalDrills audio{display:block;width:100%;margin:12px 0}
+#maqamPracticalDrills .mpd-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+#maqamPracticalDrills .mpd-status{min-height:1.5em;margin:8px 0;color:#53685a;font-size:.84rem}
+#maqamPracticalDrills .mpd-status.is-good{color:#176342;font-weight:800}
+#maqamPracticalDrills .mpd-status.is-warn{color:#945c24}
+#maqamPracticalDrills .mpd-download{display:inline-block;margin:7px 0;color:#176342;font-weight:800}
+#maqamPracticalDrills .mpd-note,#maqamPracticalDrills .mpd-safety{padding:12px 14px;border-radius:11px;background:#f7f2e5;color:#665631;font-size:.82rem;line-height:1.9}
+#maqamPracticalDrills .mpd-question{color:#344e40;font-weight:800}
+#maqamPracticalDrills .mpd-answers{display:grid;gap:6px;margin:10px 0}
+#maqamPracticalDrills .mpd-answers label,#maqamPracticalDrills .mpd-checklist label{display:flex;align-items:flex-start;gap:9px;padding:9px;border:1px solid #e7e9e1;border-radius:10px;background:#fff;color:#42584a;font-weight:600}
+#maqamPracticalDrills .mpd-answers input,#maqamPracticalDrills .mpd-checklist input{width:18px;height:18px;flex:0 0 18px;margin:3px 0 0;accent-color:#23664d}
+#maqamPracticalDrills .mpd-checklist{display:grid;gap:6px;margin:15px 0}
+#maqamPracticalDrills .mpd-checklist>b{color:#174b39}
+#maqamPracticalDrills .mpd-history{display:grid;gap:8px}
+#maqamPracticalDrills .mpd-history-item{padding:11px;border:1px solid #e6e9e1;border-radius:12px;background:#fbfcf8}
+#maqamPracticalDrills .mpd-history-item b,#maqamPracticalDrills .mpd-history-item small{display:block}
+#maqamPracticalDrills .mpd-history-item small{margin-top:3px;color:#957842;font-size:.73rem}
+#maqamPracticalDrills .mpd-history-item p{margin:5px 0 0;color:#68786d;font-size:.83rem}
+#maqamPracticalDrills .mpd-safety{border-right:4px solid #b18b47;margin:15px 0}
+#maqamPracticalDrills .mpd-safety p{margin:4px 0}
+@media(max-width:650px){#maqamPracticalDrills .mpd-hero{padding:19px 15px}#maqamPracticalDrills .mpd-seal{width:62px;height:62px;flex-basis:62px;font-size:43px}#maqamPracticalDrills .mpd-profile-grid{grid-template-columns:1fr}#maqamPracticalDrills .mpd-fields{grid-template-columns:repeat(2,minmax(0,1fr))}#maqamPracticalDrills .mpd-card-head{align-items:flex-start}#maqamPracticalDrills .mpd-step-actions>*{flex:1}}
+@media(prefers-reduced-motion:reduce){#maqamPracticalDrills *{transition:none!important}}
