@@ -58,8 +58,8 @@ await page.addInitScript(()=>{try{if(sessionStorage.getItem('maqamKeepResumeTest
 await page.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});
 const entryDiagnostics=await page.evaluate(()=>{const node=document.getElementById('maqamEntry');return{url:location.href,hasEntry:!!node,entryDisplay:node?getComputedStyle(node).display:null,entryVisibility:node?getComputedStyle(node).visibility:null,entryOpacity:node?getComputedStyle(node).opacity:null,sessionEntry:sessionStorage.getItem('maqamEntrySeen_v1'),scripts:[...document.scripts].map(s=>s.src).filter(Boolean)}});
 console.log('[entry diagnostics]',JSON.stringify({entryDiagnostics,errors}));
-await page.waitForSelector('#maqamEntry',{state:'visible',timeout:10000});
 const assert=(condition,message)=>{if(!condition)throw new Error(message)};
+assert(await page.locator('#maqamEntry').isVisible(),'Welcome screen must be visible on first open');
 assert(await page.locator('#maqamEntry .ma-entry-logo').getAttribute('src')==='./icon.svg?v=20270101-5','Welcome screen must display the redesigned academy logo');
 assert(await page.locator('#maEntryEnter').isVisible(),'First-open welcome screen must provide a clear enter action');
 await page.locator('#maEntryEnter').click();
