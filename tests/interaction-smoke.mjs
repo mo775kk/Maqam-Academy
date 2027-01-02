@@ -60,7 +60,6 @@ const entryDiagnostics=await page.evaluate(()=>{const node=document.getElementBy
 console.log('[entry diagnostics]',JSON.stringify({entryDiagnostics,errors}));
 await page.waitForSelector('#maqamEntry',{state:'visible',timeout:10000});
 const assert=(condition,message)=>{if(!condition)throw new Error(message)};
-await page.waitForSelector('#maqamEntry');
 assert(await page.locator('#maqamEntry .ma-entry-logo').getAttribute('src')==='./icon.svg?v=20270101-5','Welcome screen must display the redesigned academy logo');
 assert(await page.locator('#maEntryEnter').isVisible(),'First-open welcome screen must provide a clear enter action');
 await page.locator('#maEntryEnter').click();
