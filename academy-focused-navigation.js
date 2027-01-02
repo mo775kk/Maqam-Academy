@@ -41,8 +41,8 @@ function pruneBottomNavigation(){
    button.innerHTML='<span aria-hidden="true"></span><small></small>';bottom.appendChild(button);
   }
   const iconNode=button.querySelector('span'),labelNode=button.querySelector('small');
-  if(iconNode)iconNode.textContent=icon;else button.textContent=icon+' '+label;
-  if(labelNode)labelNode.textContent=label;
+  if(iconNode){if(iconNode.textContent!==icon)iconNode.textContent=icon}else if(button.textContent!==icon+' '+label)button.textContent=icon+' '+label;
+  if(labelNode&&labelNode.textContent!==label)labelNode.textContent=label;
   button.type='button';ordered.push(button);
  });
  const current=[...bottom.children];
@@ -183,7 +183,7 @@ function init(){
  });
  observer.observe(document.querySelector('.main')||document.body,{childList:true,subtree:false});
  const bottom=document.querySelector('.bottomnav');
- if(bottom){const navObserver=new MutationObserver(pruneBottomNavigation);navObserver.observe(bottom,{childList:true,subtree:true})}
+ if(bottom){const navObserver=new MutationObserver(pruneBottomNavigation);navObserver.observe(bottom,{childList:true,subtree:false})}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
