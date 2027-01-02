@@ -12,15 +12,30 @@ const fard=[['Fajr','الفجر'],['Dhuhr','الظهر'],['Asr','العصر'],['
 const methods=[['5','الهيئة المصرية العامة للمساحة'],['3','رابطة العالم الإسلامي'],['4','أم القرى'],['2','الجمعية الإسلامية لأمريكا الشمالية'],['1','جامعة العلوم الإسلامية بكراتشي']];
 let prefs={city:'الإسكندرية',country:'Egypt',method:'5',school:'0'};
 try{prefs={...prefs,...JSON.parse(localStorage.getItem('maqamPrayerPrefs_v1')||'{}')}}catch(_){}
-let coords=null,timingData=null,lastDay=localDay(),clockTimer=null;
+let coords=null,locationAccuracy=null,timingData=null,lastDay=localDay(),clockTimer=null,clockZone='';
 const dashboard=document.createElement('section');
 dashboard.id='maqamWorshipCompanion';dashboard.className='mwc-dashboard';
-dashboard.innerHTML='<header class="mwc-sky"><div class="mwc-sky-top"><span>رفيق يومك في مقام</span><span id="mwcHijri">جارٍ تحميل التاريخ الهجري…</span></div><div class="mwc-sky-main"><div><small>الصلاة القادمة</small><h2 id="mwcNextName">—</h2><strong id="mwcNextTime">--:--</strong><p id="mwcNextHint">حدّث المواقيت لمعرفة الصلاة التالية.</p></div><div class="mwc-countdown"><small>متبقي على الأذان</small><b id="mwcCountdown">--:--:--</b></div></div><div class="mwc-location"><span id="mwcLocation">الإسكندرية · مصر</span><button id="mwcLocate" type="button">تحديد موقعي</button><button id="mwcRefresh" type="button">تحديث</button></div></header><div class="mwc-prayers" id="mwcPrayerGrid"><p>جارٍ تحميل مواقيت اليوم…</p></div><div class="mwc-actions"><button type="button" data-go="adhan"><span>🧭</span><b>القبلة</b></button><button type="button" data-go="worship-tracker"><span>✅</span><b>متابعة الصلاة</b></button><button type="button" data-go="azkar"><span>📿</span><b>الأذكار والسبحة</b></button><button type="button" data-go="khatmah"><span>📖</span><b>الختمة</b></button><button type="button" id="mwcMosque"><span>🕌</span><b>مسجد قريب</b></button></div><details class="mwc-settings"><summary>إعدادات المدينة والحساب والتنبيهات</summary><form id="mwcSettingsForm"><div class="mwc-settings-grid"><label>المدينة<input id="mwcCity" maxlength="80" required></label><label>الدولة<input id="mwcCountry" maxlength="80" required></label><label>طريقة الحساب<select id="mwcMethod">'+methods.map(x=>'<option value="'+x[0]+'">'+x[1]+'</option>').join('')+'</select></label><label>حساب العصر<select id="mwcSchool"><option value="0">العصر: الجمهور</option><option value="1">العصر: الحنفي</option></select></label></div><button class="btn gold" type="submit">حفظ الإعدادات وتحديث المواقيت</button></form></details><section class="mwc-system-note" id="mwcSystemNote"><div><b id="mwcSystemTitle">تنبيهات الأذان والبطارية</b><p id="mwcSystemText">تختلف موثوقية التنبيهات حسب المتصفح وإعدادات الهاتف.</p></div><div class="mwc-system-actions"><button type="button" id="mwcEnableAlerts">تفعيل تنبيهات الصلاة</button><button type="button" id="mwcExactAction" hidden>السماح بالتنبيه الدقيق</button><button type="button" id="mwcBatteryAction">إعدادات البطارية</button></div></section><p class="mwc-foot">المواقيت تقديرية بحسب المدينة وطريقة الحساب، وقد تختلف دقائق عن توقيت المسجد المحلي. اضبطها مع الجهة الرسمية في منطقتك.</p>';
+dashboard.innerHTML='<header class="mwc-sky"><div class="mwc-sky-top"><span>رفيق يومك في مقام</span><span id="mwcHijri">جارٍ تحميل التاريخ الهجري…</span><span id="mwcLiveClock" class="mwc-live-clock" aria-live="off">--:--:--</span></div><div class="mwc-sky-main"><div><small>الصلاة القادمة</small><h2 id="mwcNextName">—</h2><strong id="mwcNextTime">--:--</strong><p id="mwcNextHint">حدّث المواقيت لمعرفة الصلاة التالية.</p></div><div class="mwc-countdown"><small>متبقي على الأذان</small><b id="mwcCountdown">--:--:--</b></div></div><div class="mwc-location"><span id="mwcLocation">الإسكندرية · مصر</span><button id="mwcLocate" type="button">تحديد موقعي</button><button id="mwcRefresh" type="button">تحديث</button></div></header><div class="mwc-prayers" id="mwcPrayerGrid"><p>جارٍ تحميل مواقيت اليوم…</p></div><div class="mwc-actions"><button type="button" data-go="adhan"><span>🧭</span><b>القبلة</b></button><button type="button" data-go="worship-tracker"><span>✅</span><b>متابعة الصلاة</b></button><button type="button" data-go="azkar"><span>📿</span><b>الأذكار والسبحة</b></button><button type="button" data-go="khatmah"><span>📖</span><b>الختمة</b></button><button type="button" id="mwcMosque"><span>🕌</span><b>مسجد قريب</b></button></div><details class="mwc-settings"><summary>إعدادات المدينة والحساب والتنبيهات</summary><form id="mwcSettingsForm"><div class="mwc-settings-grid"><label>المدينة<input id="mwcCity" maxlength="80" required></label><label>الدولة<input id="mwcCountry" maxlength="80" required></label><label>طريقة الحساب<select id="mwcMethod">'+methods.map(x=>'<option value="'+x[0]+'">'+x[1]+'</option>').join('')+'</select></label><label>حساب العصر<select id="mwcSchool"><option value="0">العصر: الجمهور</option><option value="1">العصر: الحنفي</option></select></label></div><button class="btn gold" type="submit">حفظ الإعدادات وتحديث المواقيت</button></form></details><section class="mwc-system-note" id="mwcSystemNote"><div><b id="mwcSystemTitle">تنبيهات الأذان والبطارية</b><p id="mwcSystemText">تختلف موثوقية التنبيهات حسب المتصفح وإعدادات الهاتف.</p></div><div class="mwc-system-actions"><button type="button" id="mwcEnableAlerts">تفعيل تنبيهات الصلاة</button><button type="button" id="mwcExactAction" hidden>السماح بالتنبيه الدقيق</button><button type="button" id="mwcBatteryAction">إعدادات البطارية</button></div></section><p class="mwc-foot">المواقيت تقديرية بحسب المدينة وطريقة الحساب، وقد تختلف دقائق عن توقيت المسجد المحلي. اضبطها مع الجهة الرسمية في منطقتك.</p>';
 const dashAnchor=$('mpsResumeReading')||$('maqamDailyAyah')||$('maqamDashboard');
 if(dashAnchor)dashAnchor.insertAdjacentElement('beforebegin',dashboard);else home.prepend(dashboard);
 $('mwcCity').value=prefs.city||'الإسكندرية';$('mwcCountry').value=prefs.country||'Egypt';$('mwcMethod').value=String(prefs.method||'5');$('mwcSchool').value=String(prefs.school||'0');
 function labelLocation(){return (prefs.city||'الموقع الحالي')+' · '+(prefs.country==='Egypt'?'مصر':prefs.country||'') }
-function parseClock(v){const m=String(v||'').match(/(\d{1,2}):(\d{2})/);return m?Number(m[1])*60+Number(m[2]):null}
+function parseClock(v){const m=String(v||'').match(/(\d{1,2}):(\d{2})/);if(!m)return null;const h=Number(m[1]),min=Number(m[2]);return h<24&&min<60?h*60+min:null}
+function partsInZone(date,zone){const parts=new Intl.DateTimeFormat('en-GB',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(date);return Object.fromEntries(parts.filter(p=>p.type!=='literal').map(p=>[p.type,Number(p.value)]))}
+function zoneDateToUtc(y,m,d,h,min,sec,zone){let guess=Date.UTC(y,m-1,d,h,min,sec);for(let i=0;i<3;i++){const p=partsInZone(new Date(guess),zone),asUtc=Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second),wanted=Date.UTC(y,m-1,d,h,min,sec);guess+=wanted-asUtc}return guess}
+function activeZone(){return clockZone||Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'}
+function zoneDay(date=new Date()){const p=partsInZone(date,activeZone());return p.year+'-'+String(p.month).padStart(2,'0')+'-'+String(p.day).padStart(2,'0')}
+function renderLiveClock(){const zone=activeZone();try{$('mwcLiveClock').textContent=new Intl.DateTimeFormat('ar-EG',{timeZone:zone,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(new Date())+' · '+zone}catch(_){$('mwcLiveClock').textContent=new Date().toLocaleTimeString('ar-EG')}}
+function getTarget(){
+ if(!timingData?.timings)return null;
+ const zone=activeZone(),now=new Date();let p;try{p=partsInZone(now,zone)}catch(_){p={year:now.getFullYear(),month:now.getMonth()+1,day:now.getDate(),hour:now.getHours(),minute:now.getMinutes(),second:now.getSeconds()}}
+ const minutes=p.hour*60+p.minute+p.second/60;
+ const prayer=fard.map(([key,name])=>({key,name,minute:parseClock(timingData.timings[key])})).filter(x=>x.minute!==null);
+ const next=prayer.find(x=>x.minute>minutes);let chosen=next||prayer[0];if(!chosen)return null;
+ let y=p.year,m=p.month,d=p.day;if(!next){const tomorrow=new Date(Date.UTC(y,m-1,d+1));y=tomorrow.getUTCFullYear();m=tomorrow.getUTCMonth()+1;d=tomorrow.getUTCDate()}
+ const targetMs=zoneDateToUtc(y,m,d,Math.floor(chosen.minute/60),chosen.minute%60,0,zone);
+ return {chosen,target:new Date(targetMs),minutes,day:zoneDay(now)};
+}
 function getTarget(){
  if(!timingData?.timings)return null;
  const now=new Date(),minutes=now.getHours()*60+now.getMinutes()+now.getSeconds()/60;
@@ -32,10 +47,10 @@ function getTarget(){
  return {chosen,target,minutes};
 }
 function renderClock(){
- const n=getTarget();if(!n){$('mwcCountdown').textContent='--:--:--';return}
+ renderLiveClock();const n=getTarget();if(!n){$('mwcCountdown').textContent='--:--:--';return}
  const diff=Math.max(0,Math.floor((n.target.getTime()-Date.now())/1000));
  const h=Math.floor(diff/3600),m=Math.floor(diff%3600/60),s=diff%60;
- $('mwcNextName').textContent=n.chosen.name+(n.target.getDate()!==new Date().getDate()?' · غدًا':'');
+ $('mwcNextName').textContent=n.chosen.name+(n.day!==zoneDay()?' · غدًا':'');
  $('mwcNextTime').textContent=String(Math.floor(n.chosen.minute/60)).padStart(2,'0')+':'+String(n.chosen.minute%60).padStart(2,'0');
  $('mwcCountdown').textContent=[h,m,s].map(x=>String(x).padStart(2,'0')).join(':');
  $('mwcNextHint').textContent='العدّ التنازلي يتحدث ما دامت الأكاديمية مفتوحة.';
@@ -62,12 +77,12 @@ async function scheduleNativePrayerAlerts(todayData){
  }catch(error){$('mwcSystemText').textContent='تعذر إعداد تنبيهات الصلاة: '+String(error?.message||error)}
 }
 function renderTimes(data){
- timingData=data;
+ timingData=data;clockZone=String(data.meta?.timezone||'');
  const t=data.timings||{};
  $('mwcPrayerGrid').innerHTML=prayerKeys.map(([key,name])=>'<div class="mwc-prayer-tile" data-prayer="'+key+'"><span>'+name+'</span><b>'+esc(String(t[key]||'—').split(' ')[0].slice(0,5))+'</b>'+(key==='Sunrise'?'<small>الشروق</small>':'')+'</div>').join('');
  const hijri=data.date?.hijri,weekday=hijri?.weekday?.ar||'',month=hijri?.month?.ar||'',day=hijri?.day||'',year=hijri?.year||'';
  $('mwcHijri').textContent=hijri&&day&&month&&year?weekday+' · '+day+' '+month+' '+year+' هـ':'تعذر جلب التاريخ الهجري من المصدر';
- $('mwcLocation').textContent=coords?'موقعك الحالي · '+(data.meta?.timezone||''):labelLocation();
+ $('mwcLocation').textContent=coords?'موقع GPS · دقة ±'+(locationAccuracy===null?'غير معروفة':Math.round(locationAccuracy)+' متر')+' · '+(data.meta?.timezone||''):labelLocation();
  try{localStorage.setItem('maqamWorshipTimesCache_v1',JSON.stringify({day:localDay(),timings:t,hijri:hijri||null,location:$('mwcLocation').textContent}))}catch(_){}
  renderClock();
  scheduleNativePrayerAlerts(data);
@@ -92,7 +107,7 @@ $('mwcRefresh').addEventListener('click',loadTimes);
 $('mwcLocate').addEventListener('click',()=>{
  if(!navigator.geolocation){$('mwcNextHint').textContent='تحديد الموقع غير مدعوم في هذا المتصفح.';return}
  $('mwcNextHint').textContent='بانتظار إذن الموقع…';
- navigator.geolocation.getCurrentPosition(p=>{coords={lat:p.coords.latitude,lon:p.coords.longitude};loadTimes()},()=>{$('mwcNextHint').textContent='لم تسمح بالوصول للموقع؛ ستظل المواقيت حسب المدينة المحفوظة.'},{enableHighAccuracy:true,timeout:12000,maximumAge:600000});
+ navigator.geolocation.getCurrentPosition(p=>{coords={lat:p.coords.latitude,lon:p.coords.longitude};locationAccuracy=Number.isFinite(p.coords.accuracy)?p.coords.accuracy:null;loadTimes()},()=>{$('mwcNextHint').textContent='لم تسمح بالوصول للموقع؛ ستظل المواقيت حسب المدينة المحفوظة.'},{enableHighAccuracy:true,timeout:12000,maximumAge:600000});
 });
 $('mwcSettingsForm').addEventListener('submit',e=>{
  e.preventDefault();prefs={city:$('mwcCity').value.trim(),country:$('mwcCountry').value.trim(),method:$('mwcMethod').value,school:$('mwcSchool').value};coords=null;
@@ -134,7 +149,7 @@ function refreshSystemNote(){
   $('mwcEnableAlerts').textContent='تنبيهات التطبيق';$('mwcExactAction').hidden=true;
  }
 }
-loadTimes();refreshSystemNote();clockTimer=setInterval(()=>{if(localDay()!==lastDay){lastDay=localDay();loadTimes()}else renderClock()},1000);
+loadTimes();refreshSystemNote();function scheduleClockTick(){renderClock();const delay=1000-(Date.now()%1000)+8;clockTimer=setTimeout(()=>{if(zoneDay()!==lastDay){lastDay=zoneDay();loadTimes()}scheduleClockTick()},delay)}lastDay=zoneDay();scheduleClockTick();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshSystemNote()});
 
 /* A dedicated daily tracker: prayer and fasting logs stay on this device. */
