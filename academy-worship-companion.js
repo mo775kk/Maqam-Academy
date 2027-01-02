@@ -28,29 +28,21 @@ function zoneDay(date=new Date()){const p=partsInZone(date,activeZone());return 
 function renderLiveClock(){const zone=activeZone();try{$('mwcLiveClock').textContent=new Intl.DateTimeFormat('ar-EG',{timeZone:zone,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(new Date())+' · '+zone}catch(_){$('mwcLiveClock').textContent=new Date().toLocaleTimeString('ar-EG')}}
 function getTarget(){
  if(!timingData?.timings)return null;
- const zone=activeZone(),now=new Date();let p;try{p=partsInZone(now,zone)}catch(_){p={year:now.getFullYear(),month:now.getMonth()+1,day:now.getDate(),hour:now.getHours(),minute:now.getMinutes(),second:now.getSeconds()}}
+ const zone=activeZone(),now=new Date();let p;
+ try{p=partsInZone(now,zone)}catch(_){p={year:now.getFullYear(),month:now.getMonth()+1,day:now.getDate(),hour:now.getHours(),minute:now.getMinutes(),second:now.getSeconds()}}
  const minutes=p.hour*60+p.minute+p.second/60;
  const prayer=fard.map(([key,name])=>({key,name,minute:parseClock(timingData.timings[key])})).filter(x=>x.minute!==null);
- const next=prayer.find(x=>x.minute>minutes);let chosen=next||prayer[0];if(!chosen)return null;
+ const next=prayer.find(x=>x.minute>minutes);const chosen=next||prayer[0];if(!chosen)return null;
  let y=p.year,m=p.month,d=p.day;if(!next){const tomorrow=new Date(Date.UTC(y,m-1,d+1));y=tomorrow.getUTCFullYear();m=tomorrow.getUTCMonth()+1;d=tomorrow.getUTCDate()}
+ const targetDay=y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0');
  const targetMs=zoneDateToUtc(y,m,d,Math.floor(chosen.minute/60),chosen.minute%60,0,zone);
- return {chosen,target:new Date(targetMs),minutes,day:zoneDay(now)};
-}
-function getTarget(){
- if(!timingData?.timings)return null;
- const now=new Date(),minutes=now.getHours()*60+now.getMinutes()+now.getSeconds()/60;
- const prayer=fard.map(([key,name])=>({key,name,minute:parseClock(timingData.timings[key])})).filter(x=>x.minute!==null);
- const next=prayer.find(x=>x.minute>minutes);
- let chosen=next||prayer[0];if(!chosen)return null;
- const target=new Date(now);target.setHours(Math.floor(chosen.minute/60),chosen.minute%60,0,0);
- if(!next)target.setDate(target.getDate()+1);
- return {chosen,target,minutes};
+ return {chosen,target:new Date(targetMs),minutes,targetDay};
 }
 function renderClock(){
  renderLiveClock();const n=getTarget();if(!n){$('mwcCountdown').textContent='--:--:--';return}
  const diff=Math.max(0,Math.floor((n.target.getTime()-Date.now())/1000));
  const h=Math.floor(diff/3600),m=Math.floor(diff%3600/60),s=diff%60;
- $('mwcNextName').textContent=n.chosen.name+(n.day!==zoneDay()?' · غدًا':'');
+ $('mwcNextName').textContent=n.chosen.name+(n.targetDay!==zoneDay()?' · غدًا':'');
  $('mwcNextTime').textContent=String(Math.floor(n.chosen.minute/60)).padStart(2,'0')+':'+String(n.chosen.minute%60).padStart(2,'0');
  $('mwcCountdown').textContent=[h,m,s].map(x=>String(x).padStart(2,'0')).join(':');
  $('mwcNextHint').textContent='العدّ التنازلي يتحدث ما دامت الأكاديمية مفتوحة.';
@@ -61,7 +53,7 @@ async function scheduleNativePrayerAlerts(todayData){
  if(!window.MaqamNative||typeof window.MaqamNative.schedulePrayerAlarms!=='function')return;
  try{
   const entries=[],now=Date.now();
-  const addDay=(data,date)=>{for(const [key,name] of fard){const raw=String(data?.timings?.[key]||'').match(/(\\d{1,2}):(\\d{2})/);if(!raw)continue;const at=new Date(date.getFullYear(),date.getMonth(),date.getDate(),Number(raw[1]),Number(raw[2]),0,0).getTime();if(at>now+15000)entries.push({key:datePath(date)+'-'+key,name,time:at})}};
+  const addDay=(data,date)=>{for(const [key,name] of fard){const raw=String(data?.timings?.[key]||'').match(/(\d{1,2}):(\d{2})/);if(!raw)continue;const at=new Date(date.getFullYear(),date.getMonth(),date.getDate(),Number(raw[1]),Number(raw[2]),0,0).getTime();if(at>now+15000)entries.push({key:datePath(date)+'-'+key,name,time:at})}};
   const today=new Date();addDay(todayData,today);
   const tomorrow=new Date(today.getFullYear(),today.getMonth(),today.getDate()+1);
   const base='https://api.aladhan.com/v1/'+(coords?'timings/':'timingsByCity/')+datePath(tomorrow);
