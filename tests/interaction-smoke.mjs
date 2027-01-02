@@ -62,11 +62,10 @@ const assert=(condition,message)=>{if(!condition)throw new Error(message)};
 assert(await page.locator('#maqamEntry').isVisible(),'Welcome screen must be visible on first open');
 assert(await page.locator('#maqamEntry .ma-entry-logo').getAttribute('src')==='./icon.svg?v=20270101-5','Welcome screen must display the redesigned academy logo');
 assert(await page.locator('#maEntryEnter').isVisible(),'First-open welcome screen must provide a clear enter action');
-await page.locator('#maEntryEnter').click();
-await page.waitForSelector('#maqamEntry',{state:'detached'});
-await page.waitForSelector('#maqamGlobalReciterAudio',{state:'attached'});
-await page.waitForFunction(()=>document.querySelectorAll('#mgraReciter option').length>0,{timeout:10000});
-assert(await page.evaluate(()=>typeof window.MaqamReciterAudio?.playAyah==='function'),'Shared Sheikh reference player must expose timed ayah playback');
+await page.evaluate(()=>{document.documentElement.style.scrollBehavior='auto';document.body.style.scrollBehavior='auto'});
+await page.locator('#maEntryEnter').evaluate(button=>button.click());
+await page.waitForFunction(()=>!document.querySelector('#maqamEntry'),{timeout:3000});
+assert(await page.locator('#maqamGlobalReciterAudio').count()===0,'Shared reciter audio must remain unloaded until the reciter section is opened');
 const navigate=async id=>{if(id==='assessment'){await page.evaluate(async()=>{await window.MaqamLazy?.load('home');await window.MaqamLazy?.load('assessment');window.go&&window.go('home')});await page.locator('.side [data-view="assessment"]').click();return;}await page.evaluate(async id=>{await window.MaqamLazy?.load(id);window.go&&window.go(id)},id)};
 
 await page.waitForSelector('#maqamDailyAyah',{state:'attached'});
@@ -109,6 +108,14 @@ assert(await page.locator('#mcpStages [data-stage="1"]').isEnabled(),'Second sta
 
 await navigate('voice');
 await page.waitForSelector('#maqamTutorFab',{state:'visible'});
+await page.waitForSelector('#maqamVocalWarmup',{state:'attached'});
+assert(await page.locator('#mvwSpeak').isVisible(),'Synthetic Arabic voice guidance button must be visible in the vocal coach');
+assert(await page.locator('#mvwStopSpeak').isVisible(),'Synthetic voice stop control must be visible');
+assert(await page.locator('#mvwName').textContent().then(x=>x.includes('تهيئة الجسم والفك')),'Vocal coach must open on the first guided warmup step');
+await page.locator('#mvwNext').click();
+assert((await page.locator('#mvwName').textContent()).includes('همهمة هادئة'),'Vocal coach next-step control must advance the lesson');
+await page.locator('#mvwReset').click();
+assert((await page.locator('#mvwStep').textContent()).includes('١ من ٥'),'Vocal coach reset must return to the first step');
 await page.locator('#maqamTutorFab').click();
 await page.locator('#mtExplainBtn').click();
 assert((await page.locator('#mtExplain').textContent()).trim().length>0,'Voice tutor explanation did not render');
@@ -416,6 +423,9 @@ assert(await page.locator('#learn').evaluate(e=>e.classList.contains('active')),
 
 
 await navigate('reciters');
+await page.waitForSelector('#maqamGlobalReciterAudio',{state:'attached'});
+await page.waitForFunction(()=>document.querySelectorAll('#mgraReciter option').length>0,{timeout:10000});
+assert(await page.evaluate(()=>typeof window.MaqamReciterAudio?.playAyah==='function'),'Shared Sheikh reference player must expose timed ayah playback');
 assert(await page.locator('#reciters').evaluate(e=>e.classList.contains('active')),'Reciter practice page did not open');
 assert(await page.locator('#mrpReciter option').count()===8,'Known reciter catalogue must render');
 await page.waitForFunction(()=>document.querySelectorAll('#mrpStyle option').length>0,{timeout:10000});
@@ -605,6 +615,11 @@ await page.waitForFunction(()=>document.querySelector('#maqamAdhanCenter #adTime
 assert((await page.locator('#maqamAdhanCenter #adTimes').textContent()).includes('04:30'),'Adhan center must render fetched prayer times');
 assert((await page.locator('#maqamAdhanCenter #adBearing').textContent()).includes('اتجاه القبلة'),'Qibla direction must be calculated and displayed');
 assert(await page.locator('#maqamAdhanCenter #adRecord').isVisible(),'Local self-recording control must be available');
+assert(await page.locator('#maqamAdhanCenter #adAutoEnable').isVisible(),'Automatic spoken adhan control must be available');
+assert(await page.locator('#maqamAdhanCenter #adRepeat').isVisible(),'Optional full-adhan repeat control must be available');
+assert(await page.locator('#maqamAdhanCenter #adTest').isVisible(),'Spoken adhan test control must be available');
+await page.locator('#maqamAdhanCenter #adRepeat').check();
+assert(await page.evaluate(()=>localStorage.getItem('maqamAdhanRepeat_v1'))==='1','Adhan repeat preference must persist locally');
 
 // The single gold Mushaf resume card must recover the last saved page and ayah.
 await page.evaluate(()=>{localStorage.setItem('maqamQuranPosition',JSON.stringify({surah:18,ayah:1}));localStorage.setItem('maqamMushafPosition',JSON.stringify({page:293,surah:18,ayah:1,surahName:'الكهف',juz:15}));sessionStorage.setItem('maqamKeepResumeTest','1')});

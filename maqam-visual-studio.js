@@ -26,6 +26,22 @@ section.innerHTML=`
  <div class="mvs-legend"><span><i class="mvs-key-user"></i>مسار صوتك المباشر</span><span><i class="mvs-key-target"></i>مسار تدريبي إرشادي</span></div>
  <div class="mvs-foot" id="mvsFeedback">ابدأ التسجيل من زر الميكروفون بالأعلى. سيظهر خط صوتك هنا تلقائيًا.</div></div>
  <div class="mvs-stages"><div><b>١</b><strong>القرار</strong><small>بداية مريحة</small></div><div><b>٢</b><strong>الصعود</strong><small>حركة تدريجية</small></div><div><b>٣</b><strong>الجواب</strong><small>دون إجهاد</small></div><div><b>٤</b><strong>العودة</strong><small>استقرار الجملة</small></div></div>
+ <div class="mvs-live-map" aria-label="خريطة توجيه الأداء الحي">
+  <div class="mvs-live-map-head"><div><span class="mvs-kicker">خريطة الأداء الحي</span><h4>اتجاه الصوت أثناء الجملة</h4></div><span id="mvsLiveDirection" class="mvs-live-direction">بانتظار الصوت</span></div>
+  <div class="mvs-route" id="mvsRoute" aria-label="مراحل الأداء: بداية، صعود، ثبات، هبوط، وقف">
+   <div class="mvs-route-node" data-phase="start"><b>١</b><strong>ابدأ</strong><small>قرار مريح</small></div>
+   <div class="mvs-route-arrow">↗</div>
+   <div class="mvs-route-node" data-phase="rise"><b>٢</b><strong>اصعد</strong><small>بالتدريج</small></div>
+   <div class="mvs-route-arrow">→</div>
+   <div class="mvs-route-node" data-phase="hold"><b>٣</b><strong>اثبت</strong><small>دون ضغط</small></div>
+   <div class="mvs-route-arrow">↘</div>
+   <div class="mvs-route-node" data-phase="fall"><b>٤</b><strong>انزل</strong><small>بهدوء</small></div>
+   <div class="mvs-route-arrow">Ⅱ</div>
+   <div class="mvs-route-node" data-phase="pause"><b>٥</b><strong>قف</strong><small>وقفة مريحة</small></div>
+  </div>
+  <div class="mvs-live-readouts"><div><small>حركة الطبقة</small><strong id="mvsTrend">—</strong></div><div><small>حالة الإشارة</small><strong id="mvsSignalState">لم يبدأ الميكروفون</strong></div><div><small>التوجيه</small><strong id="mvsLiveAdvice">ابدأ التسجيل من شاشة التحليل الصوتي.</strong></div></div>
+  <p class="mvs-disclaimer">الخريطة تشرح اتجاه الصوت وتعرض وجود الإشارة أو الصمت فقط. لا تحكم وحدها على صحة المقام أو موضع الوقف الشرعي أو جمال الأداء؛ اتبع نموذج المؤذن والمعلم.</p>
+ </div>
  <div class="mvs-coach"><h4 id="mvsStepTitle">خطوات تطبيق المقام</h4><p id="mvsStepText">ابدأ من طبقة قرار مريحة، واستمع إلى نموذج صحيح قبل التطبيق.</p><div class="mvs-actions"><button type="button" id="mvsPrev">الخطوة السابقة</button><button type="button" id="mvsNext">الخطوة التالية</button><span id="mvsStepCount">١ / ٤</span></div></div>
  <p class="mvs-disclaimer">تنبيه علمي: المسارات المرسومة قوالب بصرية تقريبية لتوضيح فكرة الصعود والهبوط فقط، وليست تدوينًا موسيقيًا أو مرجعًا لضبط درجات المقام. السيكاه والدرجات الدقيقة خصوصًا تحتاج تدريبًا سمعيًا مع معلم متخصص. لا تغيّر أداء الآيات لاتباع الخط.</p>
 `;
@@ -44,6 +60,7 @@ const style=document.createElement('style');style.textContent=`
 .mvs-chart-wrap{border-radius:16px;background:#103d32;padding:12px}.mvs-chart-title{display:flex;justify-content:space-between;gap:8px;color:#fff;flex-wrap:wrap}.mvs-chart-title span{font-size:.7rem;color:#d5e1d9}.mvs-chart-wrap svg{width:100%;height:auto;display:block;overflow:visible}.mvs-gridlines path{stroke:#ffffff20;stroke-width:1;stroke-dasharray:3 5}.mvs-axis text,.mvs-labels text{fill:#d8e2d9;font-size:11px}.mvs-target{fill:none;stroke:#77b5d2;stroke-width:4;stroke-dasharray:8 7;stroke-linecap:round;stroke-linejoin:round;opacity:.95}.mvs-user{fill:none;stroke:url(#mvsGold);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}.mvs-dot{fill:#f4d58b;stroke:#fff;stroke-width:2}.mvs-legend{display:flex;gap:18px;flex-wrap:wrap;color:#e4ece5;font-size:.75rem;margin:5px 2px}.mvs-legend span{display:flex;align-items:center;gap:6px}.mvs-legend i{width:19px;height:4px;display:inline-block;border-radius:9px}.mvs-key-user{background:#e7bd67}.mvs-key-target{background:#77b5d2}.mvs-foot{border-radius:10px;background:#ffffff12;padding:9px 11px;color:#f2dfb6;font-size:.8rem}
 .mvs-stages{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.mvs-stages div{display:grid;grid-template-columns:28px 1fr;gap:1px 7px;align-items:center;padding:9px;border:1px solid #e3dbc9;border-radius:12px;background:#fff}.mvs-stages b{grid-row:span 2;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:#eaf1e9;color:#164d3e}.mvs-stages strong{font-size:.82rem}.mvs-stages small{font-size:.7rem;color:#6a776e}
 .mvs-coach{padding:12px;border-radius:13px;background:#edf3eb}.mvs-coach h4{margin:0;color:#164d3e}.mvs-coach p{margin:5px 0 9px;color:#455d50;font-size:.88rem}.mvs-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.mvs-actions span{margin-inline-start:auto;color:#637267;font-size:.8rem}.mvs-disclaimer{font-size:.75rem;color:#68766b;margin:10px 0 0;line-height:1.7}
+.mvs-live-map{margin:12px 0;padding:14px;border:1px solid #d9cfb8;border-radius:15px;background:#f8f6ef}.mvs-live-map-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.mvs-live-map-head h4{margin:3px 0;color:#164d3e}.mvs-live-direction{padding:6px 10px;border-radius:20px;background:#e7eee7;color:#164d3e;font-size:.78rem;font-weight:800}.mvs-route{display:flex;align-items:stretch;justify-content:space-between;gap:5px;margin:14px 0;overflow-x:auto;padding:3px 1px 8px}.mvs-route-node{min-width:82px;flex:1;display:grid;justify-items:center;gap:4px;padding:9px 5px;border:1px solid #ddd6c6;border-radius:12px;background:#fff;text-align:center;transition:background .15s,border-color .15s}.mvs-route-node b{width:25px;height:25px;display:grid;place-items:center;border-radius:50%;background:#eaf1e9;color:#164d3e}.mvs-route-node strong{font-size:.8rem;color:#19372f}.mvs-route-node small{font-size:.68rem;color:#68776d}.mvs-route-node.active{border-color:#b58b3e;background:#fff4d8;box-shadow:inset 0 0 0 1px #b58b3e}.mvs-route-arrow{align-self:center;color:#98712d;font-size:1.1rem;font-weight:800}.mvs-live-readouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.mvs-live-readouts>div{padding:9px;border-radius:10px;background:#fff;border:1px solid #e1dacb;min-width:0}.mvs-live-readouts small,.mvs-live-readouts strong{display:block}.mvs-live-readouts small{color:#68776d;font-size:.7rem}.mvs-live-readouts strong{color:#164d3e;font-size:.82rem;overflow-wrap:anywhere;margin-top:3px}.mvs-live-map .mvs-disclaimer{margin-top:10px}@media(max-width:600px){.mvs-live-map{padding:10px}.mvs-route{justify-content:flex-start}.mvs-route-node{min-width:72px}.mvs-live-readouts{grid-template-columns:1fr 1fr}.mvs-live-readouts>div:last-child{grid-column:1/-1}}
 .mvs-hifz{margin-top:16px}.mvs-hifz-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}.mvs-hifz-steps button{display:grid;gap:4px;text-align:center;justify-items:center;border:1px solid #ded6c4;border-radius:13px;background:#fff;padding:11px 5px;color:#19372f}.mvs-hifz-steps button b{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#eaf1e9;color:#164d3e}.mvs-hifz-steps button strong{font-size:.82rem}.mvs-hifz-steps button small{font-size:.68rem;color:#657469}.mvs-hifz-steps button.active{border-color:#b38a3d;background:#fbf5e7}.mvs-hifz-steps button.done b{background:#164d3e;color:#fff}.mvs-hifz-current{padding:12px;border-radius:13px;background:#f4f1e8}.mvs-hifz-current p{margin:4px 0 10px;color:#66766d;font-size:.86rem}.mvs-hifz-current button:first-of-type{background:#164d3e;color:white;border-color:#164d3e}.mvs-hifz-current button+button{margin-inline-start:6px}
 @media(max-width:650px){.mvs-shell{padding:12px}.mvs-heading{display:block}.mvs-live{display:inline-block;margin-top:8px}.mvs-chart-wrap{padding:7px}.mvs-stages{grid-template-columns:repeat(2,1fr)}.mvs-hifz-steps{grid-template-columns:repeat(2,1fr)}.mvs-hifz-steps button:last-child{grid-column:span 2}.mvs-chart-title{display:block}.mvs-chart-title span{display:block}}
 `;document.head.appendChild(style);
@@ -67,7 +84,27 @@ function renderHifz(){const labels=['استمع','اقرأ','ردّد','سمّع
 $('mvsHifzSteps')?.addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(!b)return;hifzStep=Number(b.dataset.step);renderHifz()});
 $('mvsHifzDone')?.addEventListener('click',()=>{hifzStep=Math.min(4,hifzStep+1);try{localStorage.setItem('maqamHifzVisualStep_v1',String(hifzStep))}catch(e){}renderHifz()});
 $('mvsHifzReset')?.addEventListener('click',()=>{hifzStep=0;try{localStorage.removeItem('maqamHifzVisualStep_v1')}catch(e){}renderHifz()});
-drawTarget();renderHifz();addPitch();
+function updateLiveGuide(){
+ const hz=Number(($('lacHz')?.textContent||'').match(/[\d.]+/)?.[0]||0);
+ const level=Number(($('lacLevel')?.textContent||'').match(/[\d.]+/)?.[0]||0);
+ const active=($('lacState')?.textContent||'').trim()==='الميكروفون يعمل';
+ const voiced=active&&level>=2&&hz>=60&&hz<=900;
+ const recent=values.slice(-7);
+ let trend='لا توجد عينة كافية',phase='start',advice='ابدأ التسجيل من شاشة التحليل الصوتي.';
+ if(!active){$('mvsSignalState').textContent='الميكروفون متوقف';$('mvsLiveDirection').textContent='بانتظار الصوت'}
+ else if(!voiced){trend='صمت أو طبقة غير واضحة';phase='pause';advice='توقف طبيعي أو اقترب من الميكروفون باعتدال إذا كنت تتكلم.';$('mvsSignalState').textContent=level<2?'صمت / إشارة منخفضة':'صوت دون طبقة واضحة';$('mvsLiveDirection').textContent='وقفة أو إعادة التقاط'}
+ else{
+  $('mvsSignalState').textContent='إشارة صوتية موجودة';
+  if(recent.length>=5){const delta=recent[recent.length-1]-recent[recent.length-5],ratio=delta/Math.max(1,recent[recent.length-5]);if(ratio>.035){trend='صعود';phase='rise';advice='الطبقة ترتفع؛ حافظ على انتقال تدريجي دون ضغط.'}else if(ratio<-.035){trend='هبوط';phase='fall';advice='الطبقة تهبط؛ ارجع بهدوء ولا تهبط إلى طبقة مجهدة.'}else{trend='ثبات نسبي';phase='hold';advice='الطبقة مستقرة نسبيًا؛ حافظ على راحة الصوت ووضوح اللفظ.'}}
+  else{trend='صوت ملتقط';phase='start';advice='ابدأ من قرار مريح، ثم اتبع مسار التدريب المختار.'}
+  $('mvsLiveDirection').textContent=trend;
+ }
+ $('mvsTrend').textContent=trend;$('mvsLiveAdvice').textContent=advice;
+ document.querySelectorAll('#mvsRoute .mvs-route-node').forEach(n=>n.classList.toggle('active',n.dataset.phase===phase));
+}
+const guideObserver=new MutationObserver(updateLiveGuide);
+['lacHz','lacLevel','lacState'].forEach(id=>{const el=$(id);if(el)guideObserver.observe(el,{childList:true,subtree:true,characterData:true})});
+drawTarget();renderHifz();addPitch();updateLiveGuide();
 const stateObserver=new MutationObserver(()=>{const running=$('lacState')?.textContent||'';$('mvsLive').textContent=/يعمل/.test(running)?'الميكروفون نشط':'بانتظار التسجيل'});if($('lacState'))stateObserver.observe($('lacState'),{childList:true,subtree:true,characterData:true});
-window.addEventListener('beforeunload',()=>{observer.disconnect();stateObserver.disconnect()});
+window.addEventListener('beforeunload',()=>{observer.disconnect();stateObserver.disconnect();guideObserver.disconnect()});
 })();
