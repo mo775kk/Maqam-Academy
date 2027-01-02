@@ -22,6 +22,7 @@ dash.innerHTML=[
 ].join('');
 const search=document.getElementById('academyGlobalSearch');
 if(search)search.insertAdjacentElement('beforebegin',dash);else home.appendChild(dash);
+document.getElementById('maqamHomeFallback')?.remove();
 const readJSON=key=>{try{const value=JSON.parse(localStorage.getItem(key)||'null');return value&&typeof value==='object'&&!Array.isArray(value)?value:null}catch(_){return null}};
 const mushafPosition=readJSON('maqamMushafPosition')||{};
 const quranPosition=readJSON('maqamQuranPosition')||{};
