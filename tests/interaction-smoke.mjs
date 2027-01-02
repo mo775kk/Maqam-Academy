@@ -66,7 +66,7 @@ await page.waitForSelector('#maqamEntry',{state:'detached'});
 await page.waitForSelector('#maqamGlobalReciterAudio',{state:'attached'});
 await page.waitForFunction(()=>document.querySelectorAll('#mgraReciter option').length>0,{timeout:10000});
 assert(await page.evaluate(()=>typeof window.MaqamReciterAudio?.playAyah==='function'),'Shared Sheikh reference player must expose timed ayah playback');
-const navigate=async id=>{if(id==='assessment'){await page.evaluate(()=>window.go&&window.go('home'));await page.locator('.side [data-view="assessment"]').click();return;}await page.evaluate(id=>window.go&&window.go(id),id)};
+const navigate=async id=>{if(id==='assessment'){await page.evaluate(async()=>{await window.MaqamLazy?.load('home');await window.MaqamLazy?.load('assessment');window.go&&window.go('home')});await page.locator('.side [data-view="assessment"]').click();return;}await page.evaluate(async id=>{await window.MaqamLazy?.load(id);window.go&&window.go(id)},id)};
 
 await page.waitForSelector('#maqamCompletePath',{state:'attached'});
 await page.waitForSelector('#maqamDailyAyah',{state:'attached'});
@@ -408,7 +408,7 @@ assert(await page.locator('#learn').evaluate(e=>e.classList.contains('active')),
 
 
 
-await page.evaluate(()=>window.go&&window.go('reciters'));
+await navigate('reciters');
 assert(await page.locator('#reciters').evaluate(e=>e.classList.contains('active')),'Reciter practice page did not open');
 assert(await page.locator('#mrpReciter option').count()===8,'Known reciter catalogue must render');
 await page.waitForFunction(()=>document.querySelectorAll('#mrpStyle option').length>0,{timeout:10000});
