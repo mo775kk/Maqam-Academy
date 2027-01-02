@@ -23,7 +23,7 @@ references:['./maqam-reference-library.js','./academy-audio-lesson-library.js?v=
 reviewcenter:['./academy-review-management.js','./academy-study-hub.js'],
 adhan:['./academy-adhan-qibla.js'],
 azkar:['./academy-azkar-data.js?v=20270101-1','./academy-azkar.js?v=20270101-2','./academy-worship-companion.js?v=20270101-2'],
-more:['./academy-platform-services.js','./academy-plus.js','./academy-assessment.js','./academy-agent-orchestra.js','./academy-worship-companion.js?v=20270101-2'],
+more:['./academy-global-search.js','./academy-platform-services.js','./academy-plus.js','./academy-assessment.js','./academy-agent-orchestra.js','./academy-worship-companion.js?v=20270101-2','./academy-motivation.js','./academy-daily-ayah.js'],
 practice:['./academy-practice-path.js','./academy-practical-maqam-drills.js?v=20270102-1'],
 identify:['./academy-live-audio-lab.js','./academy-live-audio-tests.js'],
 imitate:['./academy-global-reciter-audio.js?v=20270101-4'],
