@@ -64,9 +64,7 @@ assert(await page.locator('#maqamEntry .ma-entry-logo').getAttribute('src')==='.
 assert(await page.locator('#maEntryEnter').isVisible(),'First-open welcome screen must provide a clear enter action');
 await page.locator('#maEntryEnter').click();
 await page.waitForSelector('#maqamEntry',{state:'detached'});
-await page.waitForSelector('#maqamGlobalReciterAudio',{state:'attached'});
-await page.waitForFunction(()=>document.querySelectorAll('#mgraReciter option').length>0,{timeout:10000});
-assert(await page.evaluate(()=>typeof window.MaqamReciterAudio?.playAyah==='function'),'Shared Sheikh reference player must expose timed ayah playback');
+assert(await page.locator('#maqamGlobalReciterAudio').count()===0,'Shared reciter audio must remain unloaded until the reciter section is opened');
 const navigate=async id=>{if(id==='assessment'){await page.evaluate(async()=>{await window.MaqamLazy?.load('home');await window.MaqamLazy?.load('assessment');window.go&&window.go('home')});await page.locator('.side [data-view="assessment"]').click();return;}await page.evaluate(async id=>{await window.MaqamLazy?.load(id);window.go&&window.go(id)},id)};
 
 await page.waitForSelector('#maqamDailyAyah',{state:'attached'});
@@ -416,6 +414,9 @@ assert(await page.locator('#learn').evaluate(e=>e.classList.contains('active')),
 
 
 await navigate('reciters');
+await page.waitForSelector('#maqamGlobalReciterAudio',{state:'attached'});
+await page.waitForFunction(()=>document.querySelectorAll('#mgraReciter option').length>0,{timeout:10000});
+assert(await page.evaluate(()=>typeof window.MaqamReciterAudio?.playAyah==='function'),'Shared Sheikh reference player must expose timed ayah playback');
 assert(await page.locator('#reciters').evaluate(e=>e.classList.contains('active')),'Reciter practice page did not open');
 assert(await page.locator('#mrpReciter option').count()===8,'Known reciter catalogue must render');
 await page.waitForFunction(()=>document.querySelectorAll('#mrpStyle option').length>0,{timeout:10000});
