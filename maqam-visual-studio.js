@@ -85,8 +85,8 @@ $('mvsHifzSteps')?.addEventListener('click',e=>{const b=e.target.closest('[data-
 $('mvsHifzDone')?.addEventListener('click',()=>{hifzStep=Math.min(4,hifzStep+1);try{localStorage.setItem('maqamHifzVisualStep_v1',String(hifzStep))}catch(e){}renderHifz()});
 $('mvsHifzReset')?.addEventListener('click',()=>{hifzStep=0;try{localStorage.removeItem('maqamHifzVisualStep_v1')}catch(e){}renderHifz()});
 function updateLiveGuide(){
- const hz=Number(($('lacHz')?.textContent||'').match(/[\\d.]+/)?.[0]||0);
- const level=Number(($('lacLevel')?.textContent||'').match(/[\\d.]+/)?.[0]||0);
+ const hz=Number(($('lacHz')?.textContent||'').match(/[\d.]+/)?.[0]||0);
+ const level=Number(($('lacLevel')?.textContent||'').match(/[\d.]+/)?.[0]||0);
  const active=($('lacState')?.textContent||'').trim()==='الميكروفون يعمل';
  const voiced=active&&level>=2&&hz>=60&&hz<=900;
  const recent=values.slice(-7);
